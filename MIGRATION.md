@@ -11,7 +11,7 @@ When you are ready, `scripts/import-agentcountry.sh` replaces the snapshot with 
    git status          # nothing should be left uncommitted
    git push
    ```
-   Anything not pushed to GitHub will not be imported.
+   Anything not pushed to GitHub will not be imported. (If you ever import from a local folder with `--repo`, it must be a full clone, not a shallow one, or `git subtree` cannot read the history.)
 
 2. **Get a clean atreya-labs checkout.** Commit or stash anything open. The script stops if there are uncommitted changes.
 

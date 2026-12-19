@@ -39,7 +39,7 @@ const EDGE_TYPES = {
 };
 
 const STATUSES = [
-  "open", "planned", "draft", "active", "prototype", "not_validated", "validated",
+  "open", "proposed", "planned", "draft", "active", "prototype", "not_validated", "validated",
   "assumed", "done", "failed", "accepted", "rejected", "toy", "retired",
 ];
 
@@ -110,9 +110,10 @@ function check(graph, root) {
 
 /** Add a node, or with update=true merge new fields into an existing one. */
 function addNode(graph, node, { update = false } = {}) {
-  const n = { status: "open", paths: [], ...node };
+  const old = graph.nodes.find((m) => m.id === node.id);
+  // Defaults only for a new node; an update changes just the fields it names.
+  const n = old ? { ...node } : { status: "open", paths: [], ...node };
   n.last_updated = node.last_updated || today();
-  const old = graph.nodes.find((m) => m.id === n.id);
   if (old && !update) throw new Error(`node ${n.id} already exists (use update)`);
   if (old) Object.assign(old, n);
   else graph.nodes.push(n);

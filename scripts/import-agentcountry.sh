@@ -56,6 +56,9 @@ git ls-remote --exit-code --heads "$REPO" "$BRANCH" >/dev/null || fail "cannot r
 echo "    found $(git ls-remote --heads "$REPO" "$BRANCH" | cut -c1-12)"
 
 START="$(git rev-parse HEAD)"
+if [ "$DRY" != 1 ]; then
+  trap 'echo; echo "STOPPED with an error. Undo everything with:  git reset --hard $START"' ERR
+fi
 SAVED="$(mktemp -d)"
 cp "$PREFIX/lab.json" "$SAVED/lab.json"
 

@@ -65,7 +65,9 @@ All runs from all plans are shared out over every CPU core. Each plan's CSV and 
 
 ## Research questions
 
-A list of open research questions can be added to the graph at any time:
+`research/open-questions.md` is a report on 20 open geopolitics questions that agentcountry's architecture could answer next (ranked; the top ten first). `research/questions.json` holds the same list as data. Each one is a `research_question` node in the graph, linked to agentcountry (`extends`), to the datasets it needs and to the real events it could be tested against. After editing `research/questions.json`, run `node research/link-questions.js` to update the graph.
+
+Any other list of questions can be added with:
 ```
 node lab/graph/add-questions.js questions.json
 ```

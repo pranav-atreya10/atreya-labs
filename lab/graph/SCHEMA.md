@@ -24,7 +24,7 @@ The lab graph is the **shared memory of Atreya Labs**. Every project, dataset, a
 | `type` | One of the node types below |
 | `title` | Short name, a few words |
 | `summary` | **One line**, plain words |
-| `status` | One of: `open`, `planned`, `draft`, `active`, `prototype`, `not_validated`, `validated`, `assumed`, `done`, `failed`, `accepted`, `rejected`, `toy`, `retired` |
+| `status` | One of: `open`, `proposed`, `planned`, `draft`, `active`, `prototype`, `not_validated`, `validated`, `assumed`, `done`, `failed`, `accepted`, `rejected`, `toy`, `retired` |
 | `paths` | At least one file in the repo, relative to the repo root. `check` fails if a file is missing |
 | `last_updated` | `YYYY-MM-DD` |
 | `project` | Optional. The project folder name (`agentcountry`, `_template`). Needs a matching `project:<name>` node |

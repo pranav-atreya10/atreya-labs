@@ -1,0 +1,394 @@
+[
+  {
+    "id": "rq-energy-c1",
+    "name": "The Stockpile Shuffle: Does a coordinated oil stock release cut shortages, or just move them?",
+    "title": "Does a coordinated oil stock release cut shortages, or just move them?",
+    "summary": "Did the March 2026 IEA 400 mb release during the Hormuz closure reduce global shortage or shift it onto non-IEA importers?",
+    "area": "energy",
+    "feasibility": "Easy-Medium",
+    "novelty": "High",
+    "rank": 1,
+    "validation_event": "2026 Strait of Hormuz closure + IEA 400 mb release (Mar 2026)",
+    "datasets": [
+      "BACI (HS 2709)",
+      "JODI-Oil",
+      "EIA international data",
+      "IEA stock data",
+      "Hormuz Tracker (AIS)"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Add a stock-release rule for IEA-member stock holders (pro-rata / highest-bidder / targeted variants) and a Hormuz plan file; split metrics by IEA vs non-IEA importers",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-food-bc",
+    "name": "The Rice Ban Replay: When India stopped selling rice, which shortage-sharing rule matches what happened?",
+    "title": "When India stopped selling rice, which shortage-sharing rule matches what happened?",
+    "summary": "Score pro-rata, reserves-first, poorest-cut-first and partner-loyalty allocation rules against observed 2023-24 rice flows after India's July 2023 ban",
+    "area": "food",
+    "feasibility": "Easy-Medium",
+    "novelty": "Medium-High",
+    "rank": 2,
+    "validation_event": "India non-basmati rice export ban, July 2023",
+    "datasets": [
+      "BACI (HS 1006)",
+      "UN Comtrade",
+      "USDA PSD"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "New commodity HS 1006; make allocation rule swappable; add a validation script scoring simulated vs observed bilateral changes",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-choke-q4",
+    "name": "The Clock Runs Out: How long can a chokepoint stay shut before stocks stop saving you?",
+    "title": "How long can a chokepoint stay shut before stocks stop saving you?",
+    "summary": "Find country-level closure-duration thresholds where stock buffers plus switching stop preventing shortage, incl. known vs unknown reopening",
+    "area": "chokepoints",
+    "feasibility": "Easy-Medium",
+    "novelty": "Medium-High",
+    "rank": 3,
+    "validation_event": "2026 Strait of Hormuz closure (ongoing)",
+    "datasets": [
+      "BACI (HS 2709)",
+      "JODI-Oil",
+      "IMF PortWatch"
+    ],
+    "architecture_fit": "as-is",
+    "changes_needed": "Plan-file sweep over closure length and reopening pattern; optional flag for unknown end date",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-food-a",
+    "name": "The Ban Domino: When does one country's export ban set off a chain of bans?",
+    "title": "When does one country's export ban set off a chain of bans?",
+    "summary": "Make export bans endogenous (stock threshold or peer-ban rule) and find the tipping point between contained bans and cascades",
+    "area": "food",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": 4,
+    "validation_event": "2007-08 rice, 2010-11 wheat, 2022 food bans; India 2023 rice as contained case",
+    "datasets": [
+      "BACI (HS 1001, 1005, 1006)",
+      "USDA PSD",
+      "IFPRI Food & Fertilizer Export Restrictions Tracker"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Add one exporter decision rule that triggers a ban shock when stocks fall below theta or k peers have banned; sweep theta and k in plan files",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-energy-c2",
+    "name": "The Gas Grab: When a rich buyer outbids everyone for LNG, who goes dark?",
+    "title": "When a rich buyer outbids everyone for LNG, who goes dark?",
+    "summary": "When does a flexible high-bidding LNG buyer push shortage onto spot-dependent poor importers, and how much do term contracts protect?",
+    "area": "energy",
+    "feasibility": "Medium",
+    "novelty": "Medium-High",
+    "rank": 5,
+    "validation_event": "2022 LNG crunch: Europe vs Pakistan/Bangladesh/India",
+    "datasets": [
+      "BACI (HS 271111)",
+      "JODI-Gas",
+      "GIIGNL annual report",
+      "IEA gas-crisis report"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "New commodity HS 271111; add a per-importer term-contract share that cannot be switched; model Europe as a demand jump",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-choke-q1",
+    "name": "The Double Squeeze: When two chokepoints jam at once, do shortages add up or explode?",
+    "title": "When two chokepoints jam at once, do shortages add up or explode?",
+    "summary": "Do overlapping chokepoint closures compound into superlinear commodity shortages once importers switch suppliers?",
+    "area": "chokepoints",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": 6,
+    "validation_event": "2026 Hormuz closure overlapping impaired Red Sea",
+    "datasets": [
+      "BACI (HS6)",
+      "IMF PortWatch",
+      "Verschuur et al. Zenodo routing data",
+      "searoute (unverified)"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Tag each trade edge with the chokepoints its sea route crosses; closures cut tagged edges; ensure switching/routeGrowth respect closed routes; warm-up exposure-index test",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-sanc-q8",
+    "name": "The Bloc Split: Does splitting the world into trade camps make an oil shock better or worse?",
+    "title": "Does splitting the world into trade camps make an oil shock better or worse?",
+    "summary": "Compare shortage propagation for identical oil outages under one-world vs two-bloc networks, incl. connector countries",
+    "area": "sanctions",
+    "feasibility": "Easy-Medium",
+    "novelty": "Medium-High",
+    "rank": 7,
+    "validation_event": "Russia 2022 oil reallocation (partial)",
+    "datasets": [
+      "BACI (HS 2709)"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Add a bloc list that drops or caps cross-bloc routes when the network is built (no such setting exists yet).",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-energy-c3",
+    "name": "The Nowhere-to-Switch Test: What happens when one country makes almost all of something?",
+    "title": "What happens when one country makes almost all of something?",
+    "summary": "How far do inventories, capacity growth and rerouting offset a dominant supplier's controls when alternatives cannot scale (gallium)?",
+    "area": "critical minerals",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": 8,
+    "validation_event": "China gallium controls 2023-26 (exports -94% in 2025, price split)",
+    "datasets": [
+      "BACI (HS 8112.92, verify)",
+      "UN Comtrade",
+      "China customs",
+      "USGS Mineral Commodity Summaries"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "New commodity code; cap how fast non-Chinese exporters can grow (tune routeGrowth); feedstock two-layer link is a later extension",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-sanc-q3",
+    "name": "The Fake Leak Detector: Can trade-data detectives really spot sanctions dodging?",
+    "title": "Can trade-data detectives really spot sanctions dodging?",
+    "summary": "Use the simulator to plant known rerouting through connector countries, add CIF/FOB and timing noise, and measure detection power and false-alarm rates of mirror-trade methods",
+    "area": "sanctions",
+    "feasibility": "Easy-Medium",
+    "novelty": "High",
+    "rank": 9,
+    "validation_event": "Russia 2022 connector-country trade; gallium 2023-26",
+    "datasets": [
+      "BACI (HS6)",
+      "UN Comtrade monthly",
+      "China customs"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Add a leak rule routing a known share of banned flows via connector nodes; add a noisy mirror-data output generator",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-choke-q2",
+    "name": "The Fertilizer Ripple: Who goes hungry when the Gulf's fertilizer stops, even if they never bought from the Gulf?",
+    "title": "Who goes hungry when the Gulf's fertilizer stops, even if they never bought from the Gulf?",
+    "summary": "Rank countries exposed indirectly to Gulf fertilizer/sulphur via their food suppliers, with a lagged fertilizer-to-yield link",
+    "area": "food / chokepoints",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": 10,
+    "validation_event": "2022 Russia/Belarus potash shock; Hormuz 2026 fertilizer collapse",
+    "datasets": [
+      "BACI (HS 3102-3105, 2510, crops)",
+      "FAOSTAT",
+      "USDA PSD"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Run fertilizer and crop networks and link them with a lagged fixed input coefficient that cuts crop output after a fertilizer shortfall",
+    "tier": "top",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-choke-q3",
+    "name": "The Exposure Scorecard",
+    "title": "Which simple index predicts real chokepoint damage?",
+    "summary": "Which simple index predicts real chokepoint damage?",
+    "area": "chokepoints",
+    "feasibility": "Easy-Medium",
+    "novelty": "Medium",
+    "rank": null,
+    "validation_event": "Ever Given 2021, Red Sea 2024, Hormuz 2026",
+    "datasets": [
+      "BACI",
+      "IMF PortWatch"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Chokepoint edge tags (shared with The Double Squeeze)",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-methods-1",
+    "name": "The Robot Diplomat Test",
+    "title": "Do LLM country agents beat simple rules at reproducing real export bans?",
+    "summary": "Do LLM country agents beat simple rules at reproducing real export bans?",
+    "area": "methods",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": null,
+    "validation_event": "IFPRI tracker 2008 and 2022",
+    "datasets": [
+      "IFPRI tracker",
+      "BACI"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Pluggable decision policy (fixed / estimated / LLM) in the Ban Domino rule slot",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-sanc-q1",
+    "name": "The Price Cap Puzzle",
+    "title": "Does an oil price cap cut the target's revenue or shift profit to buyers and shippers?",
+    "summary": "Does an oil price cap cut the target's revenue or shift profit to buyers and shippers?",
+    "area": "sanctions",
+    "feasibility": "Medium",
+    "novelty": "Medium-High",
+    "rank": null,
+    "validation_event": "Urals discount 2023; KSE trackers",
+    "datasets": [
+      "BACI (HS 2709)",
+      "KSE Russian Oil / Shadow Fleet Trackers"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Price and shipping-cost wedge plus shadow-fleet capacity",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-energy-c6",
+    "name": "The Panic Pantry",
+    "title": "Does one bloc's stockpiling worsen others' shortages?",
+    "summary": "Does one bloc's stockpiling worsen others' shortages?",
+    "area": "critical minerals",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": null,
+    "validation_event": "2025 critical-mineral panic buying",
+    "datasets": [
+      "BACI",
+      "USGS MCS"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Precautionary-buying rule for stock holders",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-fin-q1",
+    "name": "The Payment Detour",
+    "title": "When banks are cut off, is trade rerouted via other rails or passed on as shortage?",
+    "summary": "When banks are cut off, is trade rerouted via other rails or passed on as shortage?",
+    "area": "finance",
+    "feasibility": "Medium",
+    "novelty": "High",
+    "rank": null,
+    "validation_event": "Russia 2022 SWIFT rounds; Hormuz 2026 CIPS spike",
+    "datasets": [
+      "BACI",
+      "published calibration targets (Matvos-Neiman, Jiao-Wei)"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Assumption-driven payment-feasibility layer on trade edges",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-food-e",
+    "name": "The Oil Swap",
+    "title": "Does switching products (sunflower to palm oil) relieve or spread shortage?",
+    "summary": "Does switching products (sunflower to palm oil) relieve or spread shortage?",
+    "area": "food",
+    "feasibility": "Medium",
+    "novelty": "Medium",
+    "rank": null,
+    "validation_event": "2022 sunflower oil loss + Indonesia palm ban",
+    "datasets": [
+      "BACI (HS 1507, 1511, 1512, 1514)"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Cross-product substitution matrix",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-choke-q5",
+    "name": "The Narrow Canal",
+    "title": "How do throughput caps (Panama drought) differ from full closures in who loses?",
+    "summary": "How do throughput caps (Panama drought) differ from full closures in who loses?",
+    "area": "chokepoints",
+    "feasibility": "Easy-Medium",
+    "novelty": "Medium-High",
+    "rank": null,
+    "validation_event": "Panama 2023-24",
+    "datasets": [
+      "BACI",
+      "IMF PortWatch"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Chokepoint tags plus edge capacities and priority rule",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-food-f",
+    "name": "The Grain Corridor Counterfactual",
+    "title": "What did the Black Sea Grain Initiative prevent, and for whom?",
+    "summary": "What did the Black Sea Grain Initiative prevent, and for whom?",
+    "area": "food",
+    "feasibility": "Medium",
+    "novelty": "Medium",
+    "rank": null,
+    "validation_event": "BSGI Jul 2022-Jul 2023",
+    "datasets": [
+      "BACI",
+      "FAOSTAT"
+    ],
+    "architecture_fit": "as-is",
+    "changes_needed": "Corridor vs no-corridor plan files",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-sanc-q5",
+    "name": "The Bystander Tipping Point",
+    "title": "When do sanctions start hurting third countries?",
+    "summary": "When do sanctions start hurting third countries?",
+    "area": "sanctions",
+    "feasibility": "Medium",
+    "novelty": "Medium-High",
+    "rank": null,
+    "validation_event": "Global Sanctions Database episodes",
+    "datasets": [
+      "Global Sanctions Database",
+      "BACI"
+    ],
+    "architecture_fit": "small change",
+    "changes_needed": "Multi-target sanction shocks swept by count",
+    "tier": "also-considered",
+    "status": "proposed"
+  },
+  {
+    "id": "rq-energy-c7",
+    "name": "The Refinery Bottleneck",
+    "title": "Do refining-layer controls cascade differently from mine shocks?",
+    "summary": "Do refining-layer controls cascade differently from mine shocks?",
+    "area": "critical minerals",
+    "feasibility": "Medium-Hard",
+    "novelty": "Medium-High",
+    "rank": null,
+    "validation_event": "Graphite / rare earths 2023-25",
+    "datasets": [
+      "BACI",
+      "USGS MCS"
+    ],
+    "architecture_fit": "new layer",
+    "changes_needed": "Multi-stage ore-refined-product network",
+    "tier": "also-considered",
+    "status": "proposed"
+  }
+]

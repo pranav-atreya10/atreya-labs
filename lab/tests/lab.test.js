@@ -150,3 +150,27 @@ test("graph-data.js parses and matches graph.json", () => {
   assert.strictEqual(win.LAB_GRAPH.nodes.length, g.nodes.length);
   assert.strictEqual(win.LAB_GRAPH.edges.length, g.edges.length);
 });
+
+test("research/link-questions.js can be run again without changing the graph", () => {
+  const lab = copyLab(), file = path.join(lab, "lab/graph/graph.json");
+  const before = JSON.parse(read(file));
+  const r = node(lab, "research/link-questions.js");
+  assert.strictEqual(r.status, 0, r.stderr);
+  const after = JSON.parse(read(file));
+  assert.strictEqual(after.nodes.length, before.nodes.length);
+  assert.strictEqual(after.edges.length, before.edges.length);
+  const rqs = after.nodes.filter((n) => n.type === "research_question" && n.source === "research/questions.json");
+  assert.strictEqual(rqs.length, JSON.parse(read(lab, "research/questions.json")).length);
+  for (const q of rqs) assert.ok(after.edges.some((e) => e.from === q.id && e.type === "extends" && e.to === "project:agentcountry"), q.id);
+});
+
+test("add-node --update changes only the fields it names", () => {
+  const lab = copyLab(), file = path.join(lab, "lab/graph/graph.json");
+  const before = JSON.parse(read(file)).nodes.find((n) => n.id === "dataset:baci");
+  const r = node(lab, "lab/graph/graph.js", "add-node", "--update", '{"id":"dataset:baci","summary":"changed"}');
+  assert.strictEqual(r.status, 0, r.stderr);
+  const after = JSON.parse(read(file)).nodes.find((n) => n.id === "dataset:baci");
+  assert.strictEqual(after.summary, "changed");
+  assert.deepStrictEqual(after.paths, before.paths);
+  assert.strictEqual(after.status, before.status);
+});

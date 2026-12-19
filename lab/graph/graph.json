@@ -22,7 +22,7 @@
       "type": "project",
       "title": "agentcountry: crude-oil cascade simulator",
       "summary": "How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left.",
-      "status": "open",
+      "status": "prototype",
       "project": "agentcountry",
       "lead": "Pranav",
       "source": "https://github.com/pranav-atreya10/agentcountry",
@@ -44,6 +44,558 @@
         "projects/agentcountry/README.md",
         "projects/agentcountry/experiments/main.json"
       ]
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:choke-q1",
+      "type": "research_question",
+      "title": "The Double Squeeze: When two chokepoints jam at once, do shortages add up or explode?",
+      "summary": "Do overlapping chokepoint closures compound into superlinear commodity shortages once importers switch suppliers?",
+      "question": "When two chokepoints jam at once, do shortages add up or explode?",
+      "area": "chokepoints",
+      "rank": 6,
+      "tier": "top",
+      "architecture_fit": "new layer",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "2026 Hormuz closure overlapping impaired Red Sea",
+      "changes_needed": "Tag each trade edge with the chokepoints its sea route crosses; closures cut tagged edges; ensure switching/routeGrowth respect closed routes; warm-up exposure-index test",
+      "datasets": [
+        "BACI (HS6)",
+        "IMF PortWatch",
+        "Verschuur et al. Zenodo routing data",
+        "searoute (unverified)"
+      ],
+      "source_id": "rq-choke-q1",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:choke-q2",
+      "type": "research_question",
+      "title": "The Fertilizer Ripple: Who goes hungry when the Gulf's fertilizer stops, even if they never bought from the Gulf?",
+      "summary": "Rank countries exposed indirectly to Gulf fertilizer/sulphur via their food suppliers, with a lagged fertilizer-to-yield link",
+      "question": "Who goes hungry when the Gulf's fertilizer stops, even if they never bought from the Gulf?",
+      "area": "food / chokepoints",
+      "rank": 10,
+      "tier": "top",
+      "architecture_fit": "new layer",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "2022 Russia/Belarus potash shock; Hormuz 2026 fertilizer collapse",
+      "changes_needed": "Run fertilizer and crop networks and link them with a lagged fixed input coefficient that cuts crop output after a fertilizer shortfall",
+      "datasets": [
+        "BACI (HS 3102-3105, 2510, crops)",
+        "FAOSTAT",
+        "USDA PSD"
+      ],
+      "source_id": "rq-choke-q2",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:choke-q3",
+      "type": "research_question",
+      "title": "The Exposure Scorecard",
+      "summary": "Which simple index predicts real chokepoint damage?",
+      "question": "Which simple index predicts real chokepoint damage?",
+      "area": "chokepoints",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "new layer",
+      "feasibility": "Easy-Medium",
+      "novelty": "Medium",
+      "validation_event": "Ever Given 2021, Red Sea 2024, Hormuz 2026",
+      "changes_needed": "Chokepoint edge tags (shared with The Double Squeeze)",
+      "datasets": [
+        "BACI",
+        "IMF PortWatch"
+      ],
+      "source_id": "rq-choke-q3",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:choke-q4",
+      "type": "research_question",
+      "title": "The Clock Runs Out: How long can a chokepoint stay shut before stocks stop saving you?",
+      "summary": "Find country-level closure-duration thresholds where stock buffers plus switching stop preventing shortage, incl. known vs unknown reopening",
+      "question": "How long can a chokepoint stay shut before stocks stop saving you?",
+      "area": "chokepoints",
+      "rank": 3,
+      "tier": "top",
+      "architecture_fit": "as-is",
+      "feasibility": "Easy-Medium",
+      "novelty": "Medium-High",
+      "validation_event": "2026 Strait of Hormuz closure (ongoing)",
+      "changes_needed": "Plan-file sweep over closure length and reopening pattern; optional flag for unknown end date",
+      "datasets": [
+        "BACI (HS 2709)",
+        "JODI-Oil",
+        "IMF PortWatch"
+      ],
+      "source_id": "rq-choke-q4",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:choke-q5",
+      "type": "research_question",
+      "title": "The Narrow Canal",
+      "summary": "How do throughput caps (Panama drought) differ from full closures in who loses?",
+      "question": "How do throughput caps (Panama drought) differ from full closures in who loses?",
+      "area": "chokepoints",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "new layer",
+      "feasibility": "Easy-Medium",
+      "novelty": "Medium-High",
+      "validation_event": "Panama 2023-24",
+      "changes_needed": "Chokepoint tags plus edge capacities and priority rule",
+      "datasets": [
+        "BACI",
+        "IMF PortWatch"
+      ],
+      "source_id": "rq-choke-q5",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:energy-c1",
+      "type": "research_question",
+      "title": "The Stockpile Shuffle: Does a coordinated oil stock release cut shortages, or just move them?",
+      "summary": "Did the March 2026 IEA 400 mb release during the Hormuz closure reduce global shortage or shift it onto non-IEA importers?",
+      "question": "Does a coordinated oil stock release cut shortages, or just move them?",
+      "area": "energy",
+      "rank": 1,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Easy-Medium",
+      "novelty": "High",
+      "validation_event": "2026 Strait of Hormuz closure + IEA 400 mb release (Mar 2026)",
+      "changes_needed": "Add a stock-release rule for IEA-member stock holders (pro-rata / highest-bidder / targeted variants) and a Hormuz plan file; split metrics by IEA vs non-IEA importers",
+      "datasets": [
+        "BACI (HS 2709)",
+        "JODI-Oil",
+        "EIA international data",
+        "IEA stock data",
+        "Hormuz Tracker (AIS)"
+      ],
+      "source_id": "rq-energy-c1",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:energy-c2",
+      "type": "research_question",
+      "title": "The Gas Grab: When a rich buyer outbids everyone for LNG, who goes dark?",
+      "summary": "When does a flexible high-bidding LNG buyer push shortage onto spot-dependent poor importers, and how much do term contracts protect?",
+      "question": "When a rich buyer outbids everyone for LNG, who goes dark?",
+      "area": "energy",
+      "rank": 5,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Medium",
+      "novelty": "Medium-High",
+      "validation_event": "2022 LNG crunch: Europe vs Pakistan/Bangladesh/India",
+      "changes_needed": "New commodity HS 271111; add a per-importer term-contract share that cannot be switched; model Europe as a demand jump",
+      "datasets": [
+        "BACI (HS 271111)",
+        "JODI-Gas",
+        "GIIGNL annual report",
+        "IEA gas-crisis report"
+      ],
+      "source_id": "rq-energy-c2",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:energy-c3",
+      "type": "research_question",
+      "title": "The Nowhere-to-Switch Test: What happens when one country makes almost all of something?",
+      "summary": "How far do inventories, capacity growth and rerouting offset a dominant supplier's controls when alternatives cannot scale (gallium)?",
+      "question": "What happens when one country makes almost all of something?",
+      "area": "critical minerals",
+      "rank": 8,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "China gallium controls 2023-26 (exports -94% in 2025, price split)",
+      "changes_needed": "New commodity code; cap how fast non-Chinese exporters can grow (tune routeGrowth); feedstock two-layer link is a later extension",
+      "datasets": [
+        "BACI (HS 8112.92, verify)",
+        "UN Comtrade",
+        "China customs",
+        "USGS Mineral Commodity Summaries"
+      ],
+      "source_id": "rq-energy-c3",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:energy-c6",
+      "type": "research_question",
+      "title": "The Panic Pantry",
+      "summary": "Does one bloc's stockpiling worsen others' shortages?",
+      "question": "Does one bloc's stockpiling worsen others' shortages?",
+      "area": "critical minerals",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "small change",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "2025 critical-mineral panic buying",
+      "changes_needed": "Precautionary-buying rule for stock holders",
+      "datasets": [
+        "BACI",
+        "USGS MCS"
+      ],
+      "source_id": "rq-energy-c6",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:energy-c7",
+      "type": "research_question",
+      "title": "The Refinery Bottleneck",
+      "summary": "Do refining-layer controls cascade differently from mine shocks?",
+      "question": "Do refining-layer controls cascade differently from mine shocks?",
+      "area": "critical minerals",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "new layer",
+      "feasibility": "Medium-Hard",
+      "novelty": "Medium-High",
+      "validation_event": "Graphite / rare earths 2023-25",
+      "changes_needed": "Multi-stage ore-refined-product network",
+      "datasets": [
+        "BACI",
+        "USGS MCS"
+      ],
+      "source_id": "rq-energy-c7",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:fin-q1",
+      "type": "research_question",
+      "title": "The Payment Detour",
+      "summary": "When banks are cut off, is trade rerouted via other rails or passed on as shortage?",
+      "question": "When banks are cut off, is trade rerouted via other rails or passed on as shortage?",
+      "area": "finance",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "new layer",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "Russia 2022 SWIFT rounds; Hormuz 2026 CIPS spike",
+      "changes_needed": "Assumption-driven payment-feasibility layer on trade edges",
+      "datasets": [
+        "BACI",
+        "published calibration targets (Matvos-Neiman, Jiao-Wei)"
+      ],
+      "source_id": "rq-fin-q1",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:food-a",
+      "type": "research_question",
+      "title": "The Ban Domino: When does one country's export ban set off a chain of bans?",
+      "summary": "Make export bans endogenous (stock threshold or peer-ban rule) and find the tipping point between contained bans and cascades",
+      "question": "When does one country's export ban set off a chain of bans?",
+      "area": "food",
+      "rank": 4,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "2007-08 rice, 2010-11 wheat, 2022 food bans; India 2023 rice as contained case",
+      "changes_needed": "Add one exporter decision rule that triggers a ban shock when stocks fall below theta or k peers have banned; sweep theta and k in plan files",
+      "datasets": [
+        "BACI (HS 1001, 1005, 1006)",
+        "USDA PSD",
+        "IFPRI Food & Fertilizer Export Restrictions Tracker"
+      ],
+      "source_id": "rq-food-a",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:food-bc",
+      "type": "research_question",
+      "title": "The Rice Ban Replay: When India stopped selling rice, which shortage-sharing rule matches what happened?",
+      "summary": "Score pro-rata, reserves-first, poorest-cut-first and partner-loyalty allocation rules against observed 2023-24 rice flows after India's July 2023 ban",
+      "question": "When India stopped selling rice, which shortage-sharing rule matches what happened?",
+      "area": "food",
+      "rank": 2,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Easy-Medium",
+      "novelty": "Medium-High",
+      "validation_event": "India non-basmati rice export ban, July 2023",
+      "changes_needed": "New commodity HS 1006; make allocation rule swappable; add a validation script scoring simulated vs observed bilateral changes",
+      "datasets": [
+        "BACI (HS 1006)",
+        "UN Comtrade",
+        "USDA PSD"
+      ],
+      "source_id": "rq-food-bc",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:food-e",
+      "type": "research_question",
+      "title": "The Oil Swap",
+      "summary": "Does switching products (sunflower to palm oil) relieve or spread shortage?",
+      "question": "Does switching products (sunflower to palm oil) relieve or spread shortage?",
+      "area": "food",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "new layer",
+      "feasibility": "Medium",
+      "novelty": "Medium",
+      "validation_event": "2022 sunflower oil loss + Indonesia palm ban",
+      "changes_needed": "Cross-product substitution matrix",
+      "datasets": [
+        "BACI (HS 1507, 1511, 1512, 1514)"
+      ],
+      "source_id": "rq-food-e",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:food-f",
+      "type": "research_question",
+      "title": "The Grain Corridor Counterfactual",
+      "summary": "What did the Black Sea Grain Initiative prevent, and for whom?",
+      "question": "What did the Black Sea Grain Initiative prevent, and for whom?",
+      "area": "food",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "as-is",
+      "feasibility": "Medium",
+      "novelty": "Medium",
+      "validation_event": "BSGI Jul 2022-Jul 2023",
+      "changes_needed": "Corridor vs no-corridor plan files",
+      "datasets": [
+        "BACI",
+        "FAOSTAT"
+      ],
+      "source_id": "rq-food-f",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:methods-1",
+      "type": "research_question",
+      "title": "The Robot Diplomat Test",
+      "summary": "Do LLM country agents beat simple rules at reproducing real export bans?",
+      "question": "Do LLM country agents beat simple rules at reproducing real export bans?",
+      "area": "methods",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "small change",
+      "feasibility": "Medium",
+      "novelty": "High",
+      "validation_event": "IFPRI tracker 2008 and 2022",
+      "changes_needed": "Pluggable decision policy (fixed / estimated / LLM) in the Ban Domino rule slot",
+      "datasets": [
+        "IFPRI tracker",
+        "BACI"
+      ],
+      "source_id": "rq-methods-1",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:sanc-q1",
+      "type": "research_question",
+      "title": "The Price Cap Puzzle",
+      "summary": "Does an oil price cap cut the target's revenue or shift profit to buyers and shippers?",
+      "question": "Does an oil price cap cut the target's revenue or shift profit to buyers and shippers?",
+      "area": "sanctions",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "new layer",
+      "feasibility": "Medium",
+      "novelty": "Medium-High",
+      "validation_event": "Urals discount 2023; KSE trackers",
+      "changes_needed": "Price and shipping-cost wedge plus shadow-fleet capacity",
+      "datasets": [
+        "BACI (HS 2709)",
+        "KSE Russian Oil / Shadow Fleet Trackers"
+      ],
+      "source_id": "rq-sanc-q1",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:sanc-q3",
+      "type": "research_question",
+      "title": "The Fake Leak Detector: Can trade-data detectives really spot sanctions dodging?",
+      "summary": "Use the simulator to plant known rerouting through connector countries, add CIF/FOB and timing noise, and measure detection power and false-alarm rates of mirror-trade methods",
+      "question": "Can trade-data detectives really spot sanctions dodging?",
+      "area": "sanctions",
+      "rank": 9,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Easy-Medium",
+      "novelty": "High",
+      "validation_event": "Russia 2022 connector-country trade; gallium 2023-26",
+      "changes_needed": "Add a leak rule routing a known share of banned flows via connector nodes; add a noisy mirror-data output generator",
+      "datasets": [
+        "BACI (HS6)",
+        "UN Comtrade monthly",
+        "China customs"
+      ],
+      "source_id": "rq-sanc-q3",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:sanc-q5",
+      "type": "research_question",
+      "title": "The Bystander Tipping Point",
+      "summary": "When do sanctions start hurting third countries?",
+      "question": "When do sanctions start hurting third countries?",
+      "area": "sanctions",
+      "rank": null,
+      "tier": "also-considered",
+      "architecture_fit": "small change",
+      "feasibility": "Medium",
+      "novelty": "Medium-High",
+      "validation_event": "Global Sanctions Database episodes",
+      "changes_needed": "Multi-target sanction shocks swept by count",
+      "datasets": [
+        "Global Sanctions Database",
+        "BACI"
+      ],
+      "source_id": "rq-sanc-q5",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "rq:sanc-q8",
+      "type": "research_question",
+      "title": "The Bloc Split: Does splitting the world into trade camps make an oil shock better or worse?",
+      "summary": "Compare shortage propagation for identical oil outages under one-world vs two-bloc networks, incl. connector countries",
+      "question": "Does splitting the world into trade camps make an oil shock better or worse?",
+      "area": "sanctions",
+      "rank": 7,
+      "tier": "top",
+      "architecture_fit": "small change",
+      "feasibility": "Easy-Medium",
+      "novelty": "Medium-High",
+      "validation_event": "Russia 2022 oil reallocation (partial)",
+      "changes_needed": "Add a bloc list that drops or caps cross-bloc routes when the network is built (no such setting exists yet).",
+      "datasets": [
+        "BACI (HS 2709)"
+      ],
+      "source_id": "rq-sanc-q8",
+      "source": "research/questions.json",
+      "last_updated": "2026-12-19"
     },
     {
       "last_updated": "2026-12-19",
@@ -77,7 +629,7 @@
       "last_updated": "2026-12-19",
       "id": "dataset:baci",
       "type": "dataset",
-      "title": "CEPII BACI (HS17, product 270900 crude oil)",
+      "title": "CEPII BACI trade database (HS17; agentcountry uses 270900 crude oil)",
       "summary": "Bilateral trade between places in tonnes; release 202601. Some impossible quantities are replaced by a price rule.",
       "status": "active",
       "project": "agentcountry",
@@ -88,6 +640,21 @@
         "projects/agentcountry/data/raw/baci/BACI_HS17_V202601.zip.source.json",
         "projects/agentcountry/data/oil/replaced_quantities.csv"
       ]
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:china-customs",
+      "type": "dataset",
+      "title": "China customs statistics",
+      "summary": "China's own monthly export data, e.g. for gallium.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
     },
     {
       "last_updated": "2026-12-19",
@@ -103,6 +670,141 @@
       "paths": [
         "projects/agentcountry/data/raw/eia/INTL.zip.source.json"
       ]
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:faostat",
+      "type": "dataset",
+      "title": "FAOSTAT",
+      "summary": "FAO food and agriculture production and trade data.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:giignl-report",
+      "type": "dataset",
+      "title": "GIIGNL annual LNG report",
+      "summary": "Yearly LNG trade flows between countries.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:global-sanctions-db",
+      "type": "dataset",
+      "title": "Global Sanctions Database",
+      "summary": "List of sanctions episodes between countries over time.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:hormuz-tracker",
+      "type": "dataset",
+      "title": "WTO Hormuz Tracker (AIS-based)",
+      "summary": "Ship-tracking estimates of cargo through the Strait of Hormuz in 2026.",
+      "source_url": "https://datalab.wto.org/sites/default/files/2026-06/Hormuz%20Tracker%20insights_15%20June%202026%20%281%29.pdf",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:iea-gas-crisis-report",
+      "type": "dataset",
+      "title": "IEA report: gas market lessons from 2022-2023",
+      "summary": "Analysis of the 2022 LNG crunch in the two largest LNG import regions.",
+      "source_url": "https://www.iea.org/reports/gas-market-lessons-from-the-2022-2023-energy-crisis/impact-analysis-of-the-two-largest-lng-import-regions",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:iea-stocks",
+      "type": "dataset",
+      "title": "IEA oil stock data",
+      "summary": "Emergency and commercial oil stocks of IEA members; the release of March 2026.",
+      "source_url": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict/",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:ifpri-export-restrictions",
+      "type": "dataset",
+      "title": "IFPRI Food & Fertilizer Export Restrictions Tracker",
+      "summary": "Which countries restricted which food and fertilizer exports, and when.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:imf-portwatch",
+      "type": "dataset",
+      "title": "IMF PortWatch",
+      "summary": "AIS-based port calls and chokepoint transits.",
+      "source_url": "https://www.imf.org/en/news/articles/2023/11/13/pr23390-imf-university-oxford-launch-portwatch-platform-monitor-simulate-trade-disruptions",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:jodi-gas",
+      "type": "dataset",
+      "title": "JODI-Gas World Database",
+      "summary": "Monthly natural gas and LNG statistics reported by countries.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
     },
     {
       "last_updated": "2026-12-19",
@@ -127,6 +829,21 @@
       ]
     },
     {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:kse-trackers",
+      "type": "dataset",
+      "title": "KSE Russian Oil and Shadow Fleet Trackers",
+      "summary": "Kyiv School of Economics tracking of Russian oil exports and tankers.",
+      "source_url": "https://institute.kse.ua/news/russian-shadow-fleet-tracker-march-2026-share-of-russian-flagged-shadow-tankers-jumps-from-3-to-21-in-nine-months/",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "dataset:natural-earth",
       "type": "dataset",
@@ -140,6 +857,51 @@
       "paths": [
         "projects/agentcountry/data/raw/natural_earth/ne_50m_admin_0_map_units.geojson.source.json"
       ]
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:payments-calibration-targets",
+      "type": "dataset",
+      "title": "Published payments calibration targets (Matvos-Neiman, Jiao-Wei)",
+      "summary": "Numbers from published papers on payment networks, used to calibrate a payments layer.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:searoute",
+      "type": "dataset",
+      "title": "searoute (sea-route calculator)",
+      "summary": "Software that computes shipping routes between ports. Marked unverified in the report.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:un-comtrade",
+      "type": "dataset",
+      "title": "UN Comtrade (annual and monthly)",
+      "summary": "Country-reported trade by product; monthly data is faster than BACI. Licence restricts republishing.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
     },
     {
       "last_updated": "2026-12-19",
@@ -156,6 +918,51 @@
         "projects/agentcountry/data/raw/hs/HS2017toHS2012.xlsx.source.json",
         "projects/agentcountry/data/raw/hs/HS2022toHS2017.xlsx.source.json"
       ]
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:usda-psd",
+      "type": "dataset",
+      "title": "USDA Production, Supply and Distribution (PSD)",
+      "summary": "Crop production, use, trade and stocks by country.",
+      "source_url": "not checked yet (see research/open-questions.md)",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:usgs-mcs",
+      "type": "dataset",
+      "title": "USGS Mineral Commodity Summaries",
+      "summary": "Yearly production, trade and reserves of critical minerals.",
+      "source_url": "https://pubs.usgs.gov/publication/ofr20241057/full",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "dataset:verschuur-routing",
+      "type": "dataset",
+      "title": "Verschuur et al. maritime routing data (Zenodo)",
+      "summary": "Ship routes and chokepoint exposure behind the Verschuur et al. chokepoint paper.",
+      "source_url": "https://link.springer.com/10.1038/s41467-025-65403-w",
+      "licence": "not checked yet (see research/open-questions.md)",
+      "years": "not checked yet (see research/open-questions.md)",
+      "last_updated": "2026-12-19"
     },
     {
       "last_updated": "2026-12-19",
@@ -548,6 +1355,234 @@
       ]
     },
     {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:black-sea-grain-2022",
+      "type": "validation_event",
+      "title": "Black Sea Grain Initiative (July 2022-July 2023)",
+      "summary": "Deal that reopened Ukrainian grain exports by sea.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:critical-minerals-2025",
+      "type": "validation_event",
+      "title": "2025 critical-mineral panic buying",
+      "summary": "Stockpiling of critical minerals in 2025.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:ever-given-2021",
+      "type": "validation_event",
+      "title": "Ever Given blocks the Suez Canal (March 2021)",
+      "summary": "Six-day canal blockage.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:food-ban-waves",
+      "type": "validation_event",
+      "title": "Food export-ban waves: 2007-08 rice, 2010-11 wheat, 2022",
+      "summary": "Rounds of food export restrictions, recorded by the IFPRI tracker.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:gallium-controls-2023",
+      "type": "validation_event",
+      "title": "China gallium export controls (2023-26)",
+      "summary": "Licensing from 2023; exports fell about 94% in 2025.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:graphite-rare-earths-2023",
+      "type": "validation_event",
+      "title": "China graphite and rare-earth export controls (2023-25)",
+      "summary": "Licensing of graphite (2023) and rare earths.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:hormuz-2026",
+      "type": "validation_event",
+      "title": "2026 Strait of Hormuz closure",
+      "summary": "Closed 28 February 2026; crude, LNG and fertilizer cargoes collapsed.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:iea-release-2026",
+      "type": "validation_event",
+      "title": "IEA 400 mb coordinated oil stock release (March 2026)",
+      "summary": "Largest IEA stock release ever, agreed 11 March 2026.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:india-rice-ban-2023",
+      "type": "validation_event",
+      "title": "India non-basmati rice export ban (July 2023)",
+      "summary": "India stopped most rice exports; who went short afterwards is known.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:lng-crunch-2022",
+      "type": "validation_event",
+      "title": "2022 LNG crunch (Europe vs South Asia)",
+      "summary": "Europe outbid Pakistan, Bangladesh and India for spot LNG.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:panama-drought-2023",
+      "type": "validation_event",
+      "title": "Panama Canal drought (2023-24)",
+      "summary": "Transit limits during low water.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:potash-2022",
+      "type": "validation_event",
+      "title": "2022 Russia/Belarus potash shock",
+      "summary": "Fertilizer supply loss after sanctions on Belarus and Russia.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:red-sea-2024",
+      "type": "validation_event",
+      "title": "Red Sea shipping attacks (2024 onward)",
+      "summary": "Ships avoided the Red Sea and Suez; attacks resumed in 2026.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:russia-connector-trade-2022",
+      "type": "validation_event",
+      "title": "Russia 2022 trade through connector countries",
+      "summary": "Exports to Armenia, Kazakhstan, Kyrgyzstan rose as direct trade with Russia fell.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:russia-oil-2022",
+      "type": "validation_event",
+      "title": "Russia 2022 oil reallocation",
+      "summary": "Russian crude moved from Europe to India, China and Turkey after sanctions.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:russia-swift-2022",
+      "type": "validation_event",
+      "title": "Russia SWIFT removals (2022)",
+      "summary": "Rounds of Russian banks cut from SWIFT.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:sanctions-db-episodes",
+      "type": "validation_event",
+      "title": "Sanctions episodes in the Global Sanctions Database",
+      "summary": "Many past sanctions cases to test against, not a single event.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:sunflower-palm-2022",
+      "type": "validation_event",
+      "title": "2022 sunflower oil loss and Indonesia palm oil ban",
+      "summary": "Vegetable-oil supply shocks in 2022.",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "proposed",
+      "paths": [
+        "research/questions.json",
+        "research/open-questions.md"
+      ],
+      "id": "validation:urals-discount-2023",
+      "type": "validation_event",
+      "title": "Urals crude discount (2023)",
+      "summary": "Price gap between Russian Urals and Brent under the price cap.",
+      "last_updated": "2026-12-19"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "person:pranav",
       "type": "person",
@@ -568,6 +1603,7 @@
       "status": "active",
       "paths": [
         "projects/agentcountry/docs/ai-use-log.md",
+        "docs/ai-use-log.md",
         "AGENTS.md"
       ]
     },
@@ -1368,6 +2404,578 @@
       "to": "project:agentcountry"
     },
     {
+      "from": "rq:choke-q1",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:choke-q1",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS6)"
+    },
+    {
+      "from": "rq:choke-q1",
+      "type": "uses_data",
+      "to": "dataset:imf-portwatch",
+      "note": "IMF PortWatch"
+    },
+    {
+      "from": "rq:choke-q1",
+      "type": "uses_data",
+      "to": "dataset:searoute",
+      "note": "searoute (unverified)"
+    },
+    {
+      "from": "rq:choke-q1",
+      "type": "uses_data",
+      "to": "dataset:verschuur-routing",
+      "note": "Verschuur et al. Zenodo routing data"
+    },
+    {
+      "from": "rq:choke-q1",
+      "type": "validated_by",
+      "to": "validation:hormuz-2026"
+    },
+    {
+      "from": "rq:choke-q1",
+      "type": "validated_by",
+      "to": "validation:red-sea-2024"
+    },
+    {
+      "from": "rq:choke-q2",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:choke-q2",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 3102-3105, 2510, crops)"
+    },
+    {
+      "from": "rq:choke-q2",
+      "type": "uses_data",
+      "to": "dataset:faostat",
+      "note": "FAOSTAT"
+    },
+    {
+      "from": "rq:choke-q2",
+      "type": "uses_data",
+      "to": "dataset:usda-psd",
+      "note": "USDA PSD"
+    },
+    {
+      "from": "rq:choke-q2",
+      "type": "validated_by",
+      "to": "validation:hormuz-2026"
+    },
+    {
+      "from": "rq:choke-q2",
+      "type": "validated_by",
+      "to": "validation:potash-2022"
+    },
+    {
+      "from": "rq:choke-q3",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:choke-q3",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:choke-q3",
+      "type": "uses_data",
+      "to": "dataset:imf-portwatch",
+      "note": "IMF PortWatch"
+    },
+    {
+      "from": "rq:choke-q3",
+      "type": "validated_by",
+      "to": "validation:ever-given-2021"
+    },
+    {
+      "from": "rq:choke-q3",
+      "type": "validated_by",
+      "to": "validation:hormuz-2026"
+    },
+    {
+      "from": "rq:choke-q3",
+      "type": "validated_by",
+      "to": "validation:red-sea-2024"
+    },
+    {
+      "from": "rq:choke-q4",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: as-is"
+    },
+    {
+      "from": "rq:choke-q4",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 2709)"
+    },
+    {
+      "from": "rq:choke-q4",
+      "type": "uses_data",
+      "to": "dataset:imf-portwatch",
+      "note": "IMF PortWatch"
+    },
+    {
+      "from": "rq:choke-q4",
+      "type": "uses_data",
+      "to": "dataset:jodi-oil",
+      "note": "JODI-Oil"
+    },
+    {
+      "from": "rq:choke-q4",
+      "type": "validated_by",
+      "to": "validation:hormuz-2026"
+    },
+    {
+      "from": "rq:choke-q5",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:choke-q5",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:choke-q5",
+      "type": "uses_data",
+      "to": "dataset:imf-portwatch",
+      "note": "IMF PortWatch"
+    },
+    {
+      "from": "rq:choke-q5",
+      "type": "validated_by",
+      "to": "validation:panama-drought-2023"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 2709)"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "uses_data",
+      "to": "dataset:eia-intl",
+      "note": "EIA international data"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "uses_data",
+      "to": "dataset:hormuz-tracker",
+      "note": "Hormuz Tracker (AIS)"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "uses_data",
+      "to": "dataset:iea-stocks",
+      "note": "IEA stock data"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "uses_data",
+      "to": "dataset:jodi-oil",
+      "note": "JODI-Oil"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "validated_by",
+      "to": "validation:hormuz-2026"
+    },
+    {
+      "from": "rq:energy-c1",
+      "type": "validated_by",
+      "to": "validation:iea-release-2026"
+    },
+    {
+      "from": "rq:energy-c2",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:energy-c2",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 271111)"
+    },
+    {
+      "from": "rq:energy-c2",
+      "type": "uses_data",
+      "to": "dataset:giignl-report",
+      "note": "GIIGNL annual report"
+    },
+    {
+      "from": "rq:energy-c2",
+      "type": "uses_data",
+      "to": "dataset:iea-gas-crisis-report",
+      "note": "IEA gas-crisis report"
+    },
+    {
+      "from": "rq:energy-c2",
+      "type": "uses_data",
+      "to": "dataset:jodi-gas",
+      "note": "JODI-Gas"
+    },
+    {
+      "from": "rq:energy-c2",
+      "type": "validated_by",
+      "to": "validation:lng-crunch-2022"
+    },
+    {
+      "from": "rq:energy-c3",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:energy-c3",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 8112.92, verify)"
+    },
+    {
+      "from": "rq:energy-c3",
+      "type": "uses_data",
+      "to": "dataset:china-customs",
+      "note": "China customs"
+    },
+    {
+      "from": "rq:energy-c3",
+      "type": "uses_data",
+      "to": "dataset:un-comtrade",
+      "note": "UN Comtrade"
+    },
+    {
+      "from": "rq:energy-c3",
+      "type": "uses_data",
+      "to": "dataset:usgs-mcs",
+      "note": "USGS Mineral Commodity Summaries"
+    },
+    {
+      "from": "rq:energy-c3",
+      "type": "validated_by",
+      "to": "validation:gallium-controls-2023"
+    },
+    {
+      "from": "rq:energy-c6",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:energy-c6",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:energy-c6",
+      "type": "uses_data",
+      "to": "dataset:usgs-mcs",
+      "note": "USGS MCS"
+    },
+    {
+      "from": "rq:energy-c6",
+      "type": "validated_by",
+      "to": "validation:critical-minerals-2025"
+    },
+    {
+      "from": "rq:energy-c7",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:energy-c7",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:energy-c7",
+      "type": "uses_data",
+      "to": "dataset:usgs-mcs",
+      "note": "USGS MCS"
+    },
+    {
+      "from": "rq:energy-c7",
+      "type": "validated_by",
+      "to": "validation:graphite-rare-earths-2023"
+    },
+    {
+      "from": "rq:fin-q1",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:fin-q1",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:fin-q1",
+      "type": "uses_data",
+      "to": "dataset:payments-calibration-targets",
+      "note": "published calibration targets (Matvos-Neiman, Jiao-Wei)"
+    },
+    {
+      "from": "rq:fin-q1",
+      "type": "validated_by",
+      "to": "validation:hormuz-2026"
+    },
+    {
+      "from": "rq:fin-q1",
+      "type": "validated_by",
+      "to": "validation:russia-swift-2022"
+    },
+    {
+      "from": "rq:food-a",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:food-a",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 1001, 1005, 1006)"
+    },
+    {
+      "from": "rq:food-a",
+      "type": "uses_data",
+      "to": "dataset:ifpri-export-restrictions",
+      "note": "IFPRI Food & Fertilizer Export Restrictions Tracker"
+    },
+    {
+      "from": "rq:food-a",
+      "type": "uses_data",
+      "to": "dataset:usda-psd",
+      "note": "USDA PSD"
+    },
+    {
+      "from": "rq:food-a",
+      "type": "validated_by",
+      "to": "validation:food-ban-waves"
+    },
+    {
+      "from": "rq:food-a",
+      "type": "validated_by",
+      "to": "validation:india-rice-ban-2023"
+    },
+    {
+      "from": "rq:food-bc",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:food-bc",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 1006)"
+    },
+    {
+      "from": "rq:food-bc",
+      "type": "uses_data",
+      "to": "dataset:un-comtrade",
+      "note": "UN Comtrade"
+    },
+    {
+      "from": "rq:food-bc",
+      "type": "uses_data",
+      "to": "dataset:usda-psd",
+      "note": "USDA PSD"
+    },
+    {
+      "from": "rq:food-bc",
+      "type": "validated_by",
+      "to": "validation:india-rice-ban-2023"
+    },
+    {
+      "from": "rq:food-e",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:food-e",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 1507, 1511, 1512, 1514)"
+    },
+    {
+      "from": "rq:food-e",
+      "type": "validated_by",
+      "to": "validation:sunflower-palm-2022"
+    },
+    {
+      "from": "rq:food-f",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: as-is"
+    },
+    {
+      "from": "rq:food-f",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:food-f",
+      "type": "uses_data",
+      "to": "dataset:faostat",
+      "note": "FAOSTAT"
+    },
+    {
+      "from": "rq:food-f",
+      "type": "validated_by",
+      "to": "validation:black-sea-grain-2022"
+    },
+    {
+      "from": "rq:methods-1",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:methods-1",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:methods-1",
+      "type": "uses_data",
+      "to": "dataset:ifpri-export-restrictions",
+      "note": "IFPRI tracker"
+    },
+    {
+      "from": "rq:methods-1",
+      "type": "validated_by",
+      "to": "validation:food-ban-waves"
+    },
+    {
+      "from": "rq:sanc-q1",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: new layer"
+    },
+    {
+      "from": "rq:sanc-q1",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 2709)"
+    },
+    {
+      "from": "rq:sanc-q1",
+      "type": "uses_data",
+      "to": "dataset:kse-trackers",
+      "note": "KSE Russian Oil / Shadow Fleet Trackers"
+    },
+    {
+      "from": "rq:sanc-q1",
+      "type": "validated_by",
+      "to": "validation:urals-discount-2023"
+    },
+    {
+      "from": "rq:sanc-q3",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:sanc-q3",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS6)"
+    },
+    {
+      "from": "rq:sanc-q3",
+      "type": "uses_data",
+      "to": "dataset:china-customs",
+      "note": "China customs"
+    },
+    {
+      "from": "rq:sanc-q3",
+      "type": "uses_data",
+      "to": "dataset:un-comtrade",
+      "note": "UN Comtrade monthly"
+    },
+    {
+      "from": "rq:sanc-q3",
+      "type": "validated_by",
+      "to": "validation:gallium-controls-2023"
+    },
+    {
+      "from": "rq:sanc-q3",
+      "type": "validated_by",
+      "to": "validation:russia-connector-trade-2022"
+    },
+    {
+      "from": "rq:sanc-q5",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:sanc-q5",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI"
+    },
+    {
+      "from": "rq:sanc-q5",
+      "type": "uses_data",
+      "to": "dataset:global-sanctions-db",
+      "note": "Global Sanctions Database"
+    },
+    {
+      "from": "rq:sanc-q5",
+      "type": "validated_by",
+      "to": "validation:sanctions-db-episodes"
+    },
+    {
+      "from": "rq:sanc-q8",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "architecture fit: small change"
+    },
+    {
+      "from": "rq:sanc-q8",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "BACI (HS 2709)"
+    },
+    {
+      "from": "rq:sanc-q8",
+      "type": "validated_by",
+      "to": "validation:russia-oil-2022"
+    },
+    {
       "from": "validation:_template:event",
       "type": "part_of",
       "to": "project:_template"
@@ -1381,6 +2989,12 @@
       "from": "validation:agentcountry:event",
       "type": "part_of",
       "to": "project:agentcountry"
+    },
+    {
+      "from": "validation:iea-release-2026",
+      "type": "depends_on",
+      "to": "validation:hormuz-2026",
+      "note": "the release happened during the closure"
     }
   ]
 }
