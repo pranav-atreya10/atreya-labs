@@ -1,0 +1,1386 @@
+{
+  "schema_version": 1,
+  "about": "Atreya Labs shared knowledge graph. Source of truth. See lab/graph/SCHEMA.md.",
+  "nodes": [
+    {
+      "last_updated": "2026-12-19",
+      "id": "project:_template",
+      "type": "project",
+      "title": "Template project (TOY)",
+      "summary": "Copy this folder to start a project. Toy spread model on an invented 12-node network. Not research.",
+      "status": "toy",
+      "project": "_template",
+      "lead": "Pranav",
+      "paths": [
+        "projects/_template/README.md",
+        "projects/_template/lab.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "project:agentcountry",
+      "type": "project",
+      "title": "agentcountry: crude-oil cascade simulator",
+      "summary": "How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left.",
+      "status": "open",
+      "project": "agentcountry",
+      "lead": "Pranav",
+      "source": "https://github.com/pranav-atreya10/agentcountry",
+      "paths": [
+        "projects/agentcountry/README.md",
+        "projects/agentcountry/lab.json",
+        "MIGRATION.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "rq:agentcountry:switching",
+      "type": "research_question",
+      "title": "When does switching suppliers reduce shortages, and when does it pass them on?",
+      "summary": "The project's question: does supplier switching cut total shortage, or move it to places that never bought from the failed supplier?",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/README.md",
+        "projects/agentcountry/experiments/main.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "hypothesis:agentcountry:main",
+      "type": "hypothesis",
+      "title": "Main-run hypothesis (NOT WRITTEN YET)",
+      "summary": "Must be written in experiments/main.json before the main grid will run. It is empty on purpose until Pranav writes it.",
+      "status": "planned",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/experiments/main.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "dataset:_template:toy-network",
+      "type": "dataset",
+      "title": "Invented 12-node network (TOY)",
+      "summary": "Made-up links between nodes A to L. Not real data.",
+      "status": "toy",
+      "project": "_template",
+      "source_url": "none (invented)",
+      "licence": "Made up for Atreya Labs",
+      "years": "none",
+      "paths": [
+        "projects/_template/data/toy_network.csv",
+        "projects/_template/data/toy_network.source.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "dataset:baci",
+      "type": "dataset",
+      "title": "CEPII BACI (HS17, product 270900 crude oil)",
+      "summary": "Bilateral trade between places in tonnes; release 202601. Some impossible quantities are replaced by a price rule.",
+      "status": "active",
+      "project": "agentcountry",
+      "source_url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "licence": "Etalab Open Licence 2.0",
+      "years": "2017-2024",
+      "paths": [
+        "projects/agentcountry/data/raw/baci/BACI_HS17_V202601.zip.source.json",
+        "projects/agentcountry/data/oil/replaced_quantities.csv"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "dataset:eia-intl",
+      "type": "dataset",
+      "title": "U.S. EIA International Energy Data (bulk INTL.zip)",
+      "summary": "Crude oil production including lease condensate, by country.",
+      "status": "active",
+      "project": "agentcountry",
+      "source_url": "https://api.eia.gov/bulk/INTL.zip",
+      "licence": "U.S. government data (EIA says its data is public domain; licence not recorded in agentcountry, check before citing)",
+      "years": "2017-2024",
+      "paths": [
+        "projects/agentcountry/data/raw/eia/INTL.zip.source.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "dataset:jodi-oil",
+      "type": "dataset",
+      "title": "JODI-Oil World Database (primary, annual CSVs)",
+      "summary": "Monthly reported oil statistics; used for data-quality grades, reported stocks and the validation test.",
+      "status": "active",
+      "project": "agentcountry",
+      "source_url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/",
+      "licence": "JODI terms of use (not recorded in agentcountry; check www.jodidata.org)",
+      "years": "2017-2024",
+      "paths": [
+        "projects/agentcountry/data/raw/jodi/2017.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2018.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2019.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2020.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2021.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2022.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2023.csv.source.json",
+        "projects/agentcountry/data/raw/jodi/2024.csv.source.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "dataset:natural-earth",
+      "type": "dataset",
+      "title": "Natural Earth 1:50m admin-0 map units",
+      "summary": "Map shapes for the page's world map.",
+      "status": "active",
+      "project": "agentcountry",
+      "source_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_map_units.geojson",
+      "licence": "Public domain",
+      "years": "not a time series",
+      "paths": [
+        "projects/agentcountry/data/raw/natural_earth/ne_50m_admin_0_map_units.geojson.source.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "dataset:un-hs-correlation",
+      "type": "dataset",
+      "title": "UN HS2022/HS2017/HS2012 conversion and correlation tables",
+      "summary": "Maps product codes between HS versions.",
+      "status": "active",
+      "project": "agentcountry",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/tables/",
+      "licence": "UN Statistics Division (licence not recorded in agentcountry)",
+      "years": "not a time series",
+      "paths": [
+        "projects/agentcountry/data/raw/hs/HS2017toHS2012.xlsx.source.json",
+        "projects/agentcountry/data/raw/hs/HS2022toHS2017.xlsx.source.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:_template:threshold",
+      "type": "assumption",
+      "title": "Threshold share (TOY)",
+      "summary": "Share of neighbours needed to switch on; placeholder values only.",
+      "status": "assumed",
+      "project": "_template",
+      "paths": [
+        "projects/_template/model/model.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:fixed-demand",
+      "type": "assumption",
+      "title": "Demand is fixed",
+      "summary": "Demand never drops, so total shortage is the lost supply that spare output and stocks do not replace (simulation/README).",
+      "status": "assumed",
+      "project": "agentcountry",
+      "source_table": "agentcountry README known data problems / simulation README",
+      "paths": [
+        "projects/agentcountry/README.md",
+        "projects/agentcountry/simulation/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:flat-months",
+      "type": "assumption",
+      "title": "Every month of a year looks the same",
+      "summary": "BACI gives yearly trade, so monthly flows are the yearly average.",
+      "status": "assumed",
+      "project": "agentcountry",
+      "source_table": "agentcountry README known data problems / simulation README",
+      "paths": [
+        "projects/agentcountry/README.md",
+        "projects/agentcountry/simulation/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:rationing",
+      "type": "assumption",
+      "title": "Rationing between home and exports",
+      "summary": "How a short seller splits supply between its own use and export orders (homePriority, default 0.5).",
+      "status": "assumed",
+      "project": "agentcountry",
+      "setting": "homePriority",
+      "source_table": "agentcountry README, 'What is data and what is assumed'",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js",
+        "projects/agentcountry/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:repair-time",
+      "type": "assumption",
+      "title": "Repair time",
+      "summary": "Steps for the disrupted place to return to normal in a straight line (repair, default 4).",
+      "status": "assumed",
+      "project": "agentcountry",
+      "setting": "repair",
+      "source_table": "agentcountry README, 'What is data and what is assumed'",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js",
+        "projects/agentcountry/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:route-limits",
+      "type": "assumption",
+      "title": "Route limits",
+      "summary": "Each route can grow to 3 times its normal flow and no new route can open (ROUTE_GROWTH = 3).",
+      "status": "assumed",
+      "project": "agentcountry",
+      "setting": "routeGrowth",
+      "source_table": "agentcountry README, 'What is data and what is assumed'",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js",
+        "projects/agentcountry/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:spare-capacity",
+      "type": "assumption",
+      "title": "Spare capacity is the same share everywhere",
+      "summary": "Each place can produce and export a bit above normal (spare, default 0.03); in reality a few producers hold most of it.",
+      "status": "assumed",
+      "project": "agentcountry",
+      "setting": "spare",
+      "source_table": "agentcountry README, 'What is data and what is assumed'",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js",
+        "projects/agentcountry/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:switching-speed",
+      "type": "assumption",
+      "title": "Switching speed",
+      "summary": "Share of each unfilled order moved to other sellers per step (switching, default 0.4). Not estimated from data.",
+      "status": "assumed",
+      "project": "agentcountry",
+      "setting": "switching",
+      "source_table": "agentcountry README, 'What is data and what is assumed'",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js",
+        "projects/agentcountry/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "assumption:agentcountry:usable-stocks",
+      "type": "assumption",
+      "title": "Usable stocks",
+      "summary": "Days of use held as stock, only used at home and never exported (stockDays, default 0).",
+      "status": "assumed",
+      "project": "agentcountry",
+      "setting": "stockDays",
+      "source_table": "agentcountry README, 'What is data and what is assumed'",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js",
+        "projects/agentcountry/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:_template:toy-model",
+      "type": "model_component",
+      "title": "Toy threshold-spread model",
+      "summary": "A node turns on when at least `threshold` of its neighbours are on. Deterministic.",
+      "status": "toy",
+      "project": "_template",
+      "paths": [
+        "projects/_template/model/model.js",
+        "projects/_template/tests/model.test.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:benchmark",
+      "type": "model_component",
+      "title": "Perfect-coordination benchmark",
+      "summary": "Linear program: the smallest possible total shortage under the same physical limits.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/src/oil_benchmark.py"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:data-builder",
+      "type": "model_component",
+      "title": "Oil data builder (Python)",
+      "summary": "Builds data/oil/ and oil-data.js from BACI, EIA and JODI raw files.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/src/build_oil_network.py"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:experiment-runner",
+      "type": "model_component",
+      "title": "Experiment runner (runOne, combinations)",
+      "summary": "Expands a plan grid into runs and writes CSV + manifest; the lab runner reuses runOne.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/tools/experiment.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:geography",
+      "type": "model_component",
+      "title": "40-node geography",
+      "summary": "19 countries on their own plus 21 regions, based on UN M49.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/js/geography.js",
+        "projects/agentcountry/simulation/GEOGRAPHY.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:metrics",
+      "type": "model_component",
+      "title": "Outcome measures (passedOn etc.)",
+      "summary": "Runs each disruption with and without switching; passedOn = extra loss caused by switching.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/js/metrics.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:model",
+      "type": "model_component",
+      "title": "Cascade model (simulate)",
+      "summary": "One product, monthly steps: output, supply, rationing, shipping, switching, returning. Deterministic.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:oil-data",
+      "type": "model_component",
+      "title": "Generated oil data file",
+      "summary": "40-node trade and production per year, built by src/build_oil_network.py.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-data.js",
+        "projects/agentcountry/data/oil/manifest.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:oil-network",
+      "type": "model_component",
+      "title": "Real oil network builder",
+      "summary": "Turns oil-data.js into the model's network; holds the assumed SETTINGS and ROUTE_GROWTH.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/js/oil-network.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:page",
+      "type": "model_component",
+      "title": "Interactive map page",
+      "summary": "Double-click page to run disruptions and see who goes short.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/index.html",
+        "projects/agentcountry/simulation/js/view.js",
+        "projects/agentcountry/simulation/js/app.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "component:agentcountry:validator",
+      "type": "model_component",
+      "title": "Validation harness",
+      "summary": "Compares the model with JODI import changes for one chosen event against two simple rules.",
+      "status": "prototype",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/src/validate_event.py"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "plan:_template:main",
+      "type": "experiment_plan",
+      "title": "template main plan (gated example)",
+      "summary": "Example of a plan that refuses to run until a hypothesis is written.",
+      "status": "planned",
+      "project": "_template",
+      "needs_hypothesis": true,
+      "paths": [
+        "projects/_template/experiments/main.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "plan:_template:smoke",
+      "type": "experiment_plan",
+      "title": "template smoke plan",
+      "summary": "6 toy runs to prove the lab runner works on a second project.",
+      "status": "active",
+      "project": "_template",
+      "paths": [
+        "projects/_template/experiments/smoke.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "plan:agentcountry:main",
+      "type": "experiment_plan",
+      "title": "agentcountry main grid (6,400 runs)",
+      "summary": "8 years x 10 targets x 4 spare x 4 stocks x 5 switching. Locked until a hypothesis is written.",
+      "status": "planned",
+      "project": "agentcountry",
+      "needs_hypothesis": true,
+      "paths": [
+        "projects/agentcountry/experiments/main.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "plan:agentcountry:smoke",
+      "type": "experiment_plan",
+      "title": "agentcountry smoke plan",
+      "summary": "Software check only: 3 runs (2019, Mexico, switching 0/0.4/0.8). Not a result.",
+      "status": "active",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/experiments/smoke.json"
+      ]
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "projects/_template/experiments/output/smoke.csv",
+        "projects/_template/experiments/output/smoke.manifest.json"
+      ],
+      "id": "result:_template:smoke",
+      "type": "result",
+      "title": "Result: _template/smoke (6 runs)",
+      "summary": "6 runs of projects/_template/experiments/smoke.json. Software check only. Proves the lab runner works on the toy model. Not a result.",
+      "project": "_template",
+      "runs": 6,
+      "manifest": "projects/_template/experiments/output/smoke.manifest.json",
+      "code_fingerprint": "941b952ab9a06d28cf44e42d66d68d983c457f4a5a147dc2b8e10aec7f5506f2",
+      "code_files": {
+        "model/model.js": "51df72c5e5328977dfa736fd3f8d87e00c09d1779ea913173acc3ecea682dff6",
+        "data/toy_network.csv": "f8666be194f1177b899213f68b6c2733550b783b01e9db94a437f56a23003520"
+      },
+      "csv_sha256": "bb6a36ac476ada55b44700674301fb2ac6a7e3f6b0f4e0282c176c34e95f50cc",
+      "finished": "2026-12-19T21:09:47.904Z",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "projects/agentcountry/experiments/output/smoke.csv",
+        "projects/agentcountry/experiments/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:smoke",
+      "type": "result",
+      "title": "Result: agentcountry/smoke (3 runs)",
+      "summary": "3 runs of projects/agentcountry/experiments/smoke.json. Software check only. Three runs to prove the runner works. Not a result.",
+      "project": "agentcountry",
+      "runs": 3,
+      "manifest": "projects/agentcountry/experiments/output/smoke.manifest.json",
+      "code_fingerprint": "287c99d72f8b1d41afd6be05237c260c69fc834fad5dcc1ba05ccca140a6b5db",
+      "code_files": {
+        "simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
+        "simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
+        "simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
+        "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
+      },
+      "csv_sha256": "8a90aae528824a355ee330982923ab74199600cf35fc0a8089ddf5274800e3d4",
+      "finished": "2026-12-19T21:09:47.931Z",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "validation:_template:event",
+      "type": "validation_event",
+      "title": "Template validation (empty example)",
+      "summary": "Shows the shape of a validation test; a toy has nothing real to test against.",
+      "status": "planned",
+      "project": "_template",
+      "paths": [
+        "projects/_template/validation/README.md",
+        "projects/_template/validation/event.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "validation:agentcountry:event",
+      "type": "validation_event",
+      "title": "Test against one real production loss (event NOT chosen yet)",
+      "summary": "Does the model beat 'nothing changes' and 'proportional loss' at predicting which places' imports fell? Event must be chosen and committed first.",
+      "status": "planned",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/validation/README.md",
+        "projects/agentcountry/validation/event.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "person:pranav",
+      "type": "person",
+      "title": "Pranav",
+      "summary": "Runs Atreya Labs (part of Atreya Group); lead of agentcountry and the template.",
+      "status": "active",
+      "paths": [
+        "README.md",
+        "projects/agentcountry/lab.json"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "agent:claude-code",
+      "type": "agent",
+      "title": "Claude Code (Claude Opus 5.5)",
+      "summary": "AI coding agent; wrote most agentcountry code and this lab scaffold. Every session is logged.",
+      "status": "active",
+      "paths": [
+        "projects/agentcountry/docs/ai-use-log.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "agent:github-copilot",
+      "type": "agent",
+      "title": "GitHub Copilot",
+      "summary": "Wrote agentcountry's BACI crude-oil scripts and the PHASE3 documents (2026-12-17).",
+      "status": "retired",
+      "paths": [
+        "projects/agentcountry/docs/ai-use-log.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d1",
+      "type": "decision",
+      "title": "D1: Remove the switching cliff (B1)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d2",
+      "type": "decision",
+      "title": "D2: Spare capacity per place, none for the disrupted place (B2)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d3",
+      "type": "decision",
+      "title": "D3: Deal with Turkey and Taiwan trade problems (B3)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d4",
+      "type": "decision",
+      "title": "D4: Two data versions for 'price too high' and 'missing' rows (B4)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d5",
+      "type": "decision",
+      "title": "D5: Fix the 'no crude use' label (B5)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d6",
+      "type": "decision",
+      "title": "D6: Reject unknown setting names (B7)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d7",
+      "type": "decision",
+      "title": "D7: Redesign the main grid (B7)",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:audit-d8",
+      "type": "decision",
+      "title": "D8: Replace the skipped test",
+      "summary": "Fix proposed by the data and model audit; waiting for Pranav's decision.",
+      "status": "open",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/docs/DATA_MODEL_AUDIT.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:exporthit-off",
+      "type": "decision",
+      "title": "exportHit is off for oil",
+      "summary": "Version 2 cut a disrupted seller's exports twice; that fits a closed port, not lost production.",
+      "status": "accepted",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/README.md",
+        "projects/agentcountry/simulation/js/oil-network.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:hypothesis-gate",
+      "type": "decision",
+      "title": "Main runs need a written hypothesis first",
+      "summary": "experiment.js refuses main.json while 'hypothesis' is empty, so nobody can choose it after seeing results.",
+      "status": "accepted",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/experiments/main.json",
+        "projects/agentcountry/simulation/tools/experiment.js"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:keep-switching-below-100",
+      "type": "decision",
+      "title": "Use 80% switching or less in experiments",
+      "summary": "At exactly 100% switching a buyer that moved every order away retries the failed seller.",
+      "status": "accepted",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/README.md"
+      ]
+    },
+    {
+      "status": "accepted",
+      "paths": [
+        "MIGRATION.md",
+        "scripts/import-agentcountry.sh"
+      ],
+      "id": "decision:agentcountry:migrate-with-history",
+      "type": "decision",
+      "title": "Move agentcountry into atreya-labs with its full Git history",
+      "summary": "For now projects/agentcountry is a snapshot; once current agentcountry work is pushed, scripts/import-agentcountry.sh brings in the real repo via git subtree.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-19"
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:agentcountry:real-network",
+      "type": "decision",
+      "title": "Use the real 2017-2024 oil network (version 3)",
+      "summary": "The page and experiments now use BACI/EIA crude-oil data; the synthetic network stays as an option.",
+      "status": "accepted",
+      "project": "agentcountry",
+      "paths": [
+        "projects/agentcountry/simulation/README.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:lab:shared-graph",
+      "type": "decision",
+      "title": "One shared graph for all of Atreya Labs",
+      "summary": "lab/graph/graph.json is the shared context for every project and agent; GRAPH.md is generated from it.",
+      "status": "accepted",
+      "paths": [
+        "LAB_RULES.md",
+        "lab/graph/SCHEMA.md"
+      ]
+    },
+    {
+      "last_updated": "2026-12-19",
+      "id": "decision:lab:shared-runner",
+      "type": "decision",
+      "title": "One shared runner for all projects",
+      "summary": "lab/run.js runs plans from every project across all CPU cores with the same gate, CSV and manifest rules.",
+      "status": "accepted",
+      "paths": [
+        "lab/run.js",
+        "LAB_RULES.md"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "assumption:_template:threshold",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "assumption:agentcountry:fixed-demand",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:flat-months",
+      "type": "about",
+      "to": "dataset:baci"
+    },
+    {
+      "from": "assumption:agentcountry:flat-months",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:rationing",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:repair-time",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:route-limits",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:spare-capacity",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:switching-speed",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "assumption:agentcountry:usable-stocks",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:_template:toy-model",
+      "type": "assumes",
+      "to": "assumption:_template:threshold"
+    },
+    {
+      "from": "component:_template:toy-model",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "component:_template:toy-model",
+      "type": "uses_data",
+      "to": "dataset:_template:toy-network"
+    },
+    {
+      "from": "component:agentcountry:benchmark",
+      "type": "depends_on",
+      "to": "component:agentcountry:experiment-runner"
+    },
+    {
+      "from": "component:agentcountry:benchmark",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:data-builder",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:data-builder",
+      "type": "uses_data",
+      "to": "dataset:baci"
+    },
+    {
+      "from": "component:agentcountry:data-builder",
+      "type": "uses_data",
+      "to": "dataset:eia-intl"
+    },
+    {
+      "from": "component:agentcountry:data-builder",
+      "type": "uses_data",
+      "to": "dataset:jodi-oil"
+    },
+    {
+      "from": "component:agentcountry:data-builder",
+      "type": "uses_data",
+      "to": "dataset:un-hs-correlation"
+    },
+    {
+      "from": "component:agentcountry:experiment-runner",
+      "type": "depends_on",
+      "to": "component:agentcountry:metrics"
+    },
+    {
+      "from": "component:agentcountry:experiment-runner",
+      "type": "depends_on",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:experiment-runner",
+      "type": "depends_on",
+      "to": "component:agentcountry:oil-network"
+    },
+    {
+      "from": "component:agentcountry:experiment-runner",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:geography",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:geography",
+      "type": "uses_data",
+      "to": "dataset:natural-earth",
+      "note": "map shapes"
+    },
+    {
+      "from": "component:agentcountry:metrics",
+      "type": "depends_on",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:metrics",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:model",
+      "type": "assumes",
+      "to": "assumption:agentcountry:fixed-demand"
+    },
+    {
+      "from": "component:agentcountry:model",
+      "type": "assumes",
+      "to": "assumption:agentcountry:flat-months"
+    },
+    {
+      "from": "component:agentcountry:model",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:oil-data",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:oil-data",
+      "type": "produced_by",
+      "to": "component:agentcountry:data-builder"
+    },
+    {
+      "from": "component:agentcountry:oil-data",
+      "type": "uses_data",
+      "to": "dataset:baci",
+      "note": "trade between places"
+    },
+    {
+      "from": "component:agentcountry:oil-data",
+      "type": "uses_data",
+      "to": "dataset:eia-intl",
+      "note": "production"
+    },
+    {
+      "from": "component:agentcountry:oil-data",
+      "type": "uses_data",
+      "to": "dataset:jodi-oil",
+      "note": "data-quality grades, reported stocks"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "assumes",
+      "to": "assumption:agentcountry:rationing"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "assumes",
+      "to": "assumption:agentcountry:repair-time"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "assumes",
+      "to": "assumption:agentcountry:route-limits"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "assumes",
+      "to": "assumption:agentcountry:spare-capacity"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "assumes",
+      "to": "assumption:agentcountry:switching-speed"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "assumes",
+      "to": "assumption:agentcountry:usable-stocks"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "depends_on",
+      "to": "component:agentcountry:geography"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "depends_on",
+      "to": "component:agentcountry:oil-data"
+    },
+    {
+      "from": "component:agentcountry:oil-network",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:page",
+      "type": "depends_on",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:page",
+      "type": "depends_on",
+      "to": "component:agentcountry:oil-network"
+    },
+    {
+      "from": "component:agentcountry:page",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:validator",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:validator",
+      "type": "uses_data",
+      "to": "dataset:jodi-oil"
+    },
+    {
+      "from": "dataset:_template:toy-network",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "dataset:baci",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "dataset:eia-intl",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "dataset:jodi-oil",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "dataset:natural-earth",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "dataset:un-hs-correlation",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d1",
+      "type": "about",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:audit-d1",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d1",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d2",
+      "type": "about",
+      "to": "assumption:agentcountry:spare-capacity"
+    },
+    {
+      "from": "decision:agentcountry:audit-d2",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d2",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d3",
+      "type": "about",
+      "to": "dataset:baci"
+    },
+    {
+      "from": "decision:agentcountry:audit-d3",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d3",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d4",
+      "type": "about",
+      "to": "dataset:baci"
+    },
+    {
+      "from": "decision:agentcountry:audit-d4",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d4",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d5",
+      "type": "about",
+      "to": "component:agentcountry:data-builder"
+    },
+    {
+      "from": "decision:agentcountry:audit-d5",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d5",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d6",
+      "type": "about",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:audit-d6",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d6",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d7",
+      "type": "about",
+      "to": "plan:agentcountry:main"
+    },
+    {
+      "from": "decision:agentcountry:audit-d7",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d7",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:audit-d8",
+      "type": "about",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d8",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:audit-d8",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "proposed by the audit; decision is Pranav's"
+    },
+    {
+      "from": "decision:agentcountry:exporthit-off",
+      "type": "about",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:exporthit-off",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:hypothesis-gate",
+      "type": "about",
+      "to": "plan:agentcountry:main"
+    },
+    {
+      "from": "decision:agentcountry:hypothesis-gate",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:keep-switching-below-100",
+      "type": "about",
+      "to": "assumption:agentcountry:switching-speed"
+    },
+    {
+      "from": "decision:agentcountry:keep-switching-below-100",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:migrate-with-history",
+      "type": "decided_by",
+      "to": "person:pranav"
+    },
+    {
+      "from": "decision:agentcountry:migrate-with-history",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:agentcountry:real-network",
+      "type": "about",
+      "to": "component:agentcountry:oil-network"
+    },
+    {
+      "from": "decision:agentcountry:real-network",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "decision:lab:shared-graph",
+      "type": "decided_by",
+      "to": "person:pranav"
+    },
+    {
+      "from": "decision:lab:shared-runner",
+      "type": "decided_by",
+      "to": "person:pranav"
+    },
+    {
+      "from": "hypothesis:agentcountry:main",
+      "type": "answers",
+      "to": "rq:agentcountry:switching"
+    },
+    {
+      "from": "hypothesis:agentcountry:main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:_template:main",
+      "type": "depends_on",
+      "to": "component:_template:toy-model"
+    },
+    {
+      "from": "plan:_template:main",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "plan:_template:smoke",
+      "type": "depends_on",
+      "to": "component:_template:toy-model"
+    },
+    {
+      "from": "plan:_template:smoke",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "plan:agentcountry:main",
+      "type": "about",
+      "to": "rq:agentcountry:switching"
+    },
+    {
+      "from": "plan:agentcountry:main",
+      "type": "depends_on",
+      "to": "component:agentcountry:experiment-runner"
+    },
+    {
+      "from": "plan:agentcountry:main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:main"
+    },
+    {
+      "from": "plan:agentcountry:smoke",
+      "type": "depends_on",
+      "to": "component:agentcountry:experiment-runner"
+    },
+    {
+      "from": "plan:agentcountry:smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "project:_template",
+      "type": "extends",
+      "to": "project:agentcountry",
+      "note": "same folder shape and plan format"
+    },
+    {
+      "from": "project:_template",
+      "type": "led_by",
+      "to": "person:pranav"
+    },
+    {
+      "from": "project:_template",
+      "type": "produced_by",
+      "to": "agent:claude-code"
+    },
+    {
+      "from": "project:_template",
+      "type": "validated_by",
+      "to": "validation:_template:event"
+    },
+    {
+      "from": "project:agentcountry",
+      "type": "led_by",
+      "to": "person:pranav"
+    },
+    {
+      "from": "project:agentcountry",
+      "type": "produced_by",
+      "to": "agent:claude-code",
+      "note": "much of the code; see docs/ai-use-log.md"
+    },
+    {
+      "from": "project:agentcountry",
+      "type": "produced_by",
+      "to": "agent:github-copilot",
+      "note": "BACI scripts and PHASE3 docs"
+    },
+    {
+      "from": "project:agentcountry",
+      "type": "validated_by",
+      "to": "validation:agentcountry:event"
+    },
+    {
+      "from": "result:_template:smoke",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "result:_template:smoke",
+      "type": "produced_by",
+      "to": "plan:_template:smoke"
+    },
+    {
+      "from": "result:agentcountry:smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:smoke"
+    },
+    {
+      "from": "rq:agentcountry:switching",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "validation:_template:event",
+      "type": "part_of",
+      "to": "project:_template"
+    },
+    {
+      "from": "validation:agentcountry:event",
+      "type": "depends_on",
+      "to": "component:agentcountry:validator"
+    },
+    {
+      "from": "validation:agentcountry:event",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    }
+  ]
+}

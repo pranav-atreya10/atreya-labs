@@ -1,0 +1,9 @@
+{
+  "instructions": "Fill this in BEFORE comparing the model with reality, and commit it to Git so the date is on record. See validation/README.md.",
+  "name": "",
+  "why_this_event": "",
+  "data_source": "",
+  "settings": {},
+  "simple_rule_to_beat": "",
+  "pass_rule": ""
+}

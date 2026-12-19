@@ -1,0 +1,8 @@
+{
+  "purpose": "Example of a gated plan. Replace with your project's real question.",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "fixed": { "steps": 20 },
+  "grid": { "seed": ["A", "A+B", "C+D", "F+G", "K+L"], "threshold": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6] },
+  "output": "experiments/output/main.csv"
+}

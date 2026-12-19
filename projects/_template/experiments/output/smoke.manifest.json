@@ -1,0 +1,25 @@
+{
+  "plan": {
+    "purpose": "Software check only. Proves the lab runner works on the toy model. Not a result.",
+    "fixed": {
+      "steps": 20
+    },
+    "grid": {
+      "seed": [
+        "A",
+        "A+B",
+        "F+G"
+      ],
+      "threshold": [
+        0.25,
+        0.5
+      ]
+    },
+    "output": "experiments/output/smoke.csv"
+  },
+  "runs": 6,
+  "code": {
+    "model/model.js": "51df72c5e5328977dfa736fd3f8d87e00c09d1779ea913173acc3ecea682dff6",
+    "data/toy_network.csv": "f8666be194f1177b899213f68b6c2733550b783b01e9db94a437f56a23003520"
+  }
+}

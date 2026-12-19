@@ -1,0 +1,6 @@
+{
+  "purpose": "Software check only. Proves the lab runner works on the toy model. Not a result.",
+  "fixed": { "steps": 20 },
+  "grid": { "seed": ["A", "A+B", "F+G"], "threshold": [0.25, 0.5] },
+  "output": "experiments/output/smoke.csv"
+}

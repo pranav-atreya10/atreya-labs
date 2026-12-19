@@ -1,0 +1,8 @@
+# Live run status, rewritten by lab/run.js on every run
+lab/status.json
+lab/status.js
+*.tmp
+
+# System files
+.DS_Store
+node_modules/

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atreya Labs runs</title>
+<style>
+  :root { --bg: #fafaf9; --ink: #1c1917; --muted: #78716c; --line: #e7e5e4; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px; }
+  header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 20px; margin: 0; font-weight: 600; }
+  header a { margin-left: auto; color: var(--ink); }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .project { margin: 26px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; display: grid; grid-template-columns: 160px 1fr 110px; gap: 4px 14px; align-items: center; }
+  .name { font-weight: 600; }
+  .file { grid-column: 1 / -1; color: var(--muted); font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+  .bar { height: 8px; background: #f5f5f4; border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ink); transition: width .4s; }
+  .state { text-align: right; font-size: 12px; font-weight: 600; }
+  .state span { padding: 2px 8px; border-radius: 10px; }
+  .waiting span { background: #f5f5f4; color: var(--muted); }
+  .running span { background: #dbeafe; color: #1e40af; }
+  .done span { background: #dcfce7; color: #166534; }
+  .failed span { background: #fee2e2; color: #991b1b; }
+  .error { grid-column: 1 / -1; color: #991b1b; font-size: 12px; white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; }
+  .empty { color: var(--muted); background: #fff; border: 1px dashed var(--line); padding: 24px; border-radius: 8px; }
+  code { background: #f5f5f4; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Atreya Labs runs</h1><a href="graph/index.html">Lab graph &rarr;</a></header>
+  <div class="meta" id="meta">Waiting for status...</div>
+  <div id="plans"></div>
+</div>
+<script>
+(function () {
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const time = (iso) => (iso ? new Date(iso).toLocaleTimeString() : "");
+  const secs = (a, b) => (a ? (((b ? new Date(b) : new Date()) - new Date(a)) / 1000).toFixed(1) + " s" : "");
+
+  function render() {
+    const S = window.LAB_STATUS;
+    const box = document.getElementById("plans");
+    if (!S) {
+      document.getElementById("meta").textContent = "";
+      box.innerHTML = '<div class="empty">No runs yet. From the lab folder run <code>node lab/run.js</code>. This page reads <code>lab/status.js</code> and refreshes every 3 seconds.</div>';
+      return;
+    }
+    const counts = {}; S.plans.forEach((p) => (counts[p.state] = (counts[p.state] || 0) + 1));
+    document.getElementById("meta").textContent =
+      `Last update ${time(S.updated)} · ${S.workers} worker(s) · ` + Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ") + " · refreshes every 3 s";
+    const groups = {};
+    S.plans.forEach((p) => (groups[p.project || "(unknown project)"] = groups[p.project || "(unknown project)"] || []).push(p));
+    box.innerHTML = Object.entries(groups).map(([proj, ps]) => `<div class="project">${esc(proj)}</div>` + ps.map((p) => {
+      const pct = p.total ? Math.round((100 * p.done) / p.total) : 0;
+      return `<div class="plan">
+        <div class="name">${esc(p.plan)}</div>
+        <div><div class="bar"><i style="width:${pct}%"></i></div><div style="font-size:12px;color:#78716c">${p.done} / ${p.total} runs · ${pct}%${p.started ? " · " + secs(p.started, p.finished) : ""}</div></div>
+        <div class="state ${esc(p.state)}"><span>${esc(p.state)}</span></div>
+        <div class="file">${esc(p.file || "")}${p.output && p.state === "done" ? " &rarr; " + esc(p.output) : ""}</div>
+        ${p.error ? `<div class="error">${esc(p.error.split("\n")[0])}</div>` : ""}
+      </div>`;
+    }).join("")).join("");
+  }
+
+  function reload() {
+    const s = document.createElement("script");
+    s.src = "status.js?t=" + Date.now();        // works when opened by double-click (file://)
+    s.onload = s.onerror = () => { render(); s.remove(); };
+    document.head.appendChild(s);
+  }
+  reload();
+  setInterval(reload, 3000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "_template",
+  "description": "TOY template project: a deterministic spread on an invented 12-node network. Copy this folder to start a new project. Not research.",
+  "source": null,
+  "module": "model/model.js",
+  "result_key": null,
+  "plans": "experiments",
+  "fingerprint": ["model/model.js", "data/toy_network.csv"],
+  "lead": "Pranav",
+  "status": "toy, not research"
+}

@@ -1,0 +1,4 @@
+{
+  "about": "Plans that `node lab/run.js` runs when you give it no plan names. Use <project>/<plan> or a path from the lab root.",
+  "plans": ["agentcountry/smoke", "_template/smoke"]
+}
