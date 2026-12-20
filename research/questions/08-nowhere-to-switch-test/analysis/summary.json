@@ -1,0 +1,24 @@
+{
+  "verdict": "MIXED",
+  "H1": true,
+  "H1_by_severity": {
+    "0.5": true,
+    "0.9": true
+  },
+  "H2": false,
+  "H2_series": {
+    "0.5 0": true,
+    "0.5 60": false,
+    "0.9 0": true,
+    "0.9 60": true
+  },
+  "H3": true,
+  "H3_pairs": {
+    "0.5 1.2": true,
+    "0.5 1.5": true,
+    "0.5 3": true,
+    "0.9 1.2": true,
+    "0.9 1.5": true,
+    "0.9 3": true
+  }
+}

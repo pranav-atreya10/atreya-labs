@@ -31,10 +31,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Updated 20 December 2026 (afternoon), after model change 3 (new products) was built.
 
-- **Runs now:** the switching side can be practised on oil: `routeGrowth` (how far a route may grow) is already a plan setting, so a plan can sweep it for a big exporter's shock. That is practice, not this question.
-- **Needs a change inside agentcountry:** the real product (a new commodity code and its production data, change 3). The feedstock link is a later, bigger step. See `research/MODEL_CHANGES.md`.
+- **Runs now:** HS 811292 (product 811292, production = exports, assumed) with a Chinese export cut (change 6), a route-growth cap and stocks. **HS 811292 bundles seven metals and is NOT gallium.** The main plan ran (12 runs): **mixed** (see `RESULTS.md`). Hypothesis drafted by AI (Claude), approved by Pranav Atreya; the model is an unvalidated prototype.
+- **Still missing:** gallium-only trade and production data (USGS), a separate cap on other producers' output, and the feedstock (two-layer) link.
 
 ## Before claiming anything is new
 

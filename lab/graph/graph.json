@@ -708,6 +708,19 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/08-nowhere-to-switch-test/main.json",
+        "research/questions/08-nowhere-to-switch-test/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:08-nowhere-main",
+      "type": "hypothesis",
+      "title": "Nowhere to switch (HS 811292 bundle, NOT gallium): most of a Chinese cut passes on; room to grow and stocks help",
+      "summary": "AI-drafted, approved by Pranav. MIXED: passShare 0.57-0.72 at growth 1.2; stocks cut shortage 59-99%; room to grow barely helps and once makes it worse.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/also-considered/exposure-scorecard/main.json",
         "research/questions/also-considered/exposure-scorecard/RESULTS.md"
       ],
@@ -1872,6 +1885,32 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "active",
+      "paths": [
+        "research/questions/08-nowhere-to-switch-test/main.json"
+      ],
+      "id": "plan:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "experiment_plan",
+      "title": "08-nowhere-to-switch-test main plan",
+      "summary": "Main plan. When China cuts exports of a product it dominates and other sellers can grow only a little, how much of the cut becomes shortage elsewhere, and how much do stocks and room to grow help? Run on HS 811292 (model change 3), which BUNDLES gallium with six other metals and is NOT gallium; export-only shock (change 6); routeGrowth as the cap on how far other sellers' routes can grow.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
+        "research/questions/08-nowhere-to-switch-test/smoke.json"
+      ],
+      "id": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "experiment_plan",
+      "title": "08-nowhere-to-switch-test smoke plan",
+      "summary": "Software check only. Not a result. Two runs on the 2019 HS 811292 network (a bundle of seven metals, not gallium): a Chinese export cut, two route-growth caps.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "done",
       "paths": [
         "research/questions/also-considered/exposure-scorecard/main.json",
@@ -2307,6 +2346,88 @@
       },
       "csv_sha256": "73113683695d5a4452f14a75a4e70491d27718090966cd2092c6766c9b19e007",
       "finished": "2026-12-20T07:40:23.193Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/08-nowhere-to-switch-test/output/main.csv",
+        "research/questions/08-nowhere-to-switch-test/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "result",
+      "title": "Result: 08-nowhere-to-switch-test/main (12 runs)",
+      "summary": "12 runs of research/questions/08-nowhere-to-switch-test/main.json. Main plan. When China cuts exports of a product it dominates and other sellers can grow only a little, how much of the cut becomes shortage elsewhere, and how much do stocks and room to grow help? Run on HS 811292 (model change 3), which BUNDLES gallium with six other metals and is NOT gallium; export-only shock (change 6); routeGrowth as the cap on how far other sellers' routes can grow.",
+      "project": "agentcountry",
+      "runs": 12,
+      "manifest": "research/questions/08-nowhere-to-switch-test/output/main.manifest.json",
+      "code_fingerprint": "b17d124728b564a55fcabb3aa74584bed6f63d2b340b23df0924ca806a178934",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/08-nowhere-to-switch-test/scenario.js": "0bfe20183208194e3baf93bbb1fedee25d14f060fc182ddfd146411ad338e2ec"
+      },
+      "csv_sha256": "fbf675fd8405522034aaf97927d82f032e63eccd57eba6fb1aded681556ffe9c",
+      "finished": "2026-12-20T18:43:32.895Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/08-nowhere-to-switch-test/output/smoke.csv",
+        "research/questions/08-nowhere-to-switch-test/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "result",
+      "title": "Result: 08-nowhere-to-switch-test/smoke (2 runs)",
+      "summary": "2 runs of research/questions/08-nowhere-to-switch-test/smoke.json. Software check only. Not a result. Two runs on the 2019 HS 811292 network (a bundle of seven metals, not gallium): a Chinese export cut, two route-growth caps.",
+      "project": "agentcountry",
+      "runs": 2,
+      "manifest": "research/questions/08-nowhere-to-switch-test/output/smoke.manifest.json",
+      "code_fingerprint": "b17d124728b564a55fcabb3aa74584bed6f63d2b340b23df0924ca806a178934",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/08-nowhere-to-switch-test/scenario.js": "0bfe20183208194e3baf93bbb1fedee25d14f060fc182ddfd146411ad338e2ec"
+      },
+      "csv_sha256": "80d8a751d781b96424d363e55c6872fda52ab90754d08dd604826864911d1250",
+      "finished": "2026-12-20T18:43:21.667Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -4020,6 +4141,11 @@
       "to": "rq:sanc-q8"
     },
     {
+      "from": "hypothesis:agentcountry:08-nowhere-main",
+      "type": "answers",
+      "to": "rq:energy-c3"
+    },
+    {
       "from": "hypothesis:agentcountry:exposure-use-index",
       "type": "answers",
       "to": "rq:choke-q3"
@@ -4232,6 +4358,41 @@
     },
     {
       "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "about",
+      "to": "rq:energy-c3"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:hs811292-is-gallium"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:production-from-trade"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:08-nowhere-main"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "about",
+      "to": "rq:energy-c3"
+    },
+    {
+      "from": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -4571,6 +4732,38 @@
       "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
       "type": "produced_by",
       "to": "plan:agentcountry:07-bloc-split.smoke.sanctions"
+    },
+    {
+      "from": "result:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "answers",
+      "to": "rq:energy-c3",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:08-nowhere-to-switch-test.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:08-nowhere-to-switch-test.main"
+    },
+    {
+      "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "about",
+      "to": "rq:energy-c3",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:08-nowhere-to-switch-test.smoke"
     },
     {
       "from": "result:agentcountry:exposure-scorecard.main",
