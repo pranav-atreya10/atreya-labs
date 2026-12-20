@@ -55,8 +55,14 @@ Each folder also has `main.tex` (the source), `references.bib`, the figures, `NU
 - **Because of that, questions 02, 04, 05, 08 and 10 did not run.** They all need a product other than crude oil. Question 09 could partly run, but it was not started (there was not enough time before the cut-off for new work).
 - **Question 07's plan had a counting mistake**: it said 48 pairs, but the grid gives 96. The results were read as shares, and this is written in its `RESULTS.md`.
 - **Some AI-seen-first problems**: for 01 and 03 the AI had seen a smoke run (and for 03, one real run by accident) before it wrote the hypothesis. This is disclosed in each plan and paper, but it means those hypotheses were not written fully blind.
-- **The IEA member list** (question 01) was written by the AI from memory before the runs. Afterwards it was checked against the IEA website and all 32 names match. The data file's source note in `research/questions/01-stockpile-shuffle/data/` still says "not checked line by line": you may want to update it.
+- **The IEA member list** (question 01) was written by the AI from memory before the runs. Afterwards it was checked against the IEA website and all 32 names match. The source note in `research/questions/01-stockpile-shuffle/data/` now records that check (fixed 12:55).
 - **The repository is private**, and each paper links to it. If you publish a paper, make the repo (or a copy of it) public first, or the links will not work.
+
+## Fixed after the overnight runs (12:55)
+
+- IEA member list source note updated: checked line by line against the IEA page, all 32 match.
+- The leftover branch `overnight/import` was deleted (it was already fully merged into `main`).
+- Not changed on purpose: question 07's plan still says 48 pairs. It is the plan written before the run, so it stays as it was; the correction is in its `RESULTS.md`.
 
 ## To publish (checklist)
 
