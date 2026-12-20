@@ -2,11 +2,13 @@
   "purpose": "Main experiment. When does switching suppliers reduce crude-oil shortages, and when does it pass them on to other places?",
   "hypothesis": "Easier supplier switching will pass on more shortage per barrel of lost output when a disruption is large than when it is small. Reason: demand in the model is fixed, so switching cannot create oil. It can only lead buyers to spare output or to oil that other buyers normally receive. A small loss leaves more spare output per barrel lost, so buyers who switch can be served without taking from others. A large loss uses that spare up, so each further order that moves competes with a healthy seller's usual customers.",
   "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+    "The model is an unvalidated prototype. This is a claim about the model, not about real countries.",
     "Drafted by an AI (Claude) at the student's request on 20 December 2026, before any run of this plan. The student must check it, change it as needed and own it. Fair rules may not allow AI to write it: check before entering.",
     "The AI had already read 2019 results. The reasoning uses only the model's rules, not those results, but full independence cannot be shown. That is why 2019 is not in this plan.",
     "It is a claim about this model, not about real countries."
   ],
-  "approved": false,
+  "approved": true,
   "analysis": [
     "Outcome y = passedOnPerLostBarrel: extra shortage at other places because of switching, divided by the output lost. Unreliable places are left out.",
     "Effect of switching E = y at 80% switching minus y at 20%, with everything else equal.",
@@ -17,7 +19,7 @@
     "Report every strength and placement, including those that disagree. Use spareCoverage (usable spare / lost output) to describe the results, not to choose them."
   ],
   "notes": [
-    "PROPOSAL, not run. 864 runs instead of 7,776.",
+    "Approved for an overnight run on 20 December 2026. 864 runs instead of 7,776.",
     "Years 2018, 2020 and 2022: neighboring years share most of their trade (8% to 13% of flow differs). With reported quantities, 2017, 2023 and 2024 are impossible, so these years allow both data versions everywhere.",
     "low_only was dropped: in these years its trade is within 0.5% of reported or corrected.",
     "targetSpare is fixed at 0, so the disrupted place really loses the stated share. sensitivity_v4.json tests 1.",
