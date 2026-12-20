@@ -653,6 +653,19 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/03-clock-runs-out/main_strait.json",
+        "research/questions/03-clock-runs-out/RESULTS_STRAIT.md"
+      ],
+      "id": "hypothesis:agentcountry:03-clock-strait",
+      "type": "hypothesis",
+      "title": "03 clock: stocks buy at least their face value (strait version)",
+      "summary": "AI-drafted, approved for an overnight run: with S days of stocks a Hormuz closure (half or full) can last at least S/30 months before shortage outside the Gulf passes 5% of blocked Hormuz flow; no stocks gives clock 0; half-closure clock >= full; strait clock <= node-shock clock. Tested 2026-12-20: MIXED by the fixed rules (Test A 36/36, Test B 30/30, clock(0)=0 only 6/12 because a half closure blocks nothing with routeGrowth 3; Test C mixed 32/48) in the unvalidated model only, with assumed route tags.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/07-bloc-split/main.json",
         "research/questions/07-bloc-split/RESULTS.md"
       ],
@@ -1587,6 +1600,22 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "done",
+      "paths": [
+        "research/questions/03-clock-runs-out/main_strait.json",
+        "research/questions/03-clock-runs-out/scenario_strait.js",
+        "research/questions/03-clock-runs-out/RESULTS_STRAIT.md",
+        "research/questions/03-clock-runs-out/analysis/analyze_strait.py"
+      ],
+      "id": "plan:agentcountry:03-clock-runs-out.main_strait",
+      "type": "experiment_plan",
+      "title": "03-clock-runs-out main_strait plan",
+      "summary": "Strait version of The Clock Runs Out: closes routes tagged hormuz (model change 2) for 1-12 months, half or full, with 0-90 days of stocks everywhere; 420 runs; AI-drafted hypothesis approved for an overnight run; committed bdf5b31 before running. Results in RESULTS_STRAIT.md.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "active",
       "paths": [
         "research/questions/03-clock-runs-out/smoke.json"
@@ -1738,6 +1767,37 @@
       },
       "csv_sha256": "94276846fb5247de95ead0bc9e73719c1dc251eadf6bc36545b6cec8ed33b18b",
       "finished": "2026-12-20T07:32:10.696Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/03-clock-runs-out/output/main_strait.csv",
+        "research/questions/03-clock-runs-out/output/main_strait.manifest.json"
+      ],
+      "id": "result:agentcountry:03-clock-runs-out.main_strait",
+      "type": "result",
+      "title": "Result: 03-clock-runs-out/main_strait (420 runs)",
+      "summary": "420 runs of research/questions/03-clock-runs-out/main_strait.json. Main plan, STRAIT VERSION. How many months can the Strait of Hormuz stay closed before stocks stop saving the places outside the Gulf? Uses model change 2 (route closures on chokepoint tags): routes tagged 'hormuz' are closed, production everywhere carries on. Swept over how long the closure lasts, how much of the lane is closed, and how many days of stocks every place has (one number for every place).",
+      "project": "agentcountry",
+      "runs": 420,
+      "manifest": "research/questions/03-clock-runs-out/output/main_strait.manifest.json",
+      "code_fingerprint": "8552697a15218b00feb840a75d07afdb31eb25a43493950ef9c59840fd06b88d",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/03-clock-runs-out/scenario_strait.js": "e5b156970bf280d6b2a398b460c665741cc1176751692f853e6d00f3685fc44f"
+      },
+      "csv_sha256": "072daa0e7c9dfba074d12a04d6b5304b1f44cbd047dee47779d794aa6c77a6b0",
+      "finished": "2026-12-20T12:32:24.652Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -3270,6 +3330,12 @@
       "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
     },
     {
+      "from": "hypothesis:agentcountry:03-clock-strait",
+      "type": "answers",
+      "to": "rq:choke-q4",
+      "note": "AI-drafted, approved by Pranav for overnight run; prototype model, assumed route tags"
+    },
+    {
       "from": "hypothesis:agentcountry:07-bloc-main",
       "type": "answers",
       "to": "rq:sanc-q8"
@@ -3324,6 +3390,21 @@
       "from": "plan:agentcountry:03-clock-runs-out.main",
       "type": "tests",
       "to": "hypothesis:agentcountry:03-clock-main"
+    },
+    {
+      "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+      "type": "about",
+      "to": "rq:choke-q4"
+    },
+    {
+      "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:03-clock-strait"
     },
     {
       "from": "plan:agentcountry:03-clock-runs-out.smoke",
@@ -3500,6 +3581,28 @@
       "from": "result:agentcountry:03-clock-runs-out.main",
       "type": "produced_by",
       "to": "plan:agentcountry:03-clock-runs-out.main"
+    },
+    {
+      "from": "result:agentcountry:03-clock-runs-out.main_strait",
+      "type": "about",
+      "to": "hypothesis:agentcountry:03-clock-strait",
+      "note": "mixed by the pre-registered rules; half closure blocks nothing (capacity headroom); prototype"
+    },
+    {
+      "from": "result:agentcountry:03-clock-runs-out.main_strait",
+      "type": "answers",
+      "to": "rq:choke-q4",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:03-clock-runs-out.main_strait",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:03-clock-runs-out.main_strait",
+      "type": "produced_by",
+      "to": "plan:agentcountry:03-clock-runs-out.main_strait"
     },
     {
       "from": "result:agentcountry:03-clock-runs-out.smoke",
