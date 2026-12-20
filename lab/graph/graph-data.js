@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T18:47:19.502Z",
+ "generated": "2026-12-20T18:47:25.588Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -757,7 +757,7 @@ window.LAB_GRAPH = {
    "id": "hypothesis:agentcountry:08-nowhere-main",
    "type": "hypothesis",
    "title": "Nowhere to switch (HS 811292 bundle, NOT gallium): most of a Chinese cut passes on; room to grow and stocks help",
-   "summary": "AI-drafted, approved by Pranav. MIXED: passShare 0.57-0.72 at growth 1.2; stocks cut shortage 59-99%; room to grow barely helps and once makes it worse.",
+   "summary": "AI-drafted, approved by Pranav. MIXED: passShare 0.57-0.72 at growth 1.2; stocks cut shortage 58-99%; room to grow barely helps and once makes it worse.",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },

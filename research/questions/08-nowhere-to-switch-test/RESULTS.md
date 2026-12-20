@@ -15,7 +15,7 @@ Plan: `main.json` (committed before any run). Output: `output/main.csv` (12 runs
 |---|---|
 | H1: with routeGrowth 1.2 and no stocks, more than half of China's lost exports become shortage elsewhere | **Holds** at both severities (passShare 0.57 and 0.72) |
 | H2: more room to grow means less shortage, in every (severity, stocks) series | **Fails** in 1 of 4 series: severity 0.5 with 60 days of stocks, where shortage *rises* slightly with more room (2.4 -> 3.1 -> 5.0 tonnes) |
-| H3: 60 days of stocks cut shortage by at least 25% | **Holds** in 6 of 6 pairs (by 59% to 99%) |
+| H3: 60 days of stocks cut shortage by at least 25% | **Holds** in 6 of 6 pairs (by 58% to 99%) |
 
 ## All runs (tonnes, whole run)
 
