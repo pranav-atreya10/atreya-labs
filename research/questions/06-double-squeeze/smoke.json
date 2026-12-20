@@ -1,0 +1,15 @@
+{
+  "purpose": "Software check only. Not a result. Four runs on the 2019 network (version 4 software checks may use 2019 only): Hormuz and Bab-el-Mandeb closed not at all, alone and together, to prove scenario.js builds the closures and its columns work.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q1",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": {
+    "year": 2019, "data": "reported", "target": "USA", "severity": 0, "duration": 6, "repair": 4, "steps": 30,
+    "sellerRule": "choice", "sellerStrength": 30, "spareWhere": "even", "spareShare": 0.03, "spareResidual": 0.1,
+    "targetSpare": 0, "stockDays": 0, "homePriority": 0.5, "returnRate": 0.3, "switching": 0.4,
+    "pair": "hormuz+bab-el-mandeb", "closeSeverity": 1
+  },
+  "grid": { "which": ["none", "A", "B", "both"] },
+  "output": "output/smoke.csv"
+}

@@ -1,0 +1,5 @@
+which,lost,lostByOthers,passedOn,relieved,nonBuyerShare,placesShort,worstMonth,hardestHit,hardestShare,recoverySteps,excludedPlaces,lostByExcluded,lostByOthersChecked,relievedChecked,passedOnChecked,passedOnPerLostBarrel,placesShortChecked,lostOutput,usableSpare,spareCoverage,movedAwayShare,targetGrade,hardestHitGrade,closuresUsed,blockedTrade,lostChecked,passedOnAll
+none,0,0,0,0,0,0,0,,0,0,TUR+TWN+CAN+OCEANIA,0,0,0,0,0,0,0,2094.8205,0,0,good,,none,0,0,0
+A,3282.605978,3150.775264,464.415484,305.303918,0.296115,25,0.183355,JPN,5.187495,1,TUR+TWN+CAN+OCEANIA,140.781328,3009.993936,283.223797,447.943786,0,21,0,2094.8205,0,0.612145,good,good,hormuz,4019.7312,3141.824651,560.193295
+B,339.271312,327.593631,7.20393,320.791999,0.232419,14,0.038895,BALKAN,0.838138,0,TUR+TWN+CAN+OCEANIA,4.372244,323.221387,317.385097,5.29169,0,13,0,2094.8205,0,0.80732,good,good,bab-el-mandeb,1054.653824,334.899067,7.20393
+both,3518.455027,3399.407588,351.551618,380.888206,0.292523,25,0.207616,JPN,5.306345,1,TUR+TWN+CAN+OCEANIA,140.460794,3258.946794,358.357573,338.149845,0,21,0,2094.8205,0,0.527775,good,good,hormuz&bab-el-mandeb,4572.672666,3377.994232,428.585229
