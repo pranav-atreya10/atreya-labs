@@ -1,0 +1,10 @@
+{
+  "purpose": "Software check only. Not a result. Four runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns lane, laneCut and blockedMonths into a closure (model change 2) with the converted severity, that allocation (model change 5) can be set with it, and that the extra columns are written. The AI looked only at the column names, the row count and the closeMonths / closureSeverity columns (which come from the settings, not from the simulation) before writing main.json.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q5",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "target": "AUS", "severity": 0, "lane": "panama", "blockedMonths": 3, "steps": 30 },
+  "grid": { "laneCut": [1, 0.25], "allocation": ["proRata", "history"] },
+  "output": "output/smoke.csv"
+}

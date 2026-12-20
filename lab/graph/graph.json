@@ -703,6 +703,18 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "planned",
+      "paths": [
+        "research/questions/also-considered/narrow-canal/main.json"
+      ],
+      "id": "hypothesis:agentcountry:narrow-canal-cap",
+      "type": "hypothesis",
+      "title": "Narrow canal: a cap causes less shortage than a full closure of equal blocked flow, users keep more of it; history/needFirst shift it to/away from users",
+      "summary": "AI-drafted, approved for an overnight run; a claim about the unvalidated model only. Not yet tested.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "dataset:_template:toy-network",
       "type": "dataset",
@@ -1705,6 +1717,33 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "planned",
+      "paths": [
+        "research/questions/also-considered/narrow-canal/main.json",
+        "research/questions/also-considered/narrow-canal/scenario.js"
+      ],
+      "id": "plan:agentcountry:narrow-canal.main",
+      "type": "experiment_plan",
+      "title": "narrow-canal main plan",
+      "summary": "Cap Panama, Suez or Malacca at 100/75/50/25% cut of normal lane flow for 3/4/6/12 months (equal blocked flow; model change 2, severity converted for route headroom) x sharing rule proRata/history/needFirst (model change 5), 2018/2020/2022, both data versions. 216 runs.",
+      "project": "agentcountry",
+      "needs_hypothesis": true,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
+        "research/questions/also-considered/narrow-canal/smoke.json"
+      ],
+      "id": "plan:agentcountry:narrow-canal.smoke",
+      "type": "experiment_plan",
+      "title": "narrow-canal smoke plan",
+      "summary": "Software check only. Not a result. Four runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns lane, laneCut and blockedMonths into a closure (model change 2) with the converted severity, that allocation (model change 5) can be set with it, and that the extra columns are written. The AI looked only at the column names, the row count and the closeMonths / closureSeverity columns (which come from the settings, not from the simulation) before writing main.json.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "active",
       "paths": [
         "projects/agentcountry/experiments/sensitivity_v4.json"
@@ -1993,6 +2032,37 @@
       },
       "csv_sha256": "4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7",
       "finished": "2026-12-20T07:37:58.658Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/also-considered/narrow-canal/output/smoke.csv",
+        "research/questions/also-considered/narrow-canal/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:narrow-canal.smoke",
+      "type": "result",
+      "title": "Result: narrow-canal/smoke (4 runs)",
+      "summary": "4 runs of research/questions/also-considered/narrow-canal/smoke.json. Software check only. Not a result. Four runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns lane, laneCut and blockedMonths into a closure (model change 2) with the converted severity, that allocation (model change 5) can be set with it, and that the extra columns are written. The AI looked only at the column names, the row count and the closeMonths / closureSeverity columns (which come from the settings, not from the simulation) before writing main.json.",
+      "project": "agentcountry",
+      "runs": 4,
+      "manifest": "research/questions/also-considered/narrow-canal/output/smoke.manifest.json",
+      "code_fingerprint": "2f055bcf87b1ff8f0a562088cc9f906bccc28c3d2986f68f232b94205eb472d7",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/also-considered/narrow-canal/scenario.js": "ea06c6113960234aa918e2cbfe06fb0160f596b511bfc55f7ababfc8260087fc"
+      },
+      "csv_sha256": "d54a8b77d50a09ef58524a505940c7f80e43280313cc0396ec2bf6c4effe0ef7",
+      "finished": "2026-12-20T08:25:24.437Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -3398,6 +3468,11 @@
       "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
     },
     {
+      "from": "hypothesis:agentcountry:narrow-canal-cap",
+      "type": "answers",
+      "to": "rq:choke-q5"
+    },
+    {
       "from": "plan:_template:main",
       "type": "depends_on",
       "to": "component:_template:toy-model"
@@ -3542,6 +3617,31 @@
       "type": "tests",
       "to": "hypothesis:agentcountry:main-v4",
       "note": "AI-drafted hypothesis, approved by Pranav for an overnight run"
+    },
+    {
+      "from": "plan:agentcountry:narrow-canal.main",
+      "type": "about",
+      "to": "rq:choke-q5"
+    },
+    {
+      "from": "plan:agentcountry:narrow-canal.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:narrow-canal.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:narrow-canal-cap"
+    },
+    {
+      "from": "plan:agentcountry:narrow-canal.smoke",
+      "type": "about",
+      "to": "rq:choke-q5"
+    },
+    {
+      "from": "plan:agentcountry:narrow-canal.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
     },
     {
       "from": "plan:agentcountry:sensitivity_v4",
@@ -3755,6 +3855,22 @@
       "from": "result:agentcountry:main_v4",
       "type": "produced_by",
       "to": "plan:agentcountry:main_v4"
+    },
+    {
+      "from": "result:agentcountry:narrow-canal.smoke",
+      "type": "about",
+      "to": "rq:choke-q5",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:narrow-canal.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:narrow-canal.smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:narrow-canal.smoke"
     },
     {
       "from": "result:agentcountry:sensitivity_v4",
