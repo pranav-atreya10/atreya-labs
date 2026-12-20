@@ -1,0 +1,20 @@
+{
+  "purpose": "Software check only. Not a result. Eight runs on the 2019 oil network to prove that a plan can sweep chokepoint closures (model change 2) through scenario.js: no closure, lane A alone, lane B alone, both at once, for two pairs of lanes.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q1",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": {
+    "year": 2019,
+    "target": "SAU",
+    "severity": 0,
+    "steps": 30,
+    "closeSeverity": 1,
+    "closeDuration": 6
+  },
+  "grid": {
+    "pair": ["hormuz+bab-el-mandeb", "malacca+suez"],
+    "case": ["none", "A", "B", "AB"]
+  },
+  "output": "output/smoke.csv"
+}
