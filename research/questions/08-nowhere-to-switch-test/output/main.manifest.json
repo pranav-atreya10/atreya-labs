@@ -1,0 +1,151 @@
+{
+  "plan": {
+    "purpose": "Main plan. When China cuts exports of a product it dominates and other sellers can grow only a little, how much of the cut becomes shortage elsewhere, and how much do stocks and room to grow help? Run on HS 811292 (model change 3), which BUNDLES gallium with six other metals and is NOT gallium; export-only shock (change 6); routeGrowth as the cap on how far other sellers' routes can grow.",
+    "project": "agentcountry",
+    "question_node": "rq:energy-c3",
+    "scenario": "scenario.js",
+    "hypothesis": "(H1) Nowhere to switch: with routeGrowth 1.2 and no stocks, more than half of China's lost exports become shortage elsewhere (passShare > 0.5) at both severities. (H2) Room to grow helps: in every (severity, stockDays) series, shortElsewhere falls as routeGrowth rises (1.2 > 1.5 > 3). (H3) Stocks help: in every (severity, routeGrowth) pair, 60 days of stocks cut shortElsewhere by at least 25% compared with none. Reason, from the model's rules only: other sellers can add only their 3% spare plus what their routes can carry beyond normal, and with routeGrowth 1.2 a route carries at most 20% more, so most of China's buyers cannot replace it; stocks fill the gap at home for their length. Against this: in BACI 2022, China is only about 27% of this bundle's exports (Brazil, mostly niobium, is 16%), so other sellers are many and the switching room may be enough even at 1.2; and the trade rule makes every place's use equal its imports.",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+      "Drafted on 20 December 2026 (afternoon), before any run of this plan and before its smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+      "What the AI had seen: the model code; the 811292 data (top exporters' shares in 2022: CHN 27%, BRA 16%, DEU 13%, USA 7%); USGS and CSIS pages on gallium (sources below). No model run on 811292 with a shock.",
+      "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted yet) is an unvalidated prototype. HS 811292 is NOT gallium: whatever this shows is about the model on a bundle of seven metals, not about gallium and not about real countries."
+    ],
+    "approved": true,
+    "analysis": [
+      "Per run read chinaLost, shortElsewhere and passShare (scenario columns).",
+      "H1: passShare > 0.5 in both runs with routeGrowth 1.2 and stockDays 0. Holds if true in both.",
+      "H2: in each of the 4 (severity, stockDays) series, shortElsewhere(1.2) > shortElsewhere(1.5) > shortElsewhere(3) (or all three below 0.001 tonnes). Holds if true in all 4.",
+      "H3: in each of the 6 (severity, routeGrowth) pairs, shortElsewhere(60 days) <= 0.75 x shortElsewhere(0 days) (or the 0-day value is below 0.001 tonnes). Holds if true in all 6.",
+      "Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in both runs AND H2 fails in at least one series. Anything else is MIXED. Each part reported alone.",
+      "No validation against a real event: the product is a bundle, not gallium, and there is no observed number for the bundle to compare with. For context only (not a test): USGS says China made 99% of the world's primary low-purity gallium in 2024, put export controls on gallium in August 2023 and banned gallium exports to the United States in December 2024 (https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-gallium.pdf).",
+      "Thresholds (0.5, 25%) are judgement calls fixed before running. No randomness, so no p-values."
+    ],
+    "notes": [
+      "12 runs = 2 severities x 3 routeGrowth x 2 stockDays.",
+      "Shock: target CHN, shockKind 'export' (only exports fall), from step 2 for 12 steps, repair 4, 30 steps. Year 2022 (before China's August 2023 controls). Severity 0.9 and 0.5 are ASSUMED.",
+      "routeGrowth applies to every route, China's too; China's routes are cut by the shock, so the cap matters for the other sellers.",
+      "stockDays is the same for every place (60 = two months of normal use, ASSUMED); no stock data exist for this product.",
+      "Not modelled: the feedstock link (recycled or refined gallium elsewhere made from Chinese material). That needs a two-layer model, not built.",
+      "Fixed settings copy main_v4.json where they apply."
+    ],
+    "fixed": {
+      "year": 2022,
+      "product": "811292",
+      "production": "trade",
+      "data": "corrected",
+      "target": "CHN",
+      "shockKind": "export",
+      "startStep": 2,
+      "duration": 12,
+      "repair": 4,
+      "steps": 30,
+      "sellerRule": "choice",
+      "sellerStrength": 30,
+      "spareWhere": "even",
+      "spareShare": 0.03,
+      "targetSpare": 0,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "switching": 0.4
+    },
+    "grid": {
+      "severity": [
+        0.5,
+        0.9
+      ],
+      "routeGrowth": [
+        1.2,
+        1.5,
+        3
+      ],
+      "stockDays": [
+        0,
+        60
+      ]
+    },
+    "output": "output/main.csv"
+  },
+  "runs": 12,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/08-nowhere-to-switch-test/scenario.js": "0bfe20183208194e3baf93bbb1fedee25d14f060fc182ddfd146411ad338e2ec"
+  },
+  "git_commit": "79cc1fca61458cfb48d2cd63cdd31af91a70c017",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "fbf675fd8405522034aaf97927d82f032e63eccd57eba6fb1aded681556ffe9c",
+  "excluded_from_place_conclusions": {
+    "811292|trade|2022": {}
+  },
+  "question": "research/questions/08-nowhere-to-switch-test",
+  "question_node": "rq:energy-c3",
+  "project": "agentcountry",
+  "scenario": "research/questions/08-nowhere-to-switch-test/scenario.js"
+}

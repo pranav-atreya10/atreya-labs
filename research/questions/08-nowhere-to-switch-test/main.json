@@ -1,0 +1,57 @@
+{
+  "purpose": "Main plan. When China cuts exports of a product it dominates and other sellers can grow only a little, how much of the cut becomes shortage elsewhere, and how much do stocks and room to grow help? Run on HS 811292 (model change 3), which BUNDLES gallium with six other metals and is NOT gallium; export-only shock (change 6); routeGrowth as the cap on how far other sellers' routes can grow.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c3",
+  "scenario": "scenario.js",
+  "hypothesis": "(H1) Nowhere to switch: with routeGrowth 1.2 and no stocks, more than half of China's lost exports become shortage elsewhere (passShare > 0.5) at both severities. (H2) Room to grow helps: in every (severity, stockDays) series, shortElsewhere falls as routeGrowth rises (1.2 > 1.5 > 3). (H3) Stocks help: in every (severity, routeGrowth) pair, 60 days of stocks cut shortElsewhere by at least 25% compared with none. Reason, from the model's rules only: other sellers can add only their 3% spare plus what their routes can carry beyond normal, and with routeGrowth 1.2 a route carries at most 20% more, so most of China's buyers cannot replace it; stocks fill the gap at home for their length. Against this: in BACI 2022, China is only about 27% of this bundle's exports (Brazil, mostly niobium, is 16%), so other sellers are many and the switching room may be enough even at 1.2; and the trade rule makes every place's use equal its imports.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+    "Drafted on 20 December 2026 (afternoon), before any run of this plan and before its smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+    "What the AI had seen: the model code; the 811292 data (top exporters' shares in 2022: CHN 27%, BRA 16%, DEU 13%, USA 7%); USGS and CSIS pages on gallium (sources below). No model run on 811292 with a shock.",
+    "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted yet) is an unvalidated prototype. HS 811292 is NOT gallium: whatever this shows is about the model on a bundle of seven metals, not about gallium and not about real countries."
+  ],
+  "approved": true,
+  "analysis": [
+    "Per run read chinaLost, shortElsewhere and passShare (scenario columns).",
+    "H1: passShare > 0.5 in both runs with routeGrowth 1.2 and stockDays 0. Holds if true in both.",
+    "H2: in each of the 4 (severity, stockDays) series, shortElsewhere(1.2) > shortElsewhere(1.5) > shortElsewhere(3) (or all three below 0.001 tonnes). Holds if true in all 4.",
+    "H3: in each of the 6 (severity, routeGrowth) pairs, shortElsewhere(60 days) <= 0.75 x shortElsewhere(0 days) (or the 0-day value is below 0.001 tonnes). Holds if true in all 6.",
+    "Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in both runs AND H2 fails in at least one series. Anything else is MIXED. Each part reported alone.",
+    "No validation against a real event: the product is a bundle, not gallium, and there is no observed number for the bundle to compare with. For context only (not a test): USGS says China made 99% of the world's primary low-purity gallium in 2024, put export controls on gallium in August 2023 and banned gallium exports to the United States in December 2024 (https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-gallium.pdf).",
+    "Thresholds (0.5, 25%) are judgement calls fixed before running. No randomness, so no p-values."
+  ],
+  "notes": [
+    "12 runs = 2 severities x 3 routeGrowth x 2 stockDays.",
+    "Shock: target CHN, shockKind 'export' (only exports fall), from step 2 for 12 steps, repair 4, 30 steps. Year 2022 (before China's August 2023 controls). Severity 0.9 and 0.5 are ASSUMED.",
+    "routeGrowth applies to every route, China's too; China's routes are cut by the shock, so the cap matters for the other sellers.",
+    "stockDays is the same for every place (60 = two months of normal use, ASSUMED); no stock data exist for this product.",
+    "Not modelled: the feedstock link (recycled or refined gallium elsewhere made from Chinese material). That needs a two-layer model, not built.",
+    "Fixed settings copy main_v4.json where they apply."
+  ],
+  "fixed": {
+    "year": 2022,
+    "product": "811292",
+    "production": "trade",
+    "data": "corrected",
+    "target": "CHN",
+    "shockKind": "export",
+    "startStep": 2,
+    "duration": 12,
+    "repair": 4,
+    "steps": 30,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4
+  },
+  "grid": {
+    "severity": [0.5, 0.9],
+    "routeGrowth": [1.2, 1.5, 3],
+    "stockDays": [0, 60]
+  },
+  "output": "output/main.csv"
+}
