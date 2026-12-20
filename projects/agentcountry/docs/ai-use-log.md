@@ -24,3 +24,4 @@ Kept for fair disclosure. Prompts are saved automatically in `.notes/prompts.md`
 - The student writes the project code unless they ask AI to. AI wrote Phase 1, Phase 1B and the simulator at the student's request, and this must be disclosed.
 - AI ran throwaway count checks during the data audit. That code is not part of the project.
 - Add a row after every session that affects the project.
+| 2026-12-20 | Claude (Opus 5.5) in Claude Code, overnight Run 2 | Wrote the paper draft `papers/agentcountry-v4/` (LaTeX, PDF) about the main_v4 and sensitivity_v4 experiments, with references checked by web search; a separate AI session re-computed every number from the CSVs (`NUMBERS_CHECK.md`), found no wrong numbers and fixed 2 wordings. Changed no model code | Decided in advance that AI-drafted hypotheses may be used, plans approved and run overnight, and papers drafted with author line "Pranav Atreya, Atreya Labs" (STUDENT TO CHECK AND REVISE the paper before sharing) |

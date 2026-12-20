@@ -81,7 +81,7 @@ B2 holds in only a third of the pairs, so by the rules the whole hypothesis is *
 2. **The West usually gets a bit worse.** West shortage rose in 56 of 72 non-Russia pairs, and in all 24 USA pairs. Where it did not rise, the change was mostly tiny (all 12 Saudi shocks of 10%, and two small Middle East shocks: under 0.1 million barrels). In two Middle East pairs (50% loss, fast switching, corrected data, 2018 and 2020) West shortage actually fell, by 4.9 and 0.3 million barrels.
 3. **But the unaligned side usually does not gain.** Unaligned places got less shortage only in 24 of 72 pairs, mostly when the Saudi or Middle East loss was large (50%). For the USA shocks, and for small shocks, unaligned places were often a bit worse off too. So the cap mostly **added** a little shortage, rather than moving it from one camp to the other.
 4. **Russia shocks: almost no effect, but not always within 1%.** For half losses the cap changed total shortage by 0.4% or less. For 10% losses with fast switching (6 pairs), the cap **lowered** total shortage by 1.2% to 4.5% (about 0.5 to 1.9 million barrels on totals of 35 to 42). Those 6 pairs are why Test A failed to reach 20 of 24.
-5. **Russia's own shortage never changed** (cap minus off = 0 in every pair).
+5. **Russia's own shortage never changed** (cap minus off = 0 in every pair). *Correction (overnight Run 2, independent number check for the paper): in the raw CSV it changes by at most 0.007 million barrels, only in pairs where another place is disrupted; the 0 came from rounding in the summary file. See `papers/07-bloc-split/NUMBERS_CHECK.md`.*
 
 ![Prediction A: Russia shocked](figures/fig2_russia_delta_lost.png)
 

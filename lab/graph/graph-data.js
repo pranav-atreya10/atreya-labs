@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T12:39:31.843Z",
+ "generated": "2026-12-20T12:58:31.535Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -2701,6 +2701,62 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-19"
   },
   {
+   "status": "open",
+   "paths": [
+    "papers/03-clock-runs-out/main.tex",
+    "papers/03-clock-runs-out/main.pdf",
+    "papers/03-clock-runs-out/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-03-clock-runs-out",
+   "type": "decision",
+   "title": "Publish paper draft: 03 Clock Runs Out",
+   "summary": "AI-drafted paper (papers/03-clock-runs-out/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "papers/06-double-squeeze/main.tex",
+    "papers/06-double-squeeze/main.pdf",
+    "papers/06-double-squeeze/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-06-double-squeeze",
+   "type": "decision",
+   "title": "Publish paper draft: 06 Double Squeeze",
+   "summary": "AI-drafted paper (papers/06-double-squeeze/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "papers/07-bloc-split/main.tex",
+    "papers/07-bloc-split/main.pdf",
+    "papers/07-bloc-split/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-07-bloc-split",
+   "type": "decision",
+   "title": "Publish paper draft: 07 Bloc Split",
+   "summary": "AI-drafted paper (papers/07-bloc-split/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "papers/agentcountry-v4/main.tex",
+    "papers/agentcountry-v4/main.pdf",
+    "papers/agentcountry-v4/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-agentcountry-v4",
+   "type": "decision",
+   "title": "Publish paper draft: agentcountry v4 main experiment",
+   "summary": "AI-drafted paper (papers/agentcountry-v4/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "decision:agentcountry:real-network",
    "type": "decision",
@@ -3431,6 +3487,36 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:migrate-with-history",
    "type": "part_of",
    "to": "project:agentcountry"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-03-clock-runs-out",
+   "type": "about",
+   "to": "result:agentcountry:03-clock-runs-out.main"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-03-clock-runs-out",
+   "type": "about",
+   "to": "result:agentcountry:03-clock-runs-out.main_strait"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-06-double-squeeze",
+   "type": "about",
+   "to": "result:agentcountry:06-double-squeeze.main"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-07-bloc-split",
+   "type": "about",
+   "to": "result:agentcountry:07-bloc-split.main"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-agentcountry-v4",
+   "type": "about",
+   "to": "result:agentcountry:main_v4"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-agentcountry-v4",
+   "type": "about",
+   "to": "result:agentcountry:sensitivity_v4"
   },
   {
    "from": "decision:agentcountry:real-network",
