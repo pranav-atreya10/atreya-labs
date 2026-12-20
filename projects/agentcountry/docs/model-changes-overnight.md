@@ -19,6 +19,12 @@ No research experiment was run with any of these settings, and nothing here is a
 
 Units: the oil network uses thousand barrels a day; one step is one month.
 
+**Known gaps (for Pranav):**
+- `lab/run.js` writes CSV rows without quoting, so a list or object setting in a plan's `"grid"` would break its CSV there. Through the lab runner, keep such settings in `"fixed"`. `experiment.js` quotes them. This session was not allowed to change `lab/`.
+- No new CSV columns were added (for example the number of bans, or released barrels). The frames carry `open`, `released`, `banned` and `demandNow` when the matching setting is on, so measures can be added once a question needs them.
+- The map page (`simulation/index.html`) does not offer any of these settings yet, and does not load `route-tags.js`.
+- Every design detail `research/MODEL_CHANGES.md` left open was chosen by an AI; each is written in its section below.
+
 ---
 
 ## Change 1. Several targets in one shock: `alsoTargets`

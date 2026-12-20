@@ -29,6 +29,10 @@
  *                A seller with no orders at all is judged by the part of its normal exports it could still deliver.
  *   spareAt      spare output for each place, in the network's unit. Raises output AND export limits by that amount.
  *   targetSpare  1 = the disrupted place can use its own spare output. 0 = not while it is disrupted.
+ *
+ * MODEL CHANGES drafted overnight (20 December 2026, not accepted), all off by default: alsoTargets, closures, stockDaysByNode,
+ * release, allocation, priorityOf, shockKind, banRule, demandShock, termShare. See docs/model-changes-overnight.md.
+ * Left at their defaults, every frame is exactly the same as before (simulation/tests/defaults-identical.test.js).
  */
 (function (root) {
   const DEFAULTS = {
