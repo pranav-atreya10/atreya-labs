@@ -1,0 +1,11 @@
+{
+  "purpose": "Software check only. Not a result. Two runs on the 2019 LNG network (production 'trade'): Europe's demand jumps, proRata vs priority, no term contracts.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c2",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "product": "271111", "production": "trade", "data": "corrected", "target": "SAFR", "severity": 0, "duration": 1, "repair": 0,
+             "steps": 20, "jump": 0.3, "termShare": 0, "stockDays": 0 },
+  "grid": { "rule": ["proRata", "priority"] },
+  "output": "output/smoke.csv"
+}

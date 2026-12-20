@@ -1,0 +1,58 @@
+{
+  "purpose": "Main plan. When Europe's LNG demand jumps (a stand-in for lost Russian pipeline gas in 2022), does a rich buyer that is served first push shortage onto spot-dependent South Asian importers (SASIA: Pakistan, Bangladesh and others; IND), and how much do term contracts protect them? LNG network 2021 (model change 3, product 271111), demand jump (change 7), priority sharing (change 5, set by the scenario setting 'rule'), term-contract shares (change 8).",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c2",
+  "scenario": "scenario.js",
+  "hypothesis": "(H1) A rich buyer served first hurts South Asia more: with termShare 0, South Asia's shortage share while the jump is on (shortShareSouthAsia) is higher under rule 'priority' than under rule 'proRata', in all 4 (production x jump) cells. (H2) Term contracts protect: in every (production, jump, rule) series (8 series), shortShareSouthAsia falls as termShare rises (0 > 0.4 > 0.8, strictly, or all three are below 0.001), and at termShare 0.8 it is at most half of its value at termShare 0. (H3) The direction of 2022 is reproduced: in every run with jump 0.65 and termShare 0, Europe's imports rise (impEurope > 0) and South Asia's fall (impSouthAsia < 0). Reason, from the model's rules only: total LNG output can rise only by 3% spare, so Europe's extra orders can only be filled by taking cargoes from other buyers; under priority the sellers fill Europe's orders first and cut the rest, under proRata everyone is cut by the same share of its orders, and Europe orders more, so it still gains; term volumes are filled before spot orders and never switched, so a high termShare leaves little room for Europe to grab. Against this: switching moves orders, not ships, so South Asia may simply switch to sellers Europe did not buy from, and with routes able to grow 3x the shortage could end up elsewhere (East Asia, Latin America).",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+    "Drafted on 20 December 2026 (afternoon), before any run of this plan and before its smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+    "What the AI had seen: the model code; the LNG data summaries (top exporters, grades); and, while testing change 3, ONE unrelated LNG run (2019, a 3-month Hormuz closure, production 'trade'; about 20,500 thousand tonnes short in total, 24 places affected). It had not run any demand jump, priority or term-contract case on LNG. It had read the EIA note on 2022 (sources below) before writing H3.",
+    "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted yet) is an unvalidated prototype; the LNG data for many places are graded poor (USA, Turkey, several European nodes); about this model only, not real countries."
+  ],
+  "approved": true,
+  "analysis": [
+    "Per run read shortShareSouthAsia, impSouthAsia, impEurope, lostSouthAsia, lostEurope (scenario columns) and lostByOthersChecked.",
+    "H1: in each of the 4 (production, jump) cells with termShare 0, shortShareSouthAsia(rule priority) > shortShareSouthAsia(rule proRata). Holds if true in all 4.",
+    "H2: in each of the 8 (production, jump, rule) series: s(0) > s(0.4) > s(0.8) (or all three < 0.001), and s(0.8) <= 0.5 x s(0) (or s(0) < 0.001). Holds if true in all 8.",
+    "H3: in each run with jump 0.65 and termShare 0 (4 runs): impEurope > 0 and impSouthAsia < 0. Holds if true in all 4.",
+    "Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in 3 or more of its 4 cells OR H2 fails in 5 or more of its 8 series. Anything else is MIXED. Report each part alone.",
+    "Validation against 2022 (LAB_RULES rule 4, written before the runs): the U.S. EIA reports that Europe's LNG imports (with Turkey) rose 65% in 2022 and India, Pakistan and Bangladesh together imported 18% less than in 2021 (https://www.eia.gov/TodayinEnergy/detail.php?id=57000). Simple rule to beat: 'no change for South Asia'. The model PASSES this test if, in the runs with jump 0.65, impSouthAsia lies between -36% and -9% (half to double the observed -18%) in more than half of the 12 such runs, AND impEurope > 0 in all of them. Otherwise it FAILS. Report it even if it fails. This is one check of direction and size, not a validation of the model.",
+    "Also reported: every run's numbers; South Asia's and Europe's imports by rule; which other places lose most (from lostByOthersChecked minus the two groups is not computed; only these columns).",
+    "Limits fixed before running: 0.001, one half, 'all' and the -36% to -9% band are judgement calls. No randomness, so no p-values."
+  ],
+  "notes": [
+    "24 runs = 2 production sources (trade: production = exports; jodi_gas: JODI LNG exports) x 2 jumps x 2 sharing rules x 3 term shares.",
+    "Jump 0.65 is the EIA's observed rise in Europe's LNG imports in 2022 (so it is set from the outcome; the test is then about South Asia, not Europe). 0.3 is an ASSUMED smaller case.",
+    "European nodes: FRA, DEU, GBR, WEUR, SEUR, NORDIC, BALTIC, EEUR, BALKAN. South Asia: SASIA (Pakistan, Bangladesh, Sri Lanka and others) and IND. priority scores (scenario.js) are ASSUMED.",
+    "A demand-only run still needs a target: SAFR at severity 0 (it hardly trades LNG; it is left out of 'others' in agentcountry's own columns, not in the scenario columns).",
+    "Demand jump from step 2 for 10 steps, back over 4. Shortage is measured against the shocked demand (agentcountry change 7), so Europe's unmet extra demand counts as its shortage.",
+    "Year 2021: the last year before the jump. Fixed settings copy main_v4.json where they apply."
+  ],
+  "fixed": {
+    "year": 2021,
+    "product": "271111",
+    "data": "corrected",
+    "target": "SAFR",
+    "severity": 0,
+    "duration": 1,
+    "repair": 0,
+    "steps": 30,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "stockDays": 0
+  },
+  "grid": {
+    "production": ["trade", "jodi_gas"],
+    "jump": [0.3, 0.65],
+    "rule": ["proRata", "priority"],
+    "termShare": [0, 0.4, 0.8]
+  },
+  "output": "output/main.csv"
+}
