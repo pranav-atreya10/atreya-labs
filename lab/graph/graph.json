@@ -640,6 +640,19 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/01-stockpile-shuffle/main.json",
+        "research/questions/01-stockpile-shuffle/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:01-stockpile-main",
+      "type": "hypothesis",
+      "title": "01 stockpile: IEA release cuts shortage outside the Gulf and non-members gain",
+      "summary": "AI-drafted, approved for an overnight run: an IEA-sized release lowers total shortage outside the Gulf, non-holders gain (not moved onto them), needFirst gives non-holders at least the membersFirst share of benefit. Tested 2026-12-20: mixed by the fixed rules (96/96, 95/96, but 0/24) in the unvalidated model only.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/03-clock-runs-out/main.json",
         "research/questions/03-clock-runs-out/RESULTS.md"
       ],
@@ -1074,6 +1087,20 @@
       "paths": [
         "projects/_template/model/model.js"
       ]
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/data/iea-holders.json",
+        "research/questions/01-stockpile-shuffle/data/iea-holders.source.json"
+      ],
+      "id": "assumption:agentcountry:01-iea-holders",
+      "type": "assumption",
+      "title": "IEA member nodes (stock holders) for The Stockpile Shuffle",
+      "summary": "15 model nodes counted as IEA members (USA CAN MEX JPN KOR AUS GBR FRA DEU TUR NORDIC BALTIC WEUR SEUR EEUR); member list from AI general knowledge, region calls are judgements; must be checked against the IEA list.",
+      "project": "agentcountry",
+      "setting": "release.holders, priorityOf",
+      "last_updated": "2026-12-20"
     },
     {
       "status": "assumed",
@@ -1574,6 +1601,19 @@
       ]
     },
     {
+      "status": "done",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/main.json"
+      ],
+      "id": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "experiment_plan",
+      "title": "01-stockpile-shuffle main plan",
+      "summary": "Gulf output loss (SAU+MEAST) or Hormuz closure, IEA-holder stock release off / IEA-sized / double, x 4 sharing rules (proRata, history, needFirst, membersFirst), 2018/2020/2022, both data versions, stockDays 0/30 for places without JODI stocks. 288 runs.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "active",
       "paths": [
         "research/questions/01-stockpile-shuffle/smoke.json"
@@ -1723,6 +1763,38 @@
       "csv_sha256": "bb6a36ac476ada55b44700674301fb2ac6a7e3f6b0f4e0282c176c34e95f50cc",
       "finished": "2026-12-19T21:09:47.904Z",
       "last_updated": "2026-12-19"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/output/main.csv",
+        "research/questions/01-stockpile-shuffle/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "result",
+      "title": "Result: 01-stockpile-shuffle/main (288 runs)",
+      "summary": "288 runs of research/questions/01-stockpile-shuffle/main.json. Main plan. When the Gulf's oil stops (a Saudi + Middle East output loss, or a Hormuz lane closure), does a stock release by IEA-member nodes lower the total shortage outside the Gulf, and does the benefit reach non-members or does shortage move onto them? Release off vs an IEA-sized release vs a double one, crossed with four rules for how a short seller shares its exports.",
+      "project": "agentcountry",
+      "runs": 288,
+      "manifest": "research/questions/01-stockpile-shuffle/output/main.manifest.json",
+      "code_fingerprint": "60be2e6c498aa785d2f0537c030ed0a2ab0b6014a5a45979e69160dcba7fe67d",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/01-stockpile-shuffle/data/iea-holders.json": "ad0e03e1f3e400e9698d55ce6ffe9c864f18f576130ae7424a43040b651a80be",
+        "research/questions/01-stockpile-shuffle/scenario.js": "196adc9fac0e7dfbd4b2e3d845a267baaf6f2193c95b814428df52d23a0b7c7c"
+      },
+      "csv_sha256": "eb97b08b961f890dcb3905378b4199d4b5e7fe624e3855732d9510b2f19a91e7",
+      "finished": "2026-12-20T08:21:45.850Z",
+      "last_updated": "2026-12-20"
     },
     {
       "status": "not_validated",
@@ -3309,6 +3381,12 @@
       "to": "person:pranav"
     },
     {
+      "from": "hypothesis:agentcountry:01-stockpile-main",
+      "type": "answers",
+      "to": "rq:energy-c1",
+      "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+    },
+    {
       "from": "hypothesis:agentcountry:03-clock-main",
       "type": "answers",
       "to": "rq:choke-q4",
@@ -3354,6 +3432,26 @@
       "from": "plan:_template:smoke",
       "type": "part_of",
       "to": "project:_template"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "about",
+      "to": "rq:energy-c1"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:01-iea-holders"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:01-stockpile-main"
     },
     {
       "from": "plan:agentcountry:01-stockpile-shuffle.smoke",
@@ -3533,6 +3631,28 @@
       "from": "result:_template:smoke",
       "type": "produced_by",
       "to": "plan:_template:smoke"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "about",
+      "to": "hypothesis:agentcountry:01-stockpile-main",
+      "note": "mixed by the pre-registered rules; prototype, unaccepted model changes 1/2/4/5"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "answers",
+      "to": "rq:energy-c1",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:01-stockpile-shuffle.main"
     },
     {
       "from": "result:agentcountry:01-stockpile-shuffle.smoke",

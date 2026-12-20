@@ -1,0 +1,1448 @@
+{
+ "main": {
+  "size": 0.05,
+  "checked": true,
+  "pairs": 96,
+  "test1_falls": 96,
+  "total_rises": 0,
+  "nonHolderGain": 95,
+  "movedOntoNonHolders": 1,
+  "movedOntoHolders": 0,
+  "test3_holds": 0,
+  "test3_not_computable": 0,
+  "test1_more_than_half_in_every_subgroup": true,
+  "subgroups": {
+   "data=corrected": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "data=reported": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 47,
+    "movedOntoNon": 1
+   },
+   "year=2018.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2020.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2022.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 31,
+    "movedOntoNon": 1
+   },
+   "shock=gulfLoss": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 47,
+    "movedOntoNon": 1
+   },
+   "shock=hormuz": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=0.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=30.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 47,
+    "movedOntoNon": 1
+   },
+   "sharing=history": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=membersFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=needFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 23,
+    "movedOntoNon": 1
+   },
+   "sharing=proRata": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   }
+  },
+  "test3": [
+   {
+    "group": "corrected/2018.0/gulfLoss/0.0",
+    "B_need": 136.62503400000003,
+    "B_members": 155.50902200000004,
+    "s_need": 0.4020343592375609,
+    "s_members": 0.9890542106296573,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/gulfLoss/30.0",
+    "B_need": 117.3966670000001,
+    "B_members": 159.08715600000005,
+    "s_need": 0.802188728237063,
+    "s_members": 0.9879983648711401,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/0.0",
+    "B_need": 94.58627899999999,
+    "B_members": 142.06194200000007,
+    "s_need": 0.37579268764764484,
+    "s_members": 0.999692500332003,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/30.0",
+    "B_need": 100.90023799999997,
+    "B_members": 141.33099099999998,
+    "s_need": 0.519894581418133,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/0.0",
+    "B_need": 177.727713,
+    "B_members": 194.93673000000004,
+    "s_need": 0.4541742176134342,
+    "s_members": 1.0000930455743255,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/30.0",
+    "B_need": 169.79264900000004,
+    "B_members": 194.48097199999984,
+    "s_need": 0.3192390855507535,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/0.0",
+    "B_need": 96.396005,
+    "B_members": 168.2857530000001,
+    "s_need": 0.1714360984150744,
+    "s_members": 0.9997118532072051,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/30.0",
+    "B_need": 103.81186300000002,
+    "B_members": 145.98577600000004,
+    "s_need": 0.587839407139818,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/0.0",
+    "B_need": 134.265487,
+    "B_members": 130.39602100000002,
+    "s_need": 0.7467428468791836,
+    "s_members": 0.995475552125935,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/30.0",
+    "B_need": 97.44811599999991,
+    "B_members": 126.97364799999991,
+    "s_need": 0.5600180920891275,
+    "s_members": 0.995353602820012,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/0.0",
+    "B_need": 119.93354399999998,
+    "B_members": 128.8853610000001,
+    "s_need": 0.25380370649265555,
+    "s_members": 0.9999382008946693,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/30.0",
+    "B_need": 95.38526300000001,
+    "B_members": 124.52999199999998,
+    "s_need": 0.6064017771801917,
+    "s_members": 0.9999360395044432,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/0.0",
+    "B_need": 144.97101499999997,
+    "B_members": 159.18724600000013,
+    "s_need": 0.24099033865493713,
+    "s_members": 0.989213551693708,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/30.0",
+    "B_need": 122.32716600000003,
+    "B_members": 162.96374300000005,
+    "s_need": 0.37340746535401687,
+    "s_members": 0.9878134856045863,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/0.0",
+    "B_need": 82.44827799999999,
+    "B_members": 141.82459099999994,
+    "s_need": 0.13261748171380836,
+    "s_members": 0.9996799708733163,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/30.0",
+    "B_need": 93.092604,
+    "B_members": 141.17412000000002,
+    "s_need": 0.4838930706031168,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/0.0",
+    "B_need": 165.335755,
+    "B_members": 185.42115699999982,
+    "s_need": 0.2892216024295531,
+    "s_members": 0.9992842186827687,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/30.0",
+    "B_need": 179.12777599999993,
+    "B_members": 184.47743499999993,
+    "s_need": 0.8045665123425637,
+    "s_members": 0.9987504596429367,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/0.0",
+    "B_need": 119.03334300000003,
+    "B_members": 166.83996300000015,
+    "s_need": 0.34119870093877835,
+    "s_members": 0.9997351773567583,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/30.0",
+    "B_need": 107.82847699999998,
+    "B_members": 146.34729899999996,
+    "s_need": 0.5905818367442953,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/0.0",
+    "B_need": 147.51369499999987,
+    "B_members": 127.98902700000014,
+    "s_need": 0.6584951112505183,
+    "s_members": 0.9953537110646212,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/30.0",
+    "B_need": 107.75291499999992,
+    "B_members": 124.637317,
+    "s_need": -0.038870994812530806,
+    "s_members": 0.9952287644317632,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/0.0",
+    "B_need": 111.94364000000002,
+    "B_members": 126.7995129999999,
+    "s_need": 0.20211549311778665,
+    "s_members": 0.9999226810910543,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/30.0",
+    "B_need": 90.40641500000001,
+    "B_members": 102.98755400000002,
+    "s_need": 0.6088523142965022,
+    "s_members": 0.9999048040309803,
+    "holds": false,
+    "computable": true
+   }
+  ],
+  "verdict": "mixed"
+ },
+ "double_release": {
+  "size": 0.1,
+  "checked": true,
+  "pairs": 96,
+  "test1_falls": 96,
+  "total_rises": 0,
+  "nonHolderGain": 96,
+  "movedOntoNonHolders": 0,
+  "movedOntoHolders": 0,
+  "test3_holds": 0,
+  "test3_not_computable": 0,
+  "test1_more_than_half_in_every_subgroup": true,
+  "subgroups": {
+   "data=corrected": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "data=reported": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "year=2018.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2020.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2022.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "shock=gulfLoss": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "shock=hormuz": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=0.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=30.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "sharing=history": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=membersFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=needFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=proRata": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   }
+  },
+  "test3": [
+   {
+    "group": "corrected/2018.0/gulfLoss/0.0",
+    "B_need": 202.31206399999996,
+    "B_members": 235.64520799999966,
+    "s_need": 0.46276238375977397,
+    "s_members": 0.9937948706345007,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/gulfLoss/30.0",
+    "B_need": 221.744913,
+    "B_members": 234.9688309999999,
+    "s_need": 0.5454511193228591,
+    "s_members": 0.993815269055835,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/0.0",
+    "B_need": 153.63599399999998,
+    "B_members": 185.03003500000005,
+    "s_need": 0.24969509423683606,
+    "s_members": 0.999712933092187,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/30.0",
+    "B_need": 143.621756,
+    "B_members": 182.490141,
+    "s_need": 0.46874389977518444,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/0.0",
+    "B_need": 275.65230700000006,
+    "B_members": 310.8362740000002,
+    "s_need": 0.40130424883402116,
+    "s_members": 0.999921006645447,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/30.0",
+    "B_need": 305.02471,
+    "B_members": 309.0679799999998,
+    "s_need": 0.43620609949928324,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/0.0",
+    "B_need": 150.48272300000002,
+    "B_members": 252.3584010000001,
+    "s_need": 0.17467619189745792,
+    "s_members": 0.9996488169220885,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/30.0",
+    "B_need": 137.942211,
+    "B_members": 216.38982500000003,
+    "s_need": 0.5817870571902027,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/0.0",
+    "B_need": 234.230636,
+    "B_members": 238.99619699999968,
+    "s_need": 0.6780037646313696,
+    "s_members": 0.9954733338288224,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/30.0",
+    "B_need": 213.05965799999996,
+    "B_members": 234.084513,
+    "s_need": 0.5165799336822364,
+    "s_members": 0.995378352945545,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/0.0",
+    "B_need": 178.829841,
+    "B_members": 222.97278400000005,
+    "s_need": 0.3551127689030377,
+    "s_members": 0.9999745439784257,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/30.0",
+    "B_need": 157.007359,
+    "B_members": 211.83911799999998,
+    "s_need": 0.5696128166833251,
+    "s_members": 0.9999732060817965,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/0.0",
+    "B_need": 211.615862,
+    "B_members": 238.08386899999996,
+    "s_need": 0.3643377451544724,
+    "s_members": 0.9930794807438215,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/30.0",
+    "B_need": 221.35092300000008,
+    "B_members": 237.28940100000005,
+    "s_need": 0.4392980778309202,
+    "s_members": 0.99284185053002,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/0.0",
+    "B_need": 141.85372499999997,
+    "B_members": 184.36683500000004,
+    "s_need": 0.11630902184627132,
+    "s_members": 0.9996988666643868,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/30.0",
+    "B_need": 144.211256,
+    "B_members": 180.80592400000006,
+    "s_need": 0.4970236511912774,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/0.0",
+    "B_need": 291.18371700000006,
+    "B_members": 309.3727269999998,
+    "s_need": 0.20766459272858326,
+    "s_members": 0.9982436978033942,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/30.0",
+    "B_need": 285.74169699999993,
+    "B_members": 307.11017499999997,
+    "s_need": 0.4389982712253577,
+    "s_members": 0.9983819617829335,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/0.0",
+    "B_need": 161.16769700000003,
+    "B_members": 244.05745200000007,
+    "s_need": 0.32409246376462164,
+    "s_members": 0.9996570930356186,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/30.0",
+    "B_need": 137.577499,
+    "B_members": 212.07218,
+    "s_need": 0.5866678387575572,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/0.0",
+    "B_need": 240.74699799999996,
+    "B_members": 236.215421,
+    "s_need": 0.5735208046083299,
+    "s_members": 0.9952461401747349,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/30.0",
+    "B_need": 219.721726,
+    "B_members": 231.34196299999996,
+    "s_need": 0.24081571705840293,
+    "s_members": 0.9951459951950007,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/0.0",
+    "B_need": 175.45120599999998,
+    "B_members": 220.16117999999994,
+    "s_need": 0.2922600885399442,
+    "s_members": 0.9999658568327077,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/30.0",
+    "B_need": 165.70486899999997,
+    "B_members": 180.58536500000002,
+    "s_need": 0.6160056346926053,
+    "s_members": 0.9999583742569614,
+    "holds": false,
+    "computable": true
+   }
+  ],
+  "verdict": "mixed"
+ },
+ "main_unchecked": {
+  "size": 0.05,
+  "checked": false,
+  "pairs": 96,
+  "test1_falls": 96,
+  "total_rises": 0,
+  "nonHolderGain": 96,
+  "movedOntoNonHolders": 0,
+  "movedOntoHolders": 0,
+  "test3_holds": 0,
+  "test3_not_computable": 0,
+  "test1_more_than_half_in_every_subgroup": true,
+  "subgroups": {
+   "data=corrected": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "data=reported": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "year=2018.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2020.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2022.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "shock=gulfLoss": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "shock=hormuz": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=0.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=30.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "sharing=history": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=membersFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=needFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=proRata": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   }
+  },
+  "test3": [
+   {
+    "group": "corrected/2018.0/gulfLoss/0.0",
+    "B_need": 121.316374,
+    "B_members": 181.61619499999992,
+    "s_need": 0.3265783232195842,
+    "s_members": 0.9906276585080973,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/gulfLoss/30.0",
+    "B_need": 111.29191100000003,
+    "B_members": 185.4993750000001,
+    "s_need": 0.7913380784700513,
+    "s_members": 0.9897072106038093,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/0.0",
+    "B_need": 101.84455799999995,
+    "B_members": 159.81505399999995,
+    "s_need": 0.42027882334174366,
+    "s_members": 0.9997266590417695,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/30.0",
+    "B_need": 105.92891599999999,
+    "B_members": 159.208668,
+    "s_need": 0.5426862387603401,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/0.0",
+    "B_need": 182.15914500000008,
+    "B_members": 215.30476500000023,
+    "s_need": 0.4641284191359155,
+    "s_members": 1.0000842433747343,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/30.0",
+    "B_need": 175.7908430000001,
+    "B_members": 214.8439209999999,
+    "s_need": 0.3356165144506419,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/0.0",
+    "B_need": 103.89133200000003,
+    "B_members": 180.6015480000001,
+    "s_need": 0.23121353377199966,
+    "s_members": 0.9997315028551139,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/30.0",
+    "B_need": 108.622418,
+    "B_members": 157.88030299999997,
+    "s_need": 0.6060927404506866,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/0.0",
+    "B_need": 134.16963299999986,
+    "B_members": 152.8801209999997,
+    "s_need": 0.7465619139019332,
+    "s_members": 0.9961409632845595,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/30.0",
+    "B_need": 111.33555899999999,
+    "B_members": 149.45774699999993,
+    "s_need": 0.6148992434663215,
+    "s_members": 0.9960525967248791,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/0.0",
+    "B_need": 124.46437500000002,
+    "B_members": 143.477124,
+    "s_need": 0.2809672165228003,
+    "s_members": 0.999944485923763,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/30.0",
+    "B_need": 99.08097599999999,
+    "B_members": 139.121755,
+    "s_need": 0.6210829614758738,
+    "s_members": 0.9999427479907796,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/0.0",
+    "B_need": 138.53188699999998,
+    "B_members": 184.507542,
+    "s_need": 0.20571066067987642,
+    "s_members": 0.9906937950536462,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/30.0",
+    "B_need": 111.84278599999993,
+    "B_members": 188.563729,
+    "s_need": 0.31466935203134155,
+    "s_members": 0.9894679639051898,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/0.0",
+    "B_need": 90.56166599999997,
+    "B_members": 159.0839840000001,
+    "s_need": 0.21032597832288089,
+    "s_members": 0.9997146915807691,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/30.0",
+    "B_need": 97.06873300000001,
+    "B_members": 158.558675,
+    "s_need": 0.5050338402995329,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/0.0",
+    "B_need": 168.70015899999993,
+    "B_members": 201.392993,
+    "s_need": 0.2918244552454748,
+    "s_members": 0.999340985016296,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/30.0",
+    "B_need": 181.21989200000007,
+    "B_members": 200.48898999999997,
+    "s_need": 0.7947090102007125,
+    "s_members": 0.9988502510786252,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/0.0",
+    "B_need": 118.02247300000002,
+    "B_members": 176.5660320000001,
+    "s_need": 0.3355560258426378,
+    "s_members": 0.9997497650057628,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/30.0",
+    "B_need": 112.51249199999998,
+    "B_members": 156.13408799999996,
+    "s_need": 0.6076263513921636,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/0.0",
+    "B_need": 148.030209,
+    "B_members": 150.822248,
+    "s_need": 0.6629706643189295,
+    "s_members": 0.996057120167046,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/30.0",
+    "B_need": 124.51988999999992,
+    "B_members": 147.46971299999979,
+    "s_need": 0.10101608666695691,
+    "s_members": 0.99596748384531,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/0.0",
+    "B_need": 117.2135560000001,
+    "B_members": 141.877868,
+    "s_need": 0.23798834325954626,
+    "s_members": 0.9999308983131886,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/30.0",
+    "B_need": 93.15013200000001,
+    "B_members": 118.06453299999995,
+    "s_need": 0.6203734848169621,
+    "s_members": 0.9999169606676037,
+    "holds": false,
+    "computable": true
+   }
+  ],
+  "verdict": "mixed"
+ },
+ "double_unchecked": {
+  "size": 0.1,
+  "checked": false,
+  "pairs": 96,
+  "test1_falls": 96,
+  "total_rises": 0,
+  "nonHolderGain": 96,
+  "movedOntoNonHolders": 0,
+  "movedOntoHolders": 0,
+  "test3_holds": 0,
+  "test3_not_computable": 0,
+  "test1_more_than_half_in_every_subgroup": true,
+  "subgroups": {
+   "data=corrected": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "data=reported": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "year=2018.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2020.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "year=2022.0": {
+    "n": 32,
+    "test1": 32,
+    "nonHolderGain": 32,
+    "movedOntoNon": 0
+   },
+   "shock=gulfLoss": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "shock=hormuz": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=0.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "stockDays=30.0": {
+    "n": 48,
+    "test1": 48,
+    "nonHolderGain": 48,
+    "movedOntoNon": 0
+   },
+   "sharing=history": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=membersFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=needFirst": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   },
+   "sharing=proRata": {
+    "n": 24,
+    "test1": 24,
+    "nonHolderGain": 24,
+    "movedOntoNon": 0
+   }
+  },
+  "test3": [
+   {
+    "group": "corrected/2018.0/gulfLoss/0.0",
+    "B_need": 194.34227799999996,
+    "B_members": 272.53464300000013,
+    "s_need": 0.44073079662058895,
+    "s_members": 0.9946347774950579,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/gulfLoss/30.0",
+    "B_need": 225.891612,
+    "B_members": 271.894955,
+    "s_need": 0.5537952865642484,
+    "s_members": 0.994655218961308,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/0.0",
+    "B_need": 162.41317499999997,
+    "B_members": 207.59789999999992,
+    "s_need": 0.2902432946095658,
+    "s_members": 0.999744139993709,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2018.0/hormuz/30.0",
+    "B_need": 148.853208,
+    "B_members": 205.11003,
+    "s_need": 0.4874149168488194,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/0.0",
+    "B_need": 281.688581,
+    "B_members": 341.7882560000002,
+    "s_need": 0.41984773958586546,
+    "s_members": 0.9999281601998635,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/gulfLoss/30.0",
+    "B_need": 314.41667900000004,
+    "B_members": 339.677093,
+    "s_need": 0.45168125447950547,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/0.0",
+    "B_need": 162.58513300000004,
+    "B_members": 270.83800800000006,
+    "s_need": 0.23611112708564824,
+    "s_members": 0.9996727785710195,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2020.0/hormuz/30.0",
+    "B_need": 145.51004799999998,
+    "B_members": 234.37874199999993,
+    "s_need": 0.603537908254968,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/0.0",
+    "B_need": 243.52474599999982,
+    "B_members": 278.9648649999997,
+    "s_need": 0.6919080740977344,
+    "s_members": 0.9961218915507514,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/gulfLoss/30.0",
+    "B_need": 237.69493000000006,
+    "B_members": 274.053181,
+    "s_need": 0.5716403921614988,
+    "s_members": 0.9960523866351326,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/0.0",
+    "B_need": 192.85352600000004,
+    "B_members": 255.95437500000003,
+    "s_need": 0.40200688371131993,
+    "s_members": 0.9999778241727652,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "corrected/2022.0/hormuz/30.0",
+    "B_need": 166.410266,
+    "B_members": 244.82070899999997,
+    "s_need": 0.593931572707179,
+    "s_members": 0.9999768156867809,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/0.0",
+    "B_need": 225.24627799999996,
+    "B_members": 274.0104780000001,
+    "s_need": 0.402803823466508,
+    "s_members": 0.9939868576850553,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/gulfLoss/30.0",
+    "B_need": 221.82881099999997,
+    "B_members": 273.2465,
+    "s_need": 0.4405060035235908,
+    "s_members": 0.9937838069289086,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/0.0",
+    "B_need": 151.569599,
+    "B_members": 206.50898500000005,
+    "s_need": 0.17295514518053187,
+    "s_members": 0.9997311545548491,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2018.0/hormuz/30.0",
+    "B_need": 148.57657,
+    "B_members": 202.99897900000002,
+    "s_need": 0.5118015512136267,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/0.0",
+    "B_need": 302.77710699999994,
+    "B_members": 336.23315200000013,
+    "s_need": 0.23379325703115328,
+    "s_members": 0.9983840023008795,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/gulfLoss/30.0",
+    "B_need": 294.39010099999996,
+    "B_members": 334.03985000000006,
+    "s_need": 0.4443822416433765,
+    "s_members": 0.9985124050319146,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/0.0",
+    "B_need": 167.854847,
+    "B_members": 258.82611,
+    "s_need": 0.3510198665874689,
+    "s_members": 0.9996766593602168,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2020.0/hormuz/30.0",
+    "B_need": 143.15606799999998,
+    "B_members": 226.88360999999998,
+    "s_need": 0.602774749303676,
+    "s_members": 1.0,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/0.0",
+    "B_need": 229.63874499999986,
+    "B_members": 276.633426,
+    "s_need": 0.5547416573801601,
+    "s_members": 0.9959407110838443,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/gulfLoss/30.0",
+    "B_need": 240.03319199999999,
+    "B_members": 271.75843599999996,
+    "s_need": 0.30602989689859206,
+    "s_members": 0.99586789276341,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/0.0",
+    "B_need": 190.66979700000005,
+    "B_members": 253.290027,
+    "s_need": 0.3487493931721133,
+    "s_members": 0.9999703225583374,
+    "holds": false,
+    "computable": true
+   },
+   {
+    "group": "reported/2022.0/hormuz/30.0",
+    "B_need": 173.333156,
+    "B_members": 213.71189500000003,
+    "s_need": 0.6329049936643398,
+    "s_members": 0.9999648264781892,
+    "holds": false,
+    "computable": true
+   }
+  ],
+  "verdict": "mixed"
+ },
+ "descriptive": {
+  "0.05/gulfLoss/proRata": {
+   "median_B": 156.6566,
+   "median_BH": 53.5999,
+   "median_BN": 95.0322,
+   "median_s_nonholder_share_of_benefit": 0.6778,
+   "median_q_nonholder_share_of_shortage_off": 0.723,
+   "median_benefit_per_released_barrel": 0.4218,
+   "median_released": 371.4539,
+   "median_L_off": 1618.0914,
+   "median_relative_cut": 0.0915,
+   "median_gulf_change_off_minus_on": 4.3077
+  },
+  "0.05/gulfLoss/history": {
+   "median_B": 136.605,
+   "median_BH": 41.0233,
+   "median_BN": 82.5606,
+   "median_s_nonholder_share_of_benefit": 0.7082,
+   "median_q_nonholder_share_of_shortage_off": 0.8004,
+   "median_benefit_per_released_barrel": 0.3837,
+   "median_released": 356.0778,
+   "median_L_off": 1817.4498,
+   "median_relative_cut": 0.0733,
+   "median_gulf_change_off_minus_on": 4.9905
+  },
+  "0.05/gulfLoss/needFirst": {
+   "median_B": 140.798,
+   "median_BH": 79.1732,
+   "median_BN": 54.7503,
+   "median_s_nonholder_share_of_benefit": 0.4281,
+   "median_q_nonholder_share_of_shortage_off": 0.5679,
+   "median_benefit_per_released_barrel": 0.408,
+   "median_released": 368.0529,
+   "median_L_off": 1488.1191,
+   "median_relative_cut": 0.0851,
+   "median_gulf_change_off_minus_on": 4.0375
+  },
+  "0.05/gulfLoss/membersFirst": {
+   "median_B": 159.1372,
+   "median_BH": 0.5923,
+   "median_BN": 157.324,
+   "median_s_nonholder_share_of_benefit": 0.9954,
+   "median_q_nonholder_share_of_shortage_off": 0.9877,
+   "median_benefit_per_released_barrel": 0.441,
+   "median_released": 360.8556,
+   "median_L_off": 2015.6441,
+   "median_relative_cut": 0.0781,
+   "median_gulf_change_off_minus_on": 6.1872
+  },
+  "0.05/hormuz/proRata": {
+   "median_B": 106.8984,
+   "median_BH": 39.8182,
+   "median_BN": 71.5526,
+   "median_s_nonholder_share_of_benefit": 0.6148,
+   "median_q_nonholder_share_of_shortage_off": 0.8136,
+   "median_benefit_per_released_barrel": 0.3184,
+   "median_released": 366.2947,
+   "median_L_off": 604.5269,
+   "median_relative_cut": 0.2002,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.05/hormuz/history": {
+   "median_B": 102.6961,
+   "median_BH": 30.3386,
+   "median_BN": 75.2336,
+   "median_s_nonholder_share_of_benefit": 0.7396,
+   "median_q_nonholder_share_of_shortage_off": 0.8402,
+   "median_benefit_per_released_barrel": 0.3426,
+   "median_released": 347.391,
+   "median_L_off": 759.8103,
+   "median_relative_cut": 0.1463,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.05/hormuz/needFirst": {
+   "median_B": 98.6481,
+   "median_BH": 53.7421,
+   "median_BN": 42.8304,
+   "median_s_nonholder_share_of_benefit": 0.4298,
+   "median_q_nonholder_share_of_shortage_off": 0.6677,
+   "median_benefit_per_released_barrel": 0.2761,
+   "median_released": 364.9477,
+   "median_L_off": 514.8676,
+   "median_relative_cut": 0.2094,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.05/hormuz/membersFirst": {
+   "median_B": 141.5778,
+   "median_BH": 0.0089,
+   "median_BN": 141.5551,
+   "median_s_nonholder_share_of_benefit": 0.9999,
+   "median_q_nonholder_share_of_shortage_off": 0.9995,
+   "median_benefit_per_released_barrel": 0.4143,
+   "median_released": 349.4366,
+   "median_L_off": 858.1441,
+   "median_relative_cut": 0.1625,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.1/gulfLoss/proRata": {
+   "median_B": 267.8497,
+   "median_BH": 90.1576,
+   "median_BN": 160.0156,
+   "median_s_nonholder_share_of_benefit": 0.6584,
+   "median_q_nonholder_share_of_shortage_off": 0.723,
+   "median_benefit_per_released_barrel": 0.3914,
+   "median_released": 689.2702,
+   "median_L_off": 1618.0914,
+   "median_relative_cut": 0.1647,
+   "median_gulf_change_off_minus_on": 7.5377
+  },
+  "0.1/gulfLoss/history": {
+   "median_B": 219.6337,
+   "median_BH": 70.3643,
+   "median_BN": 149.694,
+   "median_s_nonholder_share_of_benefit": 0.6935,
+   "median_q_nonholder_share_of_shortage_off": 0.8004,
+   "median_benefit_per_released_barrel": 0.3914,
+   "median_released": 606.9404,
+   "median_L_off": 1817.4498,
+   "median_relative_cut": 0.127,
+   "median_gulf_change_off_minus_on": 7.9845
+  },
+  "0.1/gulfLoss/needFirst": {
+   "median_B": 227.9878,
+   "median_BH": 129.3141,
+   "median_BN": 110.3414,
+   "median_s_nonholder_share_of_benefit": 0.4391,
+   "median_q_nonholder_share_of_shortage_off": 0.5679,
+   "median_benefit_per_released_barrel": 0.3731,
+   "median_released": 684.9094,
+   "median_L_off": 1488.1191,
+   "median_relative_cut": 0.1638,
+   "median_gulf_change_off_minus_on": 6.3864
+  },
+  "0.1/gulfLoss/membersFirst": {
+   "median_B": 237.6866,
+   "median_BH": 1.1024,
+   "median_BN": 236.0135,
+   "median_s_nonholder_share_of_benefit": 0.9953,
+   "median_q_nonholder_share_of_shortage_off": 0.9877,
+   "median_benefit_per_released_barrel": 0.4267,
+   "median_released": 606.9593,
+   "median_L_off": 2015.6441,
+   "median_relative_cut": 0.1285,
+   "median_gulf_change_off_minus_on": 8.7444
+  },
+  "0.1/hormuz/proRata": {
+   "median_B": 179.5102,
+   "median_BH": 64.112,
+   "median_BN": 114.2908,
+   "median_s_nonholder_share_of_benefit": 0.6417,
+   "median_q_nonholder_share_of_shortage_off": 0.8136,
+   "median_benefit_per_released_barrel": 0.299,
+   "median_released": 656.0455,
+   "median_L_off": 604.5269,
+   "median_relative_cut": 0.3018,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.1/hormuz/history": {
+   "median_B": 183.7308,
+   "median_BH": 49.0324,
+   "median_BN": 131.7695,
+   "median_s_nonholder_share_of_benefit": 0.7316,
+   "median_q_nonholder_share_of_shortage_off": 0.8402,
+   "median_benefit_per_released_barrel": 0.3246,
+   "median_released": 549.5261,
+   "median_L_off": 759.8103,
+   "median_relative_cut": 0.2237,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.1/hormuz/needFirst": {
+   "median_B": 152.0594,
+   "median_BH": 92.6172,
+   "median_BN": 65.4133,
+   "median_s_nonholder_share_of_benefit": 0.4119,
+   "median_q_nonholder_share_of_shortage_off": 0.6677,
+   "median_benefit_per_released_barrel": 0.2286,
+   "median_released": 658.8253,
+   "median_L_off": 514.8676,
+   "median_relative_cut": 0.3391,
+   "median_gulf_change_off_minus_on": 0.0
+  },
+  "0.1/hormuz/membersFirst": {
+   "median_B": 211.9556,
+   "median_BH": 0.0066,
+   "median_BN": 211.9528,
+   "median_s_nonholder_share_of_benefit": 1.0,
+   "median_q_nonholder_share_of_shortage_off": 0.9995,
+   "median_benefit_per_released_barrel": 0.3804,
+   "median_released": 544.786,
+   "median_L_off": 858.1441,
+   "median_relative_cut": 0.2584,
+   "median_gulf_change_off_minus_on": 0.0
+  }
+ },
+ "holderStock_range": [
+  1674.30581,
+  2039.78234
+ ]
+}

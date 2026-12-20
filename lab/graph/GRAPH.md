@@ -4,14 +4,14 @@
 > Change it with `node lab/graph/graph.js add-node|add-edge`, then run `node lab/graph/graph.js check` and `node lab/graph/graph.js render`.
 > Interactive chart: open `lab/graph/index.html`. Schema: `lab/graph/SCHEMA.md`.
 
-**158 nodes, 348 edges.** project: 2, research_question: 21, hypothesis: 4, dataset: 24, assumption: 17, model_component: 19, experiment_plan: 12, result: 10, validation_event: 21, person: 1, agent: 2, decision: 25.
+**162 nodes, 357 edges.** project: 2, research_question: 21, hypothesis: 5, dataset: 24, assumption: 18, model_component: 19, experiment_plan: 13, result: 11, validation_event: 21, person: 1, agent: 2, decision: 25.
 
 ## Projects at a glance
 
 | Project | Status | Summary | Lead | Nodes |
 |---|---|---|---|---|
 | `project:_template` | toy | Copy this folder to start a project. Toy spread model on an invented 12-node network. Not research. | Pranav | 8 |
-| `project:agentcountry` | prototype | How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left. | Pranav | 85 |
+| `project:agentcountry` | prototype | How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left. | Pranav | 89 |
 
 ## Diagram
 
@@ -40,489 +40,502 @@ graph LR
   n20["The Fake Leak Detector: Can trade-data detectives really spot sanctions dodging?"]:::research_question
   n21["The Bystander Tipping Point"]:::research_question
   n22["The Bloc Split: Does splitting the world into trade camps make an oil shock better or worse?"]:::research_question
-  n23["03 clock: stocks buy at least their face value (node-shock version)"]:::hypothesis
-  n24["Bloc cap: no effect for a Russia shock, shifts shortage to the West otherwise"]:::hypothesis
-  n25["Main-run hypothesis (NOT WRITTEN YET)"]:::hypothesis
-  n26["main_v4: switching passes on more per lost barrel in large disruptions"]:::hypothesis
-  n27["Invented 12-node network (TOY)"]:::dataset
-  n28["CEPII BACI trade database (HS17; agentcountry uses 270900 crude oil)"]:::dataset
-  n29["China customs statistics"]:::dataset
-  n30["U.S. EIA International Energy Data (bulk INTL.zip)"]:::dataset
-  n31["FAOSTAT"]:::dataset
-  n32["GIIGNL annual LNG report"]:::dataset
-  n33["Global Sanctions Database"]:::dataset
-  n34["WTO Hormuz Tracker (AIS-based)"]:::dataset
-  n35["IEA report: gas market lessons from 2022-2023"]:::dataset
-  n36["IEA oil stock data"]:::dataset
-  n37["IFPRI Food & Fertilizer Export Restrictions Tracker"]:::dataset
-  n38["IMF PortWatch"]:::dataset
-  n39["JODI-Gas World Database"]:::dataset
-  n40["JODI-Oil World Database (primary, annual CSVs)"]:::dataset
-  n41["KSE Russian Oil and Shadow Fleet Trackers"]:::dataset
-  n42["Natural Earth 1:50m admin-0 map units"]:::dataset
-  n43["Published payments calibration targets (Matvos-Neiman, Jiao-Wei)"]:::dataset
-  n44["Russia unfriendly countries list (March 2022)"]:::dataset
-  n45["searoute (sea-route calculator)"]:::dataset
-  n46["UN Comtrade (annual and monthly)"]:::dataset
-  n47["UN HS2022/HS2017/HS2012 conversion and correlation tables"]:::dataset
-  n48["USDA Production, Supply and Distribution (PSD)"]:::dataset
-  n49["USGS Mineral Commodity Summaries"]:::dataset
-  n50["Verschuur et al. maritime routing data (Zenodo)"]:::dataset
-  n51["Threshold share (TOY)"]:::assumption
-  n52["Shortage-sharing rule"]:::assumption
-  n53["Export-ban trigger (theta, k, length, cut)"]:::assumption
-  n54["Bloc list for The Bloc Split (PLACEHOLDER)"]:::assumption
-  n55["Bloc list: 2022 sanctions blocs"]:::assumption
-  n56["Extra demand is ordered by normal flow"]:::assumption
-  n57["Demand is fixed"]:::assumption
-  n58["Every month of a year looks the same"]:::assumption
-  n59["Rationing between home and exports"]:::assumption
-  n60["Released stock only tops up output"]:::assumption
-  n61["Repair time"]:::assumption
-  n62["Route limits"]:::assumption
-  n63["Route chokepoint tags (ports, shortest pair, sea only)"]:::assumption
-  n64["Spare capacity is the same share everywhere"]:::assumption
-  n65["Switching speed"]:::assumption
-  n66["Term-contract shares"]:::assumption
-  n67["Usable stocks"]:::assumption
-  n68["Toy threshold-spread model"]:::model_component
-  n69["Shortage-sharing rule (allocation, priorityOf)"]:::model_component
-  n70["Perfect-coordination benchmark"]:::model_component
-  n71["Oil data builder (Python)"]:::model_component
-  n72["Demand shocks (demandShock)"]:::model_component
-  n73["Experiment runner (runOne, combinations)"]:::model_component
-  n74["Export-only shocks and export-ban rule (shockKind, banRule)"]:::model_component
-  n75["40-node geography"]:::model_component
-  n76["Outcome measures (passedOn etc.)"]:::model_component
-  n77["Cascade model (simulate)"]:::model_component
-  n78["Several targets in one shock (alsoTargets)"]:::model_component
-  n79["Generated oil data file"]:::model_component
-  n80["Real oil network builder"]:::model_component
-  n81["Interactive map page"]:::model_component
-  n82["Chokepoint tags and route closures (closures)"]:::model_component
-  n83["Stocks by place and stock release (stockDaysByNode, stocks, release)"]:::model_component
-  n84["Term-contract shares (termShare)"]:::model_component
-  n85["Validation harness"]:::model_component
-  n86["Lab adapter for agentcountry (question plans, scenario hooks)"]:::model_component
-  n87["template main plan (gated example)"]:::experiment_plan
-  n88["template smoke plan"]:::experiment_plan
-  n89["01-stockpile-shuffle smoke plan"]:::experiment_plan
-  n90["03-clock-runs-out main plan"]:::experiment_plan
-  n91["03-clock-runs-out smoke plan"]:::experiment_plan
-  n92["07-bloc-split main plan"]:::experiment_plan
-  n93["07-bloc-split smoke plan"]:::experiment_plan
-  n94["07-bloc-split smoke.sanctions plan"]:::experiment_plan
-  n95["agentcountry main grid (6,400 runs)"]:::experiment_plan
-  n96["agentcountry main_v4 plan"]:::experiment_plan
-  n97["agentcountry sensitivity_v4 plan"]:::experiment_plan
-  n98["agentcountry smoke plan"]:::experiment_plan
-  n99["Result: _template/smoke (6 runs)"]:::result
-  n100["Result: 01-stockpile-shuffle/smoke (16 runs)"]:::result
-  n101["Result: 03-clock-runs-out/main (420 runs)"]:::result
-  n102["Result: 03-clock-runs-out/smoke (6 runs)"]:::result
-  n103["Result: 07-bloc-split/main (192 runs)"]:::result
-  n104["Result: 07-bloc-split/smoke (3 runs)"]:::result
-  n105["Result: 07-bloc-split/smoke.sanctions (2 runs)"]:::result
-  n106["Result: agentcountry/main_v4 (864 runs)"]:::result
-  n107["Result: agentcountry/sensitivity_v4 (416 runs)"]:::result
-  n108["Result: agentcountry/smoke (3 runs)"]:::result
-  n109["Template validation (empty example)"]:::validation_event
-  n110["Test against one real production loss (event NOT chosen yet)"]:::validation_event
-  n111["Black Sea Grain Initiative (July 2022-July 2023)"]:::validation_event
-  n112["2025 critical-mineral panic buying"]:::validation_event
-  n113["Ever Given blocks the Suez Canal (March 2021)"]:::validation_event
-  n114["Food export-ban waves: 2007-08 rice, 2010-11 wheat, 2022"]:::validation_event
-  n115["China gallium export controls (2023-26)"]:::validation_event
-  n116["China graphite and rare-earth export controls (2023-25)"]:::validation_event
-  n117["2026 Strait of Hormuz closure"]:::validation_event
-  n118["IEA 400 mb coordinated oil stock release (March 2026)"]:::validation_event
-  n119["India non-basmati rice export ban (July 2023)"]:::validation_event
-  n120["2022 LNG crunch (Europe vs South Asia)"]:::validation_event
-  n121["Panama Canal drought (2023-24)"]:::validation_event
-  n122["2022 Russia/Belarus potash shock"]:::validation_event
-  n123["Red Sea shipping attacks (2024 onward)"]:::validation_event
-  n124["Russia 2022 trade through connector countries"]:::validation_event
-  n125["Russia 2022 oil reallocation"]:::validation_event
-  n126["Russia SWIFT removals (2022)"]:::validation_event
-  n127["Sanctions episodes in the Global Sanctions Database"]:::validation_event
-  n128["2022 sunflower oil loss and Indonesia palm oil ban"]:::validation_event
-  n129["Urals crude discount (2023)"]:::validation_event
-  n130["Pranav"]:::person
-  n131["Claude Code (Claude Opus 5.5)"]:::agent
-  n132["GitHub Copilot"]:::agent
-  n133["D1: Remove the switching cliff (B1)"]:::decision
-  n134["D2: Spare capacity per place, none for the disrupted place (B2)"]:::decision
-  n135["D3: Deal with Turkey and Taiwan trade problems (B3)"]:::decision
-  n136["D4: Two data versions for 'price too high' and 'missing' rows (B4)"]:::decision
-  n137["D5: Fix the 'no crude use' label (B5)"]:::decision
-  n138["D6: Reject unknown setting names (B7)"]:::decision
-  n139["D7: Redesign the main grid (B7)"]:::decision
-  n140["D8: Replace the skipped test"]:::decision
-  n141["exportHit is off for oil"]:::decision
-  n142["Main runs need a written hypothesis first"]:::decision
-  n143["Use 80% switching or less in experiments"]:::decision
-  n144["Model change 1: several targets in one shock"]:::decision
-  n145["Model change 2: chokepoint tags on routes and route closures"]:::decision
-  n146["Model change 3: new commodities"]:::decision
-  n147["Model change 4: per-country stocks and a stock-release rule"]:::decision
-  n148["Model change 5: swappable allocation rule"]:::decision
-  n149["Model change 6: export-only shocks and an export-ban trigger rule"]:::decision
-  n150["Model change 7: demand shocks"]:::decision
-  n151["Model change 8: term-contract shares"]:::decision
-  n152["Move agentcountry into atreya-labs with its full Git history"]:::decision
-  n153["Use the real 2017-2024 oil network (version 3)"]:::decision
-  n154["Run all research questions at the same time"]:::decision
-  n155["The lab runs agentcountry version 4 plans with agentcountry's own rules"]:::decision
-  n156["One shared graph for all of Atreya Labs"]:::decision
-  n157["One shared runner for all projects"]:::decision
-  n51 -->|part_of| n0
-  n55 -->|uses_data| n44
-  n57 -->|part_of| n1
-  n58 -->|about| n28
-  n58 -->|part_of| n1
+  n23["01 stockpile: IEA release cuts shortage outside the Gulf and non-members gain"]:::hypothesis
+  n24["03 clock: stocks buy at least their face value (node-shock version)"]:::hypothesis
+  n25["Bloc cap: no effect for a Russia shock, shifts shortage to the West otherwise"]:::hypothesis
+  n26["Main-run hypothesis (NOT WRITTEN YET)"]:::hypothesis
+  n27["main_v4: switching passes on more per lost barrel in large disruptions"]:::hypothesis
+  n28["Invented 12-node network (TOY)"]:::dataset
+  n29["CEPII BACI trade database (HS17; agentcountry uses 270900 crude oil)"]:::dataset
+  n30["China customs statistics"]:::dataset
+  n31["U.S. EIA International Energy Data (bulk INTL.zip)"]:::dataset
+  n32["FAOSTAT"]:::dataset
+  n33["GIIGNL annual LNG report"]:::dataset
+  n34["Global Sanctions Database"]:::dataset
+  n35["WTO Hormuz Tracker (AIS-based)"]:::dataset
+  n36["IEA report: gas market lessons from 2022-2023"]:::dataset
+  n37["IEA oil stock data"]:::dataset
+  n38["IFPRI Food & Fertilizer Export Restrictions Tracker"]:::dataset
+  n39["IMF PortWatch"]:::dataset
+  n40["JODI-Gas World Database"]:::dataset
+  n41["JODI-Oil World Database (primary, annual CSVs)"]:::dataset
+  n42["KSE Russian Oil and Shadow Fleet Trackers"]:::dataset
+  n43["Natural Earth 1:50m admin-0 map units"]:::dataset
+  n44["Published payments calibration targets (Matvos-Neiman, Jiao-Wei)"]:::dataset
+  n45["Russia unfriendly countries list (March 2022)"]:::dataset
+  n46["searoute (sea-route calculator)"]:::dataset
+  n47["UN Comtrade (annual and monthly)"]:::dataset
+  n48["UN HS2022/HS2017/HS2012 conversion and correlation tables"]:::dataset
+  n49["USDA Production, Supply and Distribution (PSD)"]:::dataset
+  n50["USGS Mineral Commodity Summaries"]:::dataset
+  n51["Verschuur et al. maritime routing data (Zenodo)"]:::dataset
+  n52["Threshold share (TOY)"]:::assumption
+  n53["IEA member nodes (stock holders) for The Stockpile Shuffle"]:::assumption
+  n54["Shortage-sharing rule"]:::assumption
+  n55["Export-ban trigger (theta, k, length, cut)"]:::assumption
+  n56["Bloc list for The Bloc Split (PLACEHOLDER)"]:::assumption
+  n57["Bloc list: 2022 sanctions blocs"]:::assumption
+  n58["Extra demand is ordered by normal flow"]:::assumption
+  n59["Demand is fixed"]:::assumption
+  n60["Every month of a year looks the same"]:::assumption
+  n61["Rationing between home and exports"]:::assumption
+  n62["Released stock only tops up output"]:::assumption
+  n63["Repair time"]:::assumption
+  n64["Route limits"]:::assumption
+  n65["Route chokepoint tags (ports, shortest pair, sea only)"]:::assumption
+  n66["Spare capacity is the same share everywhere"]:::assumption
+  n67["Switching speed"]:::assumption
+  n68["Term-contract shares"]:::assumption
+  n69["Usable stocks"]:::assumption
+  n70["Toy threshold-spread model"]:::model_component
+  n71["Shortage-sharing rule (allocation, priorityOf)"]:::model_component
+  n72["Perfect-coordination benchmark"]:::model_component
+  n73["Oil data builder (Python)"]:::model_component
+  n74["Demand shocks (demandShock)"]:::model_component
+  n75["Experiment runner (runOne, combinations)"]:::model_component
+  n76["Export-only shocks and export-ban rule (shockKind, banRule)"]:::model_component
+  n77["40-node geography"]:::model_component
+  n78["Outcome measures (passedOn etc.)"]:::model_component
+  n79["Cascade model (simulate)"]:::model_component
+  n80["Several targets in one shock (alsoTargets)"]:::model_component
+  n81["Generated oil data file"]:::model_component
+  n82["Real oil network builder"]:::model_component
+  n83["Interactive map page"]:::model_component
+  n84["Chokepoint tags and route closures (closures)"]:::model_component
+  n85["Stocks by place and stock release (stockDaysByNode, stocks, release)"]:::model_component
+  n86["Term-contract shares (termShare)"]:::model_component
+  n87["Validation harness"]:::model_component
+  n88["Lab adapter for agentcountry (question plans, scenario hooks)"]:::model_component
+  n89["template main plan (gated example)"]:::experiment_plan
+  n90["template smoke plan"]:::experiment_plan
+  n91["01-stockpile-shuffle main plan"]:::experiment_plan
+  n92["01-stockpile-shuffle smoke plan"]:::experiment_plan
+  n93["03-clock-runs-out main plan"]:::experiment_plan
+  n94["03-clock-runs-out smoke plan"]:::experiment_plan
+  n95["07-bloc-split main plan"]:::experiment_plan
+  n96["07-bloc-split smoke plan"]:::experiment_plan
+  n97["07-bloc-split smoke.sanctions plan"]:::experiment_plan
+  n98["agentcountry main grid (6,400 runs)"]:::experiment_plan
+  n99["agentcountry main_v4 plan"]:::experiment_plan
+  n100["agentcountry sensitivity_v4 plan"]:::experiment_plan
+  n101["agentcountry smoke plan"]:::experiment_plan
+  n102["Result: _template/smoke (6 runs)"]:::result
+  n103["Result: 01-stockpile-shuffle/main (288 runs)"]:::result
+  n104["Result: 01-stockpile-shuffle/smoke (16 runs)"]:::result
+  n105["Result: 03-clock-runs-out/main (420 runs)"]:::result
+  n106["Result: 03-clock-runs-out/smoke (6 runs)"]:::result
+  n107["Result: 07-bloc-split/main (192 runs)"]:::result
+  n108["Result: 07-bloc-split/smoke (3 runs)"]:::result
+  n109["Result: 07-bloc-split/smoke.sanctions (2 runs)"]:::result
+  n110["Result: agentcountry/main_v4 (864 runs)"]:::result
+  n111["Result: agentcountry/sensitivity_v4 (416 runs)"]:::result
+  n112["Result: agentcountry/smoke (3 runs)"]:::result
+  n113["Template validation (empty example)"]:::validation_event
+  n114["Test against one real production loss (event NOT chosen yet)"]:::validation_event
+  n115["Black Sea Grain Initiative (July 2022-July 2023)"]:::validation_event
+  n116["2025 critical-mineral panic buying"]:::validation_event
+  n117["Ever Given blocks the Suez Canal (March 2021)"]:::validation_event
+  n118["Food export-ban waves: 2007-08 rice, 2010-11 wheat, 2022"]:::validation_event
+  n119["China gallium export controls (2023-26)"]:::validation_event
+  n120["China graphite and rare-earth export controls (2023-25)"]:::validation_event
+  n121["2026 Strait of Hormuz closure"]:::validation_event
+  n122["IEA 400 mb coordinated oil stock release (March 2026)"]:::validation_event
+  n123["India non-basmati rice export ban (July 2023)"]:::validation_event
+  n124["2022 LNG crunch (Europe vs South Asia)"]:::validation_event
+  n125["Panama Canal drought (2023-24)"]:::validation_event
+  n126["2022 Russia/Belarus potash shock"]:::validation_event
+  n127["Red Sea shipping attacks (2024 onward)"]:::validation_event
+  n128["Russia 2022 trade through connector countries"]:::validation_event
+  n129["Russia 2022 oil reallocation"]:::validation_event
+  n130["Russia SWIFT removals (2022)"]:::validation_event
+  n131["Sanctions episodes in the Global Sanctions Database"]:::validation_event
+  n132["2022 sunflower oil loss and Indonesia palm oil ban"]:::validation_event
+  n133["Urals crude discount (2023)"]:::validation_event
+  n134["Pranav"]:::person
+  n135["Claude Code (Claude Opus 5.5)"]:::agent
+  n136["GitHub Copilot"]:::agent
+  n137["D1: Remove the switching cliff (B1)"]:::decision
+  n138["D2: Spare capacity per place, none for the disrupted place (B2)"]:::decision
+  n139["D3: Deal with Turkey and Taiwan trade problems (B3)"]:::decision
+  n140["D4: Two data versions for 'price too high' and 'missing' rows (B4)"]:::decision
+  n141["D5: Fix the 'no crude use' label (B5)"]:::decision
+  n142["D6: Reject unknown setting names (B7)"]:::decision
+  n143["D7: Redesign the main grid (B7)"]:::decision
+  n144["D8: Replace the skipped test"]:::decision
+  n145["exportHit is off for oil"]:::decision
+  n146["Main runs need a written hypothesis first"]:::decision
+  n147["Use 80% switching or less in experiments"]:::decision
+  n148["Model change 1: several targets in one shock"]:::decision
+  n149["Model change 2: chokepoint tags on routes and route closures"]:::decision
+  n150["Model change 3: new commodities"]:::decision
+  n151["Model change 4: per-country stocks and a stock-release rule"]:::decision
+  n152["Model change 5: swappable allocation rule"]:::decision
+  n153["Model change 6: export-only shocks and an export-ban trigger rule"]:::decision
+  n154["Model change 7: demand shocks"]:::decision
+  n155["Model change 8: term-contract shares"]:::decision
+  n156["Move agentcountry into atreya-labs with its full Git history"]:::decision
+  n157["Use the real 2017-2024 oil network (version 3)"]:::decision
+  n158["Run all research questions at the same time"]:::decision
+  n159["The lab runs agentcountry version 4 plans with agentcountry's own rules"]:::decision
+  n160["One shared graph for all of Atreya Labs"]:::decision
+  n161["One shared runner for all projects"]:::decision
+  n52 -->|part_of| n0
+  n57 -->|uses_data| n45
   n59 -->|part_of| n1
+  n60 -->|about| n29
+  n60 -->|part_of| n1
   n61 -->|part_of| n1
-  n62 -->|part_of| n1
+  n63 -->|part_of| n1
   n64 -->|part_of| n1
-  n65 -->|part_of| n1
+  n66 -->|part_of| n1
   n67 -->|part_of| n1
-  n68 -->|assumes| n51
-  n68 -->|part_of| n0
-  n68 -->|uses_data| n27
-  n69 -->|assumes| n52
-  n69 -->|part_of| n77
   n69 -->|part_of| n1
-  n70 -->|depends_on| n73
-  n70 -->|part_of| n1
+  n70 -->|assumes| n52
+  n70 -->|part_of| n0
+  n70 -->|uses_data| n28
+  n71 -->|assumes| n54
+  n71 -->|part_of| n79
   n71 -->|part_of| n1
-  n71 -->|uses_data| n28
-  n71 -->|uses_data| n30
-  n71 -->|uses_data| n40
-  n71 -->|uses_data| n47
-  n72 -->|assumes| n56
-  n72 -->|part_of| n77
+  n72 -->|depends_on| n75
   n72 -->|part_of| n1
-  n73 -->|depends_on| n76
-  n73 -->|depends_on| n77
-  n73 -->|depends_on| n80
   n73 -->|part_of| n1
-  n74 -->|assumes| n53
-  n74 -->|part_of| n77
+  n73 -->|uses_data| n29
+  n73 -->|uses_data| n31
+  n73 -->|uses_data| n41
+  n73 -->|uses_data| n48
+  n74 -->|assumes| n58
+  n74 -->|part_of| n79
   n74 -->|part_of| n1
+  n75 -->|depends_on| n78
+  n75 -->|depends_on| n79
+  n75 -->|depends_on| n82
   n75 -->|part_of| n1
-  n75 -->|uses_data| n42
-  n76 -->|depends_on| n77
+  n76 -->|assumes| n55
+  n76 -->|part_of| n79
   n76 -->|part_of| n1
-  n77 -->|assumes| n57
-  n77 -->|assumes| n58
   n77 -->|part_of| n1
-  n78 -->|part_of| n77
+  n77 -->|uses_data| n43
+  n78 -->|depends_on| n79
   n78 -->|part_of| n1
+  n79 -->|assumes| n59
+  n79 -->|assumes| n60
   n79 -->|part_of| n1
-  n79 -->|produced_by| n71
-  n79 -->|uses_data| n28
-  n79 -->|uses_data| n30
-  n79 -->|uses_data| n40
-  n80 -->|assumes| n59
-  n80 -->|assumes| n61
-  n80 -->|assumes| n62
-  n80 -->|assumes| n64
-  n80 -->|assumes| n65
-  n80 -->|assumes| n67
-  n80 -->|depends_on| n75
-  n80 -->|depends_on| n79
+  n80 -->|part_of| n79
   n80 -->|part_of| n1
-  n81 -->|depends_on| n77
-  n81 -->|depends_on| n80
   n81 -->|part_of| n1
+  n81 -->|produced_by| n73
+  n81 -->|uses_data| n29
+  n81 -->|uses_data| n31
+  n81 -->|uses_data| n41
+  n82 -->|assumes| n61
   n82 -->|assumes| n63
-  n82 -->|part_of| n77
+  n82 -->|assumes| n64
+  n82 -->|assumes| n66
+  n82 -->|assumes| n67
+  n82 -->|assumes| n69
+  n82 -->|depends_on| n77
+  n82 -->|depends_on| n81
   n82 -->|part_of| n1
-  n82 -->|uses_data| n45
-  n83 -->|assumes| n60
-  n83 -->|part_of| n77
+  n83 -->|depends_on| n79
+  n83 -->|depends_on| n82
   n83 -->|part_of| n1
-  n83 -->|uses_data| n40
-  n84 -->|assumes| n66
-  n84 -->|part_of| n77
+  n84 -->|assumes| n65
+  n84 -->|part_of| n79
   n84 -->|part_of| n1
+  n84 -->|uses_data| n46
+  n85 -->|assumes| n62
+  n85 -->|part_of| n79
   n85 -->|part_of| n1
-  n85 -->|uses_data| n40
-  n86 -->|depends_on| n73
-  n86 -->|depends_on| n76
-  n86 -->|depends_on| n77
-  n86 -->|depends_on| n80
-  n86 -->|produced_by| n131
-  n27 -->|part_of| n0
-  n28 -->|part_of| n1
-  n30 -->|part_of| n1
-  n40 -->|part_of| n1
-  n42 -->|part_of| n1
-  n47 -->|part_of| n1
-  n133 -->|about| n77
-  n133 -->|part_of| n1
-  n133 -->|produced_by| n131
-  n134 -->|about| n64
-  n134 -->|part_of| n1
-  n134 -->|produced_by| n131
-  n135 -->|about| n28
-  n135 -->|part_of| n1
-  n135 -->|produced_by| n131
-  n136 -->|about| n28
-  n136 -->|part_of| n1
-  n136 -->|produced_by| n131
-  n137 -->|about| n71
+  n85 -->|uses_data| n41
+  n86 -->|assumes| n68
+  n86 -->|part_of| n79
+  n86 -->|part_of| n1
+  n87 -->|part_of| n1
+  n87 -->|uses_data| n41
+  n88 -->|depends_on| n75
+  n88 -->|depends_on| n78
+  n88 -->|depends_on| n79
+  n88 -->|depends_on| n82
+  n88 -->|produced_by| n135
+  n28 -->|part_of| n0
+  n29 -->|part_of| n1
+  n31 -->|part_of| n1
+  n41 -->|part_of| n1
+  n43 -->|part_of| n1
+  n48 -->|part_of| n1
+  n137 -->|about| n79
   n137 -->|part_of| n1
-  n137 -->|produced_by| n131
-  n138 -->|about| n77
+  n137 -->|produced_by| n135
+  n138 -->|about| n66
   n138 -->|part_of| n1
-  n138 -->|produced_by| n131
-  n139 -->|about| n95
+  n138 -->|produced_by| n135
+  n139 -->|about| n29
   n139 -->|part_of| n1
-  n139 -->|produced_by| n131
-  n140 -->|about| n1
+  n139 -->|produced_by| n135
+  n140 -->|about| n29
   n140 -->|part_of| n1
-  n140 -->|produced_by| n131
-  n141 -->|about| n77
+  n140 -->|produced_by| n135
+  n141 -->|about| n73
   n141 -->|part_of| n1
-  n142 -->|about| n95
+  n141 -->|produced_by| n135
+  n142 -->|about| n79
   n142 -->|part_of| n1
-  n143 -->|about| n65
+  n142 -->|produced_by| n135
+  n143 -->|about| n98
   n143 -->|part_of| n1
-  n144 -->|about| n77
-  n144 -->|about| n78
-  n145 -->|about| n77
-  n145 -->|about| n82
-  n146 -->|about| n77
-  n147 -->|about| n77
-  n147 -->|about| n83
-  n148 -->|about| n69
-  n148 -->|about| n77
-  n149 -->|about| n74
-  n149 -->|about| n77
-  n150 -->|about| n72
-  n150 -->|about| n77
-  n151 -->|about| n77
-  n151 -->|about| n84
-  n152 -->|decided_by| n130
-  n152 -->|part_of| n1
-  n153 -->|about| n80
-  n153 -->|part_of| n1
-  n154 -->|about| n157
-  n154 -->|decided_by| n130
-  n155 -->|about| n157
-  n156 -->|decided_by| n130
-  n157 -->|decided_by| n130
-  n23 -->|answers| n6
-  n24 -->|answers| n22
-  n25 -->|answers| n2
-  n25 -->|part_of| n1
+  n143 -->|produced_by| n135
+  n144 -->|about| n1
+  n144 -->|part_of| n1
+  n144 -->|produced_by| n135
+  n145 -->|about| n79
+  n145 -->|part_of| n1
+  n146 -->|about| n98
+  n146 -->|part_of| n1
+  n147 -->|about| n67
+  n147 -->|part_of| n1
+  n148 -->|about| n79
+  n148 -->|about| n80
+  n149 -->|about| n79
+  n149 -->|about| n84
+  n150 -->|about| n79
+  n151 -->|about| n79
+  n151 -->|about| n85
+  n152 -->|about| n71
+  n152 -->|about| n79
+  n153 -->|about| n76
+  n153 -->|about| n79
+  n154 -->|about| n74
+  n154 -->|about| n79
+  n155 -->|about| n79
+  n155 -->|about| n86
+  n156 -->|decided_by| n134
+  n156 -->|part_of| n1
+  n157 -->|about| n82
+  n157 -->|part_of| n1
+  n158 -->|about| n161
+  n158 -->|decided_by| n134
+  n159 -->|about| n161
+  n160 -->|decided_by| n134
+  n161 -->|decided_by| n134
+  n23 -->|answers| n8
+  n24 -->|answers| n6
+  n25 -->|answers| n22
   n26 -->|answers| n2
-  n87 -->|depends_on| n68
-  n87 -->|part_of| n0
-  n88 -->|depends_on| n68
-  n88 -->|part_of| n0
-  n89 -->|about| n8
-  n89 -->|part_of| n1
-  n90 -->|about| n6
-  n90 -->|part_of| n1
-  n90 -->|tests| n23
-  n91 -->|about| n6
+  n26 -->|part_of| n1
+  n27 -->|answers| n2
+  n89 -->|depends_on| n70
+  n89 -->|part_of| n0
+  n90 -->|depends_on| n70
+  n90 -->|part_of| n0
+  n91 -->|about| n8
+  n91 -->|assumes| n53
   n91 -->|part_of| n1
-  n92 -->|about| n22
-  n92 -->|assumes| n55
+  n91 -->|tests| n23
+  n92 -->|about| n8
   n92 -->|part_of| n1
-  n92 -->|tests| n24
-  n93 -->|about| n22
-  n93 -->|assumes| n54
+  n93 -->|about| n6
   n93 -->|part_of| n1
-  n94 -->|about| n22
+  n93 -->|tests| n24
+  n94 -->|about| n6
   n94 -->|part_of| n1
-  n95 -->|about| n2
-  n95 -->|depends_on| n73
+  n95 -->|about| n22
+  n95 -->|assumes| n57
   n95 -->|part_of| n1
   n95 -->|tests| n25
+  n96 -->|about| n22
+  n96 -->|assumes| n56
   n96 -->|part_of| n1
-  n96 -->|tests| n26
+  n97 -->|about| n22
   n97 -->|part_of| n1
-  n98 -->|depends_on| n73
+  n98 -->|about| n2
+  n98 -->|depends_on| n75
   n98 -->|part_of| n1
-  n0 -->|extends| n1
-  n0 -->|led_by| n130
-  n0 -->|produced_by| n131
-  n0 -->|validated_by| n109
-  n1 -->|led_by| n130
-  n1 -->|produced_by| n131
-  n1 -->|produced_by| n132
-  n1 -->|validated_by| n110
-  n99 -->|part_of| n0
-  n99 -->|produced_by| n88
-  n100 -->|about| n8
+  n98 -->|tests| n26
+  n99 -->|part_of| n1
+  n99 -->|tests| n27
   n100 -->|part_of| n1
-  n100 -->|produced_by| n89
-  n101 -->|about| n23
-  n101 -->|answers| n6
+  n101 -->|depends_on| n75
   n101 -->|part_of| n1
-  n101 -->|produced_by| n90
-  n102 -->|about| n6
-  n102 -->|part_of| n1
-  n102 -->|produced_by| n91
-  n103 -->|answers| n22
-  n103 -->|contradicts| n24
+  n0 -->|extends| n1
+  n0 -->|led_by| n134
+  n0 -->|produced_by| n135
+  n0 -->|validated_by| n113
+  n1 -->|led_by| n134
+  n1 -->|produced_by| n135
+  n1 -->|produced_by| n136
+  n1 -->|validated_by| n114
+  n102 -->|part_of| n0
+  n102 -->|produced_by| n90
+  n103 -->|about| n23
+  n103 -->|answers| n8
   n103 -->|part_of| n1
-  n103 -->|produced_by| n92
-  n104 -->|about| n22
+  n103 -->|produced_by| n91
+  n104 -->|about| n8
   n104 -->|part_of| n1
-  n104 -->|produced_by| n93
-  n105 -->|about| n22
+  n104 -->|produced_by| n92
+  n105 -->|about| n24
+  n105 -->|answers| n6
   n105 -->|part_of| n1
-  n105 -->|produced_by| n94
-  n106 -->|about| n26
+  n105 -->|produced_by| n93
+  n106 -->|about| n6
   n106 -->|part_of| n1
-  n106 -->|produced_by| n96
-  n107 -->|about| n26
+  n106 -->|produced_by| n94
+  n107 -->|answers| n22
+  n107 -->|contradicts| n25
   n107 -->|part_of| n1
-  n107 -->|produced_by| n97
+  n107 -->|produced_by| n95
+  n108 -->|about| n22
   n108 -->|part_of| n1
-  n108 -->|produced_by| n98
-  n2 -->|part_of| n1
-  n3 -->|depends_on| n144
-  n3 -->|depends_on| n145
-  n3 -->|extends| n1
-  n3 -->|uses_data| n28
-  n3 -->|uses_data| n38
-  n3 -->|uses_data| n45
-  n3 -->|uses_data| n50
-  n3 -->|validated_by| n117
-  n3 -->|validated_by| n123
-  n4 -->|depends_on| n146
-  n4 -->|extends| n1
-  n4 -->|uses_data| n28
-  n4 -->|uses_data| n31
-  n4 -->|uses_data| n48
-  n4 -->|validated_by| n117
-  n4 -->|validated_by| n122
-  n5 -->|depends_on| n145
-  n5 -->|extends| n1
-  n5 -->|uses_data| n28
-  n5 -->|uses_data| n38
-  n5 -->|validated_by| n113
-  n5 -->|validated_by| n117
-  n5 -->|validated_by| n123
-  n6 -->|depends_on| n145
-  n6 -->|depends_on| n147
-  n6 -->|extends| n1
-  n6 -->|uses_data| n28
-  n6 -->|uses_data| n38
-  n6 -->|uses_data| n40
-  n6 -->|validated_by| n117
-  n7 -->|depends_on| n145
-  n7 -->|depends_on| n148
-  n7 -->|extends| n1
-  n7 -->|uses_data| n28
-  n7 -->|uses_data| n38
-  n7 -->|validated_by| n121
-  n8 -->|depends_on| n144
-  n8 -->|depends_on| n145
-  n8 -->|depends_on| n147
-  n8 -->|depends_on| n148
-  n8 -->|extends| n1
-  n8 -->|uses_data| n28
-  n8 -->|uses_data| n30
-  n8 -->|uses_data| n34
-  n8 -->|uses_data| n36
-  n8 -->|uses_data| n40
-  n8 -->|validated_by| n117
-  n8 -->|validated_by| n118
-  n9 -->|depends_on| n146
-  n9 -->|depends_on| n148
-  n9 -->|depends_on| n150
-  n9 -->|depends_on| n151
-  n9 -->|extends| n1
-  n9 -->|uses_data| n28
-  n9 -->|uses_data| n32
-  n9 -->|uses_data| n35
-  n9 -->|uses_data| n39
-  n9 -->|validated_by| n120
-  n10 -->|depends_on| n146
-  n10 -->|extends| n1
-  n10 -->|uses_data| n28
-  n10 -->|uses_data| n29
-  n10 -->|uses_data| n46
-  n10 -->|uses_data| n49
-  n10 -->|validated_by| n115
-  n11 -->|depends_on| n147
-  n11 -->|depends_on| n150
-  n11 -->|extends| n1
-  n11 -->|uses_data| n28
-  n11 -->|uses_data| n49
-  n11 -->|validated_by| n112
-  n12 -->|depends_on| n146
-  n12 -->|extends| n1
-  n12 -->|uses_data| n28
-  n12 -->|uses_data| n49
-  n12 -->|validated_by| n116
-  n13 -->|extends| n1
-  n13 -->|uses_data| n28
-  n13 -->|uses_data| n43
-  n13 -->|validated_by| n117
-  n13 -->|validated_by| n126
-  n14 -->|depends_on| n144
-  n14 -->|depends_on| n146
-  n14 -->|depends_on| n147
-  n14 -->|depends_on| n149
-  n14 -->|extends| n1
-  n14 -->|uses_data| n28
-  n14 -->|uses_data| n37
-  n14 -->|uses_data| n48
-  n14 -->|validated_by| n114
-  n14 -->|validated_by| n119
-  n15 -->|depends_on| n146
-  n15 -->|depends_on| n148
-  n15 -->|depends_on| n149
-  n15 -->|extends| n1
-  n15 -->|uses_data| n28
-  n15 -->|uses_data| n46
-  n15 -->|uses_data| n48
-  n15 -->|validated_by| n119
-  n16 -->|depends_on| n146
-  n16 -->|extends| n1
-  n16 -->|uses_data| n28
-  n16 -->|validated_by| n128
-  n17 -->|depends_on| n146
-  n17 -->|extends| n1
-  n17 -->|uses_data| n28
-  n17 -->|uses_data| n31
-  n17 -->|validated_by| n111
-  n18 -->|depends_on| n149
-  n18 -->|extends| n1
-  n18 -->|uses_data| n28
-  n18 -->|uses_data| n37
-  n18 -->|validated_by| n114
-  n19 -->|extends| n1
-  n19 -->|uses_data| n28
-  n19 -->|uses_data| n41
-  n19 -->|validated_by| n129
-  n20 -->|extends| n1
-  n20 -->|uses_data| n28
-  n20 -->|uses_data| n29
-  n20 -->|uses_data| n46
-  n20 -->|validated_by| n115
-  n20 -->|validated_by| n124
-  n21 -->|depends_on| n144
-  n21 -->|extends| n1
-  n21 -->|uses_data| n28
-  n21 -->|uses_data| n33
-  n21 -->|validated_by| n127
-  n22 -->|depends_on| n54
-  n22 -->|depends_on| n55
-  n22 -->|extends| n1
-  n22 -->|uses_data| n28
-  n22 -->|validated_by| n125
-  n109 -->|part_of| n0
-  n110 -->|depends_on| n85
+  n108 -->|produced_by| n96
+  n109 -->|about| n22
+  n109 -->|part_of| n1
+  n109 -->|produced_by| n97
+  n110 -->|about| n27
   n110 -->|part_of| n1
-  n118 -->|depends_on| n117
+  n110 -->|produced_by| n99
+  n111 -->|about| n27
+  n111 -->|part_of| n1
+  n111 -->|produced_by| n100
+  n112 -->|part_of| n1
+  n112 -->|produced_by| n101
+  n2 -->|part_of| n1
+  n3 -->|depends_on| n148
+  n3 -->|depends_on| n149
+  n3 -->|extends| n1
+  n3 -->|uses_data| n29
+  n3 -->|uses_data| n39
+  n3 -->|uses_data| n46
+  n3 -->|uses_data| n51
+  n3 -->|validated_by| n121
+  n3 -->|validated_by| n127
+  n4 -->|depends_on| n150
+  n4 -->|extends| n1
+  n4 -->|uses_data| n29
+  n4 -->|uses_data| n32
+  n4 -->|uses_data| n49
+  n4 -->|validated_by| n121
+  n4 -->|validated_by| n126
+  n5 -->|depends_on| n149
+  n5 -->|extends| n1
+  n5 -->|uses_data| n29
+  n5 -->|uses_data| n39
+  n5 -->|validated_by| n117
+  n5 -->|validated_by| n121
+  n5 -->|validated_by| n127
+  n6 -->|depends_on| n149
+  n6 -->|depends_on| n151
+  n6 -->|extends| n1
+  n6 -->|uses_data| n29
+  n6 -->|uses_data| n39
+  n6 -->|uses_data| n41
+  n6 -->|validated_by| n121
+  n7 -->|depends_on| n149
+  n7 -->|depends_on| n152
+  n7 -->|extends| n1
+  n7 -->|uses_data| n29
+  n7 -->|uses_data| n39
+  n7 -->|validated_by| n125
+  n8 -->|depends_on| n148
+  n8 -->|depends_on| n149
+  n8 -->|depends_on| n151
+  n8 -->|depends_on| n152
+  n8 -->|extends| n1
+  n8 -->|uses_data| n29
+  n8 -->|uses_data| n31
+  n8 -->|uses_data| n35
+  n8 -->|uses_data| n37
+  n8 -->|uses_data| n41
+  n8 -->|validated_by| n121
+  n8 -->|validated_by| n122
+  n9 -->|depends_on| n150
+  n9 -->|depends_on| n152
+  n9 -->|depends_on| n154
+  n9 -->|depends_on| n155
+  n9 -->|extends| n1
+  n9 -->|uses_data| n29
+  n9 -->|uses_data| n33
+  n9 -->|uses_data| n36
+  n9 -->|uses_data| n40
+  n9 -->|validated_by| n124
+  n10 -->|depends_on| n150
+  n10 -->|extends| n1
+  n10 -->|uses_data| n29
+  n10 -->|uses_data| n30
+  n10 -->|uses_data| n47
+  n10 -->|uses_data| n50
+  n10 -->|validated_by| n119
+  n11 -->|depends_on| n151
+  n11 -->|depends_on| n154
+  n11 -->|extends| n1
+  n11 -->|uses_data| n29
+  n11 -->|uses_data| n50
+  n11 -->|validated_by| n116
+  n12 -->|depends_on| n150
+  n12 -->|extends| n1
+  n12 -->|uses_data| n29
+  n12 -->|uses_data| n50
+  n12 -->|validated_by| n120
+  n13 -->|extends| n1
+  n13 -->|uses_data| n29
+  n13 -->|uses_data| n44
+  n13 -->|validated_by| n121
+  n13 -->|validated_by| n130
+  n14 -->|depends_on| n148
+  n14 -->|depends_on| n150
+  n14 -->|depends_on| n151
+  n14 -->|depends_on| n153
+  n14 -->|extends| n1
+  n14 -->|uses_data| n29
+  n14 -->|uses_data| n38
+  n14 -->|uses_data| n49
+  n14 -->|validated_by| n118
+  n14 -->|validated_by| n123
+  n15 -->|depends_on| n150
+  n15 -->|depends_on| n152
+  n15 -->|depends_on| n153
+  n15 -->|extends| n1
+  n15 -->|uses_data| n29
+  n15 -->|uses_data| n47
+  n15 -->|uses_data| n49
+  n15 -->|validated_by| n123
+  n16 -->|depends_on| n150
+  n16 -->|extends| n1
+  n16 -->|uses_data| n29
+  n16 -->|validated_by| n132
+  n17 -->|depends_on| n150
+  n17 -->|extends| n1
+  n17 -->|uses_data| n29
+  n17 -->|uses_data| n32
+  n17 -->|validated_by| n115
+  n18 -->|depends_on| n153
+  n18 -->|extends| n1
+  n18 -->|uses_data| n29
+  n18 -->|uses_data| n38
+  n18 -->|validated_by| n118
+  n19 -->|extends| n1
+  n19 -->|uses_data| n29
+  n19 -->|uses_data| n42
+  n19 -->|validated_by| n133
+  n20 -->|extends| n1
+  n20 -->|uses_data| n29
+  n20 -->|uses_data| n30
+  n20 -->|uses_data| n47
+  n20 -->|validated_by| n119
+  n20 -->|validated_by| n128
+  n21 -->|depends_on| n148
+  n21 -->|extends| n1
+  n21 -->|uses_data| n29
+  n21 -->|uses_data| n34
+  n21 -->|validated_by| n131
+  n22 -->|depends_on| n56
+  n22 -->|depends_on| n57
+  n22 -->|extends| n1
+  n22 -->|uses_data| n29
+  n22 -->|validated_by| n129
+  n113 -->|part_of| n0
+  n114 -->|depends_on| n87
+  n114 -->|part_of| n1
+  n122 -->|depends_on| n121
   classDef project fill:#1f2937,color:#fff,stroke:#111
   classDef research_question fill:#b45309,color:#fff,stroke:#111
   classDef hypothesis fill:#d97706,color:#fff,stroke:#111
@@ -546,7 +559,7 @@ _A research project: one folder in projects/._
 | id | Title | Status | Project | Summary | Files | Links |
 |---|---|---|---|---|---|---|
 | `project:_template` | Template project (TOY) | toy | _template | Copy this folder to start a project. Toy spread model on an invented 12-node network. Not research. | `projects/_template/README.md`<br>`projects/_template/lab.json` | extends `project:agentcountry`<br>led_by `person:pranav`<br>produced_by `agent:claude-code`<br>validated_by `validation:_template:event`<br>`assumption:_template:threshold` part_of this<br>`component:_template:toy-model` part_of this<br>`dataset:_template:toy-network` part_of this<br>`plan:_template:main` part_of this<br>`plan:_template:smoke` part_of this<br>`result:_template:smoke` part_of this<br>`validation:_template:event` part_of this |
-| `project:agentcountry` | agentcountry: crude-oil cascade simulator | prototype | agentcountry | How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left. | `projects/agentcountry/README.md`<br>`projects/agentcountry/lab.json`<br>`MIGRATION.md` | led_by `person:pranav`<br>produced_by `agent:claude-code`<br>produced_by `agent:github-copilot`<br>validated_by `validation:agentcountry:event`<br>`assumption:agentcountry:fixed-demand` part_of this<br>`assumption:agentcountry:flat-months` part_of this<br>`assumption:agentcountry:rationing` part_of this<br>`assumption:agentcountry:repair-time` part_of this<br>`assumption:agentcountry:route-limits` part_of this<br>`assumption:agentcountry:spare-capacity` part_of this<br>`assumption:agentcountry:switching-speed` part_of this<br>`assumption:agentcountry:usable-stocks` part_of this<br>`component:agentcountry:allocation-rule` part_of this<br>`component:agentcountry:benchmark` part_of this<br>`component:agentcountry:data-builder` part_of this<br>`component:agentcountry:demand-shock` part_of this<br>`component:agentcountry:experiment-runner` part_of this<br>`component:agentcountry:export-ban-rule` part_of this<br>`component:agentcountry:geography` part_of this<br>`component:agentcountry:metrics` part_of this<br>`component:agentcountry:model` part_of this<br>`component:agentcountry:multi-target` part_of this<br>`component:agentcountry:oil-data` part_of this<br>`component:agentcountry:oil-network` part_of this<br>`component:agentcountry:page` part_of this<br>`component:agentcountry:route-closures` part_of this<br>`component:agentcountry:stock-release` part_of this<br>`component:agentcountry:term-contracts` part_of this<br>`component:agentcountry:validator` part_of this<br>`dataset:baci` part_of this<br>`dataset:eia-intl` part_of this<br>`dataset:jodi-oil` part_of this<br>`dataset:natural-earth` part_of this<br>`dataset:un-hs-correlation` part_of this<br>`decision:agentcountry:audit-d1` part_of this<br>`decision:agentcountry:audit-d2` part_of this<br>`decision:agentcountry:audit-d3` part_of this<br>`decision:agentcountry:audit-d4` part_of this<br>`decision:agentcountry:audit-d5` part_of this<br>`decision:agentcountry:audit-d6` part_of this<br>`decision:agentcountry:audit-d7` part_of this<br>`decision:agentcountry:audit-d8` about this<br>`decision:agentcountry:audit-d8` part_of this<br>`decision:agentcountry:exporthit-off` part_of this<br>`decision:agentcountry:hypothesis-gate` part_of this<br>`decision:agentcountry:keep-switching-below-100` part_of this<br>`decision:agentcountry:migrate-with-history` part_of this<br>`decision:agentcountry:real-network` part_of this<br>`hypothesis:agentcountry:main` part_of this<br>`plan:agentcountry:01-stockpile-shuffle.smoke` part_of this<br>`plan:agentcountry:03-clock-runs-out.main` part_of this<br>`plan:agentcountry:03-clock-runs-out.smoke` part_of this<br>`plan:agentcountry:07-bloc-split.main` part_of this<br>`plan:agentcountry:07-bloc-split.smoke` part_of this<br>`plan:agentcountry:07-bloc-split.smoke.sanctions` part_of this<br>`plan:agentcountry:main` part_of this<br>`plan:agentcountry:main_v4` part_of this<br>`plan:agentcountry:sensitivity_v4` part_of this<br>`plan:agentcountry:smoke` part_of this<br>`project:_template` extends this<br>`result:agentcountry:01-stockpile-shuffle.smoke` part_of this<br>`result:agentcountry:03-clock-runs-out.main` part_of this<br>`result:agentcountry:03-clock-runs-out.smoke` part_of this<br>`result:agentcountry:07-bloc-split.main` part_of this<br>`result:agentcountry:07-bloc-split.smoke` part_of this<br>`result:agentcountry:07-bloc-split.smoke.sanctions` part_of this<br>`result:agentcountry:main_v4` part_of this<br>`result:agentcountry:sensitivity_v4` part_of this<br>`result:agentcountry:smoke` part_of this<br>`rq:agentcountry:switching` part_of this<br>`rq:choke-q1` extends this<br>`rq:choke-q2` extends this<br>`rq:choke-q3` extends this<br>`rq:choke-q4` extends this<br>`rq:choke-q5` extends this<br>`rq:energy-c1` extends this<br>`rq:energy-c2` extends this<br>`rq:energy-c3` extends this<br>`rq:energy-c6` extends this<br>`rq:energy-c7` extends this<br>`rq:fin-q1` extends this<br>`rq:food-a` extends this<br>`rq:food-bc` extends this<br>`rq:food-e` extends this<br>`rq:food-f` extends this<br>`rq:methods-1` extends this<br>`rq:sanc-q1` extends this<br>`rq:sanc-q3` extends this<br>`rq:sanc-q5` extends this<br>`rq:sanc-q8` extends this<br>`validation:agentcountry:event` part_of this |
+| `project:agentcountry` | agentcountry: crude-oil cascade simulator | prototype | agentcountry | How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left. | `projects/agentcountry/README.md`<br>`projects/agentcountry/lab.json`<br>`MIGRATION.md` | led_by `person:pranav`<br>produced_by `agent:claude-code`<br>produced_by `agent:github-copilot`<br>validated_by `validation:agentcountry:event`<br>`assumption:agentcountry:fixed-demand` part_of this<br>`assumption:agentcountry:flat-months` part_of this<br>`assumption:agentcountry:rationing` part_of this<br>`assumption:agentcountry:repair-time` part_of this<br>`assumption:agentcountry:route-limits` part_of this<br>`assumption:agentcountry:spare-capacity` part_of this<br>`assumption:agentcountry:switching-speed` part_of this<br>`assumption:agentcountry:usable-stocks` part_of this<br>`component:agentcountry:allocation-rule` part_of this<br>`component:agentcountry:benchmark` part_of this<br>`component:agentcountry:data-builder` part_of this<br>`component:agentcountry:demand-shock` part_of this<br>`component:agentcountry:experiment-runner` part_of this<br>`component:agentcountry:export-ban-rule` part_of this<br>`component:agentcountry:geography` part_of this<br>`component:agentcountry:metrics` part_of this<br>`component:agentcountry:model` part_of this<br>`component:agentcountry:multi-target` part_of this<br>`component:agentcountry:oil-data` part_of this<br>`component:agentcountry:oil-network` part_of this<br>`component:agentcountry:page` part_of this<br>`component:agentcountry:route-closures` part_of this<br>`component:agentcountry:stock-release` part_of this<br>`component:agentcountry:term-contracts` part_of this<br>`component:agentcountry:validator` part_of this<br>`dataset:baci` part_of this<br>`dataset:eia-intl` part_of this<br>`dataset:jodi-oil` part_of this<br>`dataset:natural-earth` part_of this<br>`dataset:un-hs-correlation` part_of this<br>`decision:agentcountry:audit-d1` part_of this<br>`decision:agentcountry:audit-d2` part_of this<br>`decision:agentcountry:audit-d3` part_of this<br>`decision:agentcountry:audit-d4` part_of this<br>`decision:agentcountry:audit-d5` part_of this<br>`decision:agentcountry:audit-d6` part_of this<br>`decision:agentcountry:audit-d7` part_of this<br>`decision:agentcountry:audit-d8` about this<br>`decision:agentcountry:audit-d8` part_of this<br>`decision:agentcountry:exporthit-off` part_of this<br>`decision:agentcountry:hypothesis-gate` part_of this<br>`decision:agentcountry:keep-switching-below-100` part_of this<br>`decision:agentcountry:migrate-with-history` part_of this<br>`decision:agentcountry:real-network` part_of this<br>`hypothesis:agentcountry:main` part_of this<br>`plan:agentcountry:01-stockpile-shuffle.main` part_of this<br>`plan:agentcountry:01-stockpile-shuffle.smoke` part_of this<br>`plan:agentcountry:03-clock-runs-out.main` part_of this<br>`plan:agentcountry:03-clock-runs-out.smoke` part_of this<br>`plan:agentcountry:07-bloc-split.main` part_of this<br>`plan:agentcountry:07-bloc-split.smoke` part_of this<br>`plan:agentcountry:07-bloc-split.smoke.sanctions` part_of this<br>`plan:agentcountry:main` part_of this<br>`plan:agentcountry:main_v4` part_of this<br>`plan:agentcountry:sensitivity_v4` part_of this<br>`plan:agentcountry:smoke` part_of this<br>`project:_template` extends this<br>`result:agentcountry:01-stockpile-shuffle.main` part_of this<br>`result:agentcountry:01-stockpile-shuffle.smoke` part_of this<br>`result:agentcountry:03-clock-runs-out.main` part_of this<br>`result:agentcountry:03-clock-runs-out.smoke` part_of this<br>`result:agentcountry:07-bloc-split.main` part_of this<br>`result:agentcountry:07-bloc-split.smoke` part_of this<br>`result:agentcountry:07-bloc-split.smoke.sanctions` part_of this<br>`result:agentcountry:main_v4` part_of this<br>`result:agentcountry:sensitivity_v4` part_of this<br>`result:agentcountry:smoke` part_of this<br>`rq:agentcountry:switching` part_of this<br>`rq:choke-q1` extends this<br>`rq:choke-q2` extends this<br>`rq:choke-q3` extends this<br>`rq:choke-q4` extends this<br>`rq:choke-q5` extends this<br>`rq:energy-c1` extends this<br>`rq:energy-c2` extends this<br>`rq:energy-c3` extends this<br>`rq:energy-c6` extends this<br>`rq:energy-c7` extends this<br>`rq:fin-q1` extends this<br>`rq:food-a` extends this<br>`rq:food-bc` extends this<br>`rq:food-e` extends this<br>`rq:food-f` extends this<br>`rq:methods-1` extends this<br>`rq:sanc-q1` extends this<br>`rq:sanc-q3` extends this<br>`rq:sanc-q5` extends this<br>`rq:sanc-q8` extends this<br>`validation:agentcountry:event` part_of this |
 
 ### research_question (21)
 
@@ -560,7 +573,7 @@ _A question the lab wants to answer._
 | `rq:choke-q3` | The Exposure Scorecard | proposed |  | Which simple index predicts real chokepoint damage? | `research/questions/also-considered/exposure-scorecard/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc2-chokepoint-tags`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:imf-portwatch`<br>validated_by `validation:ever-given-2021`<br>validated_by `validation:hormuz-2026`<br>validated_by `validation:red-sea-2024` |
 | `rq:choke-q4` | The Clock Runs Out: How long can a chokepoint stay shut before stocks stop saving you? | proposed |  | Find country-level closure-duration thresholds where stock buffers plus switching stop preventing shortage, incl. known vs unknown reopening | `research/questions/03-clock-runs-out/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc2-chokepoint-tags`<br>depends_on `decision:agentcountry:mc4-stocks-release`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:imf-portwatch`<br>uses_data `dataset:jodi-oil`<br>validated_by `validation:hormuz-2026`<br>`hypothesis:agentcountry:03-clock-main` answers this<br>`plan:agentcountry:03-clock-runs-out.main` about this<br>`plan:agentcountry:03-clock-runs-out.smoke` about this<br>`result:agentcountry:03-clock-runs-out.main` answers this<br>`result:agentcountry:03-clock-runs-out.smoke` about this |
 | `rq:choke-q5` | The Narrow Canal | proposed |  | How do throughput caps (Panama drought) differ from full closures in who loses? | `research/questions/also-considered/narrow-canal/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc2-chokepoint-tags`<br>depends_on `decision:agentcountry:mc5-allocation-rule`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:imf-portwatch`<br>validated_by `validation:panama-drought-2023` |
-| `rq:energy-c1` | The Stockpile Shuffle: Does a coordinated oil stock release cut shortages, or just move them? | proposed |  | Did the March 2026 IEA 400 mb release during the Hormuz closure reduce global shortage or shift it onto non-IEA importers? | `research/questions/01-stockpile-shuffle/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc1-multi-target`<br>depends_on `decision:agentcountry:mc2-chokepoint-tags`<br>depends_on `decision:agentcountry:mc4-stocks-release`<br>depends_on `decision:agentcountry:mc5-allocation-rule`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:eia-intl`<br>uses_data `dataset:hormuz-tracker`<br>uses_data `dataset:iea-stocks`<br>uses_data `dataset:jodi-oil`<br>validated_by `validation:hormuz-2026`<br>validated_by `validation:iea-release-2026`<br>`plan:agentcountry:01-stockpile-shuffle.smoke` about this<br>`result:agentcountry:01-stockpile-shuffle.smoke` about this |
+| `rq:energy-c1` | The Stockpile Shuffle: Does a coordinated oil stock release cut shortages, or just move them? | proposed |  | Did the March 2026 IEA 400 mb release during the Hormuz closure reduce global shortage or shift it onto non-IEA importers? | `research/questions/01-stockpile-shuffle/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc1-multi-target`<br>depends_on `decision:agentcountry:mc2-chokepoint-tags`<br>depends_on `decision:agentcountry:mc4-stocks-release`<br>depends_on `decision:agentcountry:mc5-allocation-rule`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:eia-intl`<br>uses_data `dataset:hormuz-tracker`<br>uses_data `dataset:iea-stocks`<br>uses_data `dataset:jodi-oil`<br>validated_by `validation:hormuz-2026`<br>validated_by `validation:iea-release-2026`<br>`hypothesis:agentcountry:01-stockpile-main` answers this<br>`plan:agentcountry:01-stockpile-shuffle.main` about this<br>`plan:agentcountry:01-stockpile-shuffle.smoke` about this<br>`result:agentcountry:01-stockpile-shuffle.main` answers this<br>`result:agentcountry:01-stockpile-shuffle.smoke` about this |
 | `rq:energy-c2` | The Gas Grab: When a rich buyer outbids everyone for LNG, who goes dark? | proposed |  | When does a flexible high-bidding LNG buyer push shortage onto spot-dependent poor importers, and how much do term contracts protect? | `research/questions/05-gas-grab/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc3-commodities`<br>depends_on `decision:agentcountry:mc5-allocation-rule`<br>depends_on `decision:agentcountry:mc7-demand-shock`<br>depends_on `decision:agentcountry:mc8-term-contracts`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:giignl-report`<br>uses_data `dataset:iea-gas-crisis-report`<br>uses_data `dataset:jodi-gas`<br>validated_by `validation:lng-crunch-2022` |
 | `rq:energy-c3` | The Nowhere-to-Switch Test: What happens when one country makes almost all of something? | proposed |  | How far do inventories, capacity growth and rerouting offset a dominant supplier's controls when alternatives cannot scale (gallium)? | `research/questions/08-nowhere-to-switch-test/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc3-commodities`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:china-customs`<br>uses_data `dataset:un-comtrade`<br>uses_data `dataset:usgs-mcs`<br>validated_by `validation:gallium-controls-2023` |
 | `rq:energy-c6` | The Panic Pantry | proposed |  | Does one bloc's stockpiling worsen others' shortages? | `research/questions/also-considered/panic-pantry/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc4-stocks-release`<br>depends_on `decision:agentcountry:mc7-demand-shock`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:usgs-mcs`<br>validated_by `validation:critical-minerals-2025` |
@@ -576,12 +589,13 @@ _A question the lab wants to answer._
 | `rq:sanc-q5` | The Bystander Tipping Point | proposed |  | When do sanctions start hurting third countries? | `research/questions/also-considered/bystander-tipping-point/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `decision:agentcountry:mc1-multi-target`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>uses_data `dataset:global-sanctions-db`<br>validated_by `validation:sanctions-db-episodes` |
 | `rq:sanc-q8` | The Bloc Split: Does splitting the world into trade camps make an oil shock better or worse? | proposed |  | Compare shortage propagation for identical oil outages under one-world vs two-bloc networks, incl. connector countries | `research/questions/07-bloc-split/README.md`<br>`research/questions.json`<br>`research/open-questions.md` | depends_on `assumption:agentcountry:bloc-list-placeholder`<br>depends_on `assumption:agentcountry:bloc-list-sanctions2022`<br>extends `project:agentcountry`<br>uses_data `dataset:baci`<br>validated_by `validation:russia-oil-2022`<br>`hypothesis:agentcountry:07-bloc-main` answers this<br>`plan:agentcountry:07-bloc-split.main` about this<br>`plan:agentcountry:07-bloc-split.smoke` about this<br>`plan:agentcountry:07-bloc-split.smoke.sanctions` about this<br>`result:agentcountry:07-bloc-split.main` answers this<br>`result:agentcountry:07-bloc-split.smoke` about this<br>`result:agentcountry:07-bloc-split.smoke.sanctions` about this |
 
-### hypothesis (4)
+### hypothesis (5)
 
 _A written guess, made before the main runs, that a plan tests._
 
 | id | Title | Status | Project | Summary | Files | Links |
 |---|---|---|---|---|---|---|
+| `hypothesis:agentcountry:01-stockpile-main` | 01 stockpile: IEA release cuts shortage outside the Gulf and non-members gain | done | agentcountry | AI-drafted, approved for an overnight run: an IEA-sized release lowers total shortage outside the Gulf, non-holders gain (not moved onto them), needFirst gives non-holders at least the membersFirst share of benefit. Tested 2026-12-20: mixed by the fixed rules (96/96, 95/96, but 0/24) in the unvalidated model only. | `research/questions/01-stockpile-shuffle/main.json`<br>`research/questions/01-stockpile-shuffle/RESULTS.md` | answers `rq:energy-c1`<br>`plan:agentcountry:01-stockpile-shuffle.main` tests this<br>`result:agentcountry:01-stockpile-shuffle.main` about this |
 | `hypothesis:agentcountry:03-clock-main` | 03 clock: stocks buy at least their face value (node-shock version) | done | agentcountry | AI-drafted, approved for an overnight run: with S days of stocks a Middle East output loss can last at least S/30 months before others short >5% of lost output; half-loss clock >= full-loss clock. Tested 2026-12-20: supported by the fixed rules (34/36, 30/30) in the unvalidated model only. | `research/questions/03-clock-runs-out/main.json`<br>`research/questions/03-clock-runs-out/RESULTS.md` | answers `rq:choke-q4`<br>`plan:agentcountry:03-clock-runs-out.main` tests this<br>`result:agentcountry:03-clock-runs-out.main` about this |
 | `hypothesis:agentcountry:07-bloc-main` | Bloc cap: no effect for a Russia shock, shifts shortage to the West otherwise | done | agentcountry | Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. Tested 2026-12-20: NOT SUPPORTED (A 18/24, B1 56/72, B2 24/72). Claim about the unvalidated model, not real countries. | `research/questions/07-bloc-split/main.json`<br>`research/questions/07-bloc-split/RESULTS.md` | answers `rq:sanc-q8`<br>`plan:agentcountry:07-bloc-split.main` tests this<br>`result:agentcountry:07-bloc-split.main` contradicts this |
 | `hypothesis:agentcountry:main` | Main-run hypothesis (NOT WRITTEN YET) | planned | agentcountry | Must be written in experiments/main.json before the main grid will run. It is empty on purpose until Pranav writes it. | `projects/agentcountry/experiments/main.json` | answers `rq:agentcountry:switching`<br>part_of `project:agentcountry`<br>`plan:agentcountry:main` tests this |
@@ -618,13 +632,14 @@ _Real data from outside (or invented data, clearly marked)._
 | `dataset:usgs-mcs` | USGS Mineral Commodity Summaries | proposed |  | Yearly production, trade and reserves of critical minerals. | `research/questions.json`<br>`research/open-questions.md` | `rq:energy-c3` uses_data this<br>`rq:energy-c6` uses_data this<br>`rq:energy-c7` uses_data this |
 | `dataset:verschuur-routing` | Verschuur et al. maritime routing data (Zenodo) | proposed |  | Ship routes and chokepoint exposure behind the Verschuur et al. chokepoint paper. | `research/questions.json`<br>`research/open-questions.md` | `rq:choke-q1` uses_data this |
 
-### assumption (17)
+### assumption (18)
 
 _Something the model takes as true without data._
 
 | id | Title | Status | Project | Summary | Files | Links |
 |---|---|---|---|---|---|---|
 | `assumption:_template:threshold` | Threshold share (TOY) | assumed | _template | Share of neighbours needed to switch on; placeholder values only. | `projects/_template/model/model.js` | part_of `project:_template`<br>`component:_template:toy-model` assumes this |
+| `assumption:agentcountry:01-iea-holders` | IEA member nodes (stock holders) for The Stockpile Shuffle | assumed | agentcountry | 15 model nodes counted as IEA members (USA CAN MEX JPN KOR AUS GBR FRA DEU TUR NORDIC BALTIC WEUR SEUR EEUR); member list from AI general knowledge, region calls are judgements; must be checked against the IEA list. | `research/questions/01-stockpile-shuffle/data/iea-holders.json`<br>`research/questions/01-stockpile-shuffle/data/iea-holders.source.json` | `plan:agentcountry:01-stockpile-shuffle.main` assumes this |
 | `assumption:agentcountry:allocation-rule` | Shortage-sharing rule | assumed | agentcountry | How a short seller shares its exports among buyers (pro-rata by default). No rule is known to be right; priority scores are chosen per plan. | `projects/agentcountry/docs/model-changes-overnight.md` | `component:agentcountry:allocation-rule` assumes this |
 | `assumption:agentcountry:ban-trigger` | Export-ban trigger (theta, k, length, cut) | assumed | agentcountry | A peer bans when its shortage share is above theta (or stock share below theta) or k other peers ban; no source for any value. | `projects/agentcountry/docs/model-changes-overnight.md` | `component:agentcountry:export-ban-rule` assumes this |
 | `assumption:agentcountry:bloc-list-placeholder` | Bloc list for The Bloc Split (PLACEHOLDER) | retired | agentcountry | REPLACED for research runs by assumption:agentcountry:bloc-list-sanctions2022 (data/blocs.sanctions2022.json). Kept unchanged only for smoke.json and the lab tests; not sourced. | `research/questions/07-bloc-split/data/blocs.assumed.json`<br>`research/questions/07-bloc-split/scenario.js` | `plan:agentcountry:07-bloc-split.smoke` assumes this<br>`rq:sanc-q8` depends_on this |
@@ -668,7 +683,7 @@ _A part of a model's code._
 | `component:agentcountry:validator` | Validation harness | prototype | agentcountry | Compares the model with JODI import changes for one chosen event against two simple rules. | `projects/agentcountry/src/validate_event.py` | part_of `project:agentcountry`<br>uses_data `dataset:jodi-oil`<br>`validation:agentcountry:event` depends_on this |
 | `component:lab:agentcountry-adapter` | Lab adapter for agentcountry (question plans, scenario hooks) | prototype |  | Runs question plans exactly like agentcountry's runOne, plus optional scenario.js hooks (settings, network, measure). Never edits agentcountry. | `lab/adapters/agentcountry.js`<br>`lab/run.js` | depends_on `component:agentcountry:experiment-runner`<br>depends_on `component:agentcountry:metrics`<br>depends_on `component:agentcountry:model`<br>depends_on `component:agentcountry:oil-network`<br>produced_by `agent:claude-code` |
 
-### experiment_plan (12)
+### experiment_plan (13)
 
 _A plan file in a project's plans folder._
 
@@ -676,6 +691,7 @@ _A plan file in a project's plans folder._
 |---|---|---|---|---|---|---|
 | `plan:_template:main` | template main plan (gated example) | planned | _template | Example of a plan that refuses to run until a hypothesis is written. | `projects/_template/experiments/main.json` | depends_on `component:_template:toy-model`<br>part_of `project:_template` |
 | `plan:_template:smoke` | template smoke plan | active | _template | 6 toy runs to prove the lab runner works on a second project. | `projects/_template/experiments/smoke.json` | depends_on `component:_template:toy-model`<br>part_of `project:_template`<br>`result:_template:smoke` produced_by this |
+| `plan:agentcountry:01-stockpile-shuffle.main` | 01-stockpile-shuffle main plan | done | agentcountry | Gulf output loss (SAU+MEAST) or Hormuz closure, IEA-holder stock release off / IEA-sized / double, x 4 sharing rules (proRata, history, needFirst, membersFirst), 2018/2020/2022, both data versions, stockDays 0/30 for places without JODI stocks. 288 runs. | `research/questions/01-stockpile-shuffle/main.json` | about `rq:energy-c1`<br>assumes `assumption:agentcountry:01-iea-holders`<br>part_of `project:agentcountry`<br>tests `hypothesis:agentcountry:01-stockpile-main`<br>`result:agentcountry:01-stockpile-shuffle.main` produced_by this |
 | `plan:agentcountry:01-stockpile-shuffle.smoke` | 01-stockpile-shuffle smoke plan | active | agentcountry | Software check only. Not a result. 2019 network (version 4 software checks may use 2019 only). Proves scenario.js works: both shock versions, release off and on, all four sharing rules. Only column names, that every run finishes, and whether 'released' is above 0 were looked at before the main plan was written. | `research/questions/01-stockpile-shuffle/smoke.json` | about `rq:energy-c1`<br>part_of `project:agentcountry`<br>`result:agentcountry:01-stockpile-shuffle.smoke` produced_by this |
 | `plan:agentcountry:03-clock-runs-out.main` | 03-clock-runs-out main plan | done | agentcountry | Node-shock version (not a strait closure): MEAST output loss swept over duration 1-12 months and stockDays 0-90 (same for every place), 2018/2020/2022, both data versions, severity 0.5 and 1. 420 runs. | `research/questions/03-clock-runs-out/main.json` | about `rq:choke-q4`<br>part_of `project:agentcountry`<br>tests `hypothesis:agentcountry:03-clock-main`<br>`result:agentcountry:03-clock-runs-out.main` produced_by this |
 | `plan:agentcountry:03-clock-runs-out.smoke` | 03-clock-runs-out smoke plan | active | agentcountry | Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network. | `research/questions/03-clock-runs-out/smoke.json` | about `rq:choke-q4`<br>part_of `project:agentcountry`<br>`result:agentcountry:03-clock-runs-out.smoke` produced_by this |
@@ -687,13 +703,14 @@ _A plan file in a project's plans folder._
 | `plan:agentcountry:sensitivity_v4` | agentcountry sensitivity_v4 plan | active | agentcountry | Side test for the main experiment: would its answer change if one fixed assumption were different? | `projects/agentcountry/experiments/sensitivity_v4.json` | part_of `project:agentcountry`<br>`result:agentcountry:sensitivity_v4` produced_by this |
 | `plan:agentcountry:smoke` | agentcountry smoke plan | active | agentcountry | Software check only: 3 runs (2019, Mexico, switching 0/0.4/0.8). Not a result. | `projects/agentcountry/experiments/smoke.json` | depends_on `component:agentcountry:experiment-runner`<br>part_of `project:agentcountry`<br>`result:agentcountry:smoke` produced_by this |
 
-### result (10)
+### result (11)
 
 _The output of a finished plan (CSV + manifest)._
 
 | id | Title | Status | Project | Summary | Files | Links |
 |---|---|---|---|---|---|---|
 | `result:_template:smoke` | Result: _template/smoke (6 runs) | not_validated | _template | 6 runs of projects/_template/experiments/smoke.json. Software check only. Proves the lab runner works on the toy model. Not a result. | `projects/_template/experiments/output/smoke.csv`<br>`projects/_template/experiments/output/smoke.manifest.json` | part_of `project:_template`<br>produced_by `plan:_template:smoke` |
+| `result:agentcountry:01-stockpile-shuffle.main` | Result: 01-stockpile-shuffle/main (288 runs) | not_validated | agentcountry | 288 runs of research/questions/01-stockpile-shuffle/main.json. Main plan. When the Gulf's oil stops (a Saudi + Middle East output loss, or a Hormuz lane closure), does a stock release by IEA-member nodes lower the total shortage outside the Gulf, and does the benefit reach non-members or does shortage move onto them? Release off vs an IEA-sized release vs a double one, crossed with four rules for how a short seller shares its exports. | `research/questions/01-stockpile-shuffle/output/main.csv`<br>`research/questions/01-stockpile-shuffle/output/main.manifest.json` | about `hypothesis:agentcountry:01-stockpile-main`<br>answers `rq:energy-c1`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:01-stockpile-shuffle.main` |
 | `result:agentcountry:01-stockpile-shuffle.smoke` | Result: 01-stockpile-shuffle/smoke (16 runs) | not_validated | agentcountry | 16 runs of research/questions/01-stockpile-shuffle/smoke.json. Software check only. Not a result. 2019 network (version 4 software checks may use 2019 only). Proves scenario.js works: both shock versions, release off and on, all four sharing rules. Only column names, that every run finishes, and whether 'released' is above 0 were looked at before the main plan was written. | `research/questions/01-stockpile-shuffle/output/smoke.csv`<br>`research/questions/01-stockpile-shuffle/output/smoke.manifest.json` | about `rq:energy-c1`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:01-stockpile-shuffle.smoke` |
 | `result:agentcountry:03-clock-runs-out.main` | Result: 03-clock-runs-out/main (420 runs) | not_validated | agentcountry | 420 runs of research/questions/03-clock-runs-out/main.json. Main plan, NODE-SHOCK VERSION (not a real strait closure). How many months can the whole Middle East (MEAST) node lose its oil output before stocks stop saving the places outside it? Swept over how long the loss lasts and how many days of stocks every place has (one number for every place). | `research/questions/03-clock-runs-out/output/main.csv`<br>`research/questions/03-clock-runs-out/output/main.manifest.json` | about `hypothesis:agentcountry:03-clock-main`<br>answers `rq:choke-q4`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:03-clock-runs-out.main` |
 | `result:agentcountry:03-clock-runs-out.smoke` | Result: 03-clock-runs-out/smoke (6 runs) | not_validated | agentcountry | 6 runs of research/questions/03-clock-runs-out/smoke.json. Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2019 oil network (version 4 runner; software checks may use 2019 only). | `research/questions/03-clock-runs-out/output/smoke.csv`<br>`research/questions/03-clock-runs-out/output/smoke.manifest.json` | about `rq:choke-q4`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:03-clock-runs-out.smoke` |

@@ -1,6 +1,6 @@
 # The Stockpile Shuffle: Does a coordinated oil stock release cut shortages, or just move them?
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: main plan run, prototype, not validated.** `main.json` (288 runs) was pre-registered and run on 2026-12-20 with an AI-drafted hypothesis that Pranav approved in advance for an overnight run. By its fixed rules the verdict is *mixed* in the model: an IEA-sized release always lowered total shortage outside the Gulf and non-members gained in 95 of 96 cases, but the guess about sharing rules failed (0 of 24); see `RESULTS.md`. This is not a real-world finding. It uses overnight model changes 1, 2, 4 and 5, which are not accepted yet, and an IEA member list from general knowledge that must be checked. Ratings are the research team's judgment, not results.
 > Graph node: `rq:energy-c1` (look it up with `node lab/graph/graph.js show rq:energy-c1`).
 
 | | |
@@ -33,10 +33,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20, with the overnight model changes (off by default, not accepted yet; see `projects/agentcountry/docs/model-changes-overnight.md`). Question plans run on it through `lab/adapters/agentcountry.js`.
 
-- **Runs now:** a Gulf supply shock on the real oil network (target `SAU` or `MEAST`, one at a time), with stocks for everyone (`stockDays`, the same number of days for every country). A `scenario.js` could add result columns that split losses into IEA members and non-members (it needs a member list with a source).
-- **Needs a change inside agentcountry:** stocks per country and a stock-release rule (change 4), hitting Saudi Arabia and the rest of the Gulf together (change 1), "highest bidder" and "worst-hit first" release versions (change 5), and a real Hormuz closure instead of a production loss (change 2). See `research/MODEL_CHANGES.md`.
+- **Runs now (`main.json`, `scenario.js`):** a Gulf shock in two versions: Saudi Arabia plus the rest of the Middle East losing output together (`alsoTargets`, change 1), or a Hormuz lane closure (`closures`, change 2). JODI stock days for the places that report them (`stocks: "jodi"`, change 4). A stock release by the 15 IEA-member nodes (`release`, change 4). Four sharing rules: `proRata`, `history`, `needFirst` and `membersFirst` (`allocation`/`priorityOf`, change 5). Result columns split shortage into IEA holders and non-holders. `scenario.js` turns scalar plan settings (`shock`, `releaseSize`, `releaseStart`, `releaseSteps`, `sharing`) into the list and object settings, because `lab/run.js` cannot write those to its CSV.
+- **Still missing:** 2026 networks (BACI ends before 2026), prices or real bidding ("highest bidder" is only the `membersFirst` stand-in), a sharing rule that applies to released barrels only, stocks for places without JODI data (China etc.), a checked IEA member list, and the validation test in `validation/`. See `notes/README.md`.
 
 ## Before claiming anything is new
 
