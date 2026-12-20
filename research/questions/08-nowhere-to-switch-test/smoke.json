@@ -1,0 +1,11 @@
+{
+  "purpose": "Software check only. Not a result. Two runs on the 2019 HS 811292 network (a bundle of seven metals, not gallium): a Chinese export cut, two route-growth caps.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c3",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "product": "811292", "production": "trade", "data": "corrected", "target": "CHN", "shockKind": "export", "severity": 0.9,
+             "startStep": 2, "duration": 4, "repair": 2, "steps": 12, "stockDays": 0 },
+  "grid": { "routeGrowth": [1.2, 3] },
+  "output": "output/smoke.csv"
+}
