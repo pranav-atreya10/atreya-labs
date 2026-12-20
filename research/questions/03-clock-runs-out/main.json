@@ -1,0 +1,55 @@
+{
+  "purpose": "Main plan, NODE-SHOCK VERSION (not a real strait closure). How many months can the whole Middle East (MEAST) node lose its oil output before stocks stop saving the places outside it? Swept over how long the loss lasts and how many days of stocks every place has (one number for every place).",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q4",
+  "hypothesis": "In the node-shock version, stocks buy at least their face value: with 30, 60 or 90 days of stocks for every place, a loss of Middle East output can last at least 1, 2 or 3 months respectively (its 'clock') before shortage at checked places outside the Middle East passes 5% of the output lost, and with no stocks the clock is 0. The clock is also never shorter for a half loss than for a full loss. Reason (model rules only): stocks are drawn only to fill a place's own gap at home, after trade is decided, so they never change trade and more stocks can never make any place worse off; most places get only part of their oil from the Middle East, and spare output elsewhere plus supplier switching cover part of the gap, so a place's monthly gap is smaller than its whole use and S days of stocks should last longer than S days of the loss. Against this: output is still partly lost during the 4 repair months after the full loss ends, stocks can never be shipped to the place that needs them, and they refill only from oil that arrives and is not needed, so the most dependent places may run dry early.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+    "Drafted on 20 December 2026 before this plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he has not read this exact wording yet.",
+    "What the AI had seen before writing it: the smoke check (output/smoke.csv, 2019, 6 runs) and, by accident while timing the model, the totals of ONE run that is also in this grid (2022, corrected data, full loss, 12 months, 60 days of stocks: lostByOthers 1531, worstMonth 0.154). That run is far past any clock the hypothesis predicts, so it says little about the claim, but full independence cannot be shown. It is written here so nobody has to take it on trust.",
+    "The model (agentcountry version 4) is an unvalidated prototype. This is a claim about the model, not about real countries.",
+    "This is the node-shock version: the whole MEAST node (14 countries) loses production. It is NOT a closure of the Strait of Hormuz, which needs model change 2 (chokepoint tags on routes). Stocks are one number for every place, which needs model change 4 to fix."
+  ],
+  "approved": true,
+  "analysis": [
+    "Outcome per run: r = lostByOthersChecked / lostOutput. lostByOthersChecked is the total shortage (million barrels, whole run) at places other than MEAST, leaving out the places whose data are unreliable that year; lostOutput is the MEAST output that stopped. r is 'how much of the lost output turned into shortage somewhere else'.",
+    "Stocks 'still save you' in a run if r <= 0.05 (5%). The clock for one group (data, year, severity, stockDays) = the longest duration D in the grid such that r <= 0.05 for D and for every shorter duration in the grid. If r > 0.05 already at 1 month, the clock is 0. If every duration passes, the clock is written '12 or more'.",
+    "Required minimum m(S): m(0) = 0, m(15) = 0, m(30) = 1, m(60) = 2, m(90) = 3 months (S/30, rounded down to the grid).",
+    "Test A (main): for each data version, year and severity (12 groups) and each S in 30, 60, 90: clock(S) >= m(S). 36 checks. Also check clock(0) = 0 in all 12 groups (part of the claim).",
+    "Test B: for each data version, year and stockDays (30 comparisons): clock at severity 0.5 >= clock at severity 1.",
+    "Supported if Test A holds in at least 80% of its 36 checks AND in more than half of the checks for every year, every data version and every severity, AND clock(0) = 0 in at least 10 of 12 groups, AND Test B holds in at least 80% of its 30 comparisons. Not supported if Test A holds in 50% or fewer of its checks. Anything else is mixed.",
+    "Sanity check, not part of the verdict: the clock should never fall as stockDays rises (the model rules guarantee it). If it does fall anywhere, report it as a possible bug.",
+    "Sensitivity, not part of the verdict: repeat the clock with 2% and 10% thresholds instead of 5%, and report the clock that uses worstMonth <= 0.005 (the model's own 'calm' level, which also counts MEAST's own shortage).",
+    "Report every year, data version and severity, including those that disagree. 5%, 80% and m(S) are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values."
+  ],
+  "notes": [
+    "420 runs: 2 data versions x 3 years x 2 severities x 7 durations x 5 stock levels.",
+    "Fixed settings copy main_v4.json (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, switching 0.4, repair 4). stockDays and duration are swept instead.",
+    "Duration 4 was added to the suggested list (1, 2, 3, 6, 9, 12) to see the clock more finely between 3 and 6 months.",
+    "steps 40 (planProblems needs at least startStep 2 + duration 12 + repair 4 + 3 = 21). The extra steps let stocks refill and shortages end.",
+    "Years 2018, 2020 and 2022, both data versions, as in main_v4.json (these years are possible in both versions).",
+    "Reopening pattern (close-reopen-close) and 'unknown end date' are not in this plan. Buyers in the model never look ahead, so an unknown end date would change nothing."
+  ],
+  "fixed": {
+    "target": "MEAST",
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "spareResidual": 0.1,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "repair": 4,
+    "steps": 40
+  },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2020, 2022],
+    "severity": [0.5, 1],
+    "duration": [1, 2, 3, 4, 6, 9, 12],
+    "stockDays": [0, 15, 30, 60, 90]
+  },
+  "output": "output/main.csv"
+}

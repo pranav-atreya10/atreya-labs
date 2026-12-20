@@ -1,6 +1,6 @@
 # The Clock Runs Out: How long can a chokepoint stay shut before stocks stop saving you?
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: main plan run (node-shock version), prototype, not validated.** `main.json` (420 runs) was pre-registered and run on 2026-12-20 with an AI-drafted hypothesis that Pranav approved in advance for an overnight run. By its fixed rules the hypothesis is *supported* in the model; see `RESULTS.md`. This is not a real-world finding and not a real strait closure. Ratings are the research team's judgment, not results.
 > Graph node: `rq:choke-q4` (look it up with `node lab/graph/graph.js show rq:choke-q4`).
 
 | | |
@@ -33,7 +33,8 @@ From `research/open-questions.md`. Links there point to the sources.
 
 Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
 
-- **Runs now:** `smoke.json` (a software check, not a result) sweeps how long a Middle East (`MEAST`) shock lasts (`duration` 1, 3, 6 months) and how many days of stocks everyone has (`stockDays` 0, 30) on the 2023 network. The reopening pattern can already be varied with `repair` or a hand-made `shockPath`. Run it with `node lab/run.js --questions --only 03`.
+- **Runs now:** `smoke.json` (a software check, not a result; 2019, `duration` 1/3/6 x `stockDays` 0/30) and **`main.json`**, the main plan: the **node-shock version**. The whole Middle East node (`MEAST`) loses half or all of its oil production for 1, 2, 3, 4, 6, 9 or 12 months (then 4 months of repair), with 0, 15, 30, 60 or 90 days of stocks for every place, in 2018, 2020 and 2022 with both data versions (420 runs). Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run; committed before running. Results and the verdict by the pre-registered rules: `RESULTS.md` (analysis script `analysis/analyze.py`, figures in `figures/`). Run with `node lab/run.js research/questions/03-clock-runs-out/main.json --workers 1`.
+- **Headline (model only, unvalidated):** with no stocks about 60% of the lost Middle East oil becomes shortage elsewhere; with 30 days of stocks a full loss can last only 0 to 1 month before shortage elsewhere passes 5% of the lost oil; with 90 days, 9 to 12+ months.
 - **Limits of today's version:** the shock cuts the whole `MEAST` node's production (all 14 countries in it), which is not the same as closing the Strait of Hormuz, and every country has the same stock days. An "unknown end date" flag would change nothing yet, because buyers in the model never look ahead.
 - **Needs a change inside agentcountry:** a real strait closure on tagged routes (change 2) and real stock days per country (change 4). See `research/MODEL_CHANGES.md`.
 
