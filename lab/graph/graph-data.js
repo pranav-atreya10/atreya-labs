@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:00:27.414Z",
+ "generated": "2026-12-20T08:03:16.131Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1089,6 +1089,19 @@ window.LAB_GRAPH = {
   {
    "status": "assumed",
    "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:ban-trigger",
+   "type": "assumption",
+   "title": "Export-ban trigger (theta, k, length, cut)",
+   "summary": "A peer bans when its shortage share is above theta (or stock share below theta) or k other peers ban; no source for any value.",
+   "project": "agentcountry",
+   "setting": "banRule",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "assumed",
+   "paths": [
     "research/questions/07-bloc-split/data/blocs.assumed.json",
     "research/questions/07-bloc-split/scenario.js"
    ],
@@ -1307,6 +1320,20 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/simulation/tools/experiment.js"
    ]
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:export-ban-rule",
+   "type": "model_component",
+   "title": "Export-only shocks and export-ban rule (shockKind, banRule)",
+   "summary": "shockKind export cuts only exports; banRule lets peers ban when short, low on stock or when k others ban. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "banRule",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -2172,15 +2199,16 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc6-export-ban-rule",
    "type": "decision",
    "title": "Model change 6: export-only shocks and an export-ban trigger rule",
-   "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration.",
+   "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 6,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
@@ -2418,6 +2446,21 @@ window.LAB_GRAPH = {
   },
   {
    "from": "component:agentcountry:experiment-runner",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:export-ban-rule",
+   "type": "assumes",
+   "to": "assumption:agentcountry:ban-trigger"
+  },
+  {
+   "from": "component:agentcountry:export-ban-rule",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:export-ban-rule",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -2862,6 +2905,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc5-allocation-rule",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc6-export-ban-rule",
+   "type": "about",
+   "to": "component:agentcountry:export-ban-rule"
   },
   {
    "from": "decision:agentcountry:mc6-export-ban-rule",

@@ -16,6 +16,8 @@ const DEFAULT_OFF = {
   release: null,
   allocation: "proRata",
   priorityOf: null,
+  shockKind: "output",
+  banRule: null,
 };
 
 test("defaults: experiments/smoke_v4.json gives the committed CSV byte for byte", () => {

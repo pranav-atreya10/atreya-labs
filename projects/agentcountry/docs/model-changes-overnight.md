@@ -13,6 +13,7 @@ No research experiment was run with any of these settings, and nothing here is a
 | 3. New commodities | (`product`) | | **skipped: needs data, see the end of this file** |
 | 4. Stocks by place, and a stock release | `stockDaysByNode`, `stocks`, `release` | `null`, absent, `null` | done |
 | 5. Shortage-sharing rule | `allocation`, `priorityOf` | `"proRata"`, `null` | done |
+| 6. Export-only shocks and an export-ban rule | `shockKind`, `banRule` | `"output"`, `null` | done |
 
 Units: the oil network uses thousand barrels a day; one step is one month.
 
@@ -112,6 +113,32 @@ Share of 2019 crude trade (by volume) on routes with each tag: Hormuz 39%, Malac
 - Every rule is one pure function, `allocate(rule, amount, orders, key)` in `model.js`. It always ships exactly the amount the seller exports (or every order in full, if that is less), and never more than an order (tested on 2,000 random cases with a fixed seed).
 - With closures (change 2), an order counts only up to what its lane can carry, so the other rules move oil to open routes; `"proRata"` keeps the change-2 behaviour (what does not fit stays with the seller).
 - The seller's reliability seen by buyers (`gradual`, `choice`) is still its total delivered ÷ total ordered, the same for all its buyers.
+
+---
+
+## Change 6. Export-only shocks and bans that set each other off: `shockKind`, `banRule`
+
+**`shockKind`.** `"output"` (default) is the old shock: production falls (and with `exportHit`, export ability too). `"export"` is an **export ban**: production is untouched and only export ability falls by the shock's share, so the country keeps its goods at home. It applies to `target` and every place in `alsoTargets`. `exportHit` is ignored with `"export"`.
+
+```json
+"fixed": { "year": 2019, "target": "SAU", "shockKind": "export", "severity": 0.5 }
+```
+
+**`banRule`.** Places that decide for themselves to ban exports.
+
+```json
+"banRule": { "peers": ["RUS", "SAU", "USA", "CAN"], "theta": 0.05, "k": 2, "length": 6, "cut": 0.8 }
+```
+
+- `peers`: the places that may ban (node ids, no repeats; unknown ids stop the run).
+- After each step, a peer that is not banning **starts a ban from the next step** if
+  - its shortage that step is above `theta` × its normal use (the default `trigger: "shortage"`), or, with `trigger: "stock"`, its stock is below `theta` × its full stock (places with no stock never trigger this way), **or**
+  - at least `k` **other** peers are banning that step.
+- A ban lasts `length` steps and multiplies the peer's export ability by 1 − `cut`. When it ends, the peer can start again at once if the conditions still hold.
+- Each frame gets `banned` (true/false for every place) when `banRule` is on, so a measure can count bans and chain size later (no new CSV column was added).
+- `theta`, `k`, `length` and `cut` are **assumptions** to sweep, not known values.
+- The decision is one function, `decideBans(banLeft, banned, now, rule)` in `model.js`, so another decision maker (robot-diplomat-test) can replace it later.
+- A ban does not lower production: the banning place makes only what its home and its remaining exports take.
 
 ---
 

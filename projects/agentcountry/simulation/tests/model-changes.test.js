@@ -271,3 +271,70 @@ test("change 5: allocation settings are checked", () => {
     assert.ok(problems({ ...fine, ...bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, ...bad }));
   }
 });
+
+// ---------- Change 6: export-only shocks and an export-ban rule ----------
+test("change 6: shockKind 'export' keeps output and leaves the target's own use whole; exports fall", () => {
+  for (const target of [ids[0], ids[9], ids[20]]) {
+    const s = { target, severity: 0.8, duration: 6, repair: 4, steps: 25 }, out = simulate(synthetic, s), ban = simulate(synthetic, { ...s, shockKind: "export" }), p = ban.net, i = p.index.get(target);
+    for (const f of ban.frames) {
+      near(f.shortage[i], 0, "no shortage at home, step " + f.step);
+      const exp = sum(p.routes.map((r, k) => (r.from === i ? f.shipped[k] : 0)));
+      assert.ok(exp <= p.exportsOf[i] * (1 + ban.settings.spare) * (1 - f.shock) + 1e-9, "exports within the cut");
+    }
+    assert.ok(sum(out.frames.map((f) => f.shortage[i])) > 1, "an output shock does leave it short");
+    balances(ban);
+  }
+  // With an oil node: Saudi Arabia keeps its own use.
+  const { run } = runOne({ year: 2019, target: "SAU", shockKind: "export", severity: 0.5 }), sau = run.net.index.get("SAU");
+  for (const f of run.frames) near(f.consumed[sau], run.net.demand[sau], "SAU at home");
+  assert.ok(problems({ year: 2019, target: "SAU", shockKind: "ban" }).length > 0);
+  assert.throws(() => simulate(synthetic, { target: ids[0], shockKind: "ban" }), /shockKind/);
+});
+
+const PEERS = ids.slice(0, 10);
+test("change 6: with theta 1 and k above the number of peers nobody ever bans", () => {
+  const run = simulate(synthetic, { target: ids[0], severity: 1, steps: 25, banRule: { peers: PEERS, theta: 1, k: PEERS.length + 1, length: 5, cut: 1 } });
+  for (const f of run.frames) assert.ok(f.banned.every((b) => !b), "step " + f.step);
+  assert.deepStrictEqual(run.frames.map((f) => f.totalShortage), simulate(synthetic, { target: ids[0], severity: 1, steps: 25 }).frames.map((f) => f.totalShortage));
+});
+
+test("change 6: with k 1, one ban sets off every peer on the synthetic network", () => {
+  const rule = { peers: PEERS, theta: 0.05, k: 1, length: 4, cut: 1 }, run = simulate(synthetic, { target: ids[0], severity: 1, steps: 25, banRule: rule });
+  const first = run.frames.findIndex((f) => f.banned.some((b) => b));
+  assert.ok(first > 0, "a ban starts");
+  const starters = run.frames[first].banned.map((b, i) => (b ? i : -1)).filter((i) => i >= 0);
+  assert.ok(starters.every((i) => PEERS.includes(ids[i])), "only peers ban");
+  for (const id of PEERS) assert.ok(run.frames[first + 1].banned[run.net.index.get(id)], id + " follows within one step");
+  for (const f of run.frames) f.banned.forEach((b, i) => { if (!PEERS.includes(ids[i])) assert.ok(!b, "a non-peer never bans"); });
+  // A ban cuts exports: a banned peer with cut 1 ships nothing.
+  const f = run.frames[first + 1];
+  run.net.routes.forEach((r, k) => { if (f.banned[r.from]) near(f.shipped[k], 0, "banned seller ships nothing"); });
+  balances(run);
+  // The same with k larger than 1 but theta 1: a lone trigger cannot start a chain.
+  const none = simulate(synthetic, { target: ids[0], severity: 1, steps: 25, banRule: { ...rule, theta: 1 } });
+  assert.ok(none.frames.every((f) => f.banned.every((b) => !b)));
+});
+
+test("change 6: a ban lasts 'length' steps; the stock trigger bans when stocks run low", () => {
+  const rule = { peers: [ids[0]], theta: 0.05, k: 99, length: 3, cut: 0.5 }, run = simulate(synthetic, { target: ids[0], severity: 1, duration: 30, steps: 20, banRule: rule });
+  const on = run.frames.map((f) => f.banned[0]), first = on.indexOf(true);
+  assert.deepStrictEqual(on.slice(first, first + 3), [true, true, true]);
+  // The target holds 10 days. With severity 0.9 its stock is below half after step 3 (by hand from the run: 32.9, 32.9, 28.9, 24.9, 9.5).
+  const stock = simulate(synthetic, { target: ids[0], severity: 0.9, stockDays: 10, steps: 20, banRule: { peers: [ids[0]], theta: 0.5, k: 99, length: 2, cut: 1, trigger: "stock" } });
+  const at = stock.frames.findIndex((f) => f.banned[0]), full = 100 * 10 / stock.settings.stepDays;
+  assert.ok(at > 0, "bans once stocks are low");
+  assert.ok(stock.frames[at - 1].stock[0] < 0.5 * full && stock.frames.slice(0, at - 1).every((f) => f.stock[0] >= 0.5 * full), "the first step with stock share below theta starts it");
+  // Without stocks the stock trigger never fires.
+  assert.ok(simulate(synthetic, { target: ids[0], severity: 0.9, steps: 20, banRule: { peers: [ids[0]], theta: 0.5, k: 99, length: 2, cut: 1, trigger: "stock" } }).frames.every((f) => !f.banned[0]));
+});
+
+test("change 6: banRule settings are checked", () => {
+  const base = { peers: [ids[0]], theta: 0.1, k: 1, length: 2, cut: 1 };
+  for (const bad of [{ ...base, peers: ["XXX"] }, { ...base, peers: [] }, { ...base, peers: [ids[0], ids[0]] }, { ...base, theta: 2 }, { ...base, k: 0 }, { ...base, length: 0 }, { ...base, cut: -1 }, { ...base, trigger: "price" }, { ...base, why: 1 }, [1]])
+    assert.throws(() => simulate(synthetic, { target: ids[0], banRule: bad }), JSON.stringify(bad));
+  const fine = { year: 2019, target: "SAU" }, r = { peers: ["SAU", "RUS", "USA"], theta: 0.1, k: 2, length: 6, cut: 0.8 };
+  assert.deepStrictEqual(problems({ ...fine, banRule: r }), []);
+  for (const bad of [{ ...r, peers: ["XXX"] }, { ...r, k: 1.5 }, { ...r, trigger: "stock" }, { peers: ["SAU"] }]) { assert.ok(problems({ ...fine, banRule: bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, banRule: bad })); }
+  assert.deepStrictEqual(problems({ ...fine, stocks: "jodi", banRule: { ...r, trigger: "stock" } }), []);
+  balances(runOne({ ...fine, banRule: r, shockKind: "export" }).run);
+});

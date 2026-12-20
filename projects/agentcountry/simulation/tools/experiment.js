@@ -40,6 +40,11 @@ const ALLOWED = {
     typeof v.perStep === "number" && v.perStep > 0 && v.perStep <= 1, "null (off) or { holders: [different node ids], startStep: 0 to 1000, steps: 1 to 1000, perStep: above 0, at most 1 }"],
   allocation: oneOf(["proRata", "history", "priority", "needFirst"]),
   priorityOf: [(v) => v === null || isMap(v) && Object.entries(v).every(([id, x]) => NODE_IDS.includes(id) && typeof x === "number" && Number.isFinite(x)), "null (off) or { ID: score } with node ids and numbers"],
+  shockKind: oneOf(["output", "export"]),
+  banRule: [(v) => v === null || isMap(v) && Object.keys(v).every((key) => ["peers", "theta", "k", "length", "cut", "trigger"].includes(key)) && Array.isArray(v.peers) && v.peers.length > 0 &&
+    v.peers.every((id) => NODE_IDS.includes(id)) && new Set(v.peers).size === v.peers.length && typeof v.theta === "number" && v.theta >= 0 && v.theta <= 1 && Number.isInteger(v.k) && v.k >= 1 &&
+    Number.isInteger(v.length) && v.length >= 1 && v.length <= 1000 && typeof v.cut === "number" && v.cut >= 0 && v.cut <= 1 && (v.trigger === undefined || ["shortage", "stock"].includes(v.trigger)),
+    'null (off) or { peers: [different node ids], theta: 0 to 1, k: whole number 1 or more, length: 1 to 1000, cut: 0 to 1, trigger (optional): "shortage" or "stock" }'],
   alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
@@ -74,6 +79,8 @@ function problems(settings) {
   if (isMap(settings.priorityOf)) for (const id of Object.keys(settings.priorityOf)) if (!NODE_IDS.includes(id)) bad.push(`priorityOf: unknown node id "${id}"`);
   if (settings.allocation === "priority" && !isMap(settings.priorityOf)) bad.push('allocation "priority" needs priorityOf: { ID: score }');
   if (isMap(settings.priorityOf) && settings.allocation !== "priority") bad.push('priorityOf only works with allocation "priority"');
+  if (isMap(settings.banRule) && Array.isArray(settings.banRule.peers)) for (const id of settings.banRule.peers) if (!NODE_IDS.includes(id)) bad.push(`banRule.peers: unknown node id "${id}"`);
+  if (isMap(settings.banRule) && settings.banRule.trigger === "stock" && !has("stocks") && !(full.stockDays > 0) && !isMap(settings.stockDaysByNode)) bad.push('banRule trigger "stock" needs stocks: give stockDays, stocks or stockDaysByNode');
   if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }

@@ -58,6 +58,8 @@
     release: null,        // change 4: { holders: [ids], startStep, steps, perStep }, stock holders offer stock for sale
     allocation: "proRata", // change 5: how a short seller shares among its buyers: "proRata", "history", "priority" or "needFirst"
     priorityOf: null,     // change 5: { ID: score } for "priority". Higher is served first; places not named score 0
+    shockKind: "output",  // change 6: "output" (production falls) or "export" (only exports fall: an export ban)
+    banRule: null,        // change 6: { peers: [ids], theta, k, length, cut, trigger }, bans that set each other off
   };
   const EPS = 1e-9;
 
@@ -184,6 +186,48 @@
     return got;
   }
 
+  const BAN_KEYS = ["peers", "theta", "k", "length", "cut", "trigger"];
+  /** Change 6: check banRule. trigger is optional ("shortage", the default, or "stock"). */
+  function checkBanRule(rule, net) {
+    if (rule === null || rule === undefined) return null;
+    if (typeof rule !== "object" || Array.isArray(rule)) throw new Error("banRule must be { peers, theta, k, length, cut }");
+    for (const key of Object.keys(rule)) if (!BAN_KEYS.includes(key)) throw new Error("banRule: unknown key " + key);
+    if (!Array.isArray(rule.peers) || !rule.peers.length) throw new Error("banRule.peers must be a list of node ids");
+    const peers = [];
+    for (const id of rule.peers) {
+      if (!net.index.has(id)) throw new Error("Unknown country in banRule.peers: " + id);
+      if (peers.includes(net.index.get(id))) throw new Error("banRule.peers names " + id + " twice");
+      peers.push(net.index.get(id));
+    }
+    if (!(rule.theta >= 0 && rule.theta <= 1)) throw new Error("banRule.theta must be between 0 and 1");
+    if (!(Number.isInteger(rule.k) && rule.k >= 1)) throw new Error("banRule.k must be a whole number, 1 or more");
+    if (!(Number.isInteger(rule.length) && rule.length >= 1)) throw new Error("banRule.length must be a whole number, 1 or more");
+    if (!(rule.cut >= 0 && rule.cut <= 1)) throw new Error("banRule.cut must be between 0 and 1");
+    const trigger = rule.trigger === undefined ? "shortage" : rule.trigger;
+    if (!["shortage", "stock"].includes(trigger)) throw new Error('banRule.trigger must be "shortage" or "stock"');
+    return { peers, theta: rule.theta, k: rule.k, length: rule.length, cut: rule.cut, trigger };
+  }
+
+  /**
+   * Change 6: the ban decision, in one place so another decision maker can replace it later. Runs after each step's results.
+   * A peer that is not banning starts a ban from the next step, for rule.length steps, if
+   *   trigger "shortage": its shortage share (shortage / normal use) this step is above theta, or
+   *   trigger "stock":    its stock share (stock / full stock) is below theta (only places that hold stocks), or
+   *   at least k OTHER peers are banning this step.
+   * Returns the steps of ban left for every node.
+   */
+  function decideBans(banLeft, banned, now, rule) {
+    const left = banLeft.map((x) => Math.max(0, x - 1));
+    const banning = rule.peers.filter((i) => banned[i]).length;
+    for (const i of rule.peers) {
+      if (left[i] > 0) continue;
+      const short = now.demand[i] > EPS ? now.shortage[i] / now.demand[i] : 0;
+      const low = rule.trigger === "stock" ? now.fullStock[i] > EPS && now.stock[i] / now.fullStock[i] < rule.theta : short > rule.theta;
+      if (low || banning - (banned[i] ? 1 : 0) >= rule.k) left[i] = rule.length;   // others banning; its own ban that just ended does not count
+    }
+    return left;
+  }
+
   /** Change 4: { ID: days } -> days by node index (only the named nodes), or null. */
   function checkStockDays(byId, net) {
     if (byId === null || byId === undefined) return null;
@@ -238,6 +282,9 @@
     const priority = checkPriority(s, net);
     const mineOf = net.ids.map((_, i) => routes.map((r, k) => k).filter((k) => routes[k].from === i));   // each seller's routes
     let lastShort = new Array(n).fill(0);   // change 5: each node's shortage share in the step before, for "needFirst"
+    if (!["output", "export"].includes(s.shockKind)) throw new Error('shockKind must be "output" or "export"');
+    const banRule = checkBanRule(s.banRule, net);
+    let banLeft = new Array(n).fill(0);     // change 6: steps of ban still to come for each node
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
@@ -276,13 +323,16 @@
       const drawn = new Array(n).fill(0), stored = new Array(n).fill(0);
       const releasing = release && step >= release.startStep && step < release.startStep + release.steps;
       const released = release ? new Array(n).fill(0) : null;   // change 4: stock sold or used this step by a holder
+      const banned = banRule ? banLeft.map((x) => x > 0) : null;  // change 6
 
       for (let i = 0; i < n; i++) {
         const working = hit.has(i) ? 1 - shock : 1;
+        const exportOnly = s.shockKind === "export";   // change 6: the shock cuts only what can be exported
         // 1. Output
         const usable = hit.has(i) && shock > EPS ? s.targetSpare : 1;
-        const canProduce = (net.production[i] * (1 + s.spare * usable) + extra[i] * usable) * working;
-        let canExport = (net.exportsOf[i] * (1 + s.spare * usable) + extra[i] * usable) * (1 - s.exportHit * (1 - working));
+        const canProduce = (net.production[i] * (1 + s.spare * usable) + extra[i] * usable) * (exportOnly ? 1 : working);
+        let canExport = (net.exportsOf[i] * (1 + s.spare * usable) + extra[i] * usable) * (exportOnly ? working : 1 - s.exportHit * (1 - working));
+        if (banned && banned[i]) canExport *= 1 - banRule.cut;   // change 6: a ban cuts export ability
         // 2. Supply on hand
         let supply = canProduce + arrivals[i];
         // Change 4: while a release is on, a holder offers up to perStep x its full stock. It raises supply and export ability.
@@ -358,6 +408,10 @@
       });
       if (open) frames[frames.length - 1].open = open;
       if (released) frames[frames.length - 1].released = released;
+      if (banRule) {
+        frames[frames.length - 1].banned = banned;
+        banLeft = decideBans(banLeft, banned, { shortage, demand, stock, fullStock }, banRule);
+      }
 
       // 5 and 6. Orders for the next step
       orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open);
@@ -449,7 +503,7 @@
     return total;
   }
 
-  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice, openShare, allocate, ALLOCATIONS };
+  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice, openShare, allocate, ALLOCATIONS, decideBans };
   root.CascadeModel = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
