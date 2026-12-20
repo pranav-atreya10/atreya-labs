@@ -1,0 +1,61 @@
+{
+  "purpose": "Main plan, STRAIT VERSION. How many months can the Strait of Hormuz stay closed before stocks stop saving the places outside the Gulf? Uses model change 2 (route closures on chokepoint tags): routes tagged 'hormuz' are closed, production everywhere carries on. Swept over how long the closure lasts, how much of the lane is closed, and how many days of stocks every place has (one number for every place).",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q4",
+  "scenario": "scenario_strait.js",
+  "hypothesis": "In the strait version, stocks again buy at least their face value: with 30, 60 or 90 days of stocks for every place, the Strait of Hormuz can stay fully or half closed for at least 1, 2 or 3 months respectively (its 'clock') before shortage at checked places outside the Gulf (outside MEAST and SAU) passes 5% of the normal Hormuz flow that the closure blocks, and with no stocks the clock is 0. A half closure never has a shorter clock than a full closure. Second claim: the strait clock is never longer than the node-shock clock (main.json) for the same data version, year, severity and stock days. Reason (model rules only): stocks are drawn only to fill a place's own gap at home, after trade is decided, so more stocks can never make a place worse off; with switching, many importers share the gap, each gap is smaller than the place's whole use, and S days of stocks should last longer than S days. With no stocks, the only cushion is 3% spare output outside the Gulf and supplier switching, far too little for routes that carry about 40% of crude trade. The strait clock should be no longer than the node-shock clock because the closure stops all exports of BOTH Gulf nodes (MEAST and SAU, and every route of theirs is tagged hormuz), while the node shock hit only MEAST's output and, with homePriority 0.5, MEAST kept part of the cut for its own use; oil that cannot leave the Gulf cannot be switched to. Against this: the denominators differ (blocked Hormuz flow here, lost MEAST output there), so the two clocks are not exactly the same quantity, and stranded Gulf oil may cover some Gulf home use.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+    "Drafted on 20 December 2026 before this plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he has not read this exact wording yet.",
+    "What the AI had seen before writing it: all results of the node-shock version (main.json, RESULTS.md: clocks of 0 / 0 / 0-4 / 4-12+ / 9-12+ months for 0 / 15 / 30 / 60 / 90 days of stocks); the normal flow on Hormuz-tagged routes per year (about 16,200 to 18,500 thousand barrels a day, 38-41% of route flow; MEAST and SAU send all their exports on these routes); and, while timing the model, ONE strait run that is NOT in this grid (2019, corrected data, full closure, 1 month, 0 days of stocks: shortage at checked places outside the Gulf 813 million barrels against 1,580 million barrels of blocked Hormuz flow, so r = 0.51). That run bears on the claim 'clock(0) = 0'. Full independence cannot be shown; it is written here so nobody has to take it on trust.",
+    "The model (agentcountry version 4 with the overnight model changes, which are not yet accepted) is an unvalidated prototype. This is a claim about the model, not about real countries or the real Strait of Hormuz.",
+    "Route-tag caveats (model change 2, ASSUMED tags picked by an AI): tags come from the searoute package (1.6.2) between hand-picked ports; pipelines are treated as sea routes (the model cannot tell pipeline from tanker flow); every MEAST export leaves from Kharg Island and every Saudi export from Ras Tanura, so ALL MEAST and SAU exports cross Hormuz, although in reality Saudi oil can leave from Yanbu (East-West pipeline) and UAE oil from Fujairah (Habshan-Fujairah pipeline), both outside Hormuz. The closure in this model is therefore harsher than a real one would be.",
+    "Stocks are still one number for every place (stockDays). Real per-country stocks (model change 4, stocks 'jodi') are not used here, so the result stays comparable with the node-shock version."
+  ],
+  "approved": true,
+  "analysis": [
+    "Outcome per run: r = lostByOthersChecked / blockedHormuz. lostByOthersChecked is the total shortage (million barrels, whole run) at places other than MEAST and SAU (target and alsoTargets), leaving out the places whose data are unreliable that year. blockedHormuz (scenario column) is the normal flow on every route tagged 'hormuz' times the sum over steps of the closure level, in million barrels: 'the oil that normally crosses Hormuz and was blocked'. r is 'how much of the blocked Hormuz oil turned into shortage outside the Gulf'.",
+    "Stocks 'still save you' in a run if r <= 0.05 (5%). The clock for one group (data, year, closeSeverity, stockDays) = the longest closeMonths D in the grid such that r <= 0.05 for D and for every shorter closeMonths in the grid. If r > 0.05 already at 1 month, the clock is 0. If every duration passes, the clock is written '12 or more'.",
+    "Required minimum m(S): m(0) = 0, m(15) = 0, m(30) = 1, m(60) = 2, m(90) = 3 months (S/30, rounded down to the grid).",
+    "Test A (main): for each data version, year and closeSeverity (12 groups) and each S in 30, 60, 90: clock(S) >= m(S). 36 checks. Also check clock(0) = 0 in all 12 groups (part of the claim).",
+    "Test B: for each data version, year and stockDays (30 comparisons): clock at closeSeverity 0.5 >= clock at closeSeverity 1.",
+    "Verdict: supported if Test A holds in at least 80% of its 36 checks AND in more than half of the checks for every year, every data version and every closeSeverity, AND clock(0) = 0 in at least 10 of 12 groups, AND Test B holds in at least 80% of its 30 comparisons. Not supported if Test A holds in 50% or fewer of its checks. Anything else is mixed.",
+    "Test C (second claim, judged on its own, not part of the verdict above): for each data version, year, severity (closeSeverity here = severity in main.json) and S in 15, 30, 60, 90 (48 matched groups), strait clock <= node-shock clock from output/main.csv with the node-shock rule. Test C holds if this is true in at least 80% of the 48 groups, fails if in 50% or fewer, otherwise mixed. Also report, per group, r here against r in the node-shock run with the same duration.",
+    "Sanity check, not part of the verdict: the clock should never fall as stockDays rises. If it does fall anywhere, report it as a possible bug.",
+    "Sensitivity, not part of the verdict: repeat the clock with 2% and 10% thresholds; with r computed from lostByOthers (excluded places counted); and the clock that uses worstMonth <= 0.005 (counts the Gulf's own shortage too). Report lostGulf (shortage inside MEAST and SAU).",
+    "Report every year, data version and severity, including those that disagree. 5%, 80% and m(S) are judgement calls fixed before running, copied from main.json so the two versions can be compared. The runs have no randomness and are not independent samples, so no p-values."
+  ],
+  "notes": [
+    "420 runs: 2 data versions x 3 years x 2 closure severities x 7 closure durations x 5 stock levels. One run takes about 0.1 s, so the plan takes about a minute with 1 worker.",
+    "Fixed settings copy main.json (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, switching 0.4, repair 4, steps 40).",
+    "agentcountry needs a target: target MEAST with alsoTargets [SAU] and severity 0, so no place loses output. alsoTargets is used only so that both Gulf nodes are left out of 'others' (the measure is shortage OUTSIDE the Gulf). duration 1 is a stand-in for the unused main shock; recoverySteps is timed from it and means nothing here.",
+    "The closure (scenario_strait.js) is closures: [{ tag 'hormuz', severity closeSeverity, startStep 2, duration closeMonths, repair 4 }], the same timing as the node shock: full strength for closeMonths, then reopening in a straight line over 4 months.",
+    "Years 2018, 2020 and 2022, both data versions, as in main.json.",
+    "Close-reopen-close and an 'unknown end date' are not in this plan; buyers never look ahead in the model."
+  ],
+  "fixed": {
+    "target": "MEAST",
+    "alsoTargets": ["SAU"],
+    "severity": 0,
+    "duration": 1,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "spareResidual": 0.1,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "repair": 4,
+    "steps": 40
+  },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2020, 2022],
+    "closeSeverity": [0.5, 1],
+    "closeMonths": [1, 2, 3, 4, 6, 9, 12],
+    "stockDays": [0, 15, 30, 60, 90]
+  },
+  "output": "output/main_strait.csv"
+}
