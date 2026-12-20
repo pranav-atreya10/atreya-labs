@@ -1,6 +1,6 @@
 # The Double Squeeze: When two chokepoints jam at once, do shortages add up or explode?
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: main plan run (overnight, 20 December 2026). Hypothesis NOT SUPPORTED by its pre-registered rules.** Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype: these are results about the model, not real-world findings. See [`RESULTS.md`](RESULTS.md). Ratings below are the research team's judgment, not results.
 > Graph node: `rq:choke-q1` (look it up with `node lab/graph/graph.js show rq:choke-q1`).
 
 | | |
@@ -31,10 +31,12 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20, after model change 2 (`closures`, chokepoint tags on routes) was added. Question plans run on it through `lab/adapters/agentcountry.js`.
 
-- **Runs now:** each single shock on its own (for example `MEAST`, then another exporter), and their results can be added up by hand. That is the "add up" side of the question only.
-- **Needs a change inside agentcountry:** chokepoint tags on routes and closures that start mid-run (change 2), or at least several targets in one shock (change 1). A `scenario.js` could drop tagged routes before the run, but that changes how much the countries produce from the start (see the traps in `research/MODEL_CHANGES.md`), so it would not be a closure.
+- **Runs now:** closing one or two chokepoints mid-run, with production unchanged. [`scenario.js`](scenario.js) builds agentcountry's `closures` setting from `pair`, `case` (`none`, `A`, `B`, `AB`), `closeSeverity` and `closeDuration`. [`smoke.json`](smoke.json) is the software check (2019, 8 runs). [`main.json`](main.json) is the main plan (576 runs, about 22 seconds on one worker): Hormuz + Bab-el-Mandeb (main) and Malacca + Suez (exploratory), 2018/2020/2022, both data versions, two switching levels, half or full closure for 3, 6 or 12 months.
+- **Result:** see [`RESULTS.md`](RESULTS.md). For full closures of Hormuz + Bab-el-Mandeb, the joint shortage was about the sum or a little less (median ratio 0.98; 3 of 36 groups above 1.02). Half closures caused nothing alone but some shortage together. Malacca + Suez was more than additive in all 36 counted groups.
+- **Caveats:** the route tags are assumptions (searoute paths between AI-picked ports; pipelines treated as sea routes; Suez and Bab-el-Mandeb tag the same routes). There are no stocks. There is no real-event test yet (`validation/`).
+- **Not done:** a different port choice for Saudi Arabia (Yanbu), stocks, other pairs (for example Hormuz + Malacca), and the warm-up exposure index.
 
 ## Before claiming anything is new
 
@@ -44,7 +46,7 @@ Read "What must be checked before claiming anything is new" in `research/open-qu
 
 - [ ] Read the closest existing work and write notes in `notes/`
 - [ ] Check every dataset's licence, years covered and download (add each to the lab graph)
-- [ ] Write the hypothesis in `plan.draft.json` **yourself**, before running anything
-- [ ] Make the smallest change to agentcountry listed above, in the agentcountry project, with tests
-- [ ] Run a smoke plan, then the main plan through `node lab/run.js`
+- [x] Hypothesis drafted by AI (Claude) in `main.json` and approved for an overnight run (Pranav to check and own the wording)
+- [x] Make the smallest change to agentcountry listed above (model change 2, done overnight)
+- [x] Run a smoke plan, then the main plan through `node lab/run.js`
 - [ ] Test against the real event in `validation/` before claiming any finding

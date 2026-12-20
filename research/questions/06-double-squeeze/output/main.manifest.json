@@ -1,0 +1,174 @@
+{
+  "plan": {
+    "purpose": "Main plan. When two chokepoints close at the same time, is the extra crude-oil shortage in the model the sum of the shortages from closing each one alone, or more? Main pair: Strait of Hormuz (A) + Bab-el-Mandeb (B). Second pair, exploratory: Malacca (A) + Suez (B). Swept over year, data version, supplier switching, closure severity and closure length.",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q1",
+    "scenario": "scenario.js",
+    "hypothesis": "For the main pair (Hormuz + Bab-el-Mandeb), closing both lanes at once will cause MORE extra shortage than closing each alone, added up (joint / (A + B) above 1.02), in most settings. Reason, from the model's rules only: a closure does not destroy oil, it strands it with the seller as export room, and buyers may only switch orders onto routes that still have open room. When Hormuz alone closes, buyers who lose Gulf oil switch to sellers whose routes stay open, and some of those routes (from Europe, Africa and the Black Sea to Asia) pass Bab-el-Mandeb; when Bab-el-Mandeb alone closes, its stranded oil can be resold to buyers on open lanes. When both close, the buyers who lost Gulf oil lose those escape routes as well, and the oil stranded behind Bab-el-Mandeb has fewer buyers who can reach it, while spare output elsewhere is a fixed pool that the first closure already uses up. Against this: routes whose tags include both lanes (about 6% of 2019 trade by volume, the Gulf to Europe through Suez) are cut in each single closure but only once in the joint closure, which on its own pushes the joint shortage BELOW the sum. The claim is that the switching and spare effects are bigger than this double counting.",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+      "Drafted on 20 December 2026, before any run of this plan. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he has not read this exact wording yet.",
+      "What the AI had seen before writing it: the model code and its change-2 documentation (projects/agentcountry/docs/model-changes-overnight.md, which gives the 2019 share of trade on each tag: Hormuz 39%, Suez and Bab-el-Mandeb 10% each), a count of the route tags, and the 8-run software check output/smoke.csv (2019 only, full closure for 6 months, switching at the model default). In that check the joint shortage was 1.02 times the sum of the singles for Hormuz + Bab-el-Mandeb (3602 vs 3265 + 250 million barrels) and 1.14 times for Malacca + Suez. So the AI had seen that the main pair was close to the 1.02 line in one 2019 setting. 2019 is not in this plan, but full independence cannot be shown, and it is written here so nobody has to take it on trust.",
+      "The model (agentcountry version 4) is an unvalidated prototype. This is a claim about the model, not about real countries.",
+      "Route-tag caveats (model change 2, ASSUMED): the tags come from the searoute package's sea paths between HAND-PICKED ports (one export and import port set per node, picked by an AI); every route gets the tags of a sea path, so pipelines (Canada to the USA, Russia to China and Europe, Saudi Arabia's East-West pipeline to Yanbu) are treated as sea routes; the whole Middle East region and Saudi Arabia ship from inside the Gulf, so ALL their exports cross Hormuz; tanker size is ignored. In these tags Suez and Bab-el-Mandeb mark exactly the same routes (found in the software check), so the second pair is really Malacca + the Red Sea."
+    ],
+    "approved": true,
+    "analysis": [
+      "Outcome per run: S = lost - lostByExcluded, the total shortage over the whole run (million barrels) at every place except the places whose data are unreliable that year. The dummy target (Saudi Arabia, severity 0, loses nothing) is included. Extra shortage E(case) = S(case) - S(none) in the same group.",
+      "A group = one pair, data version, year, switching, closeSeverity and closeDuration. In each group: ratio R = E(AB) / (E(A) + E(B)).",
+      "Classes: R > 1.02 = more than additive; R < 0.98 = less than additive; otherwise about additive. A group with E(A) + E(B) below 1 million barrels is 'too small' and is not counted (reported anyway).",
+      "Main test: the main pair hormuz+bab-el-mandeb, 72 groups. Supported if R > 1.02 in at least 80% of counted groups AND in more than half of the counted groups at every single level of data, year, switching, closeSeverity and closeDuration, AND at least 75% of the 72 groups are counted. Not supported if R > 1.02 in 50% or fewer of counted groups. Anything else is mixed.",
+      "The second pair malacca+suez (72 groups) is exploratory: no hypothesis. Its classes and ratios are reported with the same rules but get no verdict.",
+      "Also reported, not part of the verdict: the median, lowest and highest R; R by each setting; the gap E(AB) - E(A) - E(B) in million barrels; and the diagnostic flowShareBoth (share of normal trade on routes tagged with both lanes).",
+      "Sanity check, not part of the verdict: S(none) should be about 0 and the same in every severity and duration of the same data, year and switching. If not, report it.",
+      "1.02, 0.98, 1 million barrels, 80% and 75% are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values. Report every group, including those that disagree."
+    ],
+    "notes": [
+      "576 runs: 2 pairs x 4 cases x 2 data versions x 3 years x 2 switching x 2 closeSeverity x 3 closeDuration.",
+      "Fixed settings copy main_v4.json (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, stockDays 0, steps 30). Years 2018, 2020, 2022 and both data versions as in main_v4.json; switching 0.2 and 0.8 as in main_v4.json.",
+      "A closure-only run still needs a target. target SAU with severity 0 loses nothing (the change-2 docs say to do this). The main shock's duration and repair are left at their defaults; they do nothing at severity 0.",
+      "Closures start at step 2 and reopen in a straight line over 4 steps (closeStart and closeRepair defaults in scenario.js). Both lanes close and reopen at the same steps.",
+      "closures is built by scenario.js from pair, case, closeSeverity and closeDuration, because the lab's CSV writer writes a list of objects in the grid as [object Object].",
+      "\"needs_hypothesis\": true is NOT in this plan: the lab runner treats any plan that has a needs_hypothesis entry as a version 3 plan and refuses it. The version 4 runner already requires a hypothesis and \"approved\": true for every research plan.",
+      "Stocks are 0, as in main_v4.json. A Hormuz closure with stocks is question 03's strait version."
+    ],
+    "fixed": {
+      "target": "SAU",
+      "severity": 0,
+      "sellerRule": "choice",
+      "sellerStrength": 30,
+      "spareWhere": "even",
+      "spareShare": 0.03,
+      "spareResidual": 0.1,
+      "targetSpare": 0,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "stockDays": 0,
+      "steps": 30
+    },
+    "grid": {
+      "pair": [
+        "hormuz+bab-el-mandeb",
+        "malacca+suez"
+      ],
+      "data": [
+        "reported",
+        "corrected"
+      ],
+      "year": [
+        2018,
+        2020,
+        2022
+      ],
+      "switching": [
+        0.2,
+        0.8
+      ],
+      "closeSeverity": [
+        0.5,
+        1
+      ],
+      "closeDuration": [
+        3,
+        6,
+        12
+      ],
+      "case": [
+        "none",
+        "A",
+        "B",
+        "AB"
+      ]
+    },
+    "output": "output/main.csv"
+  },
+  "runs": 576,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/06-double-squeeze/scenario.js": "03417db1a65bfea54153fdc2bdb30fa1cb4ef8d0e034b43187d06d7a9f2cdc99"
+  },
+  "git_commit": "5897b535453c04b7a636b8afb040d5c6f9607c74",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "21a1e6707155a4a075a6640349da12d7e2a5e29af2ab098cab7984fb45b6df3b",
+  "excluded_from_place_conclusions": {
+    "2018": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CAN": "Graded poor in 2018 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2020": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CARIB": "Graded poor in 2020 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2022": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "ZAF": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "OCEANIA": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "WAFR": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "CARIB": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    }
+  },
+  "question": "research/questions/06-double-squeeze",
+  "question_node": "rq:choke-q1",
+  "project": "agentcountry",
+  "scenario": "research/questions/06-double-squeeze/scenario.js"
+}
