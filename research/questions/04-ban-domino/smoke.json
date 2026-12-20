@@ -1,0 +1,11 @@
+{
+  "purpose": "Software check only. Not a result. Two runs on the 2019 wheat network: a Russian export ban with the peer ban rule on.",
+  "project": "agentcountry",
+  "question_node": "rq:food-a",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "product": "1001", "production": "usda_psd", "data": "corrected", "target": "RUS", "shockKind": "export", "severity": 0.45,
+             "startStep": 2, "duration": 4, "repair": 2, "steps": 12, "stocksCase": "none", "stockDays": 0, "theta": 0.02 },
+  "grid": { "kPeers": [1, 99] },
+  "output": "output/smoke.csv"
+}
