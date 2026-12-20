@@ -112,8 +112,9 @@ for t, name in (("test1", "1. Total shortage lower with the release"), ("test2",
                 ("test3", r"3. Cut $\geq$ 25\% of released stock")):
     held = sum(g[t] == "True" for g in groups)
     lv = S["by_level"][t]
-    lowest = min((v, f"{NAMES[l]} {k}") for l, d in lv.items() for k, v in d.items())
-    lowtxt = pct(lowest[0]) + r"\%" + ("" if lowest[0] == 1 else f" ({lowest[1]})")
+    low = min(v for d in lv.values() for v in d.values())
+    tied = [f"{NAMES[l]} {k}" for l, d in lv.items() for k, v in d.items() if abs(v - low) < 1e-12]  # every level at the minimum
+    lowtxt = pct(low) + r"\%" + ("" if low == 1 else f" ({'; '.join(tied)})")
     lines.append(f"{name} & {held} of {G} ({pct(S['overall'][t])}\\%) & {lowtxt} \\\\")
 lines.append(r"\midrule")
 lines.append(f"\\multicolumn{{2}}{{l}}{{Every level above half: {yn(S['every_level_above_half'])}. Verdict by the pre-registered rules}} & \\textbf{{{S['verdict']}}} \\\\")
