@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:38:17.841Z",
+ "generated": "2026-12-20T07:43:48.543Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -704,6 +704,19 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/experiments/main.json"
    ]
+  },
+  {
+   "status": "done",
+   "paths": [
+    "projects/agentcountry/experiments/main_v4.json",
+    "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:main-v4",
+   "type": "hypothesis",
+   "title": "main_v4: switching passes on more per lost barrel in large disruptions",
+   "summary": "AI-drafted (Claude), approved by Pranav for an overnight run: easier switching passes on more shortage per barrel of lost output at a 50% loss than at a 10% loss. Tested 2026-12-20: supported by the fixed rules, only just (136/162 = 84.0% positive; USA 28/54, one short of mixed); MEAST 54/54; side test 15 sign changes in 104, 5 full flips. Unvalidated prototype, claim about the model only.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1583,12 +1596,13 @@ window.LAB_GRAPH = {
    "status": "not_validated",
    "paths": [
     "projects/agentcountry/experiments/output/main_v4.csv",
-    "projects/agentcountry/experiments/output/main_v4.manifest.json"
+    "projects/agentcountry/experiments/output/main_v4.manifest.json",
+    "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
    ],
    "id": "result:agentcountry:main_v4",
    "type": "result",
    "title": "Result: agentcountry/main_v4 (864 runs)",
-   "summary": "864 runs of projects/agentcountry/experiments/main_v4.json. Main experiment. When does switching suppliers reduce crude-oil shortages, and when does it pass them on to other places?",
+   "summary": "864 runs of main_v4. By the plan rules the hypothesis is supported, narrowly: D positive in 136/162 (84.0%), USA only 28/54; MEAST 54/54. Model is an unvalidated prototype: not a real-world finding.",
    "project": "agentcountry",
    "runs": 864,
    "manifest": "projects/agentcountry/experiments/output/main_v4.manifest.json",
@@ -1610,12 +1624,13 @@ window.LAB_GRAPH = {
    "status": "not_validated",
    "paths": [
     "projects/agentcountry/experiments/output/sensitivity_v4.csv",
-    "projects/agentcountry/experiments/output/sensitivity_v4.manifest.json"
+    "projects/agentcountry/experiments/output/sensitivity_v4.manifest.json",
+    "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
    ],
    "id": "result:agentcountry:sensitivity_v4",
    "type": "result",
    "title": "Result: agentcountry/sensitivity_v4 (416 runs)",
-   "summary": "416 runs of projects/agentcountry/experiments/sensitivity_v4.json. Side test for the main experiment: would its answer change if one fixed assumption were different?",
+   "summary": "416 runs of sensitivity_v4. 15 of 104 comparisons change sign vs the unchanged case (5 positive-to-negative), most with spareShare; its keeps-the-same-sign hypothesis does not hold. Prototype only.",
    "project": "agentcountry",
    "runs": 416,
    "manifest": "projects/agentcountry/experiments/output/sensitivity_v4.manifest.json",
@@ -2834,6 +2849,12 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "hypothesis:agentcountry:main-v4",
+   "type": "answers",
+   "to": "rq:agentcountry:switching",
+   "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+  },
+  {
    "from": "plan:_template:main",
    "type": "depends_on",
    "to": "component:_template:toy-model"
@@ -2917,6 +2938,12 @@ window.LAB_GRAPH = {
    "from": "plan:agentcountry:main_v4",
    "type": "part_of",
    "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:main_v4",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:main-v4",
+   "note": "AI-drafted hypothesis, approved by Pranav for an overnight run"
   },
   {
    "from": "plan:agentcountry:sensitivity_v4",
@@ -3042,6 +3069,12 @@ window.LAB_GRAPH = {
   },
   {
    "from": "result:agentcountry:main_v4",
+   "type": "about",
+   "to": "hypothesis:agentcountry:main-v4",
+   "note": "supported by the pre-registered rules, by a narrow margin; prototype, not validated"
+  },
+  {
+   "from": "result:agentcountry:main_v4",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -3049,6 +3082,12 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:main_v4",
    "type": "produced_by",
    "to": "plan:agentcountry:main_v4"
+  },
+  {
+   "from": "result:agentcountry:sensitivity_v4",
+   "type": "about",
+   "to": "hypothesis:agentcountry:main-v4",
+   "note": "side test: 15 of 104 comparisons change sign, 5 full flips; cannot rescue or replace the main result"
   },
   {
    "from": "result:agentcountry:sensitivity_v4",
