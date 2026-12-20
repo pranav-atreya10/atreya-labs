@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T18:36:36.741Z",
+ "generated": "2026-12-20T18:45:41.111Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -717,6 +717,19 @@ window.LAB_GRAPH = {
    "type": "hypothesis",
    "title": "03 clock: stocks buy at least their face value (strait version)",
    "summary": "AI-drafted, approved for an overnight run: with S days of stocks a Hormuz closure (half or full) can last at least S/30 months before shortage outside the Gulf passes 5% of blocked Hormuz flow; no stocks gives clock 0; half-closure clock >= full; strait clock <= node-shock clock. Tested 2026-12-20: MIXED by the fixed rules (Test A 36/36, Test B 30/30, clock(0)=0 only 6/12 because a half closure blocks nothing with routeGrowth 3; Test C mixed 32/48) in the unvalidated model only, with assumed route tags.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/04-ban-domino/main.json",
+    "research/questions/04-ban-domino/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:04-ban-domino-main",
+   "type": "hypothesis",
+   "title": "Ban domino: a tipping point in theta, rice with stocks contained, stocks damp chains",
+   "summary": "AI-drafted, approved by Pranav. MIXED: rice tips between theta 0.02 and 0.05; wheat never cascades; stocks never add bans but do not contain the rice chain at 0.02.",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },
@@ -1852,6 +1865,32 @@ window.LAB_GRAPH = {
   {
    "status": "active",
    "paths": [
+    "research/questions/04-ban-domino/main.json"
+   ],
+   "id": "plan:agentcountry:04-ban-domino.main",
+   "type": "experiment_plan",
+   "title": "04-ban-domino main plan",
+   "summary": "Main plan. Does one big exporter's export ban set off a chain of bans by other exporters in the model? Rice (India bans, 2022 network) and wheat (Russia bans, 2021 network), with peers that ban when their own shortage passes theta or when kPeers other peers already ban (model change 6), with and without USDA PSD stocks (change 4), on the new product networks (change 3).",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/04-ban-domino/smoke.json"
+   ],
+   "id": "plan:agentcountry:04-ban-domino.smoke",
+   "type": "experiment_plan",
+   "title": "04-ban-domino smoke plan",
+   "summary": "Software check only. Not a result. Two runs on the 2019 wheat network: a Russian export ban with the peer ban rule on.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
     "research/questions/06-double-squeeze/main.json"
    ],
    "id": "plan:agentcountry:06-double-squeeze.main",
@@ -2192,6 +2231,88 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "a816c69dec445125fd54d8065d734bb9ebb3982035daea60d0d4e3d3dd6fff43",
    "finished": "2026-12-20T07:26:39.648Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/04-ban-domino/output/main.csv",
+    "research/questions/04-ban-domino/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:04-ban-domino.main",
+   "type": "result",
+   "title": "Result: 04-ban-domino/main (48 runs)",
+   "summary": "48 runs of research/questions/04-ban-domino/main.json. Main plan. Does one big exporter's export ban set off a chain of bans by other exporters in the model? Rice (India bans, 2022 network) and wheat (Russia bans, 2021 network), with peers that ban when their own shortage passes theta or when kPeers other peers already ban (model change 6), with and without USDA PSD stocks (change 4), on the new product networks (change 3).",
+   "project": "agentcountry",
+   "runs": 48,
+   "manifest": "research/questions/04-ban-domino/output/main.manifest.json",
+   "code_fingerprint": "11abdd1d97be4312c76aaadebff1ad3140471850bf1e94a6162fcb606e8b6e7c",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/04-ban-domino/scenario.js": "aec7ae5a815a8bdd444b72bd34aefce3b17d61436263a4c2db87dc037a7d4084"
+   },
+   "csv_sha256": "4f4161169b088385f2b3d3b0ccabb2b06bc84755d95b047438e245135fbd5d5b",
+   "finished": "2026-12-20T18:43:30.584Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/04-ban-domino/output/smoke.csv",
+    "research/questions/04-ban-domino/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:04-ban-domino.smoke",
+   "type": "result",
+   "title": "Result: 04-ban-domino/smoke (2 runs)",
+   "summary": "2 runs of research/questions/04-ban-domino/smoke.json. Software check only. Not a result. Two runs on the 2019 wheat network: a Russian export ban with the peer ban rule on.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/04-ban-domino/output/smoke.manifest.json",
+   "code_fingerprint": "11abdd1d97be4312c76aaadebff1ad3140471850bf1e94a6162fcb606e8b6e7c",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/04-ban-domino/scenario.js": "aec7ae5a815a8bdd444b72bd34aefce3b17d61436263a4c2db87dc037a7d4084"
+   },
+   "csv_sha256": "c8e351c41deab5b64b16fa3bb1346f7cb31908c937a28dbeb94ae3447db5f0e7",
+   "finished": "2026-12-20T18:43:21.099Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -4053,6 +4174,11 @@ window.LAB_GRAPH = {
    "note": "AI-drafted, approved by Pranav for overnight run; prototype model, assumed route tags"
   },
   {
+   "from": "hypothesis:agentcountry:04-ban-domino-main",
+   "type": "answers",
+   "to": "rq:food-a"
+  },
+  {
    "from": "hypothesis:agentcountry:06-double-main",
    "type": "answers",
    "to": "rq:choke-q1"
@@ -4195,6 +4321,36 @@ window.LAB_GRAPH = {
   },
   {
    "from": "plan:agentcountry:03-clock-runs-out.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "about",
+   "to": "rq:food-a"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:ban-trigger"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:04-ban-domino-main"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.smoke",
+   "type": "about",
+   "to": "rq:food-a"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.smoke",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -4523,6 +4679,38 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:03-clock-runs-out.smoke",
    "type": "produced_by",
    "to": "plan:agentcountry:03-clock-runs-out.smoke"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.main",
+   "type": "answers",
+   "to": "rq:food-a",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:04-ban-domino.main"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.smoke",
+   "type": "about",
+   "to": "rq:food-a",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:04-ban-domino.smoke"
   },
   {
    "from": "result:agentcountry:06-double-squeeze.main",

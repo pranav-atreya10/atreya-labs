@@ -33,10 +33,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Updated 20 December 2026 (afternoon), after model change 3 (new products) was built.
 
-- **Runs now:** only a one-country shock on oil. With `exportHit: 1` it also cuts that country's exports, but it always cuts production too, so it is not a ban.
-- **Needs a change inside agentcountry:** a food commodity (change 3), export-only shocks and a rule that starts a ban when a country is short or when `k` others have banned (change 6), several countries banning at once (change 1), and stock levels per country for a stock-based trigger (change 4). See `research/MODEL_CHANGES.md`.
+- **Runs now:** rice and wheat networks (change 3), export-only first bans and the peer ban rule (change 6), USDA PSD stocks (change 4). The main plan ran (48 runs): **mixed** (see `RESULTS.md`). Rice has a sharp tipping point in the model; wheat never cascades. Hypothesis drafted by AI (Claude), approved by Pranav Atreya; the model is an unvalidated prototype and the ban rule's numbers are assumed.
+- **Still missing:** a stock-based trigger run (`trigger: "stock"` exists but was not used), maize (HS 1005, not in the filtered BACI file), the real ban dates (IFPRI tracker) for a validation test, and a record of which peers ban.
 
 ## Before claiming anything is new
 
