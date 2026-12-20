@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T13:04:32.648Z",
+ "generated": "2026-12-20T13:06:40.845Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
