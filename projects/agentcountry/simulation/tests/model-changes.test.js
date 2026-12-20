@@ -370,3 +370,52 @@ test("change 7: demand shocks are checked, and barrels balance on oil", () => {
   balances(run);
   for (const f of run.frames) run.net.routes.forEach((r, k) => assert.ok(f.orders[k] <= r.capacity + 1e-6));
 });
+
+// ---------- Change 8: term-contract shares ----------
+test("change 8: termShare 1 gives the same results as switching 0", () => {
+  const net = buildOilNetwork(2019);
+  for (const target of ["SAU", "RUS", "USA"]) for (const sellerRule of ["cutoff", "choice"]) {
+    const s = { ...net.settings, target, stockDays: 10, sellerRule, ...(sellerRule === "choice" ? { sellerStrength: 30 } : {}) };
+    assert.deepStrictEqual(simulate(net, { ...s, termShare: 1 }).frames, simulate(net, { ...s, switching: 0 }).frames, target + sellerRule);
+  }
+  for (const target of [ids[0], ids[12]]) assert.deepStrictEqual(simulate(synthetic, { target, termShare: 1 }).frames, simulate(synthetic, { target, switching: 0 }).frames);
+});
+
+test("change 8: contract volumes are filled first, never move, and shipping never exceeds exports", () => {
+  // A sells 10 to C and 10 to D, and makes 10 once hit. C has all of its flow on contract, D none.
+  const tiny = { countries: [["A", 0], ["B", 0], ["C", 10], ["D", 10]].map(([id, demand]) => ({ id, demand })), routes: [["A", "C", 10, 10], ["A", "D", 10, 10], ["B", "C", 0, 10], ["B", "D", 0, 10]] };
+  const go = (termShare) => simulate(tiny, { target: "A", severity: 0.5, spare: 0, startStep: 0, duration: 9, switching: 1, steps: 4, spareAt: { B: 20 }, termShare });
+  const f = go({ C: 1 }).frames;
+  assert.deepStrictEqual(f[0].shipped.slice(0, 2), [10, 0], "contract first");
+  near(f[1].orders[0], 10, "C's contract order never moves"); near(f[1].orders[2], 0, "C moves nothing to B");
+  near(f[1].orders[1], 0, "D moves its unfilled spot order away"); near(f[1].orders[3], 10, "to B");
+  // Short of even the contracts: pro-rata among them.
+  const g = go({ C: 1, D: 1 }).frames; assert.deepStrictEqual(g[0].shipped.slice(0, 2), [5, 5]); near(g[1].orders[0], 10, "kept"); near(g[1].orders[1], 10, "kept");
+  // Half on contract: 5 + 5 contract, then nothing left for spot.
+  const h = go(0.5).frames; assert.deepStrictEqual(h[0].shipped.slice(0, 2), [5, 5]); near(h[1].orders[0] + h[1].orders[2], 10, "C total"); near(h[1].orders[0], 5, "C moved its unfilled spot 5 away; the 5 on contract stay");
+  for (const termShare of [0.3, 0.7, { JPN: 0.8, KOR: 0.8, DEU: 0.5 }]) {
+    const run = runOne({ year: 2019, target: "SAU", termShare, stockDays: 10 }).run, p = run.net;
+    for (const fr of run.frames) {
+      const out = p.ids.map(() => 0); p.routes.forEach((r, k) => { out[r.from] += fr.shipped[k]; assert.ok(fr.shipped[k] <= fr.orders[k] + 1e-9); });
+      p.ids.forEach((id, i) => assert.ok(out[i] <= fr.produced[i] + fr.arrivals[i] + fr.drawn[i] + 1e-6, "ships no more than it has"));
+    }
+    balances(run);
+  }
+});
+
+test("change 8: termShare is checked", () => {
+  for (const bad of [-0.1, 1.5, "0.5", { XXX: 0.5 }, { [ids[0]]: 2 }, [0.5]]) assert.throws(() => simulate(synthetic, { target: ids[0], termShare: bad }), JSON.stringify(bad));
+  const fine = { year: 2019, target: "SAU" };
+  assert.deepStrictEqual(problems({ ...fine, termShare: { JPN: 0.6 } }), []);
+  for (const bad of [1.5, { XXX: 0.5 }, { JPN: 2 }, "x"]) { assert.ok(problems({ ...fine, termShare: bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, termShare: bad })); }
+});
+
+// ---------- All changes together ----------
+test("all changes together: barrels balance, nothing goes negative and orders stay within capacity", () => {
+  const { run } = runOne({ year: 2019, target: "SAU", alsoTargets: ["MEAST"], severity: 0.3, shockKind: "export", stocks: "jodi",
+    closures: [{ tag: "hormuz", severity: 0.8, startStep: 2, duration: 5, repair: 3 }, { tag: "bab-el-mandeb", severity: 0.5, startStep: 4, duration: 3, repair: 2 }],
+    release: { holders: ["USA", "JPN", "KOR", "DEU", "FRA"], startStep: 3, steps: 6, perStep: 0.1 }, allocation: "needFirst",
+    banRule: { peers: ["RUS", "USA", "CAN", "NORDIC"], theta: 0.05, k: 2, length: 4, cut: 0.5 }, demandShock: { nodes: ["CHN"], jump: 0.1, startStep: 3, duration: 4, repair: 2 }, termShare: { JPN: 0.7, KOR: 0.7 } });
+  balances(run);
+  for (const f of run.frames) { f.stock.forEach((x) => assert.ok(x >= -1e-9)); run.net.routes.forEach((r, k) => assert.ok(f.orders[k] >= -1e-9 && f.orders[k] <= r.capacity + 1e-6)); }
+});

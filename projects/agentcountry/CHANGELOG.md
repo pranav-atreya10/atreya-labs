@@ -11,6 +11,7 @@ Drafted by an AI from `research/MODEL_CHANGES.md`. **Not accepted.** Every new s
 - **Change 5** `allocation: "proRata"` (or `"history"`, `"priority"` with `priorityOf: { ID: score }`, `"needFirst"`): how a short seller shares its exports among buyers.
 - **Change 6** `shockKind: "output"` (or `"export"`: only exports fall) and `banRule: null` (`{ peers, theta, k, length, cut, trigger }`): places that ban exports when they are short (or low on stock), or when `k` others already ban. Frames get `banned` when on.
 - **Change 7** `demandShock: null` (`{ nodes, jump, startStep, duration, repair }`): demand rises at some places for a while and they order more. Shortage is measured against the shocked demand.
+- **Change 8** `termShare: 0` (a number or `{ buyer ID: share }`): part of each route's normal flow is a contract that is filled first and never switched.
 - The runner writes a list or object grid value to the CSV as quoted JSON (it would have split it into several columns before). No existing plan does this.
 
 ## Version 4.0-draft.3 (20 December 2026, branch `v4-draft`)

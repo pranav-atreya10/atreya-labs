@@ -19,6 +19,7 @@ const DEFAULT_OFF = {
   shockKind: "output",
   banRule: null,
   demandShock: null,
+  termShare: 0,
 };
 
 test("defaults: experiments/smoke_v4.json gives the committed CSV byte for byte", () => {
@@ -72,4 +73,9 @@ test("defaults (change 7): a demand shock with jump 0 changes nothing but the ex
   const net = buildOilNetwork(2019), s = { ...net.settings, target: "SAU", stockDays: 10 }, a = simulate(net, s);
   const b = simulate(net, { ...s, demandShock: { nodes: ["DEU", "JPN"], jump: 0, startStep: 2, duration: 6, repair: 4 } });
   assert.deepStrictEqual(b.frames.map(({ demandNow, ...f }) => f), a.frames);
+});
+
+test("defaults (change 8): termShare {} (nobody on contract) is the same as 0", () => {
+  const net = buildOilNetwork(2019), s = { ...net.settings, target: "RUS" };
+  assert.deepStrictEqual(simulate(net, { ...s, termShare: {} }).frames, simulate(net, s).frames);
 });

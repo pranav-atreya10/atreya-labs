@@ -29,6 +29,7 @@ Choose a year (2017 to 2024) or the older synthetic network, pick a place to dis
 | Shortage-sharing rule and buyer scores (`allocation`, `priorityOf`, overnight draft) | **Assumed.** No rule is known to be right; scores are chosen in each plan |
 | Ban trigger and strength (`banRule`: theta, k, length, cut; overnight draft) | **Assumed.** Chosen in each plan; no source |
 | Demand jumps (`demandShock`, overnight draft) and how extra orders are spread (by normal flow) | **Assumed.** Size and timing chosen in each plan; the spreading rule was picked by an AI |
+| Term-contract shares (`termShare`, overnight draft) | **Assumed.** Chosen in each plan; real contract terms are mostly not public |
 | Which chokepoints each route crosses (`closures`, overnight draft) | Sea paths from the `searoute` package 1.6.2 (Apache-2.0). **Assumed:** the port picked for each place, the shortest-port-pair rule, the Danish Straits boxes, and that every route is a sea route (pipelines are not told apart). Picked by an AI, to be checked. `data/route-tags.source.json` |
 
 Known data problems:

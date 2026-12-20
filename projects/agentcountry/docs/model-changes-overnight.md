@@ -15,6 +15,7 @@ No research experiment was run with any of these settings, and nothing here is a
 | 5. Shortage-sharing rule | `allocation`, `priorityOf` | `"proRata"`, `null` | done |
 | 6. Export-only shocks and an export-ban rule | `shockKind`, `banRule` | `"output"`, `null` | done |
 | 7. Demand shocks | `demandShock` | `null` | done |
+| 8. Term-contract shares | `termShare` | `0` | done |
 
 Units: the oil network uses thousand barrels a day; one step is one month.
 
@@ -156,6 +157,23 @@ Share of 2019 crude trade (by volume) on routes with each tag: Hormuz 39%, Malac
 - Each step, a shocked place's extra need (normal demand × jump now) is added to its orders, spread over its routes in proportion to their normal flow and never above a route's capacity (so routes with no normal flow get none of it). Extra need that does not fit is tried again next step. When the jump falls, the extra orders are taken back in proportion to its current orders. After that, normal switching and returning apply.
 - Home rationing, stock drawing and the shortage use **this step's demand**. **Decision written down:** shortage is measured against the shocked demand, so a place short of its extra demand counts as short. Shares that divide by demand in `measure()` (`hardestShare`, `shortageShare`) still divide by **normal** demand. Change this if a question needs the other choice.
 - Each frame gets `demandNow` when on.
+
+---
+
+## Change 8. Term contracts: `termShare`
+
+**In plain words.** Part of what a buyer gets comes on long contracts that cannot be switched (much LNG is sold this way). `termShare` says how much.
+
+```json
+"termShare": { "JPN": 0.7, "KOR": 0.7, "DEU": 0.2 }      or      "termShare": 0.5
+```
+
+- A number (the same for every buyer) or `{ buyer ID: share }` (places not named: 0). Shares from 0 to 1. Unknown ids stop the run.
+- On each route, the contract volume = the buyer's share × the route's **normal** flow. It never changes during the run.
+- **Shipping:** a seller fills contract volumes first (pro-rata among them if it cannot fill them all), then spot orders with what is left, by the `allocation` rule (change 5; pro-rata by default).
+- **Switching:** only the unfilled **spot** part of an order can move. The contract part never moves, and orders moved onto a route are spot.
+- `termShare: 1` gives exactly the same frames as `switching: 0` (tested), and `0` (or `{}`) is the old model.
+- **Assumed:** the shares themselves (contract terms are mostly paywalled, see `research/open-questions.md`), and that a contract is a fixed volume on one route.
 
 ---
 

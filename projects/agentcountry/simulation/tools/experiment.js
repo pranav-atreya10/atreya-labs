@@ -48,6 +48,8 @@ const ALLOWED = {
   demandShock: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "duration,jump,nodes,repair,startStep" && Array.isArray(v.nodes) && v.nodes.length > 0 && v.nodes.every((id) => NODE_IDS.includes(id)) &&
     new Set(v.nodes).size === v.nodes.length && typeof v.jump === "number" && v.jump >= 0 && v.jump <= 10 && ["startStep", "duration", "repair"].every((k) => Number.isInteger(v[k]) && v[k] >= 0 && v[k] <= 1000),
     "null (off) or { nodes: [different node ids], jump: 0 to 10, startStep, duration, repair: whole numbers from 0 to 1000 }"],
+  termShare: [(v) => (typeof v === "number" && v >= 0 && v <= 1) || isMap(v) && Object.entries(v).every(([id, x]) => NODE_IDS.includes(id) && typeof x === "number" && x >= 0 && x <= 1),
+    "a number from 0 to 1, or { buyer ID: share from 0 to 1 }"],
   alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
@@ -85,6 +87,7 @@ function problems(settings) {
   if (isMap(settings.banRule) && Array.isArray(settings.banRule.peers)) for (const id of settings.banRule.peers) if (!NODE_IDS.includes(id)) bad.push(`banRule.peers: unknown node id "${id}"`);
   if (isMap(settings.banRule) && settings.banRule.trigger === "stock" && !has("stocks") && !(full.stockDays > 0) && !isMap(settings.stockDaysByNode)) bad.push('banRule trigger "stock" needs stocks: give stockDays, stocks or stockDaysByNode');
   if (isMap(settings.demandShock) && Array.isArray(settings.demandShock.nodes)) for (const id of settings.demandShock.nodes) if (!NODE_IDS.includes(id)) bad.push(`demandShock.nodes: unknown node id "${id}"`);
+  if (isMap(settings.termShare)) for (const id of Object.keys(settings.termShare)) if (!NODE_IDS.includes(id)) bad.push(`termShare: unknown node id "${id}"`);
   if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }

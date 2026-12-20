@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:05:29.489Z",
+ "generated": "2026-12-20T08:07:49.605Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1257,6 +1257,19 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:term-shares",
+   "type": "assumption",
+   "title": "Term-contract shares",
+   "summary": "Share of each buyer imports on fixed contracts (termShare); chosen per plan, real terms mostly not public.",
+   "project": "agentcountry",
+   "setting": "termShare",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "assumption:agentcountry:usable-stocks",
    "type": "assumption",
@@ -1478,6 +1491,20 @@ window.LAB_GRAPH = {
    "summary": "Per-place stock days (or JODI-reported ones) and a rule letting holders sell from stocks for a while. Off by default; draft.",
    "project": "agentcountry",
    "setting": "release",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:term-contracts",
+   "type": "model_component",
+   "title": "Term-contract shares (termShare)",
+   "summary": "Share of each route normal flow on a fixed contract: filled first, never switched. Off by default (0); draft.",
+   "project": "agentcountry",
+   "setting": "termShare",
    "last_updated": "2026-12-20"
   },
   {
@@ -2254,15 +2281,16 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc8-term-contracts",
    "type": "decision",
    "title": "Model change 8: term-contract shares",
-   "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration.",
+   "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 8,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "accepted",
@@ -2682,6 +2710,21 @@ window.LAB_GRAPH = {
    "to": "dataset:jodi-oil"
   },
   {
+   "from": "component:agentcountry:term-contracts",
+   "type": "assumes",
+   "to": "assumption:agentcountry:term-shares"
+  },
+  {
+   "from": "component:agentcountry:term-contracts",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:term-contracts",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "component:agentcountry:validator",
    "type": "part_of",
    "to": "project:agentcountry"
@@ -2973,6 +3016,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc8-term-contracts",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc8-term-contracts",
+   "type": "about",
+   "to": "component:agentcountry:term-contracts"
   },
   {
    "from": "decision:agentcountry:migrate-with-history",

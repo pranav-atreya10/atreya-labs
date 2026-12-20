@@ -61,6 +61,7 @@
     shockKind: "output",  // change 6: "output" (production falls) or "export" (only exports fall: an export ban)
     banRule: null,        // change 6: { peers: [ids], theta, k, length, cut, trigger }, bans that set each other off
     demandShock: null,    // change 7: { nodes: [ids], jump, startStep, duration, repair }, demand rises by jump (0.3 = +30%)
+    termShare: 0,         // change 8: share of each route's normal flow on a fixed term contract. A number, or { buyer ID: share }
   };
   const EPS = 1e-9;
 
@@ -185,6 +186,25 @@
       open = open.filter((a) => !full.includes(a));
     }
     return got;
+  }
+
+  /** Change 8: contract volume on each route = the buyer's term share x the route's normal flow. null when every share is 0. */
+  function termOf(termShare, net) {
+    const ok = (x) => typeof x === "number" && x >= 0 && x <= 1;
+    let share;
+    if (typeof termShare === "number") {
+      if (!ok(termShare)) throw new Error("termShare must be between 0 and 1");
+      share = net.ids.map(() => termShare);
+    } else if (termShare && typeof termShare === "object" && !Array.isArray(termShare)) {
+      share = net.ids.map(() => 0);
+      for (const [id, x] of Object.entries(termShare)) {
+        if (!net.index.has(id)) throw new Error("Unknown country in termShare: " + id);
+        if (!ok(x)) throw new Error("termShare " + id + " must be between 0 and 1");
+        share[net.index.get(id)] = x;
+      }
+    } else throw new Error("termShare must be a number or { ID: share }");
+    if (share.every((x) => x === 0)) return null;
+    return net.routes.map((r) => share[r.to] * r.flow);
   }
 
   /** Change 7: check demandShock. The same timing as the main shock; jump is the share added to normal demand (0 to 10). */
@@ -324,6 +344,7 @@
     let banLeft = new Array(n).fill(0);     // change 6: steps of ban still to come for each node
     const demandShock = checkDemandShock(s.demandShock, net);
     const bumped = new Array(n).fill(0);     // change 7: extra orders each shocked node has placed so far
+    const term = termOf(s.termShare, net);   // change 8: contract volume on each route, or null
     const buysOn = net.ids.map((_, i) => routes.map((r, k) => k).filter((k) => routes[k].to === i));
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
@@ -372,6 +393,7 @@
       const releasing = release && step >= release.startStep && step < release.startStep + release.steps;
       const released = release ? new Array(n).fill(0) : null;   // change 4: stock sold or used this step by a holder
       const banned = banRule ? banLeft.map((x) => x > 0) : null;  // change 6
+      const termGap = term ? routes.map(() => 0) : null;           // change 8: unfilled contract volume on each route
 
       for (let i = 0; i < n; i++) {
         const working = hit.has(i) ? 1 - shock : 1;
@@ -399,7 +421,20 @@
         // 4. Shipping
         const filled = wanted > EPS ? exported / wanted : 1;
         let delivered = filled;
-        if (s.allocation === "proRata") routes.forEach((r, k) => { if (r.from === i) shipped[k] = orders[k] * filled; });
+        if (term) {
+          // Change 8: contract volumes first (pro-rata among them if the seller is short), then spot orders with what is left.
+          let termWanted = 0;
+          routes.forEach((r, k) => { if (r.from === i) termWanted += Math.min(orders[k], term[k]); });
+          const termPart = termWanted > EPS ? Math.min(1, exported / termWanted) : 1, spotLeft = Math.max(0, exported - termWanted);
+          const mine = mineOf[i], spot = mine.map((k) => orders[k] - Math.min(orders[k], term[k]));
+          const spotKey = mine.map((k) => (s.allocation === "history" ? routes[k].flow : s.allocation === "priority" ? priority[routes[k].to] : lastShort[routes[k].to]));
+          const spotGot = allocate(s.allocation, spotLeft, open ? spot.map((x, a) => Math.min(x, Math.max(0, routes[mine[a]].capacity * open[mine[a]] - Math.min(orders[mine[a]], term[mine[a]])))) : spot, spotKey);
+          mine.forEach((k, a) => {
+            const fixed = Math.min(orders[k], term[k]), got = fixed * termPart;
+            shipped[k] = spotLeft > 0 ? got + spotGot[a] : got;
+            termGap[k] = fixed - got;
+          });
+        } else if (s.allocation === "proRata") routes.forEach((r, k) => { if (r.from === i) shipped[k] = orders[k] * filled; });
         else {
           // Change 5: another sharing rule. On a closed lane (change 2) an order counts only up to what the lane can carry.
           const mine = mineOf[i], caps = mine.map((k) => (open ? Math.min(orders[k], routes[k].capacity * open[k]) : orders[k]));
@@ -463,7 +498,7 @@
       }
 
       // 5 and 6. Orders for the next step
-      orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open);
+      orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open, termGap);
       arrivals = new Array(n).fill(0);
       routes.forEach((r, k) => { arrivals[r.to] += shipped[k]; });
     }
@@ -492,7 +527,7 @@
   }
 
   /** Each buyer keeps its total orders constant. Only the choice of seller changes. */
-  function nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open) {
+  function nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open, termGap) {
     const next = orders.slice();
     // Free room on a route. Change 2: on a (partly) closed lane only capacity x share open counts, and never below 0.
     const free = open ? (k) => Math.max(0, routes[k].capacity * open[k] - orders[k]) : (k) => routes[k].capacity - orders[k];
@@ -501,7 +536,8 @@
       routes.forEach((r, k) => { if (r.to === buyer) mine.push(k); });
 
       // 5. Switching: move part of each unfilled order to sellers with room. How room is judged depends on sellerRule.
-      const unfilled = mine.map((k) => orders[k] - shipped[k]);
+      // Change 8: an unfilled contract volume never moves. Only the unfilled spot part can.
+      const unfilled = termGap ? mine.map((k) => Math.max(0, orders[k] - shipped[k] - termGap[k])) : mine.map((k) => orders[k] - shipped[k]);
       if (s.sellerRule === "choice") {
         const wantMove = unfilled.map((u) => u * s.switching), wanted = sum(wantMove);
         moved.wanted += wanted;
