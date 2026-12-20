@@ -15,6 +15,9 @@ const geography = require("../js/geography.js");
 const ROOT = path.join(__dirname, "..", "..");
 
 const NODE_IDS = geography.nodes.map((n) => n.id);
+const ROUTE_TAGS = require("../js/route-tags.js"), TAG_NAMES = [...new Set(Object.values(ROUTE_TAGS).flat())].sort();
+const closureOk = (c) => c !== null && typeof c === "object" && !Array.isArray(c) && Object.keys(c).sort().join() === "duration,repair,severity,startStep,tag" &&
+  TAG_NAMES.includes(c.tag) && typeof c.severity === "number" && c.severity >= 0 && c.severity <= 1 && ["startStep", "duration", "repair"].every((k) => Number.isInteger(c[k]) && c[k] >= 0 && c[k] <= 1000);
 const oneOf = (list) => [(v) => list.includes(v), "one of " + list.join(", ")];
 const between = (low, high) => [(v) => typeof v === "number" && v >= low && v <= high, `a number from ${low} to ${high}`];
 const whole = (low, high) => [(v) => Number.isInteger(v) && v >= low && v <= high, `a whole number from ${low} to ${high}`];
@@ -28,6 +31,7 @@ const ALLOWED = {
   startStep: whole(0, 1000), duration: whole(0, 1000), repair: whole(0, 1000), steps: whole(1, 2000),
   shockPath: [(v) => Array.isArray(v) && v.length > 0 && v.every((x) => x >= 0 && x <= 1), "a list of numbers from 0 to 1"],
   // Model changes drafted overnight (docs/model-changes-overnight.md). All off by default.
+  closures: [(v) => Array.isArray(v) && v.every(closureOk), "a list of { tag, severity, startStep, duration, repair }, tag one of " + TAG_NAMES.join(", ") + ", severity from 0 to 1, the steps whole numbers from 0 to 1000"],
   alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
@@ -53,6 +57,7 @@ function problems(settings) {
   const full = { ...SETTINGS, ...settings };
   if (!has("shockPath") && full.steps < full.startStep + full.duration + full.repair + 3) bad.push("steps is too small: the run would end before recovery can be measured");
   if (has("sellerStrength") && !strong) bad.push('sellerStrength only works with sellerRule "gradual" or "choice"');
+  if (Array.isArray(settings.closures)) settings.closures.forEach((c, j) => { if (!closureOk(c)) bad.push(`closures[${j}] = ${JSON.stringify(c)} needs exactly tag (one of ${TAG_NAMES.join(", ")}), severity (0 to 1), startStep, duration and repair (whole numbers)`); });
   if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }
@@ -67,6 +72,7 @@ function runOne(all, hooks = {}) {
   if (bad.length) throw new Error(bad.join("; "));
   const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, ...settings } = all;
   const options = Object.fromEntries(Object.entries({ data, routeGrowth }).filter(([, v]) => v !== undefined));
+  if (Array.isArray(settings.closures) && settings.closures.length) options.routeTags = true;   // change 2: closures need the route tags
   let net = buildOilNetwork(year, options);
   if (hooks.network) net = hooks.network(net) || net;
   const full = { ...net.settings, ...settings };
@@ -144,7 +150,7 @@ function git(...args) { try { return execFileSync("git", args, { cwd: ROOT, enco
 
 /** What is needed to repeat a run: the plan, every file it used, the code version, and a fingerprint of the results. */
 function manifest(plan, out, runs) {
-  const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
+  const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "js/route-tags.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
   return { plan, runs, model_defaults: DEFAULTS, network_defaults: { ...SETTINGS, spareResidual: RESIDUAL }, code: Object.fromEntries(used.map((f) => [path.relative(ROOT, f), hash(f)])),
     git_commit: git("rev-parse", "HEAD"), uncommitted_changes: git("status", "--porcelain", "--", "simulation", "experiments/*.json") !== "",
     node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
@@ -186,4 +192,4 @@ if (require.main === module) {
     }));
   } else main(process.argv.slice(2));
 }
-module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest, planCsv, ALLOWED };
+module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest, planCsv, ALLOWED, TAG_NAMES };

@@ -53,6 +53,7 @@
     affectedAt: 0.02,     // "affected" = short by at least this share of demand
     // MODEL CHANGES (overnight draft, off by default; see docs/model-changes-overnight.md). Left at these values, results are unchanged.
     alsoTargets: [],      // change 1: more nodes hit by the same shock as target, e.g. ["MEAST"]
+    closures: [],         // change 2: [{ tag, severity, startStep, duration, repair }], lanes that close. Needs routes with tags
   };
   const EPS = 1e-9;
 
@@ -62,13 +63,19 @@
     const index = new Map(ids.map((id, i) => [id, i]));
     if (index.size !== ids.length) throw new Error("Two countries share an id");
     const seen = new Set();
-    const routes = network.routes.map(([from, to, flow, capacity]) => {
+    const routes = network.routes.map(([from, to, flow, capacity, tags]) => {
       const key = from + ">" + to;
       if (!index.has(from) || !index.has(to) || from === to) throw new Error("Bad route " + key);
       if (seen.has(key)) throw new Error("Route listed twice: " + key);
       if (!(flow >= 0 && capacity >= flow)) throw new Error("Flow is above capacity on " + key);
       seen.add(key);
-      return { from: index.get(from), to: index.get(to), flow, capacity };
+      const route = { from: index.get(from), to: index.get(to), flow, capacity };
+      // Change 2: an optional fifth element lists the chokepoints (sea lanes) the route crosses. Only kept when given.
+      if (tags !== undefined) {
+        if (!Array.isArray(tags) || !tags.every((t) => typeof t === "string")) throw new Error("Route tags must be a list of names on " + key);
+        route.tags = tags;
+      }
+      return route;
     });
     const demand = network.countries.map((c) => c.demand);
     const exportsOf = ids.map((_, i) => sum(routes.filter((r) => r.from === i).map((r) => r.flow)));
@@ -91,6 +98,30 @@
     return s.severity * Math.max(0, 1 - repaired);
   }
 
+  const CLOSURE_KEYS = ["tag", "severity", "startStep", "duration", "repair"];
+  /** Change 2: check the closures setting. Every closure needs all five keys, and its tag must be on at least one route. */
+  function checkClosures(closures, routes) {
+    if (!Array.isArray(closures)) throw new Error("closures must be a list");
+    const known = new Set(routes.flatMap((r) => r.tags || []));
+    return closures.map((c, j) => {
+      const where = "closures[" + j + "]";
+      if (!c || typeof c !== "object") throw new Error(where + " must be an object");
+      for (const key of Object.keys(c)) if (!CLOSURE_KEYS.includes(key)) throw new Error(where + ": unknown key " + key);
+      for (const key of CLOSURE_KEYS) if (c[key] === undefined) throw new Error(where + " needs " + key);
+      if (!known.has(c.tag)) throw new Error(where + ": no route has the tag " + JSON.stringify(c.tag) + " (build the network with route tags)");
+      if (!(c.severity >= 0 && c.severity <= 1)) throw new Error(where + ": severity must be between 0 and 1");
+      for (const key of ["startStep", "duration", "repair"]) if (!(c[key] >= 0 && c[key] < Infinity)) throw new Error(where + ": " + key + " must be 0 or more");
+      return { tag: c.tag, severity: c.severity, startStep: c.startStep, duration: c.duration, repair: c.repair, shockPath: null };
+    });
+  }
+
+  /** Change 2: share of each route still open at this step = product over its tags of (1 - closure). Same timing rule as shockAt. */
+  function openShare(closures, routes, step) {
+    const shut = new Map();
+    for (const c of closures) shut.set(c.tag, (shut.get(c.tag) === undefined ? 1 : shut.get(c.tag)) * (1 - shockAt(step, c)));
+    return routes.map((r) => (r.tags || []).reduce((x, t) => x * (shut.has(t) ? shut.get(t) : 1), 1));
+  }
+
   /** Run the whole simulation. Returns one frame per step. */
   function simulate(network, userSettings) {
     for (const key of Object.keys(userSettings || {})) if (!(key in DEFAULTS)) throw new Error("Unknown setting " + key);
@@ -107,6 +138,7 @@
       if (hit.has(net.index.get(id))) throw new Error("alsoTargets names " + id + " twice, or repeats target");
       hit.add(net.index.get(id));
     }
+    const closures = checkClosures(s.closures, routes);
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
@@ -133,6 +165,7 @@
 
     for (let step = 0; step < s.steps; step++) {
       const shock = shockAt(step, s);
+      const open = closures.length ? openShare(closures, routes, step) : null;   // change 2: share of each route still open
       const shipped = routes.map(() => 0);
       const home = new Array(n).fill(0);
       const produced = new Array(n).fill(0);
@@ -158,10 +191,18 @@
         const equalShare = demand[i] * share;
         const homeFirst = Math.min(demand[i], supply);
         home[i] = equalShare + s.homePriority * (homeFirst - equalShare);
-        const exported = Math.min(exportClaim, supply - home[i]);
+        let exported = Math.min(exportClaim, supply - home[i]);
         // 4. Shipping
         const filled = wanted > EPS ? exported / wanted : 1;
         routes.forEach((r, k) => { if (r.from === i) shipped[k] = orders[k] * filled; });
+        let delivered = filled;
+        if (open) {
+          // Change 2: a closed lane carries at most capacity x share open. What cannot ship stays with the seller.
+          let sent = 0;
+          routes.forEach((r, k) => { if (r.from === i) { shipped[k] = Math.min(shipped[k], r.capacity * open[k]); sent += shipped[k]; } });
+          exported = Math.min(exported, sent);
+          delivered = wanted > EPS ? exported / wanted : 1;
+        }
         // Imports are used before anything is produced, so spare output is never wasted.
         const used = home[i] + exported;
         produced[i] = Math.max(0, used - arrivals[i]);
@@ -172,7 +213,7 @@
         stored[i] = Math.min(left, fullStock[i] - stock[i]);
         unused[i] = left - stored[i];
         exportRoom[i] = Math.max(0, Math.min(canExport - exported, supply - used));
-        offered[i] = wanted > EPS ? filled : net.exportsOf[i] > EPS ? Math.min(1, exportRoom[i] / net.exportsOf[i]) : exportRoom[i] > EPS ? 1 : 0;
+        offered[i] = wanted > EPS ? delivered : net.exportsOf[i] > EPS ? Math.min(1, exportRoom[i] / net.exportsOf[i]) : exportRoom[i] > EPS ? 1 : 0;
       }
 
       // Results of this step
@@ -197,9 +238,10 @@
         // Recovery: how much of the worst shortage so far has gone away. null = no shortage yet.
         recovery: worst > s.affectedAt * 0.1 * totalDemand ? 1 - short / worst : null,
       });
+      if (open) frames[frames.length - 1].open = open;
 
       // 5 and 6. Orders for the next step
-      orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved);
+      orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open);
       arrivals = new Array(n).fill(0);
       routes.forEach((r, k) => { arrivals[r.to] += shipped[k]; });
     }
@@ -228,8 +270,10 @@
   }
 
   /** Each buyer keeps its total orders constant. Only the choice of seller changes. */
-  function nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved) {
+  function nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open) {
     const next = orders.slice();
+    // Free room on a route. Change 2: on a (partly) closed lane only capacity x share open counts, and never below 0.
+    const free = open ? (k) => Math.max(0, routes[k].capacity * open[k] - orders[k]) : (k) => routes[k].capacity - orders[k];
     for (let buyer = 0; buyer < n; buyer++) {
       const mine = [];
       routes.forEach((r, k) => { if (r.to === buyer) mine.push(k); });
@@ -240,13 +284,13 @@
         const wantMove = unfilled.map((u) => u * s.switching), wanted = sum(wantMove);
         moved.wanted += wanted;
         if (wanted <= EPS) continue;
-        const given = fillByChoice(wanted, mine.map((k) => routes[k].capacity - orders[k]), mine.map((k) => offered[routes[k].from]), s.sellerStrength), out = sum(given) / wanted;
+        const given = fillByChoice(wanted, mine.map(free), mine.map((k) => offered[routes[k].from]), s.sellerStrength), out = sum(given) / wanted;
         mine.forEach((k, a) => { const change = given[a] - wantMove[a] * out; next[k] += change; moved.away += Math.max(0, change); });
         continue;
       }
       const room = s.sellerRule === "gradual"
-        ? mine.map((k) => (routes[k].capacity - orders[k]) * Math.pow(offered[routes[k].from], s.sellerStrength))
-        : mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : routes[k].capacity - orders[k]));
+        ? mine.map((k) => free(k) * Math.pow(offered[routes[k].from], s.sellerStrength))
+        : mine.map((k, a) => (unfilled[a] > 1e-6 * (orders[k] + 1) ? 0 : free(k)));
       const wantMove = unfilled.map((u) => u * s.switching);
       const totalMove = Math.min(sum(wantMove), sum(room));
       moved.wanted += sum(wantMove);
@@ -257,7 +301,9 @@
     }
 
     // 6. Returning: go back towards usual orders, but only into room the seller really has.
-    const wish = routes.map((r, k) => Math.max(0, r.flow - next[k]) * s.returnRate);
+    const wish = open
+      ? routes.map((r, k) => Math.min(Math.max(0, r.flow - next[k]) * s.returnRate, Math.max(0, r.capacity * open[k] - next[k])))   // change 2: never back onto a closed lane
+      : routes.map((r, k) => Math.max(0, r.flow - next[k]) * s.returnRate);
     const perSeller = new Array(n).fill(0);
     routes.forEach((r, k) => { perSeller[r.from] += wish[k]; });
     const granted = routes.map((r, k) => wish[k] * Math.min(1, perSeller[r.from] > EPS ? exportRoom[r.from] / perSeller[r.from] : 0));
@@ -284,7 +330,7 @@
     return total;
   }
 
-  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice };
+  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice, openShare };
   root.CascadeModel = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

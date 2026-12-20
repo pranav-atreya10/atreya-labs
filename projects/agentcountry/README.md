@@ -24,6 +24,7 @@ Choose a year (2017 to 2024) or the older synthetic network, pick a place to dis
 | Crude use | Worked out: production + imports − exports |
 | Data-quality grades, reported stocks | JODI-Oil |
 | Spare capacity, switching speed, rationing, usable stocks, route limits, repair time | **Assumed.** Adjustable or listed in `simulation/js/oil-network.js` |
+| Which chokepoints each route crosses (`closures`, overnight draft) | Sea paths from the `searoute` package 1.6.2 (Apache-2.0). **Assumed:** the port picked for each place, the shortest-port-pair rule, the Danish Straits boxes, and that every route is a sea route (pipelines are not told apart). Picked by an AI, to be checked. `data/route-tags.source.json` |
 
 Known data problems:
 - Some BACI quantities are impossible. They are replaced by a fixed price rule, and each one is listed in `data/oil/replaced_quantities.csv`.

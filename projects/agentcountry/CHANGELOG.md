@@ -6,6 +6,7 @@ Newest first. "Passed on" means extra shortage at places that do worse because o
 Drafted by an AI from `research/MODEL_CHANGES.md`. **Not accepted.** Every new setting is off by default, and with it off every result is byte-identical (`simulation/tests/defaults-identical.test.js`). Explained in `docs/model-changes-overnight.md`. No research run uses them.
 
 - **Change 1** `alsoTargets: []`: more places hit by the same shock as `target`. Unknown ids stop the run. Every hit place is left out of "others".
+- **Change 2** `closures: []`: lanes that close for a while (`{ tag, severity, startStep, duration, repair }`). Routes carry chokepoint tags from `data/route-tags.json`, computed with the `searoute` package from **assumed** port locations. Closed lanes ship less; sellers keep producing. Unknown tags stop the run.
 - The runner writes a list or object grid value to the CSV as quoted JSON (it would have split it into several columns before). No existing plan does this.
 
 ## Version 4.0-draft.3 (20 December 2026, branch `v4-draft`)

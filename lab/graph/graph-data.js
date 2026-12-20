@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:44:22.772Z",
+ "generated": "2026-12-20T07:53:24.436Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -970,19 +970,20 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-19"
   },
   {
-   "status": "proposed",
+   "status": "active",
    "paths": [
     "research/questions.json",
-    "research/open-questions.md"
+    "research/open-questions.md",
+    "projects/agentcountry/data/route-tags.source.json"
    ],
    "id": "dataset:searoute",
    "type": "dataset",
    "title": "searoute (sea-route calculator)",
-   "summary": "Software that computes shipping routes between ports. Marked unverified in the report.",
-   "source_url": "not checked yet (see research/open-questions.md)",
-   "licence": "not checked yet (see research/open-questions.md)",
-   "years": "not checked yet (see research/open-questions.md)",
-   "last_updated": "2026-12-19"
+   "summary": "Python package that computes shortest sea paths and the passages they cross. Used overnight (20 Dec 2026) for agentcountry route tags.",
+   "source_url": "https://github.com/genthalili/searoute-py (PyPI package searoute 1.6.2)",
+   "licence": "Apache-2.0 (package); bundled sea-network data licence not checked separately",
+   "years": "not year-specific",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "proposed",
@@ -1158,6 +1159,20 @@ window.LAB_GRAPH = {
     "projects/agentcountry/simulation/js/oil-network.js",
     "projects/agentcountry/README.md"
    ]
+  },
+  {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/data/route-tags.source.json",
+    "projects/agentcountry/src/build_route_tags.py"
+   ],
+   "id": "assumption:agentcountry:route-tags",
+   "type": "assumption",
+   "title": "Route chokepoint tags (ports, shortest pair, sea only)",
+   "summary": "Hand-picked ports per node and shortest sea path decide which chokepoints a route crosses; pipelines are treated as sea routes. Picked by an AI, to be checked.",
+   "project": "agentcountry",
+   "setting": "closures",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1342,6 +1357,20 @@ window.LAB_GRAPH = {
     "projects/agentcountry/simulation/js/view.js",
     "projects/agentcountry/simulation/js/app.js"
    ]
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:route-closures",
+   "type": "model_component",
+   "title": "Chokepoint tags and route closures (closures)",
+   "summary": "Routes carry chokepoint tags (data/route-tags.json); closures cut shipping on tagged routes mid-run without cutting production. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "closures",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -2033,15 +2062,16 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc2-chokepoint-tags",
    "type": "decision",
    "title": "Model change 2: chokepoint tags on routes and route closures",
-   "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration.",
+   "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 2,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
@@ -2454,6 +2484,26 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "component:agentcountry:route-closures",
+   "type": "assumes",
+   "to": "assumption:agentcountry:route-tags"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "uses_data",
+   "to": "dataset:searoute"
+  },
+  {
    "from": "component:agentcountry:validator",
    "type": "part_of",
    "to": "project:agentcountry"
@@ -2690,6 +2740,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc2-chokepoint-tags",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc2-chokepoint-tags",
+   "type": "about",
+   "to": "component:agentcountry:route-closures"
   },
   {
    "from": "decision:agentcountry:mc3-commodities",

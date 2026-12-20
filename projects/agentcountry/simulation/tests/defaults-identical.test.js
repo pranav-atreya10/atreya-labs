@@ -11,6 +11,7 @@ const ROOT = path.join(__dirname, "..", "..");
 /** Each new setting at its default value, as a plan would write it. */
 const DEFAULT_OFF = {
   alsoTargets: [],
+  closures: [],
 };
 
 test("defaults: experiments/smoke_v4.json gives the committed CSV byte for byte", () => {
@@ -42,5 +43,14 @@ test("defaults: the model alone, on the synthetic and the oil network, every tar
   for (const [net, base] of nets) for (const { id: target } of net.countries) {
     const s = { ...base, target, stockDays: 10 }, a = simulate(net, s), b = simulate(net, { ...s, ...DEFAULT_OFF });
     assert.deepStrictEqual(b.frames, a.frames, target); assert.deepStrictEqual(b.moved, a.moved, target);
+  }
+});
+
+test("defaults (change 2): route tags on the network change nothing while no lane is closed", () => {
+  for (const target of ["SAU", "RUS", "USA", "MEAST"]) {
+    const plain = buildOilNetwork(2019), tagged = buildOilNetwork(2019, { routeTags: true }), s = { ...plain.settings, target };
+    assert.ok(tagged.routes.every((r) => Array.isArray(r[4])));
+    assert.deepStrictEqual(simulate(tagged, s).frames, simulate(plain, s).frames, target);
+    assert.deepStrictEqual(simulate(tagged, { ...s, closures: [] }).frames, simulate(plain, s).frames, target);
   }
 });
