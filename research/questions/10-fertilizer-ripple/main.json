@@ -1,0 +1,57 @@
+{
+  "purpose": "Main plan, FIRST PART of the question only. A full closure of the Strait of Hormuz on the urea network (model change 3, product 310210; change 2, closures): which places run short of urea, including places that buy little urea from the Gulf, and (as an analysis-side stand-in for the missing crop link) which places are exposed through the places they buy rice and wheat from. The crop-yield link itself is NOT in the model.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q2",
+  "scenario": "scenario.js",
+  "hypothesis": "(H1) The shortage ripples past the Gulf's own customers: in every run, at least 3 checked places that bought less than 10% of their urea from the Gulf (MEAST + SAU) that year are short by at least 2% of their normal urea imports on average while the strait is shut and reopening. (H2) Exposure through food suppliers is a different list from direct urea shortage: in every run, the Spearman rank correlation between the food-exposure index and the place's own urea shortage share is below 0.5 (over places importing at least 1,000 t a day of rice plus wheat). (H3) A longer closure reaches more places: the number of checked places short by at least 2% is at least as large with 6 months as with 3, in every (year, allocation) pair. Reason, from the model's rules only: closed Gulf routes strand about a third of traded urea, the Gulf's buyers move orders to Russia, North Africa, China and others, and those sellers' usual buyers are then cut too (the cascade agentcountry was built for); food suppliers are big grain exporters (Russia, the EU, the Americas, India, Southeast Asia) whose urea position has little to do with the importer's own. Against this: Gulf exporters can still sell on routes that do not cross Hormuz in the model only if such routes exist (the tags say all MEAST and SAU exports cross it), and route growth of 3x may let the other sellers cover most of the gap.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+    "Drafted on 20 December 2026 (afternoon), before any run of this plan and before its smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+    "What the AI had seen: the model code; the urea data (top exporters 2021: MEAST 31%, NAFR 14%, RUS 12%, CHN 10%, SAU 8%); a change-3 test run of a 2-month Hormuz closure on the 2019 urea network whose only check was that routes carry tags (its numbers were not printed or read); news on the 2026 Hormuz disruption (ITC via Fertilizer Daily, below). No other run of urea with a shock.",
+    "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted yet) is an unvalidated prototype. Urea has no production source here (production = exports, ASSUMED), so 'short' means short of imported urea. About the model only."
+  ],
+  "approved": true,
+  "analysis": [
+    "Checked places: every node except MEAST, SAU and net.excluded for that year (none for urea), with normal urea use (imports) >= 0.001 x world urea use.",
+    "Gulf share of a place's urea imports, g_i: from projects/agentcountry/data/products/310210-trade/node_flows.csv, version 'corrected', that year: flow from MEAST and SAU into i / all flows into i.",
+    "Urea shortage share u_i = the run's shortWin_<ID>.",
+    "H1: in each run, count checked places with g_i < 0.10 and u_i >= 0.02. Holds if the count is >= 3 in all 8 runs.",
+    "Food-exposure index (analysis-side stand-in, NOT a model output): f_i = sum over suppliers j of w_ij x u_j, where w_ij = (rice + wheat tonnes from j to i) / (i's rice + wheat imports), from data/products/1006-usda_psd and 1001-usda_psd node_flows.csv, corrected, same year; for every supplier j (MEAST and SAU included) u_j is its own shortWin_<ID>. No lag and no yield response: it only says 'your food suppliers ran short of imported urea'.",
+    "H2: in each run, Spearman rho(f_i, u_i) over places with rice + wheat imports >= 1000 t a day (MEAST and SAU left out) < 0.5. Holds if true in all 8 runs.",
+    "H3: count checked places with u_i >= 0.02; in each (year, allocation) pair, count(6 months) >= count(3 months). Holds in all 4 pairs.",
+    "Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in more than half the runs (5 or more). Anything else is MIXED. Each part reported alone.",
+    "Also reported: the 10 places with the highest u_i and f_i in each year (6-month closure, proRata), with g_i.",
+    "No validation against a real event in this plan. For context only: the International Trade Centre reported that urea exports from Hormuz-dependent economies fell 83% by volume in April 2026 compared with April 2025 (Fertilizer Daily, 7 August 2026, https://www.fertilizerdaily.com/20260807-un-itc-hormuz-disruption-urea-exports-83-percent-drop/md/); importer-level data for 2026 are not in the repository.",
+    "Thresholds (10%, 2%, 3 places, 0.5, 1000 t a day) are judgement calls fixed before running. No randomness, so no p-values."
+  ],
+  "notes": [
+    "8 runs = 2 years (2021 before the 2022 fertilizer price spike, 2023 the latest full year in agentcountry's urea data besides 2024) x 2 closure lengths x 2 sharing rules.",
+    "Closure-only run: target MEAST with alsoTargets [SAU] at severity 0, as in question 01. Route tags (change 2, ASSUMED) send all MEAST and SAU exports through Hormuz.",
+    "Fixed settings copy main_v4.json where they apply."
+  ],
+  "fixed": {
+    "product": "310210",
+    "production": "trade",
+    "data": "corrected",
+    "target": "MEAST",
+    "alsoTargets": ["SAU"],
+    "severity": 0,
+    "duration": 1,
+    "steps": 30,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "stockDays": 0
+  },
+  "grid": {
+    "year": [2021, 2023],
+    "closeMonths": [3, 6],
+    "allocation": ["proRata", "history"]
+  },
+  "output": "output/main.csv"
+}
