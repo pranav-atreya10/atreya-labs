@@ -1,6 +1,6 @@
 # The Stockpile Shuffle: Does a coordinated oil stock release cut shortages, or just move them?
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: main plan run on 20 December 2026 (overnight, AI-drafted hypothesis approved by Pranav Atreya for an overnight run).** Verdict by the pre-registered rules: SUPPORTED, in the model only (unvalidated prototype; not a finding). See `RESULTS.md`. Ratings are the research team's judgment, not results.
 > Graph node: `rq:energy-c1` (look it up with `node lab/graph/graph.js show rq:energy-c1`).
 
 | | |
@@ -33,10 +33,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20, with the overnight model changes 1, 2, 4 and 5.
 
-- **Runs now:** a Gulf supply shock on the real oil network (target `SAU` or `MEAST`, one at a time), with stocks for everyone (`stockDays`, the same number of days for every country). A `scenario.js` could add result columns that split losses into IEA members and non-members (it needs a member list with a source).
-- **Needs a change inside agentcountry:** stocks per country and a stock-release rule (change 4), hitting Saudi Arabia and the rest of the Gulf together (change 1), "highest bidder" and "worst-hit first" release versions (change 5), and a real Hormuz closure instead of a production loss (change 2). See `research/MODEL_CHANGES.md`.
+- **Runs now and was run:** `main.json` (108 runs) with `scenario.js`: a full Hormuz closure (`closures`, change 2), Gulf nodes MEAST + SAU as dummy targets at severity 0 (`alsoTargets`, change 1), JODI stocks by place and a release by IEA-member nodes (`stocks: "jodi"`, `release`, change 4), under the `proRata`, `history` and `needFirst` allocation rules (change 5). The scenario adds the columns `lostIEA`, `lostNonIEA`, `lostGulf`, `releasedIEA`. IEA list: `data/iea-members.json` (region mapping ASSUMED). Results: `RESULTS.md`. Software check: `smoke.json`.
+- **Not done yet:** the `priority` ("highest bidder") rule (needs a stated willingness-to-pay score per place), a release sized like the real 400 mb, stocks for non-JODI places, and the validation against JODI 2026 monthly data (`validation/`).
 
 ## Before claiming anything is new
 

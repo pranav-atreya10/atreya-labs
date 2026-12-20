@@ -1,0 +1,60 @@
+{
+  "purpose": "Main plan. During a full closure of the Strait of Hormuz in the model, does a coordinated stock release by IEA-member stock holders cut total shortage, or mostly move it (for example from IEA members onto non-IEA importers)? No release vs release, under three allocation rules (proRata, history, needFirst), three closure lengths, two data versions and three years as in main_v4.json.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c1",
+  "scenario": "scenario.js",
+  "hypothesis": "In every allocation rule, a release by IEA-member nodes CUTS total shortage at checked places outside the Gulf rather than mostly moving it: (1) total shortage outside the Gulf is lower with the release than without it, (2) shortage at non-IEA places outside the Gulf is not higher with the release (it is not pushed onto non-members), and (3) the cut is at least 25% of the stock the holders actually released. Reason, from the model's rules only: a closure strands Gulf oil, so every importer outside the Gulf faces a gap; a holder's released stock is added to its supply and its export limit and is used only where its own output and arrivals fall short, so it never replaces production; with stocks from JODI only (stockDays 0 elsewhere), many non-IEA places have no stock at all, so released barrels that IEA exporters (USA, CAN, NORDIC, GBR, MEX) ship out reach buyers who would otherwise draw nothing, and buyers can switch orders onto that new export room. Against this: a holder that sells early has less for itself later (seen on the synthetic network in the change-4 tests), and under needFirst the barrels go to the worst-hit buyer one or two steps late; both could turn a release into a shift in time or place rather than a cut.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+    "Drafted on 20 December 2026 before this plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and that plans may be approved and run overnight; he has not read this exact wording yet.",
+    "What the AI had seen before writing it: the model code and the change-1, 2, 4 and 5 docs (projects/agentcountry/docs/model-changes-overnight.md), and the 4-run software check output/smoke.csv (2019 only, NOT in this grid; 6-month full closure; JODI stocks). In that check the release cut total shortage outside the Gulf from 2171 to 1803 million barrels (proRata) and from 2185 to 1839 (needFirst), about 44% and 42% of the roughly 835 million barrels released, and non-IEA shortage fell in both (1629 to 1411; 1285 to 1051). So the AI had seen the direction in one setting before writing the hypothesis; the 25% line was set below what it saw. Full independence cannot be shown; it is written here so nobody has to take it on trust.",
+    "The model (agentcountry version 4 with the overnight model changes, not yet accepted by Pranav) is an unvalidated prototype. This is a claim about the model, not about real countries, the real IEA or the March 2026 release.",
+    "Route-tag caveats (model change 2, ASSUMED by an AI): tags come from searoute sea paths between hand-picked ports; pipelines are treated as sea routes; ALL MEAST and SAU exports cross Hormuz (no Yanbu or Fujairah bypass), so the closure is harsher than a real one.",
+    "Stock caveats (model change 4, ASSUMED): stocks 'jodi' uses JODI stock days for the places that report them (22 of 40 in 2019) and 0 for everyone else (China, Russia, the Middle East, most of Africa and Latin America have none), and assumes every reported barrel is usable. JODI stocks are total stocks, not only government emergency stocks. IEA membership is the 2026 list mapped to nodes by an ASSUMED rule (data/iea-members.json; the list was not checked line by line against the IEA page)."
+  ],
+  "approved": true,
+  "analysis": [
+    "Per run, from the scenario columns (million barrels, whole run, places in net.excluded left out, the Gulf nodes MEAST and SAU left out): I = lostIEA, N = lostNonIEA, T = I + N. R = releasedIEA (stock the holders actually released).",
+    "A group = data, year, allocation, closeMonths (2 x 3 x 3 x 3 = 54 groups). In each group compare releaseCase 'iea' (subscript 1) with 'none' (subscript 0): cut = T0 - T1, dI = I1 - I0, dN = N1 - N0, efficiency e = cut / R1.",
+    "Test 1 (cut): T1 < T0 - 1 (more than 1 million barrels lower). Test 2 (not moved onto non-members): N1 <= N0 + 1. Test 3 (mostly cut, not moved): e >= 0.25.",
+    "Verdict: SUPPORTED if each of Tests 1, 2 and 3 holds in at least 80% of the 54 groups AND each holds in more than half of the groups at every single level of data, year, allocation and closeMonths. NOT SUPPORTED if Test 1 holds in 50% or fewer of the groups, OR Test 2 holds in 50% or fewer of the groups. Anything else is MIXED.",
+    "Also reported, not part of the verdict: cut, dI, dN and e per group; the share of the cut that went to non-IEA places, (N0 - N1) / cut; results by allocation rule; and lostGulf.",
+    "Sanity checks, not part of the verdict: releasedIEA is 0 in every 'none' run; I + N equals lostByOthersChecked. If not, report it as a possible bug.",
+    "1 million barrels, 25%, 80% and 50% are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values. Report every group, including those that disagree."
+  ],
+  "notes": [
+    "108 runs: 2 data versions x 3 years x 3 allocation rules x 3 closure lengths x 2 release cases.",
+    "Fixed settings copy main_v4.json where they apply (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, steps 30); switching 0.4 as in question 03's strait version (main_v4 swept 0.2 and 0.8).",
+    "A closure-only run needs a target: target MEAST with alsoTargets [SAU] at severity 0 (no one loses output), so both Gulf nodes are left out of 'others', as in question 03's strait version.",
+    "The closure is full (severity 1): question 06 found that a closure below about 2/3 does almost nothing because routes may grow by a factor of 3.",
+    "The release: holders = every IEA-member node (data/iea-members.json), from step 2 (the closure's start) for 6 steps, each offering 10% of its full stock per step. Holders without JODI stocks release nothing. The 400 mb size of the real 2026 release is NOT matched.",
+    "'priority' allocation is left out: it needs a priorityOf score per place (for example a willingness-to-pay rank), which would be one more assumption. 'history' and 'needFirst' stand in for 'old customers first' and 'worst-hit first'.",
+    "\"needs_hypothesis\" is NOT in this plan: the lab runner treats a plan with that entry as a version 3 plan and refuses it; version 4 already requires a hypothesis and \"approved\": true."
+  ],
+  "fixed": {
+    "target": "MEAST",
+    "alsoTargets": ["SAU"],
+    "severity": 0,
+    "duration": 1,
+    "stocks": "jodi",
+    "stockDays": 0,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "spareResidual": 0.1,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "steps": 30
+  },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2020, 2022],
+    "allocation": ["proRata", "history", "needFirst"],
+    "closeMonths": [3, 6, 12],
+    "releaseCase": ["none", "iea"]
+  },
+  "output": "output/main.csv"
+}
