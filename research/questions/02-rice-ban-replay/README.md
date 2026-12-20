@@ -33,10 +33,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Updated 20 December 2026 (afternoon), after model change 3 (new products) was built.
 
-- **Runs now:** nothing on rice. Today's model only has crude oil. The scoring idea (compare simulated and real changes in who buys from whom) could be tried on oil first, as practice.
-- **Needs a change inside agentcountry:** rice data (HS 1006) with non-EIA production numbers (change 3), a choice of shortage-sharing rules to compare (change 5), and an export-only shock for India's ban (change 6). See `research/MODEL_CHANGES.md`.
+- **Runs now:** rice (product 1006) with production from USDA PSD or FAOSTAT, India's ban as an export-only shock (change 6), three sharing rules (change 5), USDA PSD stocks (change 4). The main plan ran (24 runs): **not supported**, and the model **failed** the real-event test (see `RESULTS.md`). Hypothesis drafted by AI (Claude), approved by Pranav Atreya; the model is an unvalidated prototype.
+- **Still missing:** a "poorest cut first" rule needs income data per place (not in the repository); monthly trade data; a fairer comparison that removes demand changes the model does not have (not pre-registered).
 
 ## Before claiming anything is new
 

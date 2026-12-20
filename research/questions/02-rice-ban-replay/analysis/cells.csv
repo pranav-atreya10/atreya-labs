@@ -1,0 +1,9 @@
+production,severity,stocksCase,best_rule,best_rho,rho_proRata,rho_history,rho_needFirst,rho_exp,H2,H3,beats_baseline
+faostat,0.2500,none,history,-0.0858,-0.1019,-0.0858,-0.1111,-0.0575,True,True,False
+faostat,0.2500,psd,needFirst,-0.0794,-0.1019,-0.0858,-0.0794,-0.0575,True,False,False
+faostat,0.4500,none,needFirst,0.0717,-0.1182,-0.0787,0.0717,-0.0575,False,False,True
+faostat,0.4500,psd,history,-0.0787,-0.1182,-0.0787,-0.1259,-0.0575,True,True,False
+usda_psd,0.2500,none,history,-0.0792,-0.1019,-0.0792,-0.0925,-0.0575,True,True,False
+usda_psd,0.2500,psd,history,-0.0792,-0.1019,-0.0792,-0.0794,-0.0575,True,True,False
+usda_psd,0.4500,none,needFirst,0.0449,-0.1226,-0.0787,0.0449,-0.0575,False,False,True
+usda_psd,0.4500,psd,history,-0.0787,-0.1226,-0.0787,-0.1188,-0.0575,True,True,False

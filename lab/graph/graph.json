@@ -654,6 +654,19 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/02-rice-ban-replay/main.json",
+        "research/questions/02-rice-ban-replay/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:02-rice-main",
+      "type": "hypothesis",
+      "title": "Rice ban replay: rules line up with observed import changes but add little over exposure; history best",
+      "summary": "AI-drafted, approved by Pranav. NOT SUPPORTED: rho > 0 in 2 of 24 runs; even the exposure baseline has rho -0.06.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/03-clock-runs-out/main.json",
         "research/questions/03-clock-runs-out/RESULTS.md"
       ],
@@ -1765,6 +1778,32 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "active",
+      "paths": [
+        "research/questions/02-rice-ban-replay/main.json"
+      ],
+      "id": "plan:agentcountry:02-rice-ban-replay.main",
+      "type": "experiment_plan",
+      "title": "02-rice-ban-replay main plan",
+      "summary": "Main plan. India's 2023-24 rice export restrictions replayed as an export-only shock on the 2022 rice network (model change 3, product 1006; change 6, shockKind export). Which shortage-sharing rule (change 5: proRata, history, needFirst) gives simulated import changes by place that best match the observed 2022 -> 2023-24 changes in BACI, and does any rule beat a simple direct-exposure rule?",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
+        "research/questions/02-rice-ban-replay/smoke.json"
+      ],
+      "id": "plan:agentcountry:02-rice-ban-replay.smoke",
+      "type": "experiment_plan",
+      "title": "02-rice-ban-replay smoke plan",
+      "summary": "Software check only. Not a result. Three runs on the 2019 rice network (USDA PSD production): an India export-only shock under three sharing rules, no stocks.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "done",
       "paths": [
         "research/questions/03-clock-runs-out/main.json"
@@ -2060,6 +2099,88 @@
       },
       "csv_sha256": "e2352b10358e6f332dcf557eb616c6d24ffbc1aca58afceb5d4bf62fad820b91",
       "finished": "2026-12-20T13:02:10.868Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/02-rice-ban-replay/output/main.csv",
+        "research/questions/02-rice-ban-replay/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:02-rice-ban-replay.main",
+      "type": "result",
+      "title": "Result: 02-rice-ban-replay/main (24 runs)",
+      "summary": "24 runs of research/questions/02-rice-ban-replay/main.json. Main plan. India's 2023-24 rice export restrictions replayed as an export-only shock on the 2022 rice network (model change 3, product 1006; change 6, shockKind export). Which shortage-sharing rule (change 5: proRata, history, needFirst) gives simulated import changes by place that best match the observed 2022 -> 2023-24 changes in BACI, and does any rule beat a simple direct-exposure rule?",
+      "project": "agentcountry",
+      "runs": 24,
+      "manifest": "research/questions/02-rice-ban-replay/output/main.manifest.json",
+      "code_fingerprint": "1e1dbc2db03347d837979d8291b07a036df7f550ac225dd99f42e3f162c8fca1",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/02-rice-ban-replay/scenario.js": "5b8024fee59b5c3f5fc0040032d863340d45b5e863498121a0897d30affef0d2"
+      },
+      "csv_sha256": "334ef2b5c948c5224e4b3fd149ca696535f7f6d60730dae45b918f7c62c520c3",
+      "finished": "2026-12-20T18:43:28.481Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/02-rice-ban-replay/output/smoke.csv",
+        "research/questions/02-rice-ban-replay/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:02-rice-ban-replay.smoke",
+      "type": "result",
+      "title": "Result: 02-rice-ban-replay/smoke (3 runs)",
+      "summary": "3 runs of research/questions/02-rice-ban-replay/smoke.json. Software check only. Not a result. Three runs on the 2019 rice network (USDA PSD production): an India export-only shock under three sharing rules, no stocks.",
+      "project": "agentcountry",
+      "runs": 3,
+      "manifest": "research/questions/02-rice-ban-replay/output/smoke.manifest.json",
+      "code_fingerprint": "1e1dbc2db03347d837979d8291b07a036df7f550ac225dd99f42e3f162c8fca1",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/02-rice-ban-replay/scenario.js": "5b8024fee59b5c3f5fc0040032d863340d45b5e863498121a0897d30affef0d2"
+      },
+      "csv_sha256": "c68fa2c93db481a894fac4e2844a6e2aecb3c6c01abe27c42c85f28f23efac9a",
+      "finished": "2026-12-20T18:43:20.803Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -2526,6 +2647,19 @@
         "projects/_template/validation/README.md",
         "projects/_template/validation/event.json"
       ]
+    },
+    {
+      "status": "failed",
+      "paths": [
+        "research/questions/02-rice-ban-replay/validation/README.md",
+        "research/questions/02-rice-ban-replay/RESULTS.md"
+      ],
+      "id": "validation:agentcountry:02-india-rice-ban-2023",
+      "type": "validation_event",
+      "title": "India rice export restrictions July 2023 - Sept 2024 (BACI import changes 2022 -> 2023-24)",
+      "summary": "Real-event test for rice, rules written before the run: the model FAILED (best rule beat the exposure baseline in 2 of 8 cells; 5 needed). First real-event test for any agentcountry product.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -3998,6 +4132,11 @@
       "to": "rq:energy-c1"
     },
     {
+      "from": "hypothesis:agentcountry:02-rice-main",
+      "type": "answers",
+      "to": "rq:food-bc"
+    },
+    {
       "from": "hypothesis:agentcountry:03-clock-main",
       "type": "answers",
       "to": "rq:choke-q4",
@@ -4112,6 +4251,41 @@
     },
     {
       "from": "plan:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.main",
+      "type": "about",
+      "to": "rq:food-bc"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:allocation-rule"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:rice-milled-equivalent"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:02-rice-main"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.smoke",
+      "type": "about",
+      "to": "rq:food-bc"
+    },
+    {
+      "from": "plan:agentcountry:02-rice-ban-replay.smoke",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -4372,6 +4546,11 @@
     {
       "from": "project:agentcountry",
       "type": "validated_by",
+      "to": "validation:agentcountry:02-india-rice-ban-2023"
+    },
+    {
+      "from": "project:agentcountry",
+      "type": "validated_by",
       "to": "validation:agentcountry:event"
     },
     {
@@ -4420,6 +4599,43 @@
       "from": "result:agentcountry:01-stockpile-shuffle.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:01-stockpile-shuffle.smoke"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.main",
+      "type": "answers",
+      "to": "rq:food-bc",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.main",
+      "type": "contradicts",
+      "to": "hypothesis:agentcountry:02-rice-main"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:02-rice-ban-replay.main"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.smoke",
+      "type": "about",
+      "to": "rq:food-bc",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:02-rice-ban-replay.smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:02-rice-ban-replay.smoke"
     },
     {
       "from": "result:agentcountry:03-clock-runs-out.main",

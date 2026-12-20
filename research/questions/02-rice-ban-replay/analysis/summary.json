@@ -1,0 +1,21 @@
+{
+  "verdict": "NOT SUPPORTED",
+  "H1_runs": "2/24",
+  "H2_cells": "6/8",
+  "H3_cells": "5/8",
+  "validation": "FAILS",
+  "cells_beating_baseline": 2,
+  "importers": {
+    "usda_psd": 28,
+    "faostat": 28
+  },
+  "rho_exp": [
+    -0.0575
+  ],
+  "indiaExportCut_minus_severity_max": 0.0,
+  "median_rho_by_rule": {
+    "history": -0.0789,
+    "needFirst": -0.086,
+    "proRata": -0.11
+  }
+}
