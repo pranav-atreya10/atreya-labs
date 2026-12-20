@@ -8,6 +8,8 @@ An interactive map of how a loss of crude-oil production in one place can leave 
 
 **Version 4 is a draft waiting for approval.** The page still opens with version 3's rules. Version 4 adds a new rule for choosing sellers, three places to put spare capacity and four versions of the trade quantities, under "Model assumptions". See `CHANGELOG.md`, `docs/model-v4.md` and `docs/D1_D8_COMPLETION_REPORT.md`.
 
+**Model changes drafted overnight (20 December 2026)** are on branch `overnight/model-changes`, all off by default and waiting for approval: `docs/model-changes-overnight.md`.
+
 ## Run it
 Download the repository and double-click `simulation/index.html`. No install is needed.
 

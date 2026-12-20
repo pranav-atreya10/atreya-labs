@@ -2,6 +2,12 @@
 
 Newest first. "Passed on" means extra shortage at places that do worse because other buyers switch suppliers.
 
+## Model changes, overnight draft (20 December 2026, branch `overnight/model-changes`)
+Drafted by an AI from `research/MODEL_CHANGES.md`. **Not accepted.** Every new setting is off by default, and with it off every result is byte-identical (`simulation/tests/defaults-identical.test.js`). Explained in `docs/model-changes-overnight.md`. No research run uses them.
+
+- **Change 1** `alsoTargets: []`: more places hit by the same shock as `target`. Unknown ids stop the run. Every hit place is left out of "others".
+- The runner writes a list or object grid value to the CSV as quoted JSON (it would have split it into several columns before). No existing plan does this.
+
 ## Version 4.0-draft.3 (20 December 2026, branch `v4-draft`)
 The student's decisions on the open questions from draft 2. Not reviewed by a second AI.
 

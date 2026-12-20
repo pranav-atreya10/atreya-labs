@@ -14,6 +14,7 @@ const { measure } = require("../js/metrics.js");
 const geography = require("../js/geography.js");
 const ROOT = path.join(__dirname, "..", "..");
 
+const NODE_IDS = geography.nodes.map((n) => n.id);
 const oneOf = (list) => [(v) => list.includes(v), "one of " + list.join(", ")];
 const between = (low, high) => [(v) => typeof v === "number" && v >= low && v <= high, `a number from ${low} to ${high}`];
 const whole = (low, high) => [(v) => Number.isInteger(v) && v >= low && v <= high, `a whole number from ${low} to ${high}`];
@@ -26,6 +27,8 @@ const ALLOWED = {
   spare: between(0, 1), stockDays: between(0, 365), affectedAt: between(0, 1), stepDays: between(0.01, 366),
   startStep: whole(0, 1000), duration: whole(0, 1000), repair: whole(0, 1000), steps: whole(1, 2000),
   shockPath: [(v) => Array.isArray(v) && v.length > 0 && v.every((x) => x >= 0 && x <= 1), "a list of numbers from 0 to 1"],
+  // Model changes drafted overnight (docs/model-changes-overnight.md). All off by default.
+  alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
 const cache = new Map();
@@ -50,6 +53,7 @@ function problems(settings) {
   const full = { ...SETTINGS, ...settings };
   if (!has("shockPath") && full.steps < full.startStep + full.duration + full.repair + 3) bad.push("steps is too small: the run would end before recovery can be measured");
   if (has("sellerStrength") && !strong) bad.push('sellerStrength only works with sellerRule "gradual" or "choice"');
+  if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }
 
@@ -71,9 +75,10 @@ function runOne(all, hooks = {}) {
   const grade = (id) => (id ? net.countries.find((c) => c.id === id).quality.grade : "");
   const result = measure(run, still, net.excluded);
   // Spare output that can be used while the disruption is at its worst
-  const own = net.countries.map((c, i) => run.net.production[i] * run.settings.spare + ((run.settings.spareAt || {})[c.id] || 0)), hit = run.target;
-  const usableSpare = own.reduce((t, x, i) => t + (i === hit ? x * run.settings.targetSpare * (1 - Math.max(...run.frames.map((f) => f.shock))) : x), 0);
-  const lostAtWorst = run.net.production[hit] * Math.max(...run.frames.map((f) => f.shock)), spareCoverage = lostAtWorst > 0 ? usableSpare / lostAtWorst : 0;
+  const own = net.countries.map((c, i) => run.net.production[i] * run.settings.spare + ((run.settings.spareAt || {})[c.id] || 0)), hit = new Set(run.targets || [run.target]);
+  const usableSpare = own.reduce((t, x, i) => t + (hit.has(i) ? x * run.settings.targetSpare * (1 - Math.max(...run.frames.map((f) => f.shock))) : x), 0);
+  const hitOutput = hit.size === 1 ? run.net.production[run.target] : [...hit].reduce((t, i) => t + run.net.production[i], 0);
+  const lostAtWorst = hitOutput * Math.max(...run.frames.map((f) => f.shock)), spareCoverage = lostAtWorst > 0 ? usableSpare / lostAtWorst : 0;
   // Of the orders buyers tried to move, the share that ended up with a different seller
   const movedAwayShare = run.moved.wanted > 0 ? run.moved.away / run.moved.wanted : 0;
   return { net, run, still, result: { ...result, usableSpare, spareCoverage, movedAwayShare, targetGrade: grade(full.target), hardestHitGrade: grade(result.hardestHit) } };
@@ -145,6 +150,14 @@ function manifest(plan, out, runs) {
     node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
 }
 
+/** Every run of a plan and the CSV text main() writes. A list or object setting in the grid is written as quoted JSON. */
+function planCsv(plan) {
+  const rows = runsOf(plan).map((c) => { const { varied, ...settings } = c; return { ...c, ...runOne({ ...plan.fixed, ...settings }).result }; });
+  const keys = Object.keys(rows[0]);
+  const show = (v) => (typeof v === "number" ? +v.toFixed(6) : v !== null && typeof v === "object" ? '"' + JSON.stringify(v).replace(/"/g, '""') + '"' : v);
+  return { rows, text: [keys.join(","), ...rows.map((r) => keys.map((k) => show(r[k])).join(","))].join("\n") + "\n" };
+}
+
 function main(args) {
   const checkOnly = args.includes("--check"), name = args.find((a) => !a.startsWith("--"));
   const file = path.resolve(name), plan = JSON.parse(fs.readFileSync(file, "utf8")), stop = (text) => { console.error(text); process.exit(1); };
@@ -154,11 +167,10 @@ function main(args) {
   if (checkOnly) return console.log(`The plan is valid: ${list.length} runs. Nothing was run.`);
   if (research && !(plan.hypothesis || "").trim()) stop("Write your hypothesis in " + path.relative(ROOT, file) + " first. That way nobody can say it was chosen after seeing the results.");
   if (research && plan.approved !== true) stop('This plan is not approved yet. When you accept the revised model, set "approved": true in ' + path.relative(ROOT, file) + ".");
-  const rows = list.map((c) => { const { varied, ...settings } = c; return { ...c, ...runOne({ ...plan.fixed, ...settings }).result }; });
-  const keys = Object.keys(rows[0]), show = (v) => (typeof v === "number" ? +v.toFixed(6) : v);
+  const { rows, text } = planCsv(plan);
   const out = path.join(ROOT, plan.output);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, [keys.join(","), ...rows.map((r) => keys.map((k) => show(r[k])).join(","))].join("\n") + "\n");
+  fs.writeFileSync(out, text);
   fs.writeFileSync(out.replace(/\.csv$/, ".manifest.json"), JSON.stringify(manifest(plan, out, rows.length), null, 2) + "\n");
   console.log(`${rows.length} runs written to ${plan.output}`);
 }
@@ -174,4 +186,4 @@ if (require.main === module) {
     }));
   } else main(process.argv.slice(2));
 }
-module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest };
+module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest, planCsv, ALLOWED };

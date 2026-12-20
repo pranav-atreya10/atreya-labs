@@ -51,6 +51,8 @@
     spareAt: null,        // optional: { SAU: 1000, ... }, added to "spare"
     targetSpare: 1,       // 1 or 0
     affectedAt: 0.02,     // "affected" = short by at least this share of demand
+    // MODEL CHANGES (overnight draft, off by default; see docs/model-changes-overnight.md). Left at these values, results are unchanged.
+    alsoTargets: [],      // change 1: more nodes hit by the same shock as target, e.g. ["MEAST"]
   };
   const EPS = 1e-9;
 
@@ -98,6 +100,13 @@
     const n = net.ids.length;
     const target = net.index.get(s.target);
     if (target === undefined) throw new Error("Unknown country " + s.target);
+    if (!Array.isArray(s.alsoTargets)) throw new Error("alsoTargets must be a list of node ids");
+    const hit = new Set([target]);
+    for (const id of s.alsoTargets) {
+      if (!net.index.has(id)) throw new Error("Unknown country in alsoTargets: " + id);
+      if (hit.has(net.index.get(id))) throw new Error("alsoTargets names " + id + " twice, or repeats target");
+      hit.add(net.index.get(id));
+    }
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
@@ -111,7 +120,7 @@
     const extra = net.ids.map((id) => (s.spareAt && s.spareAt[id]) || 0);
     if (!(s.stepDays > 0)) throw new Error("stepDays must be above 0");
 
-    const directBuyers = new Set(routes.filter((r) => r.from === target && r.flow > net.directShare * demand[r.to]).map((r) => r.to));
+    const directBuyers = new Set(routes.filter((r) => hit.has(r.from) && r.flow > net.directShare * demand[r.to]).map((r) => r.to));
     const totalDemand = sum(demand);
     let orders = routes.map((r) => r.flow);
     let arrivals = net.importsOf.slice();     // goods on the way in before step 0
@@ -133,9 +142,9 @@
       const drawn = new Array(n).fill(0), stored = new Array(n).fill(0);
 
       for (let i = 0; i < n; i++) {
-        const working = i === target ? 1 - shock : 1;
+        const working = hit.has(i) ? 1 - shock : 1;
         // 1. Output
-        const usable = i === target && shock > EPS ? s.targetSpare : 1;
+        const usable = hit.has(i) && shock > EPS ? s.targetSpare : 1;
         const canProduce = (net.production[i] * (1 + s.spare * usable) + extra[i] * usable) * working;
         const canExport = (net.exportsOf[i] * (1 + s.spare * usable) + extra[i] * usable) * (1 - s.exportHit * (1 - working));
         // 2. Supply on hand
@@ -169,11 +178,11 @@
       // Results of this step
       const shortage = demand.map((d, i) => Math.max(0, d - home[i]));
       const status = shortage.map((x, i) => {
-        if (i === target && shock > EPS) return "disrupted";
+        if (hit.has(i) && shock > EPS) return "disrupted";
         if (demand[i] <= EPS || x < s.affectedAt * demand[i]) return "normal";
-        return i === target || directBuyers.has(i) ? "direct" : "indirect";
+        return hit.has(i) || directBuyers.has(i) ? "direct" : "indirect";
       });
-      status.forEach((v, i) => { if (i !== target && v !== "normal") everAffected.add(i); });
+      status.forEach((v, i) => { if (!hit.has(i) && v !== "normal") everAffected.add(i); });
       const short = sum(shortage);
       lostSoFar += short;
       worst = Math.max(worst, short);
@@ -183,7 +192,7 @@
         drawn, stored, stock,
         consumed: home, shortage, status, totalShortage: short, shortageShare: short / totalDemand,
         lostSoFar, worstSoFar: worst,
-        affectedNow: status.filter((v, i) => i !== target && v !== "normal").length,
+        affectedNow: status.filter((v, i) => !hit.has(i) && v !== "normal").length,
         affectedEver: everAffected.size,
         // Recovery: how much of the worst shortage so far has gone away. null = no shortage yet.
         recovery: worst > s.affectedAt * 0.1 * totalDemand ? 1 - short / worst : null,
@@ -195,7 +204,7 @@
       routes.forEach((r, k) => { arrivals[r.to] += shipped[k]; });
     }
 
-    return { settings: s, net, target, directBuyers, totalDemand, frames, moved };
+    return { settings: s, net, target, targets: [...hit], directBuyers, totalDemand, frames, moved };
   }
 
   /**

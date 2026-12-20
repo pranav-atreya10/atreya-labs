@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:35:32.230Z",
+ "generated": "2026-12-20T07:44:22.772Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1291,6 +1291,20 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:multi-target",
+   "type": "model_component",
+   "title": "Several targets in one shock (alsoTargets)",
+   "summary": "Optional list of extra nodes hit by the same shock as target. Off by default (empty list); draft, not accepted.",
+   "project": "agentcountry",
+   "setting": "alsoTargets",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "component:agentcountry:oil-data",
    "type": "model_component",
@@ -2005,15 +2019,16 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc1-multi-target",
    "type": "decision",
    "title": "Model change 1: several targets in one shock",
-   "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration.",
+   "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 1,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
@@ -2341,6 +2356,16 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "component:agentcountry:multi-target",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:multi-target",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "component:agentcountry:oil-data",
    "type": "part_of",
    "to": "project:agentcountry"
@@ -2655,6 +2680,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc1-multi-target",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc1-multi-target",
+   "type": "about",
+   "to": "component:agentcountry:multi-target"
   },
   {
    "from": "decision:agentcountry:mc2-chokepoint-tags",
