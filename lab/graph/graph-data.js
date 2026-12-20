@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:42:02.758Z",
+ "generated": "2026-12-20T07:45:04.358Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -694,16 +694,18 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
-   "status": "proposed",
+   "status": "done",
    "paths": [
-    "research/questions/07-bloc-split/main.json"
+    "research/questions/07-bloc-split/main.json",
+    "research/questions/07-bloc-split/RESULTS.md"
    ],
    "id": "hypothesis:agentcountry:07-bloc-main",
    "type": "hypothesis",
    "title": "Bloc cap: no effect for a Russia shock, shifts shortage to the West otherwise",
-   "summary": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. (A) Russia shock: capping cross-bloc routes changes lost by <=1%. (B) SAU/USA/MEAST shocks: cap raises West shortage and lowers unaligned shortage. Claim about the model, not real countries.",
+   "summary": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. Tested 2026-12-20: NOT SUPPORTED (A 18/24, B1 56/72, B2 24/72). Claim about the unvalidated model, not real countries.",
    "project": "agentcountry",
-   "last_updated": "2026-12-20"
+   "last_updated": "2026-12-20",
+   "verdict": "not supported"
   },
   {
    "last_updated": "2026-12-19",
@@ -2951,6 +2953,11 @@ window.LAB_GRAPH = {
   },
   {
    "from": "plan:agentcountry:07-bloc-split.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:bloc-list-sanctions2022"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.main",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -3110,6 +3117,11 @@ window.LAB_GRAPH = {
    "type": "answers",
    "to": "rq:sanc-q8",
    "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.main",
+   "type": "contradicts",
+   "to": "hypothesis:agentcountry:07-bloc-main"
   },
   {
    "from": "result:agentcountry:07-bloc-split.main",

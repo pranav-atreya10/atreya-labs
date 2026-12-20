@@ -1,6 +1,6 @@
 # The Bloc Split: Does splitting the world into trade camps make an oil shock better or worse?
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: main plan run overnight on 2026-12-20 (192 runs); verdict NOT SUPPORTED. See `RESULTS.md`.** Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. agentcountry is an unvalidated prototype: these are claims about the model, not real countries. Ratings below are the research team's judgment, not results.
 > Graph node: `rq:sanc-q8` (look it up with `node lab/graph/graph.js show rq:sanc-q8`).
 
 | | |
@@ -33,9 +33,47 @@ From `research/open-questions.md`. Links there point to the sources.
 
 Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
 
-- **Runs now:** `scenario.js` + `smoke.json` (a software check, not a result). The scenario reads `data/blocs.assumed.json`, a **PLACEHOLDER bloc list picked by an AI, not sourced**, and either caps cross-bloc routes at their normal flow (`blocs: "cap"`, so nobody can switch more orders across a bloc line) or removes them (`blocs: "drop"`). It adds columns for shortage inside the shocked bloc, in the other blocs and in unaligned (connector) countries. Run it with `node lab/run.js --questions --only 07`.
-- **Before any real run:** replace the bloc list with one you choose from a named source, and write that source in the file. Note that `"drop"` changes how much countries produce before the shock even starts (the model works production out from trade), so `"cap"` is the cleaner comparison.
+- **`scenario.js`** caps (`blocs: "cap"`) or removes (`blocs: "drop"`) oil routes that cross a bloc line, and adds shortage-by-bloc columns (`lostWest`, `lostEast`, `lostUnaligned`, `lostWestChecked`, `lostUnalignedChecked`, ...). The setting `blocList` picks the bloc file:
+  - `"sanctions2022"`: **`data/blocs.sanctions2022.json`, the sourced bloc list** (below). Used by `main.json`.
+  - `"assumed"` (the default): `data/blocs.assumed.json`, the old **placeholder picked by an AI, not sourced**. Kept unchanged only for `smoke.json` and the lab tests (which edit it and expect the smoke results to change).
+- **`smoke.json`** and **`smoke.sanctions.json`**: software checks, not results.
+- **`main.json`**: the main plan (pre-registered in commit `623a460`, run in `a1625e8`): 192 runs, blocs `cap` vs `off`, targets RUS/SAU/USA/MEAST, years 2018/2020/2022, both data versions. Results and plain-English write-up: **`RESULTS.md`**. Analysis script: `analysis/analyse_main.py`.
+- `"drop"` is not used in the main plan: removing routes changes how much countries produce before the shock even starts (the model works production out from trade), so `"cap"` is the clean comparison.
 - **Needs a change inside agentcountry:** nothing for the basic comparison. See `research/MODEL_CHANGES.md` for later ideas.
+
+### The bloc list (sourced; the split is still an assumption)
+
+**West** = countries that imposed sanctions on Russia in 2022, taken from Russia's March 2022 "unfriendly countries" list (Order 430-r): sources [Al Jazeera, 8 March 2022](https://www.aljazeera.com/news/2022/3/8/russia-deals-with-unfriendly-countries-require-moscow-approval) and [Wikipedia](https://en.wikipedia.org/wiki/Unfriendly_countries_and_territories_list), both accessed 2026-12-20 (`data/blocs.sanctions2022.source.json`). **East** = Russia only. **Everyone else unaligned.**
+
+**Mapping rule (a judgement call):** a standalone-country node is West if the country is on the list; a region node is West if **more than half of its member countries** are on the list, else unaligned. Checked by `node research/questions/07-bloc-split/analysis/check_blocs.js`.
+
+| Node | On the list | Bloc |
+|---|---|---|
+| USA, CAN, GBR, FRA, DEU, JPN, KOR, TWN, AUS | yes | West |
+| NORDIC (DK FI IS NO SE) | 5/5 | West |
+| BALTIC (EE LV LT) | 3/3 | West |
+| WEUR (AT BE IE LI LU MC NL CH) | 8/8 | West |
+| SEUR (AD IT MT PT SM ES VA) | 6/7 | West |
+| EEUR (BY CZ HU MD PL SK UA) | 5/7 | West (includes Belarus) |
+| BALKAN (AL BA BG HR GR XK ME MK RO RS SI) | 8/11 | West |
+| RUS | - | East |
+| MEAST (incl. Cyprus) | 1/14 | unaligned |
+| SEASIA (incl. Singapore) | 1/10 | unaligned |
+| OCEANIA (incl. New Zealand, Micronesia) | 2/13 | unaligned |
+| CASIA, SASIA, EASIA (HK, MO only), NAFR, WAFR, CAFR, EAFR, SAFR, CAMER, CARIB, ANDEAN, SCONE | 0 | unaligned |
+| BRA, CHN, IDN, IND, MEX, PRK, SAU, TUR, ZAF | no | unaligned |
+
+### What is data and what is assumed
+
+| Item | Kind | Source |
+|---|---|---|
+| Which countries were on Russia's March 2022 sanctions ("unfriendly") list | **Data** | Al Jazeera (8 Mar 2022), Wikipedia; see `data/blocs.sanctions2022.source.json` |
+| Using that list as "countries that sanctioned Russia" | **Assumed** | our choice (it is Russia's own list, not an embargo list) |
+| Region rule: more than half of member countries | **Assumed** | our choice |
+| East = Russia only | **Assumed** | our choice |
+| Applying the 2022 split to 2018 and 2020 networks | **Assumed** | our choice |
+| Cap = normal flow, no growth (`blocCap` 1) | **Assumed** | our choice; not a real embargo |
+| Placeholder list `data/blocs.assumed.json` | **Assumed** | AI-picked, unsourced; software checks only |
 
 ## Before claiming anything is new
 
@@ -44,8 +82,8 @@ Read "What must be checked before claiming anything is new" in `research/open-qu
 ## Next steps
 
 - [ ] Read the closest existing work and write notes in `notes/`
-- [ ] Check every dataset's licence, years covered and download (add each to the lab graph)
-- [ ] Write the hypothesis in `plan.draft.json` **yourself**, before running anything
-- [ ] Make the smallest change to agentcountry listed above, in the agentcountry project, with tests
-- [ ] Run a smoke plan, then the main plan through `node lab/run.js`
+- [x] Bloc list sourced and added to the lab graph (`dataset:russia-unfriendly-list-2022`, `assumption:agentcountry:bloc-list-sanctions2022`); licences still "not recorded, check"
+- [x] Hypothesis for `main.json` drafted by AI (Claude), approved by Pranav Atreya for an overnight run (Pranav to read and own the wording). `plan.draft.json` is left untouched
+- [x] No agentcountry change needed: done in `scenario.js`
+- [x] Smoke plans and the main plan run through `node lab/run.js` (see `RESULTS.md`)
 - [ ] Test against the real event in `validation/` before claiming any finding
