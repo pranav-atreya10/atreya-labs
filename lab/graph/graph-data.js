@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:27:57.572Z",
+ "generated": "2026-12-20T07:31:57.124Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -679,6 +679,18 @@ window.LAB_GRAPH = {
    "source": "research/questions.json",
    "last_updated": "2026-12-19",
    "folder": "research/questions/07-bloc-split"
+  },
+  {
+   "status": "planned",
+   "paths": [
+    "research/questions/03-clock-runs-out/main.json"
+   ],
+   "id": "hypothesis:agentcountry:03-clock-main",
+   "type": "hypothesis",
+   "title": "03 clock: stocks buy at least their face value (node-shock version)",
+   "summary": "AI-drafted, approved for an overnight run: with S days of stocks a Middle East output loss can last at least S/30 months before others short >5% of lost output; half loss clock >= full loss clock. Claim about the unvalidated model only.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1364,6 +1376,19 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/_template/experiments/smoke.json"
    ]
+  },
+  {
+   "status": "planned",
+   "paths": [
+    "research/questions/03-clock-runs-out/main.json"
+   ],
+   "id": "plan:agentcountry:03-clock-runs-out.main",
+   "type": "experiment_plan",
+   "title": "03-clock-runs-out main plan",
+   "summary": "Node-shock version (not a strait closure): MEAST output loss swept over duration 1-12 months and stockDays 0-90 (same for every place), 2018/2020/2022, both data versions, severity 0.5 and 1. 420 runs.",
+   "project": "agentcountry",
+   "needs_hypothesis": true,
+   "last_updated": "2026-12-20"
   },
   {
    "status": "active",
@@ -2683,6 +2708,12 @@ window.LAB_GRAPH = {
    "to": "person:pranav"
   },
   {
+   "from": "hypothesis:agentcountry:03-clock-main",
+   "type": "answers",
+   "to": "rq:choke-q4",
+   "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+  },
+  {
    "from": "hypothesis:agentcountry:main",
    "type": "answers",
    "to": "rq:agentcountry:switching"
@@ -2711,6 +2742,21 @@ window.LAB_GRAPH = {
    "from": "plan:_template:smoke",
    "type": "part_of",
    "to": "project:_template"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main",
+   "type": "about",
+   "to": "rq:choke-q4"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:03-clock-main"
   },
   {
    "from": "plan:agentcountry:03-clock-runs-out.smoke",
