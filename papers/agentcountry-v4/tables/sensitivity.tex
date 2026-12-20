@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Side test: $D$ for each changed assumption, with its sign in brackets (+ positive, 0 no difference, $-$ negative). Bold: the sign differs from the unchanged case. The unchanged row comes from the matching \texttt{main\_v4} runs (corrected data, strength 30, saudi spare). Generated from \texttt{sensitivity\_v4.csv} and \texttt{main\_v4.csv}.}
+\label{tab:sens}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+Changed assumption & SAU 2018 & RUS 2018 & USA 2018 & MEAST 2018 & SAU 2022 & RUS 2022 & USA 2022 & MEAST 2022 & Changes \\
+\midrule
+unchanged & +0.0601 (+) & +0.0355 (+) & $-$0.0007 (0) & +0.0435 (+) & +0.0404 (+) & +0.0268 (+) & +0.0090 (+) & +0.0502 (+) & 0 \\
+\midrule
+\texttt{targetSpare} = 1 & +0.0533 (+) & +0.0350 (+) & \textbf{$-$0.0010 ($-$)} & +0.0279 (+) & +0.0472 (+) & +0.0266 (+) & +0.0087 (+) & +0.0338 (+) & 1 \\
+\texttt{stockDays} = 10 & +0.0604 (+) & +0.0136 (+) & +0.0000 (0) & +0.0228 (+) & +0.0530 (+) & \textbf{$-$0.0000 (0)} & \textbf{$-$0.0008 (0)} & +0.0347 (+) & 2 \\
+\texttt{spareShare} = 0.01 & +0.0100 (+) & +0.1048 (+) & \textbf{+0.0251 (+)} & +0.0572 (+) & \textbf{$-$0.0010 ($-$)} & +0.0638 (+) & +0.0402 (+) & +0.0230 (+) & 2 \\
+\texttt{spareShare} = 0.05 & +0.0632 (+) & \textbf{$-$0.0181 ($-$)} & \textbf{$-$0.0012 ($-$)} & +0.0313 (+) & +0.0417 (+) & \textbf{$-$0.0013 ($-$)} & \textbf{$-$0.0006 (0)} & +0.0369 (+) & 4 \\
+\texttt{spareResidual} = 0 & +0.0858 (+) & +0.0618 (+) & \textbf{+0.0103 (+)} & +0.0713 (+) & +0.0638 (+) & +0.0397 (+) & +0.0230 (+) & +0.0833 (+) & 1 \\
+\texttt{spareResidual} = 0.2 & +0.0436 (+) & +0.0165 (+) & \textbf{$-$0.0018 ($-$)} & +0.0260 (+) & +0.0322 (+) & +0.0282 (+) & +0.0029 (+) & +0.0350 (+) & 1 \\
+\texttt{homePriority} = 0 & +0.0632 (+) & +0.0201 (+) & \textbf{$-$0.0052 ($-$)} & +0.0400 (+) & +0.0570 (+) & +0.0223 (+) & \textbf{$-$0.0016 ($-$)} & +0.0428 (+) & 2 \\
+\texttt{homePriority} = 1 & +0.0519 (+) & +0.0260 (+) & +0.0001 (0) & +0.0419 (+) & +0.0380 (+) & +0.0254 (+) & +0.0053 (+) & +0.0603 (+) & 0 \\
+\texttt{returnRate} = 0.1 & +0.0197 (+) & +0.0295 (+) & $-$0.0006 (0) & +0.0433 (+) & \textbf{$-$0.0113 ($-$)} & +0.0180 (+) & +0.0064 (+) & +0.0486 (+) & 1 \\
+\texttt{returnRate} = 0.6 & +0.0676 (+) & +0.0358 (+) & $-$0.0008 (0) & +0.0448 (+) & +0.0454 (+) & +0.0275 (+) & +0.0100 (+) & +0.0521 (+) & 0 \\
+\texttt{duration} = 12 & +0.0514 (+) & +0.0565 (+) & \textbf{+0.0012 (+)} & +0.0518 (+) & +0.0306 (+) & +0.0423 (+) & +0.0118 (+) & +0.0628 (+) & 1 \\
+\texttt{routeGrowth} = 2 & +0.0539 (+) & +0.0155 (+) & $-$0.0009 (0) & +0.0438 (+) & +0.0369 (+) & +0.0200 (+) & +0.0046 (+) & +0.0527 (+) & 0 \\
+\texttt{routeGrowth} = 5 & +0.0621 (+) & +0.0621 (+) & $-$0.0007 (0) & +0.0484 (+) & +0.0410 (+) & +0.0283 (+) & +0.0098 (+) & +0.0523 (+) & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

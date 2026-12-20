@@ -1,0 +1,33 @@
+{
+ "main": {
+  "n": 162,
+  "pos": 136,
+  "zero": 14,
+  "neg": 12
+ },
+ "main_share": 0.839506,
+ "main_median_D": 0.035623,
+ "main_mean_E_10": 0.000724,
+ "main_mean_E_50": 0.034196,
+ "main_cov10": 1.867,
+ "main_cov50": 0.3734,
+ "meast": {
+  "n": 54,
+  "pos": 54,
+  "zero": 0,
+  "neg": 0
+ },
+ "meast_min_D": 0.005159,
+ "meast_median_D": 0.045362,
+ "usa": {
+  "n": 54,
+  "pos": 28,
+  "zero": 14,
+  "neg": 12
+ },
+ "side_changes": 15,
+ "side_strict_flips": 5,
+ "side_comparisons": 104,
+ "rows_main": 864,
+ "rows_sens": 416
+}
