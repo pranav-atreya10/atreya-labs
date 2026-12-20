@@ -651,14 +651,15 @@
       "last_updated": "2026-12-20"
     },
     {
-      "status": "planned",
+      "status": "done",
       "paths": [
-        "research/questions/06-double-squeeze/main.json"
+        "research/questions/06-double-squeeze/main.json",
+        "research/questions/06-double-squeeze/RESULTS.md"
       ],
       "id": "hypothesis:agentcountry:06-squeeze-main",
       "type": "hypothesis",
       "title": "06 double squeeze: two lanes closed together do not explode (R <= 1.10)",
-      "summary": "AI-drafted, approved for an overnight run: world shortage from closing both lanes at once is at most 1.10 x the sum of each lane alone (with switching), because closures destroy no oil, routes through both lanes are counted twice in the sum, and stranded oil from one lane can reach buyers left short by the other. Claim about the unvalidated model only.",
+      "summary": "AI-drafted, approved for an overnight run: world shortage from closing both lanes at once is at most 1.10 x the sum of each lane alone (with switching). Tested 2026-12-20: MIXED by the fixed rules (28/36 judged groups; Hormuz pairs add up or less, Bab-el-Mandeb + Turkish Straits superadditive with switching, R up to 1.37; half closures of one lane do nothing in the model while two do). Unvalidated model only.",
       "project": "agentcountry",
       "last_updated": "2026-12-20"
     },
@@ -1612,7 +1613,7 @@
       "last_updated": "2026-12-19"
     },
     {
-      "status": "active",
+      "status": "done",
       "paths": [
         "research/questions/06-double-squeeze/main.json",
         "research/questions/06-double-squeeze/scenario.js"
@@ -1806,6 +1807,37 @@
       },
       "csv_sha256": "a816c69dec445125fd54d8065d734bb9ebb3982035daea60d0d4e3d3dd6fff43",
       "finished": "2026-12-20T07:26:39.648Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/06-double-squeeze/output/main.csv",
+        "research/questions/06-double-squeeze/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:06-double-squeeze.main",
+      "type": "result",
+      "title": "Result: 06-double-squeeze/main (432 runs)",
+      "summary": "432 runs of research/questions/06-double-squeeze/main.json. Main plan, LANE-CLOSURE VERSION (model change 2, route tags with ASSUMED ports). When two sea lanes close at the same time, is the world's oil shortage more than the two closures cause one at a time? Three pairs of lanes, each closed not at all, alone and together, at half and full closure, in 2018, 2020 and 2022, both data versions, and with no, medium and easy supplier switching.",
+      "project": "agentcountry",
+      "runs": 432,
+      "manifest": "research/questions/06-double-squeeze/output/main.manifest.json",
+      "code_fingerprint": "79eaffb3b66dc858450b1c50dd971bd16375ee8929ebfa5e019bd81f6d42c6ac",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/06-double-squeeze/scenario.js": "082d46d05b5b478c1fa3637c93ca1fe919ddf036cb1fae3e997e674346d94023"
+      },
+      "csv_sha256": "3c479af1c0778ac7b4042e9b0b695e450652cee425dd69b8607e1bc9271e6a15",
+      "finished": "2026-12-20T08:21:05.084Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -3616,6 +3648,28 @@
       "from": "result:agentcountry:03-clock-runs-out.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:03-clock-runs-out.smoke"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "about",
+      "to": "hypothesis:agentcountry:06-squeeze-main",
+      "note": "mixed by the pre-registered rules; prototype, lane-closure version"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "answers",
+      "to": "rq:choke-q1",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:06-double-squeeze.main"
     },
     {
       "from": "result:agentcountry:06-double-squeeze.smoke",

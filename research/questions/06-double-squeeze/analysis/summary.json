@@ -1,0 +1,404 @@
+{
+  "verdict_testA": "mixed",
+  "testA_overall": {
+    "n": 36,
+    "yes": 28,
+    "share": 0.7777777777777778,
+    "tooSmall": 36
+  },
+  "testA_subgroups": {
+    "pair=hormuz+bab-el-mandeb": {
+      "n": 12,
+      "yes": 12,
+      "share": 1.0,
+      "tooSmall": 12
+    },
+    "pair=hormuz+malacca": {
+      "n": 12,
+      "yes": 12,
+      "share": 1.0,
+      "tooSmall": 12
+    },
+    "pair=bab-el-mandeb+turkish-straits": {
+      "n": 12,
+      "yes": 4,
+      "share": 0.3333333333333333,
+      "tooSmall": 12
+    },
+    "closeSeverity=0.5": {
+      "n": 0,
+      "yes": 0,
+      "share": null,
+      "tooSmall": 36
+    },
+    "closeSeverity=1": {
+      "n": 36,
+      "yes": 28,
+      "share": 0.7777777777777778,
+      "tooSmall": 0
+    },
+    "year=2018": {
+      "n": 12,
+      "yes": 8,
+      "share": 0.6666666666666666,
+      "tooSmall": 12
+    },
+    "year=2020": {
+      "n": 12,
+      "yes": 8,
+      "share": 0.6666666666666666,
+      "tooSmall": 12
+    },
+    "year=2022": {
+      "n": 12,
+      "yes": 12,
+      "share": 1.0,
+      "tooSmall": 12
+    },
+    "data=reported": {
+      "n": 18,
+      "yes": 14,
+      "share": 0.7777777777777778,
+      "tooSmall": 18
+    },
+    "data=corrected": {
+      "n": 18,
+      "yes": 14,
+      "share": 0.7777777777777778,
+      "tooSmall": 18
+    },
+    "switching=0": {
+      "n": 0,
+      "yes": 0,
+      "share": null,
+      "tooSmall": 0
+    },
+    "switching=0.4": {
+      "n": 18,
+      "yes": 14,
+      "share": 0.7777777777777778,
+      "tooSmall": 18
+    },
+    "switching=0.8": {
+      "n": 18,
+      "yes": 14,
+      "share": 0.7777777777777778,
+      "tooSmall": 18
+    }
+  },
+  "testA_every_subgroup_over_half": false,
+  "testB_switching0_R_below_1": {
+    "n": 18,
+    "yes": 18,
+    "share": 1.0,
+    "tooSmall": 18
+  },
+  "testB_failures": [],
+  "none_runs_repeat_exactly": true,
+  "none_runs_max_lost": 0.0,
+  "bands_by_switching": {
+    "switching=0": {
+      "too small": 18,
+      "adds up": 10,
+      "subadditive": 8
+    },
+    "switching=0.4": {
+      "too small": 18,
+      "adds up": 8,
+      "subadditive": 6,
+      "superadditive": 4
+    },
+    "switching=0.8": {
+      "too small": 18,
+      "adds up": 8,
+      "subadditive": 6,
+      "explodes": 4
+    }
+  },
+  "bands_testA_by_pair": {
+    "hormuz+bab-el-mandeb": {
+      "too small": 12,
+      "adds up": 12
+    },
+    "hormuz+malacca": {
+      "too small": 12,
+      "subadditive": 12
+    },
+    "bab-el-mandeb+turkish-straits": {
+      "too small": 12,
+      "superadditive": 4,
+      "explodes": 4,
+      "adds up": 4
+    }
+  },
+  "testA_with_lostChecked": {
+    "n": 36,
+    "yes": 28,
+    "share": 0.7777777777777778,
+    "tooSmall": 36
+  },
+  "bands_testA_lostChecked": {
+    "too small": 36,
+    "adds up": 16,
+    "subadditive": 12,
+    "superadditive": 4,
+    "explodes": 4
+  },
+  "R_by": {
+    "pair=hormuz+bab-el-mandeb": {
+      "min": 0.9007294050559,
+      "median": 0.9796508789883265,
+      "max": 1.0076177858177917
+    },
+    "pair=hormuz+malacca": {
+      "min": 0.6562799321322674,
+      "median": 0.6751237393672241,
+      "max": 0.7044073692255824
+    },
+    "pair=bab-el-mandeb+turkish-straits": {
+      "min": 0.8730697496510877,
+      "median": 1.0474288910499903,
+      "max": 1.3681077624966491
+    },
+    "closeSeverity=0.5": null,
+    "closeSeverity=1": {
+      "min": 0.6562799321322674,
+      "median": 0.9460358563062644,
+      "max": 1.3681077624966491
+    },
+    "year=2018": {
+      "min": 0.6816227386544769,
+      "median": 0.9460358563062644,
+      "max": 1.2909990535479339
+    },
+    "year=2020": {
+      "min": 0.6576052975640114,
+      "median": 0.9712095315694012,
+      "max": 1.3681077624966491
+    },
+    "year=2022": {
+      "min": 0.6562799321322674,
+      "median": 0.9364557116930248,
+      "max": 1.0474288910499903
+    },
+    "data=reported": {
+      "min": 0.6562799321322674,
+      "median": 0.9450351497497795,
+      "max": 1.3236982895574205
+    },
+    "data=corrected": {
+      "min": 0.6562816043478225,
+      "median": 0.9460358563062644,
+      "max": 1.3681077624966491
+    },
+    "switching=0": {
+      "min": 0.6562799321322674,
+      "median": 0.901219001999628,
+      "max": 0.9892282748871183
+    },
+    "switching=0.4": {
+      "min": 0.6676591850962441,
+      "median": 0.9799537540131787,
+      "max": 1.1905155837676533
+    },
+    "switching=0.8": {
+      "min": 0.6734964934459226,
+      "median": 1.0038512077374344,
+      "max": 1.3681077624966491
+    }
+  },
+  "R_by_pair_switching": {
+    "hormuz+bab-el-mandeb / switching=0": {
+      "min": 0.9007294050559,
+      "median": 0.9364557116930248,
+      "max": 0.9428766397434032
+    },
+    "hormuz+bab-el-mandeb / switching=0.4": {
+      "min": 0.9450351497497795,
+      "median": 0.9799537540131787,
+      "max": 0.9840851177166275
+    },
+    "hormuz+bab-el-mandeb / switching=0.8": {
+      "min": 0.9796508789883265,
+      "median": 1.0038512077374344,
+      "max": 1.0076177858177917
+    },
+    "hormuz+malacca / switching=0": {
+      "min": 0.6562799321322674,
+      "median": 0.6600267772632794,
+      "max": 0.6824274982450758
+    },
+    "hormuz+malacca / switching=0.4": {
+      "min": 0.6676591850962441,
+      "median": 0.6703373112672155,
+      "max": 0.7041972307235992
+    },
+    "hormuz+malacca / switching=0.8": {
+      "min": 0.6734964934459226,
+      "median": 0.6764509287696009,
+      "max": 0.7044073692255824
+    },
+    "bab-el-mandeb+turkish-straits / switching=0": {
+      "min": 0.8730697496510877,
+      "median": 0.9712095315694012,
+      "max": 0.9892282748871183
+    },
+    "bab-el-mandeb+turkish-straits / switching=0.4": {
+      "min": 1.03633757858028,
+      "median": 1.155346913733971,
+      "max": 1.1905155837676533
+    },
+    "bab-el-mandeb+turkish-straits / switching=0.8": {
+      "min": 1.0414030336931002,
+      "median": 1.2909990535479339,
+      "max": 1.3681077624966491
+    }
+  },
+  "R_by_pair_sev_switching": {
+    "hormuz+bab-el-mandeb / sev=0.5 / switching=0": null,
+    "hormuz+bab-el-mandeb / sev=0.5 / switching=0.4": null,
+    "hormuz+bab-el-mandeb / sev=0.5 / switching=0.8": null,
+    "hormuz+bab-el-mandeb / sev=1 / switching=0": {
+      "min": 0.9007294050559,
+      "median": 0.9364557116930248,
+      "max": 0.9428766397434032
+    },
+    "hormuz+bab-el-mandeb / sev=1 / switching=0.4": {
+      "min": 0.9450351497497795,
+      "median": 0.9799537540131787,
+      "max": 0.9840851177166275
+    },
+    "hormuz+bab-el-mandeb / sev=1 / switching=0.8": {
+      "min": 0.9796508789883265,
+      "median": 1.0038512077374344,
+      "max": 1.0076177858177917
+    },
+    "hormuz+malacca / sev=0.5 / switching=0": null,
+    "hormuz+malacca / sev=0.5 / switching=0.4": null,
+    "hormuz+malacca / sev=0.5 / switching=0.8": null,
+    "hormuz+malacca / sev=1 / switching=0": {
+      "min": 0.6562799321322674,
+      "median": 0.6600267772632794,
+      "max": 0.6824274982450758
+    },
+    "hormuz+malacca / sev=1 / switching=0.4": {
+      "min": 0.6676591850962441,
+      "median": 0.6703373112672155,
+      "max": 0.7041972307235992
+    },
+    "hormuz+malacca / sev=1 / switching=0.8": {
+      "min": 0.6734964934459226,
+      "median": 0.6764509287696009,
+      "max": 0.7044073692255824
+    },
+    "bab-el-mandeb+turkish-straits / sev=0.5 / switching=0": null,
+    "bab-el-mandeb+turkish-straits / sev=0.5 / switching=0.4": null,
+    "bab-el-mandeb+turkish-straits / sev=0.5 / switching=0.8": null,
+    "bab-el-mandeb+turkish-straits / sev=1 / switching=0": {
+      "min": 0.8730697496510877,
+      "median": 0.9712095315694012,
+      "max": 0.9892282748871183
+    },
+    "bab-el-mandeb+turkish-straits / sev=1 / switching=0.4": {
+      "min": 1.03633757858028,
+      "median": 1.155346913733971,
+      "max": 1.1905155837676533
+    },
+    "bab-el-mandeb+turkish-straits / sev=1 / switching=0.8": {
+      "min": 1.0414030336931002,
+      "median": 1.2909990535479339,
+      "max": 1.3681077624966491
+    }
+  },
+  "Rblocked_by_pair_sev": {
+    "hormuz+bab-el-mandeb / sev=0.5": {
+      "min": 0.9340890768984622,
+      "median": 0.9512627095243056,
+      "max": 0.9546301686961679
+    },
+    "hormuz+bab-el-mandeb / sev=1": {
+      "min": 0.8681781534496145,
+      "median": 0.9025254190486109,
+      "max": 0.9092603371925425
+    },
+    "hormuz+malacca / sev=0.5": {
+      "min": 0.8204483108984278,
+      "median": 0.8218967865872776,
+      "max": 0.8337621752625564
+    },
+    "hormuz+malacca / sev=1": {
+      "min": 0.6408966216670994,
+      "median": 0.6437935734634179,
+      "max": 0.6675243505251128
+    },
+    "bab-el-mandeb+turkish-straits / sev=0.5": {
+      "min": 0.9278143656613856,
+      "median": 0.9709348376867684,
+      "max": 0.9813585873890839
+    },
+    "bab-el-mandeb+turkish-straits / sev=1": {
+      "min": 0.8556287313227712,
+      "median": 0.9418696746902125,
+      "max": 0.9627171758623071
+    }
+  },
+  "switching_effect_R08_minus_R04": {
+    "n": 18,
+    "positive": 18,
+    "range": {
+      "min": 0.00021013850198325912,
+      "median": 0.02099621654803585,
+      "max": 0.1775921787289958
+    }
+  },
+  "max_R_group": {
+    "pair": "bab-el-mandeb+turkish-straits",
+    "closeSeverity": 1,
+    "year": 2020,
+    "data": "corrected",
+    "switching": 0.8,
+    "dA": 166.729841,
+    "dB": 84.777398,
+    "dAB": 344.089006,
+    "I": 92.58176699999999,
+    "small": false,
+    "R": 1.3681077624966491,
+    "dAChecked": 165.630954,
+    "dBChecked": 80.049731,
+    "dABChecked": 337.059682,
+    "IChecked": 91.37899700000001,
+    "smallChecked": false,
+    "RChecked": 1.3719421288653604,
+    "blockedA": 948.441088,
+    "blockedB": 514.993024,
+    "blockedAB": 1378.364211,
+    "Rblocked": 0.9418696746902125,
+    "band": "explodes",
+    "bandChecked": "explodes"
+  },
+  "min_R_group": {
+    "pair": "hormuz+malacca",
+    "closeSeverity": 1,
+    "year": 2022,
+    "data": "reported",
+    "switching": 0,
+    "dA": 3368.815177,
+    "dB": 2548.979692,
+    "dAB": 3883.730015,
+    "I": -2034.0648539999997,
+    "small": false,
+    "R": 0.6562799321322674,
+    "dAChecked": 3118.024623,
+    "dBChecked": 2308.861686,
+    "dABChecked": 3594.490636,
+    "IChecked": -1832.395673,
+    "smallChecked": false,
+    "RChecked": 0.6623486160082003,
+    "blockedA": 4451.146112,
+    "blockedB": 3255.606528,
+    "blockedAB": 4939.231731,
+    "Rblocked": 0.6408966216670994,
+    "band": "subadditive",
+    "bandChecked": "subadditive"
+  }
+}

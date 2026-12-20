@@ -1,6 +1,6 @@
 # The Double Squeeze: When two chokepoints jam at once, do shortages add up or explode?
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: main plan run (overnight, 20 December 2026), lane-closure version. Verdict by the pre-registered rules: mixed.** AI-drafted hypothesis, approved by Pranav for an overnight run; the model is an unvalidated prototype, so this is about the model, not the world. See [`RESULTS.md`](RESULTS.md). Ratings below are the research team's judgment, not results.
 > Graph node: `rq:choke-q1` (look it up with `node lab/graph/graph.js show rq:choke-q1`).
 
 | | |
@@ -31,10 +31,12 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Updated 2026-12-20 (overnight run), on agentcountry version 4 with the overnight model changes (off by default, not yet accepted by Pranav).
 
-- **Runs now:** each single shock on its own (for example `MEAST`, then another exporter), and their results can be added up by hand. That is the "add up" side of the question only.
-- **Needs a change inside agentcountry:** chokepoint tags on routes and closures that start mid-run (change 2), or at least several targets in one shock (change 1). A `scenario.js` could drop tagged routes before the run, but that changes how much the countries produce from the start (see the traps in `research/MODEL_CHANGES.md`), so it would not be a closure.
+- **Runs now:** model change 2 (`closures`, chokepoint tags on routes) closes sea lanes part-way through a run. [`scenario.js`](scenario.js) turns three plain settings (`pair`, `which` = none/A/B/both, `closeSeverity`) into the `closures` list, because `lab/run.js` cannot write list settings in a CSV.
+- **Ran:** [`main.json`](main.json), 432 runs: three pairs (Hormuz + Bab-el-Mandeb, Hormuz + Malacca, Bab-el-Mandeb + Turkish Straits), each closed not at all, alone and together, half and fully closed, 2018/2020/2022, both data versions, switching 0/0.4/0.8. Results in [`RESULTS.md`](RESULTS.md); smoke check in [`smoke.json`](smoke.json).
+- **What a closure means:** routes through the lane carry less; ships are **never rerouted** (no Cape detour). Buyers can only switch supplier. Partial closures cut route *room*, not flow, so one lane closed by less than about 2/3 does nothing: see [`notes/model-issues.md`](notes/model-issues.md).
+- **Still missing:** rerouting with longer trips, real ports for Gulf exporters (Yanbu, Fujairah) and pipelines, commodities other than crude oil (model change 3), and the validation test against the 2026 Hormuz + Red Sea event.
 
 ## Before claiming anything is new
 
@@ -45,6 +47,6 @@ Read "What must be checked before claiming anything is new" in `research/open-qu
 - [ ] Read the closest existing work and write notes in `notes/`
 - [ ] Check every dataset's licence, years covered and download (add each to the lab graph)
 - [ ] Write the hypothesis in `plan.draft.json` **yourself**, before running anything
-- [ ] Make the smallest change to agentcountry listed above, in the agentcountry project, with tests
-- [ ] Run a smoke plan, then the main plan through `node lab/run.js`
+- [x] Make the smallest change to agentcountry listed above, in the agentcountry project, with tests (model change 2, done overnight in the agentcountry project, not yet accepted)
+- [x] Run a smoke plan, then the main plan through `node lab/run.js` (20 December 2026, AI-drafted hypothesis approved for an overnight run)
 - [ ] Test against the real event in `validation/` before claiming any finding
