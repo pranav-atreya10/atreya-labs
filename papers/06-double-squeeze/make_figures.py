@@ -28,6 +28,9 @@ assert len(rows) == manifest["runs"]
 def f0(x): return f"{float(x):.0f}"
 def f1(x): return f"{float(x):.1f}"
 def f3(x): return f"{float(x):.3f}"
+# R straight from the group's E values: groups.csv stores R already rounded to 4 decimals, and rounding that again to
+# 3 decimals gave a wrong last digit in 5 cells (found by the independent check, check_numbers.py).
+def fR(g): return f3(float(g["E_AB"]) / (float(g["E_A"]) + float(g["E_B"])))
 def pct(x): return f"{100 * x:.0f}"
 def sw(x): return f"{float(x):g}"
 
@@ -69,8 +72,8 @@ nums["secRmedYB"] = f3(sb["year"]["2020"]["R_median"])
 nums["secRmedYC"] = f3(sb["year"]["2022"]["R_median"])
 h = summary["half_closures_not_counted"]
 nums["halfMainSingleMax"] = f0(h[MAIN]["max_single_E"])
-nums["halfMainJointMin"] = f0(h[MAIN]["joint_E_min"])
-nums["halfMainJointMax"] = f0(h[MAIN]["joint_E_max"])
+nums["halfMainJointMin"] = f1(h[MAIN]["joint_E_min"])
+nums["halfMainJointMax"] = f1(h[MAIN]["joint_E_max"])
 nums["halfSecSingleMax"] = f0(h[SECOND]["max_single_E"])
 nums["halfSecJointMin"] = f1(h[SECOND]["joint_E_min"])
 nums["halfSecJointMax"] = f1(h[SECOND]["joint_E_max"])
@@ -82,7 +85,7 @@ def flow(pair, key):
     return min(vals), max(vals)
 lo, hi = flow(MAIN, "flowShareBoth"); nums["fsBothMainLo"], nums["fsBothMainHi"] = f1(100 * lo), f1(100 * hi)
 lo, hi = flow(SECOND, "flowShareBoth"); nums["fsBothSecLo"], nums["fsBothSecHi"] = f1(100 * lo), f1(100 * hi)
-lo, hi = flow(MAIN, "flowShareA"); nums["fsHormuzLo"], nums["fsHormuzHi"] = f0(100 * lo), f0(100 * hi)
+lo, hi = flow(MAIN, "flowShareA"); nums["fsHormuzLo"], nums["fsHormuzHi"] = f1(100 * lo), f1(100 * hi)
 
 # Suez vs Bab-el-Mandeb: B-alone runs identical in both pairs?
 def keyof(r): return (r["data"], r["year"], r["switching"], r["closeSeverity"], r["closeDuration"])
@@ -122,7 +125,7 @@ def ordered(pair, sev):
 lines = []
 for g in ordered(MAIN, 1.0):
     lines.append(" & ".join([g["data"], g["year"], sw(g["switching"]), g["closeDuration"], f0(g["E_A"]), f0(g["E_B"]),
-                             f0(g["E_AB"]), f0(g["gap_AB_minus_sum"]), f3(g["R"]), SHORT[g["class"]]]) + r" \\")
+                             f0(g["E_AB"]), f0(g["gap_AB_minus_sum"]), fR(g), SHORT[g["class"]]]) + r" \\")
 open(os.path.join(T, "main_rows.tex"), "w").write("\n".join(lines) + "\n\\bottomrule\n")
 
 # ---------- both pairs side by side, every counted group ----------
@@ -131,7 +134,7 @@ lines = []
 for g in ordered(MAIN, 1.0):
     s2 = sec[(g["data"], g["year"], g["switching"], g["closeDuration"])]
     lines.append(" & ".join([g["data"], g["year"], sw(g["switching"]), g["closeDuration"], f0(g["E_A"]), f0(g["E_B"]),
-                             f0(g["E_AB"]), f3(g["R"]), SHORT[g["class"]], f0(s2["E_A"]), f0(s2["E_B"]), f0(s2["E_AB"]), f3(s2["R"]), SHORT[s2["class"]]]) + r" \\")
+                             f0(g["E_AB"]), fR(g), SHORT[g["class"]], f0(s2["E_A"]), f0(s2["E_B"]), f0(s2["E_AB"]), fR(s2), SHORT[s2["class"]]]) + r" \\")
 open(os.path.join(T, "pairs_rows.tex"), "w").write("\n".join(lines) + "\n\\bottomrule\n")
 
 # ---------- half closures: E(A), E(B), E(AB) for both pairs ----------
