@@ -1,0 +1,11 @@
+{
+  "file": "iea-members.json",
+  "what": "IEA member countries (32, Latvia the 32nd)",
+  "url": "https://www.iea.org/about/membership",
+  "also": ["https://www.iea.org/news/iea-ministers-invite-latvia-to-become-agency-s-32nd-member"],
+  "date_retrieved": "2026-12-20",
+  "how": "A web search on 2026-12-20 found the IEA membership page and the IEA news item naming Latvia as the 32nd member. The search results did NOT show the list itself; the 32 names were written by the AI from general knowledge and the count (32) matches the IEA news item. Not checked line by line against the page: not recorded, check.",
+  "licence": "not recorded, check (a list of facts)",
+  "years": "membership as of 2026; the same list is used for 2018, 2020 and 2022 runs (Lithuania joined 2022, Latvia 2024, so this is the 2026 list applied to earlier years: ASSUMED)",
+  "mapping_to_nodes": "ASSUMED, see region_rule in iea-members.json"
+}

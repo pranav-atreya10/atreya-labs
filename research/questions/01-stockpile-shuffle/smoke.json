@@ -1,0 +1,10 @@
+{
+  "purpose": "Software check only. Not a result. Four runs on the 2019 oil network: full Hormuz closure for 6 months, JODI stocks, with and without a release by IEA-member nodes, under two allocation rules.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c1",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "target": "MEAST", "alsoTargets": ["SAU"], "severity": 0, "duration": 1, "stocks": "jodi", "stockDays": 0, "steps": 30, "closeMonths": 6 },
+  "grid": { "allocation": ["proRata", "needFirst"], "releaseCase": ["none", "iea"] },
+  "output": "output/smoke.csv"
+}

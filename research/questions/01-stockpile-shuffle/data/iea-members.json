@@ -1,0 +1,6 @@
+{
+  "about": "IEA member countries (ISO2), and the ASSUMED rule that maps agentcountry nodes to IEA member / non-member. See iea-members.source.json.",
+  "members": ["AU","AT","BE","CA","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","JP","KR","LV","LT","LU","MX","NL","NZ","NO","PL","PT","SK","ES","SE","CH","TR","GB","US"],
+  "region_rule": "ASSUMED (AI judgment call): a country node is IEA if its country is a member. A region node is IEA if more than half of its listed countries are members, after leaving out microstates with almost no oil use (AD, LI, MC, SM, VA). Under this rule NORDIC (4/5), BALTIC (3/3), WEUR (6/6 without LI, MC), SEUR (3/4 without AD, SM, VA) and EEUR (4/7) are IEA; BALKAN (1/11, only GR), OCEANIA (1/13, only NZ) and every other region are not. EEUR is IEA by a narrow count although Ukraine and Belarus are large non-members.",
+  "iea_nodes": ["AUS","CAN","FRA","DEU","JPN","MEX","KOR","TUR","GBR","USA","NORDIC","BALTIC","WEUR","SEUR","EEUR"]
+}
