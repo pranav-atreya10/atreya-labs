@@ -1,0 +1,12 @@
+{
+  "purpose": "When banks are cut off, is trade rerouted via other rails or passed on as shortage?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:fin-q1",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Assumption-driven payment-feasibility layer on trade edges",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/payment-detour/output/main.csv"
+}

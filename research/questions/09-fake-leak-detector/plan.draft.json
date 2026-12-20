@@ -1,0 +1,12 @@
+{
+  "purpose": "Can trade-data detectives really spot sanctions dodging?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:sanc-q3",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Add a leak rule routing a known share of banned flows via connector nodes; add a noisy mirror-data output generator",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/09-fake-leak-detector/output/main.csv"
+}

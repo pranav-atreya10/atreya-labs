@@ -1,0 +1,12 @@
+{
+  "purpose": "When do sanctions start hurting third countries?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:sanc-q5",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Multi-target sanction shocks swept by count",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/bystander-tipping-point/output/main.csv"
+}

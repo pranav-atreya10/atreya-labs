@@ -112,7 +112,8 @@ function main(argv) {
       id, type: "research_question", title: q.name, summary: q.summary.replace(/\s+/g, " "), status: q.status || "proposed",
       question: q.title, area: q.area, rank: q.rank, tier: q.tier, architecture_fit: q.architecture_fit,
       feasibility: q.feasibility, novelty: q.novelty, validation_event: q.validation_event,
-      changes_needed: q.changes_needed, datasets: q.datasets, source_id: q.id, source: "research/questions.json", paths: SRC,
+      changes_needed: q.changes_needed, datasets: q.datasets, source_id: q.id, source: "research/questions.json",
+      ...(q.folder ? { folder: q.folder } : {}), paths: q.folder ? [q.folder + "/README.md", ...SRC] : SRC,
     });
     G.addEdge(graph, { from: id, type: "extends", to: "project:agentcountry", note: `architecture fit: ${q.architecture_fit}` });
     for (const d of q.datasets) {

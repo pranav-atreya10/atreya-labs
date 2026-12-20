@@ -1,0 +1,12 @@
+{
+  "purpose": "What happens when one country makes almost all of something?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:energy-c3",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "New commodity code; cap how fast non-Chinese exporters can grow (tune routeGrowth); feedstock two-layer link is a later extension",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/08-nowhere-to-switch-test/output/main.csv"
+}

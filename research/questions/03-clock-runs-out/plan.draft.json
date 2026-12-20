@@ -1,0 +1,12 @@
+{
+  "purpose": "How long can a chokepoint stay shut before stocks stop saving you?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:choke-q4",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Plan-file sweep over closure length and reopening pattern; optional flag for unknown end date",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/03-clock-runs-out/output/main.csv"
+}

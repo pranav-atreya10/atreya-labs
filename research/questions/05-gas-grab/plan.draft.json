@@ -1,0 +1,12 @@
+{
+  "purpose": "When a rich buyer outbids everyone for LNG, who goes dark?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:energy-c2",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "New commodity HS 271111; add a per-importer term-contract share that cannot be switched; model Europe as a demand jump",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/05-gas-grab/output/main.csv"
+}

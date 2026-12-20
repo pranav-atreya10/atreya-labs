@@ -1,0 +1,12 @@
+{
+  "purpose": "What did the Black Sea Grain Initiative prevent, and for whom?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:food-f",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Corridor vs no-corridor plan files",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/grain-corridor-counterfactual/output/main.csv"
+}

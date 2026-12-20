@@ -19,7 +19,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Add a stock-release rule for IEA-member stock holders (pro-rata / highest-bidder / targeted variants) and a Hormuz plan file; split metrics by IEA vs non-IEA importers",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/01-stockpile-shuffle"
   },
   {
     "id": "rq-food-bc",
@@ -39,7 +40,8 @@
     "architecture_fit": "small change",
     "changes_needed": "New commodity HS 1006; make allocation rule swappable; add a validation script scoring simulated vs observed bilateral changes",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/02-rice-ban-replay"
   },
   {
     "id": "rq-choke-q4",
@@ -59,7 +61,8 @@
     "architecture_fit": "as-is",
     "changes_needed": "Plan-file sweep over closure length and reopening pattern; optional flag for unknown end date",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/03-clock-runs-out"
   },
   {
     "id": "rq-food-a",
@@ -79,7 +82,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Add one exporter decision rule that triggers a ban shock when stocks fall below theta or k peers have banned; sweep theta and k in plan files",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/04-ban-domino"
   },
   {
     "id": "rq-energy-c2",
@@ -100,7 +104,8 @@
     "architecture_fit": "small change",
     "changes_needed": "New commodity HS 271111; add a per-importer term-contract share that cannot be switched; model Europe as a demand jump",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/05-gas-grab"
   },
   {
     "id": "rq-choke-q1",
@@ -121,7 +126,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Tag each trade edge with the chokepoints its sea route crosses; closures cut tagged edges; ensure switching/routeGrowth respect closed routes; warm-up exposure-index test",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/06-double-squeeze"
   },
   {
     "id": "rq-sanc-q8",
@@ -139,7 +145,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Add a bloc list that drops or caps cross-bloc routes when the network is built (no such setting exists yet).",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/07-bloc-split"
   },
   {
     "id": "rq-energy-c3",
@@ -160,7 +167,8 @@
     "architecture_fit": "small change",
     "changes_needed": "New commodity code; cap how fast non-Chinese exporters can grow (tune routeGrowth); feedstock two-layer link is a later extension",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/08-nowhere-to-switch-test"
   },
   {
     "id": "rq-sanc-q3",
@@ -180,7 +188,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Add a leak rule routing a known share of banned flows via connector nodes; add a noisy mirror-data output generator",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/09-fake-leak-detector"
   },
   {
     "id": "rq-choke-q2",
@@ -200,7 +209,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Run fertilizer and crop networks and link them with a lagged fixed input coefficient that cuts crop output after a fertilizer shortfall",
     "tier": "top",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/10-fertilizer-ripple"
   },
   {
     "id": "rq-choke-q3",
@@ -219,7 +229,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Chokepoint edge tags (shared with The Double Squeeze)",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/exposure-scorecard"
   },
   {
     "id": "rq-methods-1",
@@ -238,7 +249,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Pluggable decision policy (fixed / estimated / LLM) in the Ban Domino rule slot",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/robot-diplomat-test"
   },
   {
     "id": "rq-sanc-q1",
@@ -257,7 +269,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Price and shipping-cost wedge plus shadow-fleet capacity",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/price-cap-puzzle"
   },
   {
     "id": "rq-energy-c6",
@@ -276,7 +289,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Precautionary-buying rule for stock holders",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/panic-pantry"
   },
   {
     "id": "rq-fin-q1",
@@ -295,7 +309,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Assumption-driven payment-feasibility layer on trade edges",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/payment-detour"
   },
   {
     "id": "rq-food-e",
@@ -313,7 +328,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Cross-product substitution matrix",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/oil-swap"
   },
   {
     "id": "rq-choke-q5",
@@ -332,7 +348,8 @@
     "architecture_fit": "new layer",
     "changes_needed": "Chokepoint tags plus edge capacities and priority rule",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/narrow-canal"
   },
   {
     "id": "rq-food-f",
@@ -351,7 +368,8 @@
     "architecture_fit": "as-is",
     "changes_needed": "Corridor vs no-corridor plan files",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/grain-corridor-counterfactual"
   },
   {
     "id": "rq-sanc-q5",
@@ -370,7 +388,8 @@
     "architecture_fit": "small change",
     "changes_needed": "Multi-target sanction shocks swept by count",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/bystander-tipping-point"
   },
   {
     "id": "rq-energy-c7",
@@ -389,6 +408,7 @@
     "architecture_fit": "new layer",
     "changes_needed": "Multi-stage ore-refined-product network",
     "tier": "also-considered",
-    "status": "proposed"
+    "status": "proposed",
+    "folder": "research/questions/also-considered/refinery-bottleneck"
   }
 ]

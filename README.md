@@ -67,6 +67,8 @@ All runs from all plans are shared out over every CPU core. Each plan's CSV and 
 
 `research/open-questions.md` is a report on 20 open geopolitics questions that agentcountry's architecture could answer next (ranked; the top ten first). `research/questions.json` holds the same list as data. Each one is a `research_question` node in the graph, linked to agentcountry (`extends`), to the datasets it needs and to the real events it could be tested against. After editing `research/questions.json`, run `node research/link-questions.js` to update the graph.
 
+Every question also has its own folder in `research/questions/` (index: `research/questions/README.md`), with the full write-up, a draft plan that stays locked until you write the hypothesis, a validation note, notes and an AI log. Make any missing folders with `node research/make-question-folders.js`; it never overwrites your edits.
+
 Any other list of questions can be added with:
 ```
 node lab/graph/add-questions.js questions.json

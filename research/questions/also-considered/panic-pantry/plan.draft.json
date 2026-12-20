@@ -1,0 +1,12 @@
+{
+  "purpose": "Does one bloc's stockpiling worsen others' shortages?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:energy-c6",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Precautionary-buying rule for stock holders",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/panic-pantry/output/main.csv"
+}

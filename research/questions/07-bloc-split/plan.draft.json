@@ -1,0 +1,12 @@
+{
+  "purpose": "Does splitting the world into trade camps make an oil shock better or worse?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:sanc-q8",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Add a bloc list that drops or caps cross-bloc routes when the network is built (no such setting exists yet).",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/07-bloc-split/output/main.csv"
+}

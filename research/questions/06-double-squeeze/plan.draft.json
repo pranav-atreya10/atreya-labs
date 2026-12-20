@@ -1,0 +1,12 @@
+{
+  "purpose": "When two chokepoints jam at once, do shortages add up or explode?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:choke-q1",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Tag each trade edge with the chokepoints its sea route crosses; closures cut tagged edges; ensure switching/routeGrowth respect closed routes; warm-up exposure-index test",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/06-double-squeeze/output/main.csv"
+}

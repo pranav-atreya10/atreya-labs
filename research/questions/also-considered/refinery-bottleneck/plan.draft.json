@@ -1,0 +1,12 @@
+{
+  "purpose": "Do refining-layer controls cascade differently from mine shocks?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:energy-c7",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Multi-stage ore-refined-product network",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/refinery-bottleneck/output/main.csv"
+}

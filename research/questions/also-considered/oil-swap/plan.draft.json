@@ -1,0 +1,12 @@
+{
+  "purpose": "Does switching products (sunflower to palm oil) relieve or spread shortage?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:food-e",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Cross-product substitution matrix",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/oil-swap/output/main.csv"
+}

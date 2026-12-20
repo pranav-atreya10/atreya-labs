@@ -1,0 +1,12 @@
+{
+  "purpose": "When does one country's export ban set off a chain of bans?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:food-a",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Add one exporter decision rule that triggers a ban shock when stocks fall below theta or k peers have banned; sweep theta and k in plan files",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/04-ban-domino/output/main.csv"
+}

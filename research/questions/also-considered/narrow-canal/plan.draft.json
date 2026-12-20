@@ -1,0 +1,12 @@
+{
+  "purpose": "How do throughput caps (Panama drought) differ from full closures in who loses?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:choke-q5",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Chokepoint tags plus edge capacities and priority rule",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/narrow-canal/output/main.csv"
+}

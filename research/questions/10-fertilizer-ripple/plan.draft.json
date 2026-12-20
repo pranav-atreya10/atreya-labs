@@ -1,0 +1,12 @@
+{
+  "purpose": "Who goes hungry when the Gulf's fertilizer stops, even if they never bought from the Gulf?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:choke-q2",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Run fertilizer and crop networks and link them with a lagged fixed input coefficient that cuts crop output after a fertilizer shortfall",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/10-fertilizer-ripple/output/main.csv"
+}

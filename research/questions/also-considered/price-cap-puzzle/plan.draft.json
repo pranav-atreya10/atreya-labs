@@ -1,0 +1,12 @@
+{
+  "purpose": "Does an oil price cap cut the target's revenue or shift profit to buyers and shippers?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:sanc-q1",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Price and shipping-cost wedge plus shadow-fleet capacity",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/price-cap-puzzle/output/main.csv"
+}

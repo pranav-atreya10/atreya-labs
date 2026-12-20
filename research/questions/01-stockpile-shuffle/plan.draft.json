@@ -1,0 +1,12 @@
+{
+  "purpose": "Does a coordinated oil stock release cut shortages, or just move them?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:energy-c1",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Add a stock-release rule for IEA-member stock holders (pro-rata / highest-bidder / targeted variants) and a Hormuz plan file; split metrics by IEA vs non-IEA importers",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/01-stockpile-shuffle/output/main.csv"
+}

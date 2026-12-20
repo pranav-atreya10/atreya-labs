@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-19T21:16:24.498Z",
+ "generated": "2026-12-20T03:02:05.148Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -91,6 +91,7 @@ window.LAB_GRAPH = {
   {
    "status": "proposed",
    "paths": [
+    "research/questions/06-double-squeeze/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -115,11 +116,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-choke-q1",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/06-double-squeeze"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/10-fertilizer-ripple/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -143,11 +146,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-choke-q2",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/10-fertilizer-ripple"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/exposure-scorecard/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -170,11 +175,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-choke-q3",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/exposure-scorecard"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/03-clock-runs-out/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -198,11 +205,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-choke-q4",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/03-clock-runs-out"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/narrow-canal/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -225,11 +234,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-choke-q5",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/narrow-canal"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/01-stockpile-shuffle/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -255,11 +266,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-energy-c1",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/01-stockpile-shuffle"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/05-gas-grab/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -284,11 +297,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-energy-c2",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/05-gas-grab"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/08-nowhere-to-switch-test/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -313,11 +328,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-energy-c3",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/08-nowhere-to-switch-test"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/panic-pantry/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -340,11 +357,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-energy-c6",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/panic-pantry"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/refinery-bottleneck/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -367,11 +386,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-energy-c7",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/refinery-bottleneck"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/payment-detour/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -394,11 +415,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-fin-q1",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/payment-detour"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/04-ban-domino/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -422,11 +445,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-food-a",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/04-ban-domino"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/02-rice-ban-replay/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -450,11 +475,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-food-bc",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/02-rice-ban-replay"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/oil-swap/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -476,11 +503,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-food-e",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/oil-swap"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/grain-corridor-counterfactual/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -503,11 +532,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-food-f",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/grain-corridor-counterfactual"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/robot-diplomat-test/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -530,11 +561,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-methods-1",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/robot-diplomat-test"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/price-cap-puzzle/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -557,11 +590,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-sanc-q1",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/price-cap-puzzle"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/09-fake-leak-detector/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -585,11 +620,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-sanc-q3",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/09-fake-leak-detector"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/also-considered/bystander-tipping-point/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -612,11 +649,13 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-sanc-q5",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/also-considered/bystander-tipping-point"
   },
   {
    "status": "proposed",
    "paths": [
+    "research/questions/07-bloc-split/README.md",
     "research/questions.json",
     "research/open-questions.md"
    ],
@@ -638,7 +677,8 @@ window.LAB_GRAPH = {
    ],
    "source_id": "rq-sanc-q8",
    "source": "research/questions.json",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-19",
+   "folder": "research/questions/07-bloc-split"
   },
   {
    "last_updated": "2026-12-19",

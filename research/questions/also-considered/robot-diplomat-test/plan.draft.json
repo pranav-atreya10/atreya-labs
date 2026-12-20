@@ -1,0 +1,12 @@
+{
+  "purpose": "Do LLM country agents beat simple rules at reproducing real export bans?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:methods-1",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Pluggable decision policy (fixed / estimated / LLM) in the Ban Domino rule slot",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/robot-diplomat-test/output/main.csv"
+}

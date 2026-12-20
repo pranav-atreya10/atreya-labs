@@ -1,0 +1,12 @@
+{
+  "purpose": "Which simple index predicts real chokepoint damage?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:choke-q3",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "Chokepoint edge tags (shared with The Double Squeeze)",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/also-considered/exposure-scorecard/output/main.csv"
+}

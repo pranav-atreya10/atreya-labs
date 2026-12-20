@@ -1,0 +1,12 @@
+{
+  "purpose": "When India stopped selling rice, which shortage-sharing rule matches what happened?",
+  "status": "DRAFT: not runnable yet. Fill in fixed and grid once agentcountry has the changes this question needs.",
+  "question_node": "rq:food-bc",
+  "project": "agentcountry",
+  "needs_hypothesis": true,
+  "hypothesis": "",
+  "changes_needed": "New commodity HS 1006; make allocation rule swappable; add a validation script scoring simulated vs observed bilateral changes",
+  "fixed": {},
+  "grid": {},
+  "output": "research/questions/02-rice-ban-replay/output/main.csv"
+}
