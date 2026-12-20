@@ -70,18 +70,20 @@ rows = [
 ]
 open(os.path.join(T, "tests_rows.tex"), "w").write("\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in rows) + "\n\\bottomrule\n")
 
-# Table: sensitivity (median clock over the 12 groups, and the full-loss range per rule)
+# Table: sensitivity (half-loss range and full-loss range per rule). The number check (NUMBERS_CHECK.md) replaced an
+# earlier "median over 12 groups" column, which was in fact the 7th of 12 sorted values (an upper median).
 names = [("r<=5% (verdict)", "$r \\leq 5\\%$ (pre-registered)"), ("r<=2%", "$r \\leq 2\\%$"), ("r<=10%", "$r \\leq 10\\%$"),
          ("worstMonth<=0.005", "worstMonth $\\leq 0.005$")]
 sl = []
 for key, label in names:
-    med = summary["median_clock"][key]
-    full = []
-    for S in STOCKS:
-        vals = [int(get(d, y, 1.0, S)[f"clock[{key}]"]) for d in ("reported", "corrected") for y in (2018, 2020, 2022)]
-        lo, hi = min(vals), max(vals)
-        full.append(fmt(lo) if lo == hi else f"{fmt(lo)}--{fmt(hi)}")
-    sl.append(f"{label} & " + " & ".join(fmt(int(med[str(S)])) for S in STOCKS) + " & " + " & ".join(full) + r" \\")
+    cols = {}
+    for sev in (0.5, 1.0):
+        cols[sev] = []
+        for S in STOCKS:
+            vals = [int(get(d, y, sev, S)[f"clock[{key}]"]) for d in ("reported", "corrected") for y in (2018, 2020, 2022)]
+            lo, hi = min(vals), max(vals)
+            cols[sev].append(fmt(lo) if lo == hi else f"{fmt(lo)}--{fmt(hi)}")
+    sl.append(f"{label} & " + " & ".join(cols[0.5]) + " & " + " & ".join(cols[1.0]) + r" \\")
 open(os.path.join(T, "sens_rows.tex"), "w").write("\n".join(sl) + "\n\\bottomrule\n")
 
 # Key numbers as LaTeX macros
@@ -266,3 +268,16 @@ with open(os.path.join(T, "numbers.tex"), "w") as f:
     for k, val in macros.items():
         f.write(f"\\newcommand{{\\{k}}}{{{val}}}\n")
 print(json.dumps(macros, indent=1))
+
+# Appendix: the analysis rules of both plans, word for word (added by the independent number check).
+def tex_escape(t):
+    for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"), ("_", r"\_"),
+                 ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}")):
+        t = t.replace(a, b)
+    return t.replace("'", "\\textquotesingle{}").replace('"', "\\textquotedbl{}")
+parts = []
+for fname, title in (("main.json", "Node-shock plan (\\texttt{main.json})"), ("main_strait.json", "Strait plan (\\texttt{main\\_strait.json})")):
+    rules = json.load(open(os.path.join(Q, fname)))["analysis"]
+    parts.append(f"\\paragraph{{{title}, field \\texttt{{analysis}}.}}\n\\begin{{enumerate}}\\small\\itemsep0pt\n"
+                 + "\n".join(f"\\item {tex_escape(r)}" for r in rules) + "\n\\end{enumerate}")
+open(os.path.join(T, "analysis_verbatim.tex"), "w").write("\n\n".join(parts) + "\n")
