@@ -338,3 +338,35 @@ test("change 6: banRule settings are checked", () => {
   assert.deepStrictEqual(problems({ ...fine, stocks: "jodi", banRule: { ...r, trigger: "stock" } }), []);
   balances(runOne({ ...fine, banRule: r, shockKind: "export" }).run);
 });
+
+// ---------- Change 7: demand shocks ----------
+test("change 7: a jump at an importer raises its orders and lowers other buyers' deliveries from the same sellers", () => {
+  const buyer = ids[6], j = synthetic.countries.findIndex((c) => c.id === buyer), shock = { nodes: [buyer], jump: 0.5, startStep: 2, duration: 6, repair: 3 };
+  const base = { target: ids[30], severity: 0, steps: 20 }, calm = simulate(synthetic, base), run = simulate(synthetic, { ...base, demandShock: shock }), p = run.net;
+  const mine = p.routes.map((r, k) => k).filter((k) => p.routes[k].to === j), sellers = new Set(mine.map((k) => p.routes[k].from));
+  const ordered = (f) => sum(mine.map((k) => f.orders[k]));
+  near(ordered(run.frames[1]), ordered(calm.frames[1]), "before the jump");
+  assert.ok(ordered(run.frames[2]) > ordered(calm.frames[2]) + 1, "orders rise with the jump");
+  near(run.frames[2].demandNow[j], 150, "demand now"); near(run.frames[12].demandNow[j], 100, "back to normal");
+  // Other buyers of the same sellers get less in the step of the jump.
+  const others = p.routes.map((r, k) => k).filter((k) => sellers.has(p.routes[k].from) && p.routes[k].to !== j && p.routes[k].flow > 0);
+  assert.ok(sum(others.map((k) => run.frames[2].shipped[k])) < sum(others.map((k) => calm.frames[2].shipped[k])) - 1e-6, "others get less");
+  for (const f of run.frames) p.routes.forEach((r, k) => assert.ok(f.orders[k] <= r.capacity + 1e-9 && f.orders[k] >= -1e-9, "orders within capacity"));
+  // After the jump the extra orders are taken back: total orders return to normal imports.
+  near(ordered(run.frames[19]), p.importsOf[j], "orders back to normal", 1e-6);
+  // Shortage is measured against the shocked demand.
+  assert.ok(run.frames.some((f) => f.shortage[j] > 1), "the buyer cannot get all it now wants");
+  balances(run);
+});
+
+test("change 7: demand shocks are checked, and barrels balance on oil", () => {
+  const base = { nodes: [ids[0]], jump: 0.2, startStep: 1, duration: 2, repair: 1 };
+  for (const bad of [{ ...base, nodes: ["XXX"] }, { ...base, nodes: [] }, { ...base, nodes: [ids[0], ids[0]] }, { ...base, jump: -0.5 }, { ...base, jump: 11 }, { ...base, why: 1 }, { nodes: [ids[0]], jump: 0.2 }, [1]])
+    assert.throws(() => simulate(synthetic, { target: ids[1], demandShock: bad }), JSON.stringify(bad));
+  const fine = { year: 2019, target: "SAU", severity: 0 }, d = { nodes: ["DEU", "WEUR"], jump: 0.3, startStep: 2, duration: 6, repair: 4 };
+  assert.deepStrictEqual(problems({ ...fine, demandShock: d }), []);
+  for (const bad of [{ ...d, nodes: ["XXX"] }, { ...d, duration: 1.5 }, { ...d, jump: "0.3" }]) { assert.ok(problems({ ...fine, demandShock: bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, demandShock: bad })); }
+  const { run } = runOne({ ...fine, demandShock: d, stockDays: 10 });
+  balances(run);
+  for (const f of run.frames) run.net.routes.forEach((r, k) => assert.ok(f.orders[k] <= r.capacity + 1e-6));
+});

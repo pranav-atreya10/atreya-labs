@@ -45,6 +45,9 @@ const ALLOWED = {
     v.peers.every((id) => NODE_IDS.includes(id)) && new Set(v.peers).size === v.peers.length && typeof v.theta === "number" && v.theta >= 0 && v.theta <= 1 && Number.isInteger(v.k) && v.k >= 1 &&
     Number.isInteger(v.length) && v.length >= 1 && v.length <= 1000 && typeof v.cut === "number" && v.cut >= 0 && v.cut <= 1 && (v.trigger === undefined || ["shortage", "stock"].includes(v.trigger)),
     'null (off) or { peers: [different node ids], theta: 0 to 1, k: whole number 1 or more, length: 1 to 1000, cut: 0 to 1, trigger (optional): "shortage" or "stock" }'],
+  demandShock: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "duration,jump,nodes,repair,startStep" && Array.isArray(v.nodes) && v.nodes.length > 0 && v.nodes.every((id) => NODE_IDS.includes(id)) &&
+    new Set(v.nodes).size === v.nodes.length && typeof v.jump === "number" && v.jump >= 0 && v.jump <= 10 && ["startStep", "duration", "repair"].every((k) => Number.isInteger(v[k]) && v[k] >= 0 && v[k] <= 1000),
+    "null (off) or { nodes: [different node ids], jump: 0 to 10, startStep, duration, repair: whole numbers from 0 to 1000 }"],
   alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
@@ -81,6 +84,7 @@ function problems(settings) {
   if (isMap(settings.priorityOf) && settings.allocation !== "priority") bad.push('priorityOf only works with allocation "priority"');
   if (isMap(settings.banRule) && Array.isArray(settings.banRule.peers)) for (const id of settings.banRule.peers) if (!NODE_IDS.includes(id)) bad.push(`banRule.peers: unknown node id "${id}"`);
   if (isMap(settings.banRule) && settings.banRule.trigger === "stock" && !has("stocks") && !(full.stockDays > 0) && !isMap(settings.stockDaysByNode)) bad.push('banRule trigger "stock" needs stocks: give stockDays, stocks or stockDaysByNode');
+  if (isMap(settings.demandShock) && Array.isArray(settings.demandShock.nodes)) for (const id of settings.demandShock.nodes) if (!NODE_IDS.includes(id)) bad.push(`demandShock.nodes: unknown node id "${id}"`);
   if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }

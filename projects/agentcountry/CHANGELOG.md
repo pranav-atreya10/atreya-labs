@@ -10,6 +10,7 @@ Drafted by an AI from `research/MODEL_CHANGES.md`. **Not accepted.** Every new s
 - **Change 4** `stockDaysByNode: null`, `stocks: "jodi"` (runner) and `release: null` (`{ holders, startStep, steps, perStep }`): stock days by place, and stock holders that sell from their stocks for a while. Frames get `released` when a release is on.
 - **Change 5** `allocation: "proRata"` (or `"history"`, `"priority"` with `priorityOf: { ID: score }`, `"needFirst"`): how a short seller shares its exports among buyers.
 - **Change 6** `shockKind: "output"` (or `"export"`: only exports fall) and `banRule: null` (`{ peers, theta, k, length, cut, trigger }`): places that ban exports when they are short (or low on stock), or when `k` others already ban. Frames get `banned` when on.
+- **Change 7** `demandShock: null` (`{ nodes, jump, startStep, duration, repair }`): demand rises at some places for a while and they order more. Shortage is measured against the shocked demand.
 - The runner writes a list or object grid value to the CSV as quoted JSON (it would have split it into several columns before). No existing plan does this.
 
 ## Version 4.0-draft.3 (20 December 2026, branch `v4-draft`)

@@ -60,6 +60,7 @@
     priorityOf: null,     // change 5: { ID: score } for "priority". Higher is served first; places not named score 0
     shockKind: "output",  // change 6: "output" (production falls) or "export" (only exports fall: an export ban)
     banRule: null,        // change 6: { peers: [ids], theta, k, length, cut, trigger }, bans that set each other off
+    demandShock: null,    // change 7: { nodes: [ids], jump, startStep, duration, repair }, demand rises by jump (0.3 = +30%)
   };
   const EPS = 1e-9;
 
@@ -186,6 +187,42 @@
     return got;
   }
 
+  /** Change 7: check demandShock. The same timing as the main shock; jump is the share added to normal demand (0 to 10). */
+  function checkDemandShock(d, net) {
+    if (d === null || d === undefined) return null;
+    if (typeof d !== "object" || Array.isArray(d)) throw new Error("demandShock must be { nodes, jump, startStep, duration, repair }");
+    for (const key of Object.keys(d)) if (!["nodes", "jump", "startStep", "duration", "repair"].includes(key)) throw new Error("demandShock: unknown key " + key);
+    for (const key of ["nodes", "jump", "startStep", "duration", "repair"]) if (d[key] === undefined) throw new Error("demandShock needs " + key);
+    if (!Array.isArray(d.nodes) || !d.nodes.length) throw new Error("demandShock.nodes must be a list of node ids");
+    const nodes = new Set();
+    for (const id of d.nodes) {
+      if (!net.index.has(id)) throw new Error("Unknown country in demandShock.nodes: " + id);
+      if (nodes.has(net.index.get(id))) throw new Error("demandShock.nodes names " + id + " twice");
+      nodes.add(net.index.get(id));
+    }
+    if (!(typeof d.jump === "number" && d.jump >= 0 && d.jump <= 10)) throw new Error("demandShock.jump must be from 0 to 10");
+    for (const key of ["startStep", "duration", "repair"]) if (!(d[key] >= 0 && d[key] < Infinity)) throw new Error("demandShock." + key + " must be 0 or more");
+    return { nodes, severity: d.jump, startStep: d.startStep, duration: d.duration, repair: d.repair, shockPath: null };
+  }
+
+  /**
+   * Change 7: add (amount > 0) or take back (amount < 0) extra orders on a buyer's routes. Adding goes in proportion to each route's
+   * normal flow, never above capacity. Taking back goes in proportion to the current orders, never below 0. Returns the amount changed.
+   */
+  function placeExtra(amount, mine, routes, orders) {
+    if (amount > EPS) {
+      const got = waterfill(amount, mine.map((k) => Math.max(0, routes[k].capacity - orders[k])), mine.map((k) => routes[k].flow));
+      mine.forEach((k, a) => { orders[k] += got[a]; });
+      return sum(got);
+    }
+    if (amount < -EPS) {
+      const have = sum(mine.map((k) => orders[k])), part = have > EPS ? Math.min(1, -amount / have) : 0;
+      mine.forEach((k) => { orders[k] -= orders[k] * part; });
+      return -have * part;
+    }
+    return 0;
+  }
+
   const BAN_KEYS = ["peers", "theta", "k", "length", "cut", "trigger"];
   /** Change 6: check banRule. trigger is optional ("shortage", the default, or "stock"). */
   function checkBanRule(rule, net) {
@@ -285,6 +322,9 @@
     if (!["output", "export"].includes(s.shockKind)) throw new Error('shockKind must be "output" or "export"');
     const banRule = checkBanRule(s.banRule, net);
     let banLeft = new Array(n).fill(0);     // change 6: steps of ban still to come for each node
+    const demandShock = checkDemandShock(s.demandShock, net);
+    const bumped = new Array(n).fill(0);     // change 7: extra orders each shocked node has placed so far
+    const buysOn = net.ids.map((_, i) => routes.map((r, k) => k).filter((k) => routes[k].to === i));
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
@@ -314,6 +354,14 @@
     for (let step = 0; step < s.steps; step++) {
       const shock = shockAt(step, s);
       const open = closures.length ? openShare(closures, routes, step) : null;   // change 2: share of each route still open
+      // Change 7: this step's demand. prepare() worked out production from normal demand, so the starting world is unchanged.
+      let need = demand;
+      if (demandShock) {
+        const jump = shockAt(step, demandShock);
+        need = demand.map((d, i) => (demandShock.nodes.has(i) ? d * (1 + jump) : d));
+        orders = orders.slice();
+        for (const i of demandShock.nodes) bumped[i] += placeExtra(need[i] - demand[i] - bumped[i], buysOn[i], routes, orders);
+      }
       const shipped = routes.map(() => 0);
       const home = new Array(n).fill(0);
       const produced = new Array(n).fill(0);
@@ -342,10 +390,10 @@
         let wanted = 0;
         routes.forEach((r, k) => { if (r.from === i) wanted += orders[k]; });
         const exportClaim = Math.min(wanted, canExport);
-        const claims = demand[i] + exportClaim;
+        const claims = need[i] + exportClaim;
         const share = claims > EPS ? Math.min(1, supply / claims) : 1;
-        const equalShare = demand[i] * share;
-        const homeFirst = Math.min(demand[i], supply);
+        const equalShare = need[i] * share;
+        const homeFirst = Math.min(need[i], supply);
         home[i] = equalShare + s.homePriority * (homeFirst - equalShare);
         let exported = Math.min(exportClaim, supply - home[i]);
         // 4. Shipping
@@ -375,7 +423,7 @@
         const left = Math.max(0, arrivals[i] - used);
         const inStock = out > 0 ? stock[i] - out : stock[i];
         // Stocks: fill the gap at home. Only goods that arrive and are not needed refill them.
-        drawn[i] = Math.min(inStock, Math.max(0, demand[i] - home[i]));
+        drawn[i] = Math.min(inStock, Math.max(0, need[i] - home[i]));
         home[i] += drawn[i];
         stored[i] = Math.min(left, fullStock[i] - inStock);
         unused[i] = left - stored[i];
@@ -384,11 +432,11 @@
       }
 
       // Results of this step
-      const shortage = demand.map((d, i) => Math.max(0, d - home[i]));
+      const shortage = need.map((d, i) => Math.max(0, d - home[i]));   // change 7: against this step's demand
       if (s.allocation === "needFirst") lastShort = shortage.map((x, i) => (demand[i] > EPS ? x / demand[i] : 0));
       const status = shortage.map((x, i) => {
         if (hit.has(i) && shock > EPS) return "disrupted";
-        if (demand[i] <= EPS || x < s.affectedAt * demand[i]) return "normal";
+        if (need[i] <= EPS || x < s.affectedAt * need[i]) return "normal";
         return hit.has(i) || directBuyers.has(i) ? "direct" : "indirect";
       });
       status.forEach((v, i) => { if (!hit.has(i) && v !== "normal") everAffected.add(i); });
@@ -408,6 +456,7 @@
       });
       if (open) frames[frames.length - 1].open = open;
       if (released) frames[frames.length - 1].released = released;
+      if (demandShock) frames[frames.length - 1].demandNow = need;
       if (banRule) {
         frames[frames.length - 1].banned = banned;
         banLeft = decideBans(banLeft, banned, { shortage, demand, stock, fullStock }, banRule);

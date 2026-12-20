@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:03:16.131Z",
+ "generated": "2026-12-20T08:05:29.489Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1114,6 +1114,19 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-19"
   },
   {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:demand-shock-orders",
+   "type": "assumption",
+   "title": "Extra demand is ordered by normal flow",
+   "summary": "During a demand shock, extra need is spread over the buyer routes by normal flow up to capacity; shortage is measured against shocked demand. Picked by an AI.",
+   "project": "agentcountry",
+   "setting": "demandShock",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "assumption:agentcountry:fixed-demand",
    "type": "assumption",
@@ -1308,6 +1321,20 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/src/build_oil_network.py"
    ]
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:demand-shock",
+   "type": "model_component",
+   "title": "Demand shocks (demandShock)",
+   "summary": "Demand rises at chosen nodes for a while; they place extra orders spread by normal flow. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "demandShock",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -2213,15 +2240,16 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc7-demand-shock",
    "type": "decision",
    "title": "Model change 7: demand shocks",
-   "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration.",
+   "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 7,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
@@ -2428,6 +2456,21 @@ window.LAB_GRAPH = {
    "from": "component:agentcountry:data-builder",
    "type": "uses_data",
    "to": "dataset:un-hs-correlation"
+  },
+  {
+   "from": "component:agentcountry:demand-shock",
+   "type": "assumes",
+   "to": "assumption:agentcountry:demand-shock-orders"
+  },
+  {
+   "from": "component:agentcountry:demand-shock",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:demand-shock",
+   "type": "part_of",
+   "to": "project:agentcountry"
   },
   {
    "from": "component:agentcountry:experiment-runner",
@@ -2915,6 +2958,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc6-export-ban-rule",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc7-demand-shock",
+   "type": "about",
+   "to": "component:agentcountry:demand-shock"
   },
   {
    "from": "decision:agentcountry:mc7-demand-shock",

@@ -14,6 +14,7 @@ No research experiment was run with any of these settings, and nothing here is a
 | 4. Stocks by place, and a stock release | `stockDaysByNode`, `stocks`, `release` | `null`, absent, `null` | done |
 | 5. Shortage-sharing rule | `allocation`, `priorityOf` | `"proRata"`, `null` | done |
 | 6. Export-only shocks and an export-ban rule | `shockKind`, `banRule` | `"output"`, `null` | done |
+| 7. Demand shocks | `demandShock` | `null` | done |
 
 Units: the oil network uses thousand barrels a day; one step is one month.
 
@@ -139,6 +140,22 @@ Share of 2019 crude trade (by volume) on routes with each tag: Hormuz 39%, Malac
 - `theta`, `k`, `length` and `cut` are **assumptions** to sweep, not known values.
 - The decision is one function, `decideBans(banLeft, banned, now, rule)` in `model.js`, so another decision maker (robot-diplomat-test) can replace it later.
 - A ban does not lower production: the banning place makes only what its home and its remaining exports take.
+
+---
+
+## Change 7. Demand shocks: `demandShock`
+
+**In plain words.** Some places suddenly want more (Europe's LNG rush in 2022, or precautionary buying). `demandShock` raises their demand for a while, and they place extra orders to get it.
+
+```json
+"demandShock": { "nodes": ["DEU", "WEUR", "FRA"], "jump": 0.3, "startStep": 2, "duration": 6, "repair": 4 }
+```
+
+- `jump` is the share added to normal demand (0.3 = 30% more), from 0 to 10. The timing is the same rule as the main shock. `nodes` are node ids, no repeats; unknown ids stop the run.
+- The starting world does not change: production is still worked out from **normal** demand.
+- Each step, a shocked place's extra need (normal demand × jump now) is added to its orders, spread over its routes in proportion to their normal flow and never above a route's capacity (so routes with no normal flow get none of it). Extra need that does not fit is tried again next step. When the jump falls, the extra orders are taken back in proportion to its current orders. After that, normal switching and returning apply.
+- Home rationing, stock drawing and the shortage use **this step's demand**. **Decision written down:** shortage is measured against the shocked demand, so a place short of its extra demand counts as short. Shares that divide by demand in `measure()` (`hardestShare`, `shortageShare`) still divide by **normal** demand. Change this if a question needs the other choice.
+- Each frame gets `demandNow` when on.
 
 ---
 
