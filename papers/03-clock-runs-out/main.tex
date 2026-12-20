@@ -12,12 +12,13 @@
 \usepackage{xurl}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{1.5em}
 
 \input{tables/numbers.tex}
 \newcommand{\hash}[1]{\expandafter\nolinkurl\expandafter{#1}}
 
-\title{How Long Do Oil Stocks Protect Importers When Middle East Output Stops?\\[0.3em]
-\large A simulation study with an unvalidated prototype trade model, using a production shock to the whole Middle East node (not a closure of the Strait of Hormuz)}
+\title{How Long Do Oil Stocks Protect Importers When Gulf Oil Stops?\\[0.3em]
+\large Two pre-registered simulation experiments with an unvalidated prototype trade model: a production shock to the Middle East node, and a closure of the Strait of Hormuz on assumed route tags}
 \author{Pranav Atreya, Atreya Labs}
 \date{December 2026}
 
@@ -26,10 +27,10 @@
 
 \begin{abstract}
 \noindent
-We ask how long a loss of crude-oil production in the whole Middle East can last before emergency stocks stop protecting places outside the region. We use agentcountry, a prototype monthly model of the crude-oil trade network built from CEPII BACI trade and EIA production data, in which buyers switch suppliers and places draw down their own stocks. The model has never been tested against a real event. In a pre-registered sweep of \nRuns{} deterministic runs (two versions of the trade data, the years 2018, 2020 and 2022, a half or full loss of output, loss durations of 1 to 12 months and 0 to 90 days of stocks held equally by every place) we define the ``clock'' as the longest loss for which shortage outside the Middle East stays at or below 5\% of the lost output. By the rules fixed before the runs, the hypothesis that stocks buy at least their face value in time is supported: it holds in 34 of 36 checks, and the two failures are 2018 with a full loss and 30 days of stocks. The test was easy to pass. The clocks are far longer than the minimum the hypothesis asked for: with a full loss the clock is 0 to 1 month with 30 days of stocks, 4 to 6 months with 60 days and 9 to 12 or more months with 90 days. With no stocks, 58 to 64\% of the lost output becomes shortage elsewhere within one month. These are statements about the model only. The shock removes production from 14 countries; it is not a strait closure, every place holds the same stocks, demand never responds and the model is not validated.
+We ask how long Gulf oil can be cut off before emergency stocks stop protecting importers elsewhere. We use agentcountry, a prototype monthly model of the crude-oil trade network built from CEPII BACI trade and EIA production data, in which buyers switch suppliers and places draw down their own stocks. The model has never been tested against a real event. We report two separately pre-registered experiments, each of \nRuns{} deterministic runs (two versions of the trade data, the years 2018, 2020 and 2022, a half or full disruption lasting 1 to 12 months, and 0 to 90 days of stocks held equally by every place). In the \emph{node-shock} experiment the Middle East node loses output; in the \emph{strait} experiment nothing stops producing, but shipping on every route tagged as crossing the Strait of Hormuz is cut. The ``clock'' is the longest disruption for which shortage outside the hit region stays at or below 5\% of the lost or blocked oil. In the node-shock experiment the hypothesis that stocks buy at least their face value in time is supported (\testAPassN{} of \testAOfN{} checks); with a full loss the clock is \nClkThirty{} months with 30 days of stocks, \nClkSixty{} with 60 days and \nClkNinety{} with 90 days. In the strait experiment the verdict is mixed: the face-value test holds in \testAPassS{} of \testAOfS{} checks, but the claim that the clock is 0 without stocks holds in only \clockZeroS{} of 12 groups, because a half closure causes no shortage at all in the model (a model rule lets routes carry up to \routeGrowth{} times their normal flow; this explanation was found after the results). A full closure gives clocks of \sClkZero, \sClkFifteen, \sClkThirty, \sClkSixty{} and \sClkNinety{} months for 0, 15, 30, 60 and 90 days of stocks, shorter than the node shock from 60 days up; the second claim, that the strait clock is never longer than the node-shock clock, holds in \testCPass{} of \testCOf{} groups (mixed). These are statements about the model only: the route tags are assumed and send all Middle East and Saudi exports through Hormuz, every place holds the same stocks, demand never responds and the model is not validated.
 \end{abstract}
 
-\paragraph{Status.} Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype. Nothing in this paper is a real-world finding.
+\paragraph{Status.} Both hypotheses drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The strait experiment uses model changes (route closures on chokepoint tags) that were drafted overnight and are not yet accepted. The model is an unvalidated prototype. Nothing in this paper is a real-world finding.
 
 \section{Introduction}
 
@@ -39,13 +40,15 @@ How long a buffer lasts depends on more than its size. A two-week stop can be br
 
 \paragraph{Related work.} Network studies of the oil trade remove or shock countries and measure how the network recovers \citep{wei2024}. Verschuur et al.\ estimate the systemic impacts of disruptions at maritime chokepoints, with assumed closure durations \citep{verschuur2025}. Devetak et al.\ use an agent-based shipping model and find that losses from a Hormuz closure grow faster than the closure length, because ships cannot reroute around it, and that knowing the closure window in advance reduces losses for reroutable chokepoints \citep{devetak2026}. Shock-cascade models of food trade, with country nodes, stocks and rules for sharing a shortage, are structurally close to the model used here \citep{heslin2020}. We did not find a study that asks, for a crude-oil network with stocks and supplier switching, how long a supply loss can last before stocks stop protecting importers. This search was limited, so we make no novelty claim.
 
-\paragraph{This paper.} We run the simplest version of that question that the current model allows: the whole Middle East node loses half or all of its oil output for 1 to 12 months, and every place holds the same number of days of stocks. We pre-registered a hypothesis and fixed analysis rules, and report the result by those rules, including where they disagree and where the test was weak.
+\paragraph{This paper.} We run two versions of that question, each pre-registered on its own with a hypothesis and fixed analysis rules. In the first (\emph{node shock}), the whole Middle East node loses half or all of its oil output for 1 to 12 months. In the second (\emph{strait}), production carries on everywhere, but half or all of the capacity of every route tagged as crossing the Strait of Hormuz is closed for 1 to 12 months. In both, every place holds the same number of days of stocks. We report each result by its own rules, including where they disagree and where the test was weak, and then compare the two.
 
 \section{Model and data}
 
 \paragraph{Model.} agentcountry (version 4) is a deterministic monthly model of crude-oil trade between 40 places: 19 countries on their own and 21 regions, together covering 197 countries. The Middle East region (\texttt{MEAST}) groups 14 countries. One step is one month; units are thousand barrels a day. Each step, in order: (1) each place can produce up to its normal output plus a share of spare capacity, cut by any disruption; (2) supply on hand is possible output plus goods that arrived since the last step (shipments take one step); (3) if supply cannot cover home needs and export orders, the place rations, with a ``home priority'' deciding who is cut first, and then stocks, if any, fill the gap at home; (4) each buyer receives the same fraction of its order from a given seller; (5) buyers move part of every unfilled order to their other suppliers, up to each route's capacity, without seeing that others do the same; (6) buyers drift back to a usual supplier once it has room. Under the version 4 \texttt{choice} rule, the amount a buyer moves is \(W = \text{switching} \times \sum(\text{ordered} - \text{delivered})\), split across sellers in proportion to free room \(\times\) reliability\(^{p}\), never above a seller's free room.
 
 \paragraph{Stocks.} A place starts with \(\text{stockDays}/30.4\) months of its normal use in stock. Stocks are drawn only to fill the place's own gap at home, after trade is decided. They are never exported or released to others, and they refill only from oil that arrives and is not needed. Demand is fixed: there are no prices, rationing by price or demand response.
+
+\paragraph{Route tags and closures (strait experiment only).} The strait experiment uses an overnight model change (``change 2'', drafted by AI and not yet accepted) that gives each route the chokepoints a tanker on it would pass, and lets a plan close a chokepoint. Each route has a capacity of \routeGrowth{} times its normal flow (a model constant with no source). A route closed by a share \(s\) can carry at most capacity \(\times (1-s)\). A seller first shares its exports among its buyers as before and then cuts what does not fit through the lane; that oil stays with the seller as export room, and buyers can switch to it in the next step but never onto a closed lane. The tags were computed with the \texttt{searoute} package (version 1.6.2) between export and import ports that an AI picked by hand for each node. The Middle East node (\texttt{MEAST}) exports only from Kharg Island and Saudi Arabia (\texttt{SAU}) only from Ras Tanura, so \emph{every} export of both crosses Hormuz. Pipelines are treated as sea routes. Routes tagged \texttt{hormuz} normally carry \hormuzFlowLo{} to \hormuzFlowHi{} thousand barrels a day, \hormuzShareLo{}\% to \hormuzShareHi{}\% of all route flow, depending on the year and data version.
 
 \paragraph{Data and assumptions.} Table~\ref{tab:data} separates data from assumptions, following the project's own table.
 
@@ -66,9 +69,13 @@ Stock days for every place & \textbf{Assumed}: one number for every place, swept
 \end{tabular}
 \end{table}
 
-\noindent Two versions of the trade quantities are used: \texttt{reported} (exactly as in BACI; missing quantities count as zero) and \texttt{corrected} (implausibly low, high or missing quantities replaced by value divided by a median price). Places whose data are unreliable in a year are kept in the network but left out of the outcome: \exclA{} in 2018; \exclB{} in 2020; \exclC{} in 2022.
+\noindent Two versions of the trade quantities are used: \texttt{reported} (exactly as in BACI; missing quantities count as zero) and \texttt{corrected} (implausibly low, high or missing quantities replaced by value divided by a median price). Places whose data are unreliable in a year are kept in the network but left out of the outcome, in both experiments: \exclA{} in 2018; \exclB{} in 2020; \exclC{} in 2022.
 
 \section{Experiment design}
+
+The two experiments were planned, committed and run one after the other, each with its own plan file, hypothesis and analysis rules. The strait rules copy the node-shock rules (thresholds, grid, required minimum) so that the two can be compared.
+
+\subsection{Experiment 1: node shock}
 
 \paragraph{Grid.} \nRuns{} runs: 2 data versions \(\times\) 3 years (2018, 2020, 2022) \(\times\) 2 severities (0.5 = half of output lost, 1 = all) \(\times\) 7 durations (1, 2, 3, 4, 6, 9, 12 months) \(\times\) 5 stock levels (0, 15, 30, 60, 90 days of normal use, the same for every place). Each loss starts in month 2, stays at full strength for the stated duration, and is then repaired linearly over 4 months; each run lasts 40 months. Fixed settings: \texttt{sellerRule} \texttt{choice}, \texttt{sellerStrength} 30, spare output 3\% of world production placed by output (\texttt{spareWhere} \texttt{even}, \texttt{spareResidual} 0.1), the Middle East cannot use its own spare while disrupted (\texttt{targetSpare} 0), \texttt{homePriority} 0.5, \texttt{returnRate} 0.3, \texttt{switching} 0.4.
 
@@ -92,13 +99,33 @@ In the node-shock version, stocks buy at least their face value: with 30, 60 or 
 \end{enumerate}
 The runs contain no randomness and are not independent samples, so no statistical tests or p-values are reported. The thresholds (5\%, 80\%, \(m(S)\)) are judgement calls.
 
-\section{Results}
+\subsection{Experiment 2: strait closure}
+
+\paragraph{Grid.} \nRunsStrait{} runs with the same grid, except that the disruption is a closure of the \texttt{hormuz} tag: 2 data versions \(\times\) 3 years \(\times\) 2 closure sizes (\texttt{closeSeverity} 0.5 = half the lane closed, 1 = all of it) \(\times\) 7 closure lengths (\texttt{closeMonths} 1 to 12, as before) \(\times\) 5 stock levels (0 to 90 days). Each closure starts in month 2, stays at full strength for the stated length and then reopens linearly over 4 months; each run lasts 40 months. The fixed settings are those of Experiment 1. The model needs a target for its normal shock: here \texttt{MEAST} with \texttt{SAU} added, at severity 0, so nobody loses output; this only makes both Gulf nodes count as ``the Gulf'' rather than ``others''.
+
+\paragraph{Pre-registered hypothesis (verbatim).} The plan (\texttt{main\_strait.json}) was committed (commit \texttt{\planCommitStrait}) before it was run. Its hypothesis reads:
+
+\begin{quote}\small
+In the strait version, stocks again buy at least their face value: with 30, 60 or 90 days of stocks for every place, the Strait of Hormuz can stay fully or half closed for at least 1, 2 or 3 months respectively (its `clock') before shortage at checked places outside the Gulf (outside MEAST and SAU) passes 5\% of the normal Hormuz flow that the closure blocks, and with no stocks the clock is 0. A half closure never has a shorter clock than a full closure. Second claim: the strait clock is never longer than the node-shock clock (main.json) for the same data version, year, severity and stock days. Reason (model rules only): stocks are drawn only to fill a place's own gap at home, after trade is decided, so more stocks can never make a place worse off; with switching, many importers share the gap, each gap is smaller than the place's whole use, and S days of stocks should last longer than S days. With no stocks, the only cushion is 3\% spare output outside the Gulf and supplier switching, far too little for routes that carry about 40\% of crude trade. The strait clock should be no longer than the node-shock clock because the closure stops all exports of BOTH Gulf nodes (MEAST and SAU, and every route of theirs is tagged hormuz), while the node shock hit only MEAST's output and, with homePriority 0.5, MEAST kept part of the cut for its own use; oil that cannot leave the Gulf cannot be switched to. Against this: the denominators differ (blocked Hormuz flow here, lost MEAST output there), so the two clocks are not exactly the same quantity, and stranded Gulf oil may cover some Gulf home use.
+\end{quote}
+
+\paragraph{Who wrote it.} The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. As for Experiment 1, Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he had not read this exact wording before the run. The plan's disclosure states that this hypothesis was \textbf{written after seeing all results of Experiment 1}, the normal flow on Hormuz-tagged routes, and \textbf{one strait run that is not in this grid}, made while timing the model: 2019, corrected data, full closure, 1 month, no stocks, with shortage outside the Gulf of 813 million barrels against 1,580 million barrels of blocked Hormuz flow (\(r = 0.51\)). That run bears directly on the claim ``with no stocks the clock is 0''. The AI had not seen any half-closure run. Full independence cannot be shown.
+
+\paragraph{Analysis rules (fixed before the runs).} The rules are those of Experiment 1 with three changes.
+\begin{enumerate}\itemsep0pt
+\item Outcome per run: \(r = \texttt{lostByOthersChecked} / \texttt{blockedHormuz}\), the total shortage over the whole run at places other than \texttt{MEAST} and \texttt{SAU} (excluding unreliable places), divided by the normal flow on all \texttt{hormuz}-tagged routes times the sum over months of the closure level: ``how much of the blocked Hormuz oil turned into shortage outside the Gulf''.
+\item Clock, required minimum \(m(S)\), Test A (36 checks, plus clock\((0)=0\)), Test B (30 comparisons of half against full closure), the verdict rule and the sanity check are as in Experiment 1, with closure size in place of severity.
+\item \emph{Test C} (the second claim, judged on its own and not part of the verdict): for each data version, year, severity and \(S \in \{15, 30, 60, 90\}\) (48 matched groups), the strait clock is at most the node-shock clock of Experiment 1. It holds if true in at least 80\% of the groups, fails if in 50\% or fewer, and is otherwise mixed.
+\item Sensitivity, not part of the verdict: 2\% and 10\% thresholds; \(r\) with excluded places counted; the \texttt{worstMonth} \(\le 0.005\) rule; and the shortage inside the Gulf (\texttt{lostGulf}).
+\end{enumerate}
+
+\section{Results: node shock}
 
 \paragraph{Verdict.} By the pre-registered rules the hypothesis is \textbf{supported} (Table~\ref{tab:tests}). Test A holds in 34 of 36 checks, and in more than half of the checks for every year, data version and severity. The clock with no stocks is 0 in all 12 groups. Test B holds in all 30 comparisons. The clock never falls as stocks rise.
 
 \begin{table}[ht]
 \centering\small
-\caption{Pre-registered tests. Counts are checks passed.}\label{tab:tests}
+\caption{Pre-registered tests, node-shock experiment. Counts are checks passed.}\label{tab:tests}
 \begin{tabular}{lll}
 \toprule
 Check & Result & Needed \\
@@ -111,7 +138,7 @@ Check & Result & Needed \\
 
 \begin{table}[ht]
 \centering\small
-\caption{The clock in months (\(r \le 5\%\)), for every severity, data version and year. Columns are days of stocks held by every place. ``12+'' means no duration up to 12 months failed. Bold entries are the only failures of Test A.}\label{tab:clock}
+\caption{The clock in months (\(r \le 5\%\)), for every severity, data version and year. Columns are days of stocks held by every place. ``12+'' means no duration up to 12 months failed. Bold entries are the only failures of Test A. Node-shock experiment.}\label{tab:clock}
 \begin{tabular}{lllrrrrr}
 \toprule
 Loss & Data & Year & 0 d & 15 d & 30 d & 60 d & 90 d \\
@@ -163,28 +190,108 @@ Rule & 0 & 15 & 30 & 60 & 90 & 0 & 15 & 30 & 60 & 90 \\
 
 \paragraph{Why stocks last so long in the model.} This is a reading of the model rules, not a tested result. Supplier switching spreads the missing Middle East oil across many buyers, so many places each have a small gap that they fill from their own stocks. A place short by 20\% of its use can make 90 days of stocks last about 450 days. Real stocks are very uneven, and many countries hold little, so this mechanism is likely to flatter the result.
 
+\section{Results: strait closure}
+
+\paragraph{Verdict.} By its pre-registered rules the strait hypothesis is \textbf{\verdictStrait{}} (Table~\ref{tab:stests}). Test A holds in \testAPassS{} of \testAOfS{} checks, in every year, data version and closure size, and Test B in all 30 comparisons. The clock never falls as stocks rise. But the claim ``with no stocks the clock is 0'' holds in only \clockZeroS{} of 12 groups, below the 10 the rules required: it holds for every full closure and fails for every half closure. The verdict is mixed for that reason alone, and the reason is not that stocks did anything.
+
+\begin{table}[ht]
+\centering\small
+\caption{Pre-registered tests, strait experiment. Counts are checks passed. Test C has its own verdict.}\label{tab:stests}
+\begin{tabular}{lll}
+\toprule
+Check & Result & Needed \\
+\midrule
+\input{tables/strait_tests_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{The half closure blocks nothing.} In all \nHalfRuns{} half-closure runs, the shortage outside the Gulf is zero (\(r = 0\) in \nHalfRunsZero{} of \nHalfRuns{} runs), even with no stocks and a 12-month closure, so every half-closure clock is 12+. The explanation below was found \emph{after} the results, by reading the model rules; it was not predicted and no extra run was made to test it. Each route can carry up to \routeGrowth{} times its normal flow, and a closure cuts a route's \emph{capacity}, not its flow. A route half closed can still carry \(\routeGrowth \times 0.5 = \halfOpenCap\) times its normal flow, so normal trade fits through a ``half-closed'' Hormuz. In this model a closure only starts to bite when more than \biteShare{} of the lane is closed. The pre-registered denominator still counts half the normal Hormuz flow as ``blocked'', which is why \(r = 0\). By the rules the verdict stands as mixed; but what failed is the meaning of ``half closed'' in the model, not the claim about stocks.
+
+\begin{table}[ht]
+\centering\small
+\caption{The strait clock in months (\(r \le 5\%\)); in brackets the node-shock clock of the same data version, year, severity and stocks (Table~\ref{tab:clock}). Underlined: the strait clock is longer than the node-shock clock (a failure of Test C, which covers 15 to 90 days only). No strait clock falls below \(m(S)\).}\label{tab:sclock}
+\begin{tabular}{lllrrrrr}
+\toprule
+Closure & Data & Year & 0 d & 15 d & 30 d & 60 d & 90 d \\
+\midrule
+\input{tables/strait_clock_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{Full closure.} For a full closure every part of the claim holds (Table~\ref{tab:sclock}, Figure~\ref{fig:sclock}). The clock is the same in all six groups, whatever the year or data version: \sClkZero{} months with no stocks, \sClkFifteen{} with 15 days, \sClkThirty{} with 30 days, \sClkSixty{} with 60 days and \sClkNinety{} with 90 days.
+\begin{itemize}\itemsep0pt
+\item With no stocks, \sZeroOneLo{}\% to \sZeroOneHi{}\% of the blocked Hormuz oil becomes shortage outside the Gulf in a 1-month closure, rising to \sZeroTwelveLo{}\% to \sZeroTwelveHi{}\% for a 12-month closure. In the node shock, \(r\) was \rZeroOneLo{}\% to \rZeroOneHi{}\% at 1 month and \emph{fell} to \nZeroTwelveFullLo{}\% to \nZeroTwelveFullHi{}\% at 12 months (full loss).
+\item With 30 days of stocks, \(r\) is \sThirtyOneLo{}\% to \sThirtyOneHi{}\% at 1 month and \sThirtyTwoLo{}\% to \sThirtyTwoHi{}\% at 2 months.
+\item With 60 days, \(r\) is \sSixtyThreeLo{}\% to \sSixtyThreeHi{}\% at 3 months and \sSixtyFourLo{}\% to \sSixtyFourHi{}\% at 4 months.
+\item With 90 days, \(r\) is \sNinetyFourLo{}\% to \sNinetyFourHi{}\% at 4 months and \sNinetySixLo{}\% to \sNinetySixHi{}\% at 6 months.
+\item The Gulf itself is never short: the largest \texttt{lostGulf} in any run is \maxLostGulf{}. Oil that cannot leave stays at home.
+\end{itemize}
+As in Experiment 1, Test A was easy for a full closure in the sense that the face-value minimum is low; but the margin is much smaller here (\sClkNinety{} months against a required 3 at 90 days).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/strait_clock_vs_stocks.png}
+\caption{The strait clock against days of stocks, for every year and data version; left a half closure (12+ everywhere), right a full closure. The grey step is the hypothesis minimum \(m(S)\). All six lines lie on top of each other. Strait experiment, assumed route tags, unvalidated prototype model.}\label{fig:sclock}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/strait_share_vs_duration_2022.png}
+\caption{The outcome \(r\) against the length of the full-strength closure, 2022 with corrected data, for each stock level; left a half closure (flat at 0), right a full closure. The dotted line is the 5\% threshold. Strait experiment, unvalidated prototype model.}\label{fig:sshare}
+\end{figure}
+
+\paragraph{Sensitivity (not part of the verdict).} Table~\ref{tab:ssens} repeats the full-closure clock under other rules; under every rule the half-closure clock is 12+ in every group. The strait clock moves less with the threshold than the node-shock clock did: at 90 days it is \sSensTwoNinety{} months with a 2\% threshold and \sSensTenNinety{} months with 10\%.
+
+\begin{table}[ht]
+\centering\small
+\caption{Strait experiment, full closure: clock in months under other rules, range over the 6 groups. Last row: node-shock clock, full loss, for comparison.}\label{tab:ssens}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & 0 & 15 & 30 & 60 & 90 \\
+\midrule
+\input{tables/strait_sens_rows.tex}
+\end{tabular}
+\end{table}
+
+\section{Comparison of the two experiments}
+
+\paragraph{What differs.} The node shock stops the \emph{production} of the 14 countries in \texttt{MEAST}; the Middle East keeps part of what is left for itself, and Saudi Arabia keeps exporting. The strait closure stops \emph{shipping} on every route tagged \texttt{hormuz}, which in the model means every export of both \texttt{MEAST} and \texttt{SAU}, while production carries on. The denominators of \(r\) also differ: \lostOneLo{} to \lostOneHi{} million barrels of lost \texttt{MEAST} output in a 1-month full loss, against \blockedOneLo{} to \blockedOneHi{} million barrels of blocked Hormuz flow in a 1-month full closure. The two clocks are therefore close, but not identical, quantities.
+
+\paragraph{Test C: mixed (\testCPass{} of \testCOf{}).} For full closures the second claim holds in \testCFull{} of 24 groups. From 60 days of stocks up, the strait clock is clearly shorter: \sClkSixty{} against \nClkSixty{} months at 60 days, and \sClkNinety{} against \nClkNinety{} at 90 days (Figure~\ref{fig:svn}). This is what the hypothesis expected: the closure also stops Saudi exports, and oil that cannot leave the Gulf cannot be switched to. The \cFailFullN{} full-closure groups that disagree are 2018 with 30 days of stocks, in both data versions: the strait clock is \sClkThirty{} and the node-shock clock 0, with \(r\) at 1 month of \cFailStraitLo{}\% here against \cFailNodeLo{}\% in the node shock. We did not look into this; the different denominators are one possible reason. For half closures Test C holds in only \testCHalf{} of 24 groups, every failure because the half closure blocks nothing.
+
+\paragraph{Stocks are worth less against a closure.} With a full disruption, going from 30 to 90 days of stocks lengthens the node-shock clock from \nClkThirty{} months (at 30 days) to \nClkNinety{} months (at 90 days), but the strait clock only from \sClkThirty{} to \sClkNinety{} months. Without stocks, the share of the shortfall passed on to places outside the Gulf rises with the length of a closure, while it fell with the length of a node shock. Both experiments agree that stocks never hurt and that, in this model, a full disruption without stocks passes about half or more of the missing oil on to the rest of the world within a month. Neither experiment tells us which of these patterns would hold for real countries.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/strait_vs_node_clock.png}
+\caption{Each point is one matched group (data version, year, severity, stocks). Below the dotted line, the strait clock is shorter than the node-shock clock. Unvalidated prototype model.}\label{fig:svn}
+\end{figure}
+
 \section{Limitations}
 
 \begin{itemize}\itemsep1pt
 \item \textbf{Unvalidated prototype.} agentcountry has never been compared with a real event. All results describe the model, not real countries.
-\item \textbf{A node shock is not a strait closure.} The whole \texttt{MEAST} node (14 countries) loses production. A real Hormuz closure would leave oil that leaves the region by pipeline and would not stop the region's own use \citep{eiachokepoints}. Modelling it needs chokepoint tags on routes.
+\item \textbf{A node shock is not a strait closure.} In Experiment 1 the whole \texttt{MEAST} node (14 countries) loses production. A real Hormuz closure would leave oil that leaves the region by pipeline and would not stop the region's own use \citep{eiachokepoints}. Experiment 2 models the closure, with the caveats below.
+\item \textbf{A closure cuts capacity, not flow.} In the model a closure of share \(s\) limits a route to \(\routeGrowth \times (1-s)\) times its normal flow, because routes have unsourced headroom (\texttt{routeGrowth} \routeGrowth). So ``half closed'' does not mean ``half the oil gets through'': a half closure blocks nothing, and any closure of up to \biteShare{} of the lane blocks nothing. This explains the mixed verdict, but the explanation was found after the results and was not tested with extra runs. A future plan should close more than \biteShare{} of the lane, or the model should cut routes to a share of their \emph{normal} flow.
+\item \textbf{Assumed route tags.} Which routes cross Hormuz was computed with the \texttt{searoute} package between ports an AI picked by hand; nobody has checked them. Every \texttt{MEAST} export leaves from Kharg Island and every Saudi export from Ras Tanura, so \emph{all} \texttt{MEAST} and \texttt{SAU} exports cross Hormuz, although in reality Saudi crude can leave from Yanbu on the Red Sea through the East-West pipeline and UAE crude from Fujairah, both outside the strait, with about 4.7 million barrels a day of bypass capacity \citep{eiachokepoints}. Pipelines elsewhere (for example Canada to the United States, Russia to China and Europe) are treated as sea routes, since the model cannot tell pipeline from tanker flow. The closure in the model is therefore harsher than a real one would be, at least for Gulf exports.
+\item \textbf{Unaccepted model changes.} The closure rule and the tags are overnight model changes drafted by AI and not yet accepted. The strait runs used newer model code than the node-shock runs; according to the strait results file, all node-shock runs were recomputed with the newer code in a scratch check and matched the original output exactly, but that check is not part of the committed outputs.
 \item \textbf{One stock number for every place.} Real stocks differ greatly between countries; IEA members are obliged to hold at least 90 days of net imports \citep{ieasecurity} and many other countries hold far less or publish nothing.
 \item \textbf{Assumed behaviour.} Switching speed, the seller-choice rule and strength, spare capacity and its location, home priority, return rate, route limits, repair time and usable stocks are all assumed, with no evidence for the values used.
 \item \textbf{Fixed demand, no look-ahead, no release.} Demand never falls and there are no prices. Buyers never anticipate how long a loss will last, so a known or unknown end date changes nothing. Stocks are never released to others. Only one pattern was run (one loss, then 4 months of repair); close--reopen--close was not.
 \item \textbf{Data problems listed by the model's authors.} Some BACI quantities are impossible; they are replaced by a fixed price rule in the corrected data. BACI is yearly, so every month of a year looks the same. Trade by sanctioned exporters can be missing or recorded under another country. Crude use is graded good only for places making up 66\% to 78\% of world use, depending on the year. The \texttt{reported} version also drops oil whose quantity is missing although its value is known, and the rule for prices that look too high has weak support.
 \item \textbf{Excluded places.} Turkey and Taiwan are always left out of the outcome, and other places in years they are graded poor (Section 2). The Middle East region is ``unchecked'' against JODI in every year.
-\item \textbf{Coarse clock and judgement thresholds.} The clock can only take the grid values 0, 1, 2, 3, 4, 6, 9 or 12+; ``6'' means at least 6 and less than 9. The 5\% threshold, the 80\% rule and \(m(S)\) are judgement calls; Table~\ref{tab:sens} shows the clock depends on them.
+\item \textbf{Coarse clock and judgement thresholds.} The clock can only take the grid values 0, 1, 2, 3, 4, 6, 9 or 12+; ``6'' means at least 6 and less than 9. The 5\% threshold, the 80\% rule and \(m(S)\) are judgement calls; Tables~\ref{tab:sens} and~\ref{tab:ssens} show the clock depends on them.
 \item \textbf{Deterministic runs.} There is no randomness and the runs are not independent samples, so no uncertainty intervals or p-values are given.
-\item \textbf{Hypothesis independence.} The AI that wrote the hypothesis had seen one run of the grid by accident (Section 3).
+\item \textbf{Hypothesis independence.} The AI that wrote the node-shock hypothesis had seen one run of its grid by accident. The AI that wrote the strait hypothesis had seen all node-shock results and one strait run outside the grid (a full closure without stocks, \(r = 0.51\)), which bears on the claim ``clock\((0)=0\)'' for full closures (Section 3).
 \end{itemize}
 
-\paragraph{Future work.} The natural next step is a Hormuz-closure version, in which only trade on routes tagged as crossing the strait is cut, combined with per-country stock days from JODI where reported. A test against observed 2026 import data is needed before any result can be read as a finding.
+\paragraph{Future work.} Each of these would be a new, separately pre-registered plan. (1) A strait closure that actually bites at partial sizes, either by closing more than \biteShare{} of the lane or by changing the model so a closure cuts a share of the normal flow. (2) Checked route tags with the Saudi East-West and UAE Habshan--Fujairah pipelines as routes that bypass Hormuz. (3) Per-country stock days from JODI where reported, instead of one number for every place, and a shared stock release. (4) Close--reopen--close patterns and demand response. A test against observed 2026 import data is needed before any result can be read as a finding.
 
 \section*{AI-use statement}
-This statement is taken from the project's AI-use logs. AI (Claude, Opus 5.5, in Claude Code) wrote most of the agentcountry model code, the oil network builder, the stock rule, the outcome measures and the experiment runner, at the student's request. For this question, the AI created the question folder, wrote and ran the smoke check, drafted the hypothesis and the analysis rules, wrote and committed the main plan before running it, ran the 420 runs, wrote the analysis script, the figures and the results summary. In an unattended overnight run, the AI also wrote this paper, its tables and figure script and its reference list, and checked each reference with a web search. Pranav Atreya set the project's direction, specified the cascade concept, controls and integrity rules, decided in advance that AI-drafted hypotheses may be used and that this plan could be approved and run overnight, and is the author who must review, correct and take responsibility for this draft. At the time of writing he had not yet reviewed the hypothesis wording, the results or this paper.
+This statement is taken from the project's AI-use logs and model-change notes. AI (Claude, Opus 5.5, in Claude Code) wrote most of the agentcountry model code, the oil network builder, the stock rule, the outcome measures and the experiment runner, at the student's request. For this question, the AI created the question folder, wrote and ran the smoke check, drafted the hypothesis and the analysis rules, wrote and committed the main plan before running it, ran the 420 runs, wrote the analysis script, the figures and the results summary. For the strait version, the AI also wrote the route-tag and closure model changes (not yet accepted), the strait scenario, drafted the second hypothesis and its analysis rules, committed the plan before running it, ran its 420 runs and wrote its analysis script, figures and results summary. In an unattended overnight run, the AI also wrote this paper, its tables and figure script and its reference list, and checked each reference with a web search. Pranav Atreya set the project's direction, specified the cascade concept, controls and integrity rules, decided in advance that AI-drafted hypotheses may be used and that both plans could be approved and run overnight, and is the author who must review, correct and take responsibility for this draft. At the time of writing he had not yet reviewed either hypothesis wording, the results or this paper.
 
 \section*{Data and code availability}
-Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs}. The question folder is \nolinkurl{research/questions/03-clock-runs-out/}; the plan is \texttt{main.json}, the output is \texttt{output/main.csv} with \nolinkurl{output/main.manifest.json}, and the analysis is \texttt{analysis/analyze.py}. The paper's tables are generated by \nolinkurl{papers/03-clock-runs-out/make_figures.py} from those files. From the manifest: git commit \hash{\gitCommit} (no uncommitted changes), Node.js \nodeVersion{}, and sha256 fingerprints:
+Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs}. The question folder is \nolinkurl{research/questions/03-clock-runs-out/}; node-shock experiment: the plan is \texttt{main.json}, the output is \texttt{output/main.csv} with \nolinkurl{output/main.manifest.json}, and the analysis is \texttt{analysis/analyze.py}. The paper's tables are generated by \nolinkurl{papers/03-clock-runs-out/make_figures.py} from those files. From the manifest: git commit \hash{\gitCommit} (no uncommitted changes), Node.js \nodeVersion{}, and sha256 fingerprints:
 {\footnotesize
 \begin{itemize}\itemsep0pt
 \item results CSV: \hash{\resultsSha}
@@ -194,6 +301,19 @@ Code, plans, outputs and this paper are in the repository \url{https://github.co
 \item \texttt{oil-data-v4.js}: \hash{\shaOilData}
 \item \texttt{oil-network.js}: \hash{\shaNetwork}
 \item \texttt{lab/adapters/agentcountry.js}: \hash{\shaAdapter}
+\end{itemize}}
+\noindent Strait experiment: plan \texttt{main\_strait.json} with \texttt{scenario\_strait.js}, output \nolinkurl{output/main_strait.csv} with \nolinkurl{output/main_strait.manifest.json}, analysis \nolinkurl{analysis/analyze_strait.py}. From its manifest: git commit \hash{\gitCommitStrait} (no uncommitted changes), Node.js \nodeVersionStrait{}, and sha256 fingerprints:
+{\footnotesize
+\begin{itemize}\itemsep0pt
+\item results CSV: \hash{\resultsShaStrait}
+\item \texttt{model.js}: \hash{\shaModelS}
+\item \texttt{metrics.js}: \hash{\shaMetricsS}
+\item \texttt{experiment.js}: \hash{\shaExperimentS}
+\item \texttt{oil-data-v4.js}: \hash{\shaOilDataS}
+\item \texttt{oil-network.js}: \hash{\shaNetworkS}
+\item \texttt{route-tags.js}: \hash{\shaRouteTags}
+\item \texttt{scenario\_strait.js}: \hash{\shaScenario}
+\item \texttt{lab/adapters/agentcountry.js}: \hash{\shaAdapterS}
 \end{itemize}}
 \noindent Raw BACI, EIA and JODI files are not included because of their size and terms; their sources are recorded in the repository.
 
