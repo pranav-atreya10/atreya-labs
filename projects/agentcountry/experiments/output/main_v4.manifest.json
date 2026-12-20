@@ -1,0 +1,152 @@
+{
+  "plan": {
+    "purpose": "Main experiment. When does switching suppliers reduce crude-oil shortages, and when does it pass them on to other places?",
+    "hypothesis": "Easier supplier switching will pass on more shortage per barrel of lost output when a disruption is large than when it is small. Reason: demand in the model is fixed, so switching cannot create oil. It can only lead buyers to spare output or to oil that other buyers normally receive. A small loss leaves more spare output per barrel lost, so buyers who switch can be served without taking from others. A large loss uses that spare up, so each further order that moves competes with a healthy seller's usual customers.",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+      "The model is an unvalidated prototype. This is a claim about the model, not about real countries.",
+      "Drafted by an AI (Claude) at the student's request on 20 December 2026, before any run of this plan. The student must check it, change it as needed and own it. Fair rules may not allow AI to write it: check before entering.",
+      "The AI had already read 2019 results. The reasoning uses only the model's rules, not those results, but full independence cannot be shown. That is why 2019 is not in this plan.",
+      "It is a claim about this model, not about real countries."
+    ],
+    "approved": true,
+    "analysis": [
+      "Outcome y = passedOnPerLostBarrel: extra shortage at other places because of switching, divided by the output lost. Unreliable places are left out.",
+      "Effect of switching E = y at 80% switching minus y at 20%, with everything else equal.",
+      "One comparison = E at a 50% loss minus E at a 10% loss, with the same year, target, data, strength and spare placement. A difference of 0.001 or less counts as no difference.",
+      "Main test: Saudi Arabia, Russia and the USA, 162 comparisons. Supported if the difference is positive in at least 80% of them AND in more than half of them for every target, strength, placement, year and data version. Not supported if it is positive in 50% or fewer. Anything else is mixed.",
+      "The Middle East region (54 comparisons) is reported separately, because its data cannot be checked against JODI.",
+      "80% and 0.001 are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values.",
+      "Report every strength and placement, including those that disagree. Use spareCoverage (usable spare / lost output) to describe the results, not to choose them."
+    ],
+    "notes": [
+      "Approved for an overnight run on 20 December 2026. 864 runs instead of 7,776.",
+      "Years 2018, 2020 and 2022: neighboring years share most of their trade (8% to 13% of flow differs). With reported quantities, 2017, 2023 and 2024 are impossible, so these years allow both data versions everywhere.",
+      "low_only was dropped: in these years its trade is within 0.5% of reported or corrected.",
+      "targetSpare is fixed at 0, so the disrupted place really loses the stated share. sensitivity_v4.json tests 1.",
+      "Stocks are fixed at 0 because nobody knows how much is usable. sensitivity_v4.json tests 10 days.",
+      "Switching keeps its low and high values. 40% was dropped because the hypothesis compares the ends. A curve cannot be read from two points.",
+      "Severity was added, because without it the hypothesis cannot be tested while total spare capacity stays constant."
+    ],
+    "fixed": {
+      "duration": 6,
+      "repair": 4,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "steps": 30,
+      "sellerRule": "choice",
+      "spareShare": 0.03,
+      "spareResidual": 0.1,
+      "targetSpare": 0,
+      "stockDays": 0
+    },
+    "grid": {
+      "data": [
+        "reported",
+        "corrected"
+      ],
+      "year": [
+        2018,
+        2020,
+        2022
+      ],
+      "target": [
+        "SAU",
+        "RUS",
+        "USA",
+        "MEAST"
+      ],
+      "sellerStrength": [
+        3,
+        30,
+        300
+      ],
+      "spareWhere": [
+        "even",
+        "saudi",
+        "middle_east"
+      ],
+      "severity": [
+        0.1,
+        0.5
+      ],
+      "switching": [
+        0.2,
+        0.8
+      ]
+    },
+    "output": "experiments/output/main_v4.csv"
+  },
+  "runs": 864,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+    "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d"
+  },
+  "git_commit": "31a4f61df9b492945a95ef472e6ff20ac4b34afd",
+  "uncommitted_changes": true,
+  "node_version": "v22.23.5",
+  "results_sha256": "4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7",
+  "excluded_from_place_conclusions": {
+    "2018": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CAN": "Graded poor in 2018 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2020": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CARIB": "Graded poor in 2020 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2022": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "ZAF": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "OCEANIA": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "WAFR": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "CARIB": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    }
+  }
+}

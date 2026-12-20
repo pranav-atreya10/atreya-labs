@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:35:32.230Z",
+ "generated": "2026-12-20T07:43:48.543Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -704,6 +704,19 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/experiments/main.json"
    ]
+  },
+  {
+   "status": "done",
+   "paths": [
+    "projects/agentcountry/experiments/main_v4.json",
+    "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:main-v4",
+   "type": "hypothesis",
+   "title": "main_v4: switching passes on more per lost barrel in large disruptions",
+   "summary": "AI-drafted (Claude), approved by Pranav for an overnight run: easier switching passes on more shortage per barrel of lost output at a 50% loss than at a 10% loss. Tested 2026-12-20: supported by the fixed rules, only just (136/162 = 84.0% positive; USA 28/54, one short of mixed); MEAST 54/54; side test 15 sign changes in 104, 5 full flips. Unvalidated prototype, claim about the model only.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1431,6 +1444,32 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "active",
+   "paths": [
+    "projects/agentcountry/experiments/main_v4.json"
+   ],
+   "id": "plan:agentcountry:main_v4",
+   "type": "experiment_plan",
+   "title": "agentcountry main_v4 plan",
+   "summary": "Main experiment. When does switching suppliers reduce crude-oil shortages, and when does it pass them on to other places?",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "projects/agentcountry/experiments/sensitivity_v4.json"
+   ],
+   "id": "plan:agentcountry:sensitivity_v4",
+   "type": "experiment_plan",
+   "title": "agentcountry sensitivity_v4 plan",
+   "summary": "Side test for the main experiment: would its answer change if one fixed assumption were different?",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "plan:agentcountry:smoke",
    "type": "experiment_plan",
@@ -1551,6 +1590,62 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "41a386cc07f597889cde36bf03b82415d7eb1c519c05d823e87d94876f3265c3",
    "finished": "2026-12-20T07:26:39.514Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "projects/agentcountry/experiments/output/main_v4.csv",
+    "projects/agentcountry/experiments/output/main_v4.manifest.json",
+    "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
+   ],
+   "id": "result:agentcountry:main_v4",
+   "type": "result",
+   "title": "Result: agentcountry/main_v4 (864 runs)",
+   "summary": "864 runs of main_v4. By the plan rules the hypothesis is supported, narrowly: D positive in 136/162 (84.0%), USA only 28/54; MEAST 54/54. Model is an unvalidated prototype: not a real-world finding.",
+   "project": "agentcountry",
+   "runs": 864,
+   "manifest": "projects/agentcountry/experiments/output/main_v4.manifest.json",
+   "code_fingerprint": "2dce47f1a5bbf6d39e193e4655fee260ca120c76d18d1b85b97ee77325ab95dc",
+   "code_files": {
+    "simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+    "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
+   },
+   "csv_sha256": "4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7",
+   "finished": "2026-12-20T07:37:58.658Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "projects/agentcountry/experiments/output/sensitivity_v4.csv",
+    "projects/agentcountry/experiments/output/sensitivity_v4.manifest.json",
+    "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
+   ],
+   "id": "result:agentcountry:sensitivity_v4",
+   "type": "result",
+   "title": "Result: agentcountry/sensitivity_v4 (416 runs)",
+   "summary": "416 runs of sensitivity_v4. 15 of 104 comparisons change sign vs the unchanged case (5 positive-to-negative), most with spareShare; its keeps-the-same-sign hypothesis does not hold. Prototype only.",
+   "project": "agentcountry",
+   "runs": 416,
+   "manifest": "projects/agentcountry/experiments/output/sensitivity_v4.manifest.json",
+   "code_fingerprint": "2dce47f1a5bbf6d39e193e4655fee260ca120c76d18d1b85b97ee77325ab95dc",
+   "code_files": {
+    "simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+    "simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
+   },
+   "csv_sha256": "d90b8f09db9bc23c90062d1be590ceb91fb2bb41893170eeba7788b89bd40ed5",
+   "finished": "2026-12-20T07:37:49.593Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -2754,6 +2849,12 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "hypothesis:agentcountry:main-v4",
+   "type": "answers",
+   "to": "rq:agentcountry:switching",
+   "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+  },
+  {
    "from": "plan:_template:main",
    "type": "depends_on",
    "to": "component:_template:toy-model"
@@ -2832,6 +2933,22 @@ window.LAB_GRAPH = {
    "from": "plan:agentcountry:main",
    "type": "tests",
    "to": "hypothesis:agentcountry:main"
+  },
+  {
+   "from": "plan:agentcountry:main_v4",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:main_v4",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:main-v4",
+   "note": "AI-drafted hypothesis, approved by Pranav for an overnight run"
+  },
+  {
+   "from": "plan:agentcountry:sensitivity_v4",
+   "type": "part_of",
+   "to": "project:agentcountry"
   },
   {
    "from": "plan:agentcountry:smoke",
@@ -2949,6 +3066,38 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:07-bloc-split.smoke",
    "type": "produced_by",
    "to": "plan:agentcountry:07-bloc-split.smoke"
+  },
+  {
+   "from": "result:agentcountry:main_v4",
+   "type": "about",
+   "to": "hypothesis:agentcountry:main-v4",
+   "note": "supported by the pre-registered rules, by a narrow margin; prototype, not validated"
+  },
+  {
+   "from": "result:agentcountry:main_v4",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:main_v4",
+   "type": "produced_by",
+   "to": "plan:agentcountry:main_v4"
+  },
+  {
+   "from": "result:agentcountry:sensitivity_v4",
+   "type": "about",
+   "to": "hypothesis:agentcountry:main-v4",
+   "note": "side test: 15 of 104 comparisons change sign, 5 full flips; cannot rescue or replace the main result"
+  },
+  {
+   "from": "result:agentcountry:sensitivity_v4",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:sensitivity_v4",
+   "type": "produced_by",
+   "to": "plan:agentcountry:sensitivity_v4"
   },
   {
    "from": "result:agentcountry:smoke",
