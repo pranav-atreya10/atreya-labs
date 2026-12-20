@@ -2,7 +2,7 @@
 
 Hi Pranav. Here is what happened overnight, in plain words.
 
-**First, the honest bit:** the work was meant to be finished and pushed by 09:45. It was not. The second run stopped at about 08:06 without writing this summary, and the last pieces (the Stockpile Shuffle paper, this file, the final push) were finished in a third run at about 12:30. Nothing was lost, it is just late.
+**First, the honest bit:** the work was meant to be finished and pushed by 09:45. It was not. The second run stopped at about 08:06 without writing this summary, and the last pieces (the Stockpile Shuffle paper, this file, the final push) were finished in a third run at about 12:30. Another session also pushed some late work at about 12:24 (see below). Nothing was lost, it is just late.
 
 **Second, the important caveat:** agentcountry is an **unvalidated prototype**. It has never been checked against a real oil crisis. Every result below is about how *the model* behaves, not about real countries. None of it is a real-world finding yet. Also, every hypothesis was **drafted by AI (Claude) and approved by you for an overnight run** (you decided that in advance). Every plan, result and paper says this.
 
@@ -29,6 +29,8 @@ Hi Pranav. Here is what happened overnight, in plain words.
 | 06 Double Squeeze | **Not supported** | Closing Hormuz and Bab-el-Mandeb together was usually *not* worse than the two added up: of 36 groups, 3 were more, 12 about equal, 21 less (median ratio 0.98). |
 | 07 Bloc Split | **Not supported** | Splitting the network into sanctions blocs barely changed total shortage (+0.6%), and the pre-set rules for "supported" were not met. |
 | 01 Stockpile Shuffle | **Supported** | A coordinated IEA stock release cut total shortage in all 54 groups and did not push shortage onto non-members. But only about 0.4 barrels of shortage was cut per barrel released, and in a few 2018 settings the IEA holders themselves ended up worse off. |
+| Exposure Scorecard (an "also considered" idea) | **Mixed** | Run by Run 1 and merged late by another session at 12:23. No paper. See `research/questions/also-considered/exposure-scorecard/RESULTS.md`. |
+| Narrow Canal (an "also considered" idea) | **Not supported** | Same: run in Run 1, merged at 12:23, no paper. Its own RESULTS says one of its rules was partly impossible to pass (a design mistake). |
 
 ## The papers
 
@@ -45,6 +47,8 @@ Every paper has author line "Pranav Atreya, Atreya Labs" and an AI-use statement
 Each folder also has `main.tex` (the source), `references.bib`, the figures, `NUMBERS_CHECK.md` (what the checker found and fixed, and its open doubts) and `REFERENCES_CHECK.md` (how each source was checked).
 
 ## What failed, was skipped, or needs you
+
+- **Two studies of the same question, three times.** Run 1 had already run its own separate studies of 01, 03 (strait) and 06, but never merged them, so Run 2 did not know and ran new ones. The Run 1 versions are kept unchanged on the branches `archive/run1-01-stockpile-shuffle`, `archive/run1-03-strait` and `archive/run1-06-double-squeeze`. Their verdicts: 01 **mixed**, 03 strait **mixed** (same as Run 2), 06 **mixed** (its hypothesis was the opposite one, and it agrees that two closures were not worse than the sum). Each RESULTS file and paper now mentions the other study. **If you publish one, mention both**: picking only the one whose verdict you like would be unfair to readers.
 
 - **Model change 3 (new products: rice, wheat, LNG, fertilizer) was skipped.** It needs raw data files that this computer cannot download. The exact list of files, where to get them and which folder to put them in is in `projects/agentcountry/docs/model-changes-overnight.md` (section "Change 3"). The URLs there were written from general knowledge, so open each one and check it first.
 - **Because of that, questions 02, 04, 05, 08 and 10 did not run.** They all need a product other than crude oil. Question 09 could partly run, but it was not started (there was not enough time before the cut-off for new work).
