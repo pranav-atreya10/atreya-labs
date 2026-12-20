@@ -1,0 +1,14 @@
+{
+  "verdict": "MIXED",
+  "H1": true,
+  "H1_runs_holding": "8/8",
+  "H2": false,
+  "H2_runs_holding": "6/8",
+  "H3": true,
+  "H3_pairs": {
+    "2021 proRata": true,
+    "2021 history": true,
+    "2023 proRata": true,
+    "2023 history": true
+  }
+}

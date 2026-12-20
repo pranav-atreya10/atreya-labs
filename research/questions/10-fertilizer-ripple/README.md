@@ -31,10 +31,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Updated 20 December 2026 (afternoon), after model change 3 (new products) was built.
 
-- **Runs now:** nothing. Today's model has one product (crude oil).
-- **Needs a change inside agentcountry:** fertilizer and crop data (change 3), then a new layer that runs two networks together and lets a fertilizer shortfall cut crop output a season later. That layer is bigger than the small changes; see "Bigger changes" in `research/MODEL_CHANGES.md`.
+- **Runs now (first half of the question):** the urea network (product 310210, production = exports, assumed) with a Hormuz closure (change 2) and two sharing rules. The main plan ran (8 runs): **mixed** (see `RESULTS.md`). A food-exposure index from rice and wheat trade is computed in the analysis as a stand-in. Hypothesis drafted by AI (Claude), approved by Pranav Atreya; the model is an unvalidated prototype.
+- **Still missing:** the two-network layer (a fertilizer shortfall cutting crop output a season later, with a yield response), urea production data (USGS or IFA), other fertilizers (HS 3102-3105 beyond urea and potash), sulphur.
 
 ## Before claiming anything is new
 
