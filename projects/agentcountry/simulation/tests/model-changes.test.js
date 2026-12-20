@@ -1,7 +1,7 @@
 // Tests for the model changes drafted overnight (research/MODEL_CHANGES.md, docs/model-changes-overnight.md).
 // The "default = unchanged" checks are in defaults-identical.test.js.
 const test = require("node:test"), assert = require("node:assert");
-const { simulate } = require("../js/model.js");
+const { simulate, allocate, ALLOCATIONS } = require("../js/model.js");
 const { measure } = require("../js/metrics.js");
 const { buildOilNetwork } = require("../js/oil-network.js");
 const synthetic = require("../js/data.js");
@@ -206,4 +206,68 @@ test("change 4: release settings are checked", () => {
   for (const bad of [{ ...r, holders: ["XXX"] }, { ...r, perStep: 0 }, { ...r, why: 1 }, { holders: ["USA"] }]) { assert.ok(problems({ ...fine, release: bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, release: bad })); }
   // Through the runner on 2019 oil: barrels balance.
   balances(runOne({ year: 2019, target: "SAU", stocks: "jodi", release: { ...r, holders: ["USA", "JPN", "KOR", "DEU"] } }).run);
+});
+
+// ---------- Change 5: allocation (shortage-sharing) rule ----------
+test("change 5: every rule ships exactly the amount (or every order), never more than an order, on random cases with a fixed seed", () => {
+  let seed = 11; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let n = 0; n < 2000; n++) {
+    const size = 1 + Math.floor(random() * 7), orders = Array.from({ length: size }, () => (random() < 0.2 ? 0 : random() * 20));
+    const key = orders.map(() => (random() < 0.3 ? 0 : Math.floor(random() * 4))), amount = random() * 1.3 * sum(orders);
+    for (const rule of ALLOCATIONS) {
+      const got = allocate(rule, amount, orders, key);
+      near(sum(got), Math.min(amount, sum(orders)), `${rule} total`, 1e-7);
+      got.forEach((x, a) => assert.ok(x >= -1e-12 && x <= orders[a] + 1e-9, `${rule} order ${a}`));
+    }
+  }
+});
+
+test("change 5: the rules by hand", () => {
+  const orders = [10, 10, 20], key = [1, 3, 2];
+  assert.deepStrictEqual(allocate("proRata", 20, orders, key), [5, 5, 10]);
+  assert.deepStrictEqual(allocate("priority", 25, orders, key), [0, 10, 15]);       // highest score first
+  assert.deepStrictEqual(allocate("needFirst", 35, orders, key), [5, 10, 20]);
+  assert.deepStrictEqual(allocate("priority", 20, orders, [1, 1, 0]), [10, 10, 0]);    // equal scores share pro-rata
+  assert.deepStrictEqual(allocate("priority", 10, orders, [1, 1, 0]), [5, 5, 0]);
+  // history: weights 1, 3, 2 for 12 -> 2, 6, 4. For 30: 5, 15 -> 10 is full, the rest goes by weight: 1:2 of 20 -> 6.67, 13.33
+  assert.deepStrictEqual(allocate("history", 12, orders, [1, 3, 2]), [2, 6, 4]);
+  const h = allocate("history", 30, orders, [1, 3, 2]); near(h[1], 10, "full"); near(h[0], 20 / 3, "a"); near(h[2], 40 / 3, "c");
+  // A route with no normal flow gets only what is left after the others are full.
+  assert.deepStrictEqual(allocate("history", 15, [10, 10], [5, 0]), [10, 5]);
+});
+
+test("change 5: in the model, 'priority' fills the top buyer first and 'needFirst' the worst-hit; barrels balance for every rule", () => {
+  // A sells 10 to C and 10 to D, and makes only 10 once hit. C has the higher score.
+  const tiny = { countries: [["A", 0], ["C", 10], ["D", 10]].map(([id, demand]) => ({ id, demand })), routes: [["A", "C", 10, 10], ["A", "D", 10, 10]] };
+  const go = (extra) => simulate(tiny, { target: "A", severity: 0.5, spare: 0, startStep: 0, duration: 9, switching: 0, steps: 3, ...extra });
+  assert.deepStrictEqual(go({ allocation: "priority", priorityOf: { C: 2, D: 1 } }).frames[0].shipped, [10, 0]);
+  assert.deepStrictEqual(go({ allocation: "priority", priorityOf: { D: 1 } }).frames[0].shipped, [0, 10]);
+  assert.deepStrictEqual(go({}).frames[0].shipped, [5, 5]);
+  assert.deepStrictEqual(go({ allocation: "history" }).frames[0].shipped, [5, 5]);
+  // needFirst: in step 0 nobody was short, so it is pro-rata; then both are equally short and it stays pro-rata.
+  assert.deepStrictEqual(go({ allocation: "needFirst" }).frames[1].shipped, [5, 5]);
+  // With D also buying 5 from B, D is less short, so C gets A's oil first.
+  const three = { countries: [["A", 0], ["B", 0], ["C", 10], ["D", 10]].map(([id, demand]) => ({ id, demand })), routes: [["A", "C", 10, 10], ["A", "D", 5, 10], ["B", "D", 5, 5]] };
+  const f = simulate(three, { target: "A", severity: 0.4, spare: 0, startStep: 0, duration: 9, switching: 0, steps: 3, allocation: "needFirst" }).frames;
+  // Goods take a step to arrive, so shortages first show in step 1 and needFirst can act on them from step 2.
+  near(f[0].shipped[0], 6, "pro-rata in step 0"); near(f[1].shipped[0], 6, "nobody was short in step 0");
+  near(f[1].shortage[2], 4, "C short 40%"); near(f[1].shortage[3], 2, "D short 20%");
+  near(f[2].shipped[0], 9, "C was hit harder, so it is served first"); near(f[2].shipped[1], 0, "D waits");
+  for (const allocation of ALLOCATIONS) {
+    const extra = allocation === "priority" ? { priorityOf: { JPN: 3, KOR: 2, CHN: 1 } } : {};
+    balances(runOne({ year: 2019, target: "SAU", allocation, ...extra, stockDays: 10 }).run);
+    balances(simulate(taggedSynthetic(), { target: ids[4], switching: 0.6, allocation, ...(allocation === "priority" ? { priorityOf: { [ids[7]]: 1 } } : {}), closures: [CLOSE], steps: 20 }));
+  }
+});
+
+test("change 5: allocation settings are checked", () => {
+  assert.throws(() => simulate(synthetic, { target: ids[0], allocation: "auction" }), /allocation must be/);
+  assert.throws(() => simulate(synthetic, { target: ids[0], allocation: "priority" }), /needs priorityOf/);
+  assert.throws(() => simulate(synthetic, { target: ids[0], priorityOf: { [ids[1]]: 1 } }), /only works/);
+  assert.throws(() => simulate(synthetic, { target: ids[0], allocation: "priority", priorityOf: { XXX: 1 } }), /Unknown country in priorityOf/);
+  const fine = { year: 2019, target: "SAU" };
+  assert.deepStrictEqual(problems({ ...fine, allocation: "priority", priorityOf: { JPN: 1 } }), []);
+  for (const bad of [{ allocation: "auction" }, { allocation: "priority" }, { priorityOf: { JPN: 1 } }, { allocation: "priority", priorityOf: { XXX: 1 } }, { allocation: "priority", priorityOf: { JPN: "1" } }]) {
+    assert.ok(problems({ ...fine, ...bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, ...bad }));
+  }
 });

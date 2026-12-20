@@ -56,6 +56,8 @@
     closures: [],         // change 2: [{ tag, severity, startStep, duration, repair }], lanes that close. Needs routes with tags
     stockDaysByNode: null, // change 4: { ID: days }, used instead of stockDays for the nodes it names
     release: null,        // change 4: { holders: [ids], startStep, steps, perStep }, stock holders offer stock for sale
+    allocation: "proRata", // change 5: how a short seller shares among its buyers: "proRata", "history", "priority" or "needFirst"
+    priorityOf: null,     // change 5: { ID: score } for "priority". Higher is served first; places not named score 0
   };
   const EPS = 1e-9;
 
@@ -124,6 +126,64 @@
     return routes.map((r) => (r.tags || []).reduce((x, t) => x * (shut.has(t) ? shut.get(t) : 1), 1));
   }
 
+  const ALLOCATIONS = ["proRata", "history", "priority", "needFirst"];
+  /** Change 5: priorityOf -> score by node index. Needed with "priority" and only allowed with it. */
+  function checkPriority(s, net) {
+    if (s.priorityOf === null || s.priorityOf === undefined) {
+      if (s.allocation === "priority") throw new Error('allocation "priority" needs priorityOf: { ID: score }');
+      return null;
+    }
+    if (s.allocation !== "priority") throw new Error('priorityOf only works with allocation "priority"');
+    if (typeof s.priorityOf !== "object" || Array.isArray(s.priorityOf)) throw new Error("priorityOf must be { ID: score }");
+    const score = net.ids.map(() => 0);
+    for (const [id, x] of Object.entries(s.priorityOf)) {
+      if (!net.index.has(id)) throw new Error("Unknown country in priorityOf: " + id);
+      if (!(typeof x === "number" && Number.isFinite(x))) throw new Error("priorityOf " + id + " must be a number");
+      score[net.index.get(id)] = x;
+    }
+    return score;
+  }
+
+  /**
+   * Change 5: share amount among a seller's orders. Pure. Never gives an order more than it asked, and gives min(amount, all orders) in total.
+   *   proRata    the same share of every order (the built-in rule)
+   *   history    in proportion to key (each route's normal flow), then what is left in proportion to what is still missing
+   *   priority, needFirst   the highest key first; equal keys share pro-rata
+   */
+  function allocate(rule, amount, orders, key) {
+    const total = sum(orders), give = Math.min(Math.max(0, amount), total);
+    if (total <= EPS) return orders.map(() => 0);
+    if (rule === "proRata") return orders.map((o) => o * (give / total));
+    if (rule === "history") {
+      const got = waterfill(give, orders, key), rest = orders.map((o, a) => Math.max(0, o - got[a])), left = give - sum(got), more = sum(rest);
+      return more > EPS && left > EPS ? got.map((x, a) => x + rest[a] * Math.min(1, left / more)) : got;
+    }
+    const got = orders.map(() => 0);
+    let left = give;
+    for (const level of [...new Set(key)].sort((a, b) => b - a)) {
+      const group = orders.map((_, a) => a).filter((a) => key[a] === level), want = sum(group.map((a) => orders[a]));
+      if (want <= EPS) continue;
+      const part = Math.min(1, left / want);
+      for (const a of group) got[a] = orders[a] * part;
+      left -= want * part;
+      if (left <= EPS) break;
+    }
+    return got;
+  }
+
+  /** Share amount in proportion to weight, never above cap; what a full one cannot take goes to the others. */
+  function waterfill(amount, cap, weight) {
+    const got = cap.map(() => 0);
+    let open = cap.map((_, a) => a).filter((a) => cap[a] > EPS && weight[a] > EPS), left = Math.min(amount, sum(open.map((a) => cap[a])));
+    while (open.length && left > EPS) {
+      const each = left / sum(open.map((a) => weight[a])), full = open.filter((a) => weight[a] * each >= cap[a]);
+      if (!full.length) { open.forEach((a) => { got[a] = weight[a] * each; }); break; }
+      for (const a of full) { got[a] = cap[a]; left -= cap[a]; }
+      open = open.filter((a) => !full.includes(a));
+    }
+    return got;
+  }
+
   /** Change 4: { ID: days } -> days by node index (only the named nodes), or null. */
   function checkStockDays(byId, net) {
     if (byId === null || byId === undefined) return null;
@@ -174,6 +234,10 @@
     const closures = checkClosures(s.closures, routes);
     const byNode = checkStockDays(s.stockDaysByNode, net);
     const release = checkRelease(s.release, net);
+    if (!ALLOCATIONS.includes(s.allocation)) throw new Error("allocation must be one of " + ALLOCATIONS.join(", "));
+    const priority = checkPriority(s, net);
+    const mineOf = net.ids.map((_, i) => routes.map((r, k) => k).filter((k) => routes[k].from === i));   // each seller's routes
+    let lastShort = new Array(n).fill(0);   // change 5: each node's shortage share in the step before, for "needFirst"
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
@@ -236,8 +300,15 @@
         let exported = Math.min(exportClaim, supply - home[i]);
         // 4. Shipping
         const filled = wanted > EPS ? exported / wanted : 1;
-        routes.forEach((r, k) => { if (r.from === i) shipped[k] = orders[k] * filled; });
         let delivered = filled;
+        if (s.allocation === "proRata") routes.forEach((r, k) => { if (r.from === i) shipped[k] = orders[k] * filled; });
+        else {
+          // Change 5: another sharing rule. On a closed lane (change 2) an order counts only up to what the lane can carry.
+          const mine = mineOf[i], caps = mine.map((k) => (open ? Math.min(orders[k], routes[k].capacity * open[k]) : orders[k]));
+          const key = mine.map((k) => (s.allocation === "history" ? routes[k].flow : s.allocation === "priority" ? priority[routes[k].to] : lastShort[routes[k].to]));
+          const got = allocate(s.allocation, Math.min(exported, sum(caps)), caps, key);
+          mine.forEach((k, a) => { shipped[k] = got[a]; });
+        }
         if (open) {
           // Change 2: a closed lane carries at most capacity x share open. What cannot ship stays with the seller.
           let sent = 0;
@@ -264,6 +335,7 @@
 
       // Results of this step
       const shortage = demand.map((d, i) => Math.max(0, d - home[i]));
+      if (s.allocation === "needFirst") lastShort = shortage.map((x, i) => (demand[i] > EPS ? x / demand[i] : 0));
       const status = shortage.map((x, i) => {
         if (hit.has(i) && shock > EPS) return "disrupted";
         if (demand[i] <= EPS || x < s.affectedAt * demand[i]) return "normal";
@@ -377,7 +449,7 @@
     return total;
   }
 
-  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice, openShare };
+  const api = { DEFAULTS, prepare, shockAt, simulate, fillByChoice, openShare, allocate, ALLOCATIONS };
   root.CascadeModel = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

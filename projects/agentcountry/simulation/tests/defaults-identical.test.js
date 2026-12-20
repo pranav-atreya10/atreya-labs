@@ -14,6 +14,8 @@ const DEFAULT_OFF = {
   closures: [],
   stockDaysByNode: null,
   release: null,
+  allocation: "proRata",
+  priorityOf: null,
 };
 
 test("defaults: experiments/smoke_v4.json gives the committed CSV byte for byte", () => {

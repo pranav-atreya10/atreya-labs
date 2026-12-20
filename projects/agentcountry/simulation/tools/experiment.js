@@ -38,6 +38,8 @@ const ALLOWED = {
   release: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "holders,perStep,startStep,steps" && Array.isArray(v.holders) && v.holders.length > 0 && v.holders.every((id) => NODE_IDS.includes(id)) &&
     new Set(v.holders).size === v.holders.length && Number.isInteger(v.startStep) && v.startStep >= 0 && v.startStep <= 1000 && Number.isInteger(v.steps) && v.steps >= 1 && v.steps <= 1000 &&
     typeof v.perStep === "number" && v.perStep > 0 && v.perStep <= 1, "null (off) or { holders: [different node ids], startStep: 0 to 1000, steps: 1 to 1000, perStep: above 0, at most 1 }"],
+  allocation: oneOf(["proRata", "history", "priority", "needFirst"]),
+  priorityOf: [(v) => v === null || isMap(v) && Object.entries(v).every(([id, x]) => NODE_IDS.includes(id) && typeof x === "number" && Number.isFinite(x)), "null (off) or { ID: score } with node ids and numbers"],
   alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
@@ -69,6 +71,9 @@ function problems(settings) {
   if (has("stocks") && has("stockDaysByNode")) bad.push("use stocks (JODI stock days) or stockDaysByNode, not both");
   if (isMap(settings.release) && !has("stocks") && !(full.stockDays > 0) && !(isMap(settings.stockDaysByNode) && (settings.release.holders || []).some((id) => settings.stockDaysByNode[id] > 0)))
     bad.push("release has nothing to release: give stockDays, stocks or stockDaysByNode for the holders");
+  if (isMap(settings.priorityOf)) for (const id of Object.keys(settings.priorityOf)) if (!NODE_IDS.includes(id)) bad.push(`priorityOf: unknown node id "${id}"`);
+  if (settings.allocation === "priority" && !isMap(settings.priorityOf)) bad.push('allocation "priority" needs priorityOf: { ID: score }');
+  if (isMap(settings.priorityOf) && settings.allocation !== "priority") bad.push('priorityOf only works with allocation "priority"');
   if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }

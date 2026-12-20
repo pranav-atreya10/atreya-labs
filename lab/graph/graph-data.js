@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:57:47.985Z",
+ "generated": "2026-12-20T08:00:27.414Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1076,6 +1076,19 @@ window.LAB_GRAPH = {
   {
    "status": "assumed",
    "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:allocation-rule",
+   "type": "assumption",
+   "title": "Shortage-sharing rule",
+   "summary": "How a short seller shares its exports among buyers (pro-rata by default). No rule is known to be right; priority scores are chosen per plan.",
+   "project": "agentcountry",
+   "setting": "allocation",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "assumed",
+   "paths": [
     "research/questions/07-bloc-split/data/blocs.assumed.json",
     "research/questions/07-bloc-split/scenario.js"
    ],
@@ -1244,6 +1257,20 @@ window.LAB_GRAPH = {
     "projects/_template/model/model.js",
     "projects/_template/tests/model.test.js"
    ]
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:allocation-rule",
+   "type": "model_component",
+   "title": "Shortage-sharing rule (allocation, priorityOf)",
+   "summary": "Swappable rule for how a short seller shares exports: proRata (default), history, priority, needFirst. Draft.",
+   "project": "agentcountry",
+   "setting": "allocation",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -2131,15 +2158,16 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc5-allocation-rule",
    "type": "decision",
    "title": "Model change 5: swappable allocation rule",
-   "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration.",
+   "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 5,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
@@ -2322,6 +2350,21 @@ window.LAB_GRAPH = {
    "from": "component:_template:toy-model",
    "type": "uses_data",
    "to": "dataset:_template:toy-network"
+  },
+  {
+   "from": "component:agentcountry:allocation-rule",
+   "type": "assumes",
+   "to": "assumption:agentcountry:allocation-rule"
+  },
+  {
+   "from": "component:agentcountry:allocation-rule",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:allocation-rule",
+   "type": "part_of",
+   "to": "project:agentcountry"
   },
   {
    "from": "component:agentcountry:benchmark",
@@ -2809,6 +2852,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc4-stocks-release",
    "type": "about",
    "to": "component:agentcountry:stock-release"
+  },
+  {
+   "from": "decision:agentcountry:mc5-allocation-rule",
+   "type": "about",
+   "to": "component:agentcountry:allocation-rule"
   },
   {
    "from": "decision:agentcountry:mc5-allocation-rule",

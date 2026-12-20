@@ -12,6 +12,7 @@ No research experiment was run with any of these settings, and nothing here is a
 | 2. Chokepoint tags and route closures | `closures` | `[]` | done |
 | 3. New commodities | (`product`) | | **skipped: needs data, see the end of this file** |
 | 4. Stocks by place, and a stock release | `stockDaysByNode`, `stocks`, `release` | `null`, absent, `null` | done |
+| 5. Shortage-sharing rule | `allocation`, `priorityOf` | `"proRata"`, `null` | done |
 
 Units: the oil network uses thousand barrels a day; one step is one month.
 
@@ -88,6 +89,29 @@ Share of 2019 crude trade (by volume) on routes with each tag: Hormuz 39%, Malac
 - The runner refuses a `release` when the holders have no stocks at all.
 
 **One thing seen while testing (not a result):** on the synthetic network, when the disrupted place itself is a holder and every place holds 60 days, the release *raised* the total shortage a little: the holder sold its stock abroad early and had less for itself later, while its buyers could have used their own stocks. Who should be a holder matters.
+
+---
+
+## Change 5. How a short seller shares: `allocation`, `priorityOf`
+
+**In plain words.** When a seller cannot fill all its export orders, someone has to be cut. Until now every buyer got the same share of its order ("pro-rata"). `allocation` lets a plan pick another rule.
+
+| `allocation` | Who gets the seller's exports when it is short |
+|---|---|
+| `"proRata"` (default, the old rule) | every buyer the same share of its order |
+| `"history"` | in proportion to each route's **normal** flow (old customers keep their usual share), never above the order. What is left (when some buyers ordered less than their share) goes to the rest in proportion to what they still miss. A buyer with no normal flow on that route is served last |
+| `"priority"` | buyers with the highest `priorityOf` score first; equal scores share pro-rata. Places not named score 0 |
+| `"needFirst"` | buyers that were shortest **in the step before** (shortage ÷ normal use) first; equal shares pro-rata. Goods take a step to arrive, so this rule reacts with a delay of one to two steps |
+
+```json
+"fixed": { "year": 2019, "target": "SAU", "allocation": "priority", "priorityOf": { "JPN": 3, "KOR": 2, "DEU": 1 } }
+```
+
+- `priorityOf` is needed with `"priority"` and refused with any other rule. Unknown ids stop the run. **A score is an assumption** (for example a willingness-to-pay rank) and must be stated in the plan.
+- The rule only changes how a seller shares what it exports. How much it exports (rationing between home and export, `homePriority`) is unchanged.
+- Every rule is one pure function, `allocate(rule, amount, orders, key)` in `model.js`. It always ships exactly the amount the seller exports (or every order in full, if that is less), and never more than an order (tested on 2,000 random cases with a fixed seed).
+- With closures (change 2), an order counts only up to what its lane can carry, so the other rules move oil to open routes; `"proRata"` keeps the change-2 behaviour (what does not fit stays with the seller).
+- The seller's reliability seen by buyers (`gradual`, `choice`) is still its total delivered ÷ total ordered, the same for all its buyers.
 
 ---
 
