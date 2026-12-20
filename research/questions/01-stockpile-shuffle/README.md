@@ -31,6 +31,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** Compare simulated 2026 import drops with JODI monthly data, keeping in mind that governments took more than 200 demand and supply measures ([BCG](https://www.bcg.com/publications/2026/strait-of-hormuz-disruption-lessons)). Feasibility is Easy–Medium and novelty High. Before claiming novelty, search Scholar, arXiv and SSRN for "Hormuz 2026" with "stock release", and check for IEA or Oxford Institute for Energy Studies post-mortems.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** a Gulf supply shock on the real oil network (target `SAU` or `MEAST`, one at a time), with stocks for everyone (`stockDays`, the same number of days for every country). A `scenario.js` could add result columns that split losses into IEA members and non-members (it needs a member list with a source).
+- **Needs a change inside agentcountry:** stocks per country and a stock-release rule (change 4), hitting Saudi Arabia and the rest of the Gulf together (change 1), "highest bidder" and "worst-hit first" release versions (change 5), and a real Hormuz closure instead of a production loss (change 2). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

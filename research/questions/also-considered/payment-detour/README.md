@@ -25,6 +25,13 @@ Needs a payment layer built from assumptions; bank data are licensed ([BFI](http
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing. The model has no payments.
+- **Needs a change inside agentcountry:** a new payment layer on trade routes. See "Bigger changes" in `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

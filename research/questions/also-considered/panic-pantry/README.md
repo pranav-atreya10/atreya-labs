@@ -25,6 +25,13 @@ Weak validation; mineral prices and inventories are paywalled
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** only stocks that are the same for everyone (`stockDays`) and are used at home.
+- **Needs a change inside agentcountry:** stocks per country (change 4), demand jumps (change 7), and a buying rule for stock holders (a bigger step). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

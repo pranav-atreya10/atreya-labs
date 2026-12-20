@@ -1,0 +1,12 @@
+# The lab graph is shared by every workspace. Two branches often both add nodes to it.
+# With the merge driver turned on (run scripts/setup-graph-merge.sh once per clone), git joins the two
+# versions by node id (newest last_updated wins) instead of writing conflict markers.
+# Without it, git does a normal text merge. Then fix a conflict with:
+#   git show :3:lab/graph/graph.json > /tmp/theirs.json      (their version)
+#   git checkout --ours lab/graph/graph.json                    (keep yours as the base)
+#   node lab/graph/graph.js merge /tmp/theirs.json              (join them, check, render)
+#   git add lab/graph/
+lab/graph/graph.json      merge=labgraph
+# Generated from graph.json. Keep ours during the merge, then run: node lab/graph/graph.js render
+lab/graph/GRAPH.md        merge=labgenerated
+lab/graph/graph-data.js   merge=labgenerated

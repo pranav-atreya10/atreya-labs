@@ -29,6 +29,14 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** Russia's 2022 oil reallocation is a partial check. Feasibility is Easy–Medium and novelty Medium–High for the shortage framing. Check the ESCB fragmentation report and the WTO World Trade Report 2025, neither of which could be read.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** `scenario.js` + `smoke.json` (a software check, not a result). The scenario reads `data/blocs.assumed.json`, a **PLACEHOLDER bloc list picked by an AI, not sourced**, and either caps cross-bloc routes at their normal flow (`blocs: "cap"`, so nobody can switch more orders across a bloc line) or removes them (`blocs: "drop"`). It adds columns for shortage inside the shocked bloc, in the other blocs and in unaligned (connector) countries. Run it with `node lab/run.js --questions --only 07`.
+- **Before any real run:** replace the bloc list with one you choose from a named source, and write that source in the file. Note that `"drop"` changes how much countries produce before the shock even starts (the model works production out from trade), so `"cap"` is the cleaner comparison.
+- **Needs a change inside agentcountry:** nothing for the basic comparison. See `research/MODEL_CHANGES.md` for later ideas.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

@@ -29,6 +29,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** Validate on the 2022 Russia/Belarus potash shock, then on Hormuz 2026 once data arrive. Feasibility is Medium and novelty High. Read Kiparisov and Folberth's supplementary material first.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing. Today's model has one product (crude oil).
+- **Needs a change inside agentcountry:** fertilizer and crop data (change 3), then a new layer that runs two networks together and lets a fertilizer shortfall cut crop output a season later. That layer is bigger than the small changes; see "Bigger changes" in `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

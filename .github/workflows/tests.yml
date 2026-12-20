@@ -1,0 +1,28 @@
+# Runs every Node.js test in the lab on each push and pull request. Needs no secrets and installs nothing.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lab tests
+        run: node --test lab/tests/*.test.js
+      - name: Template project tests
+        working-directory: projects/_template
+        run: node --test tests/*.test.js
+      - name: agentcountry tests
+        working-directory: projects/agentcountry
+        run: node --test simulation/tests/*.test.js
+      - name: Lab graph check
+        run: node lab/graph/graph.js check

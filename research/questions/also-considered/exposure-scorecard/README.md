@@ -25,6 +25,13 @@ Folded into The Double Squeeze as its warm-up; trade value and detour length are
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** an exposure score can be worked out from the route list itself (no simulation) once each route has hand-made chokepoint tags, for example as extra columns from a `scenario.js`.
+- **Needs a change inside agentcountry:** to test the score against simulated closures, chokepoint tags and closures (change 2). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

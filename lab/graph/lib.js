@@ -141,6 +141,53 @@ function find(graph, text) {
   return graph.nodes.filter((n) => JSON.stringify(n).toLowerCase().includes(q));
 }
 
+// ---------- merge ----------
+
+/**
+ * Merge two versions of the graph (for example from two git branches or worktrees).
+ * Nodes are joined by id: when both sides have a node, the one with the newer last_updated wins
+ * (on a tie, "ours" wins and the tie is reported). Edges are joined by from + type + to.
+ * With a base (the common ancestor), a node or edge that one side deleted, and the other side did not
+ * change, stays deleted. Without a base nothing is ever deleted.
+ * Returns { graph, report } where report lists what came from where. It does not save or check.
+ */
+function merge(ours, theirs, base) {
+  const report = { fromTheirs: [], theirsNewer: [], oursNewer: [], ties: [], deleted: [], edgesAdded: 0, edgesDeleted: 0 };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const byId = (g) => new Map(((g && g.nodes) || []).map((n) => [n.id, n]));
+  const O = byId(ours), T = byId(theirs), B = base ? byId(base) : null;
+  const nodes = [];
+  for (const id of new Set([...O.keys(), ...T.keys()])) {
+    const o = O.get(id), t = T.get(id), b = B && B.get(id);
+    if (o && t) {
+      if (same(o, t)) nodes.push(o);
+      else if ((t.last_updated || "") > (o.last_updated || "")) { nodes.push(t); report.theirsNewer.push(id); }
+      else if ((o.last_updated || "") > (t.last_updated || "")) { nodes.push(o); report.oursNewer.push(id); }
+      else if (b && same(b, o)) { nodes.push(t); report.theirsNewer.push(id); }   // only theirs changed it
+      else { nodes.push(o); if (!(b && same(b, t))) report.ties.push(id); }
+    } else if (o || t) {
+      const only = o || t;
+      if (b && same(b, only)) { report.deleted.push(id); continue; }          // the other side deleted it
+      nodes.push(only);
+      if (t) report.fromTheirs.push(id);
+    }
+  }
+  const key = (e) => `${e.from}|${e.type}|${e.to}`;
+  const edgeMap = (g) => new Map(((g && g.edges) || []).map((e) => [key(e), e]));
+  const EO = edgeMap(ours), ET = edgeMap(theirs), EB = base ? edgeMap(base) : null;
+  const gone = new Set(report.deleted), edges = [];
+  for (const k of new Set([...EO.keys(), ...ET.keys()])) {
+    const o = EO.get(k), t = ET.get(k);
+    if (!(o && t) && EB && EB.has(k)) { report.edgesDeleted++; continue; }    // one side deleted it
+    const e = o || t;
+    if (gone.has(e.from) || gone.has(e.to)) { report.edgesDeleted++; continue; }  // its node was deleted (other dangling edges stay, so check() reports them)
+    if (!o) report.edgesAdded++;
+    edges.push(o && t && !o.note && t.note ? t : e);
+  }
+  const graph = { ...(theirs || {}), ...(ours || {}), nodes, edges };
+  return { graph, report };
+}
+
 // ---------- render ----------
 
 const COLORS = {
@@ -217,4 +264,4 @@ function render(graph, file = DEFAULT_FILE) {
   writeAtomic(path.join(dir, "graph-data.js"), "// Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.\nwindow.LAB_GRAPH = " + JSON.stringify(data, null, 1) + ";\n");
 }
 
-module.exports = { DEFAULT_FILE, NODE_TYPES, EDGE_TYPES, STATUSES, COLORS, rootOf, today, load, save, check, addNode, addEdge, neighbours, find, render, renderMarkdown, writeAtomic };
+module.exports = { DEFAULT_FILE, NODE_TYPES, EDGE_TYPES, STATUSES, COLORS, rootOf, today, load, save, check, addNode, addEdge, neighbours, find, merge, render, renderMarkdown, writeAtomic };

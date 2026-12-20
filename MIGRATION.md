@@ -42,6 +42,10 @@ When you are ready, `scripts/import-agentcountry.sh` replaces the snapshot with 
 
 8. **From now on, work on agentcountry inside atreya-labs.** Open Claude Code in `atreya-labs/projects/agentcountry` (see rule 10 in `LAB_RULES.md`), not in the old folder. Delete or rename your old local agentcountry folder so you do not edit it by mistake.
 
+## Research questions after the import
+
+Question plans (`research/questions/**`) run on agentcountry through `lab/adapters/agentcountry.js`, which only `require()`s agentcountry's `simulate`, `buildOilNetwork` and `measure`. After the import, the lab tests check that the adapter still gives exactly the same CSV as agentcountry's own `experiment.js`. If the real repo renamed or changed those functions, that test fails: update the adapter (not agentcountry), then run `node lab/run.js --questions` again. The model changes the questions need (`research/MODEL_CHANGES.md`) are meant to be made in agentcountry after this import.
+
 ## If you keep working in the old repo for a while
 
 That is fine. Run the import later; it always takes the newest pushed version. If you already imported and then pushed more commits to the old repo, pull them in with:

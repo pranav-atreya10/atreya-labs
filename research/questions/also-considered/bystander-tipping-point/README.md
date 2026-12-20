@@ -25,6 +25,13 @@ Based on gravity regressions; threshold not visible in the abstract ([Drexel](ht
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** only one sanctioned country at a time.
+- **Needs a change inside agentcountry:** several targets in one shock, swept by how many join (change 1). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

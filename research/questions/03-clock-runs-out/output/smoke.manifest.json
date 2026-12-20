@@ -1,0 +1,38 @@
+{
+  "plan": {
+    "purpose": "Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network.",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q4",
+    "needs_hypothesis": false,
+    "fixed": {
+      "year": 2023,
+      "target": "MEAST"
+    },
+    "grid": {
+      "duration": [
+        1,
+        3,
+        6
+      ],
+      "stockDays": [
+        0,
+        30
+      ]
+    },
+    "output": "output/smoke.csv"
+  },
+  "runs": 6,
+  "code": {
+    "lab/adapters/agentcountry.js": "d1b1d3be7156b83350c2ebcaf29c33d9fc74100b519ea9d6ed4c798ce26e1d05",
+    "projects/agentcountry/simulation/tools/experiment.js": "0003f80f7fe4fe2834078dfd8fe5efb3a9b531e531e667842e2c1ceb63982bf8",
+    "projects/agentcountry/simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
+    "projects/agentcountry/simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
+    "projects/agentcountry/simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
+  },
+  "question": "research/questions/03-clock-runs-out",
+  "question_node": "rq:choke-q4",
+  "project": "agentcountry",
+  "scenario": null
+}

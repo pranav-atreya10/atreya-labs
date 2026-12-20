@@ -40,3 +40,19 @@ node lab/run.js <project>/<plan>        # e.g. node lab/run.js agentcountry/smok
 node --test lab/tests/*.test.js         # the lab's own tests
 ```
 Results go into the project's own folder, with a manifest and code fingerprint, and a `result` node is added to the graph automatically.
+
+Research questions (`research/questions/<folder>/`) are not projects. Their plans name `"project": "agentcountry"` and run with:
+```
+node lab/run.js --questions --only <number or name>   # e.g. --only 03
+node lab/run.js --questions --list                    # what is runnable, draft or locked
+```
+Output goes inside the question folder. A question may add a `scenario.js` (hooks `settings`, `network`, `measure`; see `lab/adapters/agentcountry.js`). Never run `plan.draft.json`, and never fill in its hypothesis. If a question needs the model itself to change, do **not** edit `projects/agentcountry/`: write it in the question's `notes/` and check `research/MODEL_CHANGES.md`.
+
+## 6. Working on many questions at once
+The human may run several Claude Code sessions, one per research question. Each session has its **own git worktree** (a separate folder on its own branch), made by `scripts/new-workspace.sh <question>`.
+- **One session per worktree, one question per session.** Change only your question folder (`research/questions/<folder>/`) and the lab graph. Nothing else: not `lab/`, not `projects/`, not another question's folder.
+- Run your plans with `--workers 1` so other sessions keep some CPU.
+- Change the graph only with `graph.js add-node` / `add-edge`. Set `last_updated` (the tools do it), because merges keep the newest version of a node.
+- Commit on your branch (`q/<folder>`), with messages like `03-clock-runs-out: add smoke plan`. Do not merge into `main` yourself; the human does that.
+- If `lab/graph/graph.json` conflicts in a merge, the human runs `node lab/graph/graph.js merge <theirs.json>` (or has the merge driver on, see `scripts/setup-graph-merge.sh`), then `check` and `render`.
+- List workspaces with `scripts/list-workspaces.sh`.

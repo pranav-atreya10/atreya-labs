@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T03:02:05.148Z",
+ "generated": "2026-12-20T03:30:26.819Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1060,6 +1060,20 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "assumed",
+   "paths": [
+    "research/questions/07-bloc-split/data/blocs.assumed.json",
+    "research/questions/07-bloc-split/scenario.js"
+   ],
+   "id": "assumption:agentcountry:bloc-list-placeholder",
+   "type": "assumption",
+   "title": "Bloc list for The Bloc Split (PLACEHOLDER)",
+   "summary": "Which node is in which trade bloc. Picked by an AI only to test the software; not sourced. Pranav must replace it.",
+   "project": "agentcountry",
+   "setting": "blocs",
+   "last_updated": "2026-12-19"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "assumption:agentcountry:fixed-demand",
    "type": "assumption",
@@ -1315,6 +1329,18 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "prototype",
+   "paths": [
+    "lab/adapters/agentcountry.js",
+    "lab/run.js"
+   ],
+   "id": "component:lab:agentcountry-adapter",
+   "type": "model_component",
+   "title": "Lab adapter for agentcountry (question plans, scenario hooks)",
+   "summary": "Runs question plans exactly like agentcountry's runOne, plus optional scenario.js hooks (settings, network, measure). Never edits agentcountry.",
+   "last_updated": "2026-12-19"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "plan:_template:main",
    "type": "experiment_plan",
@@ -1338,6 +1364,32 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/_template/experiments/smoke.json"
    ]
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/03-clock-runs-out/smoke.json"
+   ],
+   "id": "plan:agentcountry:03-clock-runs-out.smoke",
+   "type": "experiment_plan",
+   "title": "03-clock-runs-out smoke plan",
+   "summary": "Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/07-bloc-split/smoke.json"
+   ],
+   "id": "plan:agentcountry:07-bloc-split.smoke",
+   "type": "experiment_plan",
+   "title": "07-bloc-split smoke plan",
+   "summary": "Software check only. Not a result. Three runs of the same Russia shock (2023 network) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-19"
   },
   {
    "last_updated": "2026-12-19",
@@ -1384,6 +1436,62 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "bb6a36ac476ada55b44700674301fb2ac6a7e3f6b0f4e0282c176c34e95f50cc",
    "finished": "2026-12-19T21:09:47.904Z",
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/03-clock-runs-out/output/smoke.csv",
+    "research/questions/03-clock-runs-out/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:03-clock-runs-out.smoke",
+   "type": "result",
+   "title": "Result: 03-clock-runs-out/smoke (6 runs)",
+   "summary": "6 runs of research/questions/03-clock-runs-out/smoke.json. Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network.",
+   "project": "agentcountry",
+   "runs": 6,
+   "manifest": "research/questions/03-clock-runs-out/output/smoke.manifest.json",
+   "code_fingerprint": "382a2ee6abd1543a196d5959468c890ed97bc8b54d8f859722a31891d49b062e",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "d1b1d3be7156b83350c2ebcaf29c33d9fc74100b519ea9d6ed4c798ce26e1d05",
+    "projects/agentcountry/simulation/tools/experiment.js": "0003f80f7fe4fe2834078dfd8fe5efb3a9b531e531e667842e2c1ceb63982bf8",
+    "projects/agentcountry/simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
+    "projects/agentcountry/simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
+    "projects/agentcountry/simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
+   },
+   "csv_sha256": "b8bc8444860c807eaedd4f68a5a02291c4545867c35758d45a00303f65a64428",
+   "finished": "2026-12-20T03:28:59.096Z",
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/07-bloc-split/output/smoke.csv",
+    "research/questions/07-bloc-split/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:07-bloc-split.smoke",
+   "type": "result",
+   "title": "Result: 07-bloc-split/smoke (3 runs)",
+   "summary": "3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2023 network) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
+   "project": "agentcountry",
+   "runs": 3,
+   "manifest": "research/questions/07-bloc-split/output/smoke.manifest.json",
+   "code_fingerprint": "20113b1fc3e7f011b96665599193a36f2a79e951bcb2ecb518771bb4505d9f59",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "d1b1d3be7156b83350c2ebcaf29c33d9fc74100b519ea9d6ed4c798ce26e1d05",
+    "projects/agentcountry/simulation/tools/experiment.js": "0003f80f7fe4fe2834078dfd8fe5efb3a9b531e531e667842e2c1ceb63982bf8",
+    "projects/agentcountry/simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
+    "projects/agentcountry/simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
+    "projects/agentcountry/simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
+    "research/questions/07-bloc-split/scenario.js": "55f9fb118b1a7ce7a5ee5209007da5add2dc171934017dbf657ff5d466b0388a"
+   },
+   "csv_sha256": "fda3e1060ee8a1a03d200a04fec98f627d5b54dd4fb5c2ca387ae063f0e9fce1",
+   "finished": "2026-12-20T03:28:59.023Z",
    "last_updated": "2026-12-19"
   },
   {
@@ -1836,6 +1944,110 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc1-multi-target",
+   "type": "decision",
+   "title": "Model change 1: several targets in one shock",
+   "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 1,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc2-chokepoint-tags",
+   "type": "decision",
+   "title": "Model change 2: chokepoint tags on routes and route closures",
+   "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 2,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc3-commodities",
+   "type": "decision",
+   "title": "Model change 3: new commodities",
+   "summary": "A product-code setting and non-EIA production data, so rice, wheat, LNG, fertilizer and minerals can run on the same model. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 3,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc4-stocks-release",
+   "type": "decision",
+   "title": "Model change 4: per-country stocks and a stock-release rule",
+   "summary": "Stock days per country (for example from JODI) and a rule that lets holders release stocks onto the market. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 4,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc5-allocation-rule",
+   "type": "decision",
+   "title": "Model change 5: swappable allocation rule",
+   "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 5,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc6-export-ban-rule",
+   "type": "decision",
+   "title": "Model change 6: export-only shocks and an export-ban trigger rule",
+   "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 6,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc7-demand-shock",
+   "type": "decision",
+   "title": "Model change 7: demand shocks",
+   "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 7,
+   "last_updated": "2026-12-19"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "research/MODEL_CHANGES.md"
+   ],
+   "id": "decision:agentcountry:mc8-term-contracts",
+   "type": "decision",
+   "title": "Model change 8: term-contract shares",
+   "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration.",
+   "project": "agentcountry",
+   "order": 8,
+   "last_updated": "2026-12-19"
+  },
+  {
    "status": "accepted",
    "paths": [
     "MIGRATION.md",
@@ -1859,6 +2071,20 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/simulation/README.md"
    ]
+  },
+  {
+   "status": "accepted",
+   "paths": [
+    "lab/run.js",
+    "scripts/new-workspace.sh",
+    ".github/workflows/questions.yml",
+    "README.md"
+   ],
+   "id": "decision:lab:run-questions-together",
+   "type": "decision",
+   "title": "Run all research questions at the same time",
+   "summary": "node lab/run.js --questions runs every question's plans on one worker pool; GitHub Actions runs one runner per question; one git worktree per question for AI sessions.",
+   "last_updated": "2026-12-19"
   },
   {
    "last_updated": "2026-12-19",
@@ -2141,6 +2367,31 @@ window.LAB_GRAPH = {
    "to": "dataset:jodi-oil"
   },
   {
+   "from": "component:lab:agentcountry-adapter",
+   "type": "depends_on",
+   "to": "component:agentcountry:experiment-runner"
+  },
+  {
+   "from": "component:lab:agentcountry-adapter",
+   "type": "depends_on",
+   "to": "component:agentcountry:metrics"
+  },
+  {
+   "from": "component:lab:agentcountry-adapter",
+   "type": "depends_on",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:lab:agentcountry-adapter",
+   "type": "depends_on",
+   "to": "component:agentcountry:oil-network"
+  },
+  {
+   "from": "component:lab:agentcountry-adapter",
+   "type": "produced_by",
+   "to": "agent:claude-code"
+  },
+  {
    "from": "dataset:_template:toy-network",
    "type": "part_of",
    "to": "project:_template"
@@ -2329,6 +2580,46 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "decision:agentcountry:mc1-multi-target",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc2-chokepoint-tags",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc3-commodities",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc4-stocks-release",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc5-allocation-rule",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc6-export-ban-rule",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc7-demand-shock",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc8-term-contracts",
+   "type": "about",
+   "to": "component:agentcountry:model"
+  },
+  {
    "from": "decision:agentcountry:migrate-with-history",
    "type": "decided_by",
    "to": "person:pranav"
@@ -2347,6 +2638,17 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:real-network",
    "type": "part_of",
    "to": "project:agentcountry"
+  },
+  {
+   "from": "decision:lab:run-questions-together",
+   "type": "about",
+   "to": "decision:lab:shared-runner"
+  },
+  {
+   "from": "decision:lab:run-questions-together",
+   "type": "decided_by",
+   "to": "person:pranav",
+   "note": "asked for the infrastructure to run the questions at the same time; the design was written by Claude"
   },
   {
    "from": "decision:lab:shared-graph",
@@ -2387,6 +2689,31 @@ window.LAB_GRAPH = {
    "from": "plan:_template:smoke",
    "type": "part_of",
    "to": "project:_template"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.smoke",
+   "type": "about",
+   "to": "rq:choke-q4"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.smoke",
+   "type": "about",
+   "to": "rq:sanc-q8"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.smoke",
+   "type": "assumes",
+   "to": "assumption:agentcountry:bloc-list-placeholder"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
   },
   {
    "from": "plan:agentcountry:main",
@@ -2472,6 +2799,38 @@ window.LAB_GRAPH = {
    "to": "plan:_template:smoke"
   },
   {
+   "from": "result:agentcountry:03-clock-runs-out.smoke",
+   "type": "about",
+   "to": "rq:choke-q4",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:03-clock-runs-out.smoke"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.smoke",
+   "type": "about",
+   "to": "rq:sanc-q8",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:07-bloc-split.smoke"
+  },
+  {
    "from": "result:agentcountry:smoke",
    "type": "part_of",
    "to": "project:agentcountry"
@@ -2485,6 +2844,18 @@ window.LAB_GRAPH = {
    "from": "rq:agentcountry:switching",
    "type": "part_of",
    "to": "project:agentcountry"
+  },
+  {
+   "from": "rq:choke-q1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc1-multi-target",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:choke-q1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc2-chokepoint-tags",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:choke-q1",
@@ -2528,6 +2899,12 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:choke-q2",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:choke-q2",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: new layer"
@@ -2559,6 +2936,12 @@ window.LAB_GRAPH = {
    "from": "rq:choke-q2",
    "type": "validated_by",
    "to": "validation:potash-2022"
+  },
+  {
+   "from": "rq:choke-q3",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc2-chokepoint-tags",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:choke-q3",
@@ -2595,6 +2978,18 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:choke-q4",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc2-chokepoint-tags",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:choke-q4",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc4-stocks-release",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:choke-q4",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: as-is"
@@ -2624,6 +3019,18 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:choke-q5",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc2-chokepoint-tags",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:choke-q5",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc5-allocation-rule",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:choke-q5",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: new layer"
@@ -2644,6 +3051,30 @@ window.LAB_GRAPH = {
    "from": "rq:choke-q5",
    "type": "validated_by",
    "to": "validation:panama-drought-2023"
+  },
+  {
+   "from": "rq:energy-c1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc1-multi-target",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc2-chokepoint-tags",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc4-stocks-release",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc5-allocation-rule",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:energy-c1",
@@ -2693,6 +3124,30 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:energy-c2",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c2",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc5-allocation-rule",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c2",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc7-demand-shock",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c2",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc8-term-contracts",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c2",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: small change"
@@ -2725,6 +3180,12 @@ window.LAB_GRAPH = {
    "from": "rq:energy-c2",
    "type": "validated_by",
    "to": "validation:lng-crunch-2022"
+  },
+  {
+   "from": "rq:energy-c3",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:energy-c3",
@@ -2763,6 +3224,18 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:energy-c6",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc4-stocks-release",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c6",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc7-demand-shock",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:energy-c6",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: small change"
@@ -2783,6 +3256,12 @@ window.LAB_GRAPH = {
    "from": "rq:energy-c6",
    "type": "validated_by",
    "to": "validation:critical-minerals-2025"
+  },
+  {
+   "from": "rq:energy-c7",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:energy-c7",
@@ -2837,6 +3316,30 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:food-a",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc1-multi-target",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-a",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-a",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc4-stocks-release",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-a",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc6-export-ban-rule",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-a",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: small change"
@@ -2871,6 +3374,24 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:food-bc",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-bc",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc5-allocation-rule",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-bc",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc6-export-ban-rule",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-bc",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: small change"
@@ -2900,6 +3421,12 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:food-e",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:food-e",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: new layer"
@@ -2914,6 +3441,12 @@ window.LAB_GRAPH = {
    "from": "rq:food-e",
    "type": "validated_by",
    "to": "validation:sunflower-palm-2022"
+  },
+  {
+   "from": "rq:food-f",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc3-commodities",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:food-f",
@@ -2937,6 +3470,12 @@ window.LAB_GRAPH = {
    "from": "rq:food-f",
    "type": "validated_by",
    "to": "validation:black-sea-grain-2022"
+  },
+  {
+   "from": "rq:methods-1",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc6-export-ban-rule",
+   "note": "see research/MODEL_CHANGES.md"
   },
   {
    "from": "rq:methods-1",
@@ -3020,6 +3559,12 @@ window.LAB_GRAPH = {
   },
   {
    "from": "rq:sanc-q5",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc1-multi-target",
+   "note": "see research/MODEL_CHANGES.md"
+  },
+  {
+   "from": "rq:sanc-q5",
    "type": "extends",
    "to": "project:agentcountry",
    "note": "architecture fit: small change"
@@ -3040,6 +3585,12 @@ window.LAB_GRAPH = {
    "from": "rq:sanc-q5",
    "type": "validated_by",
    "to": "validation:sanctions-db-episodes"
+  },
+  {
+   "from": "rq:sanc-q8",
+   "type": "depends_on",
+   "to": "assumption:agentcountry:bloc-list-placeholder",
+   "note": "the scenario uses it; replace before any main run"
   },
   {
    "from": "rq:sanc-q8",

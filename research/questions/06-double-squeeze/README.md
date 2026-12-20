@@ -29,6 +29,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** Hormuz from February 2026 overlapped with a Red Sea where traffic "never returned to pre-2023 levels" ([USNI News](https://news.usni.org/2026/07/24/hormuz-transits-remain-low-houthis-resume-attacks-in-red-sea)). Feasibility is Medium and novelty High at the commodity-and-switching level. Position it honestly as extending Verschuur et al. and Devetak et al. from ships to shortages, and check for their follow-ups.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** each single shock on its own (for example `MEAST`, then another exporter), and their results can be added up by hand. That is the "add up" side of the question only.
+- **Needs a change inside agentcountry:** chokepoint tags on routes and closures that start mid-run (change 2), or at least several targets in one shock (change 1). A `scenario.js` could drop tagged routes before the run, but that changes how much the countries produce from the start (see the traps in `research/MODEL_CHANGES.md`), so it would not be a closure.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

@@ -25,6 +25,13 @@ Needs The Ban Domino's rule as a baseline first; models recall history when give
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing. The model has no decisions to swap.
+- **Needs a change inside agentcountry:** the ban-rule slot (change 6), then a pluggable decision maker in that slot. See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

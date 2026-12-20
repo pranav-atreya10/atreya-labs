@@ -29,6 +29,14 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** Hormuz 2026 is still unfolding, and transits were only 78 a week in mid-July ([USNI News](https://news.usni.org/2026/07/24/hormuz-transits-remain-low-houthis-resume-attacks-in-red-sea)). Validation is partial until 2026 monthly data mature. Feasibility is Easy–Medium and novelty Medium–High. It shares almost all its code with The Stockpile Shuffle, which makes it the cheapest third project. Check for Devetak follow-ups before claiming the commodity-level threshold result.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** `smoke.json` (a software check, not a result) sweeps how long a Middle East (`MEAST`) shock lasts (`duration` 1, 3, 6 months) and how many days of stocks everyone has (`stockDays` 0, 30) on the 2023 network. The reopening pattern can already be varied with `repair` or a hand-made `shockPath`. Run it with `node lab/run.js --questions --only 03`.
+- **Limits of today's version:** the shock cuts the whole `MEAST` node's production (all 14 countries in it), which is not the same as closing the Strait of Hormuz, and every country has the same stock days. An "unknown end date" flag would change nothing yet, because buyers in the model never look ahead.
+- **Needs a change inside agentcountry:** a real strait closure on tagged routes (change 2) and real stock days per country (change 4). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

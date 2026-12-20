@@ -1,0 +1,9 @@
+{
+  "file": "blocs.assumed.json",
+  "what": "Which agentcountry node is in which trade bloc, for The Bloc Split.",
+  "source": "none. PLACEHOLDER picked by an AI (Claude) on 2026-12-20 only to test the software. Not taken from any dataset.",
+  "url": "not recorded, check (there is no source yet)",
+  "licence": "not applicable (no outside data)",
+  "years": "none",
+  "replace_with": "A bloc list Pranav chooses from a named source, for example UN General Assembly voting alignment or a sanctions coalition list. Record its URL, date, licence and years here."
+}

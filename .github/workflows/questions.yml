@@ -1,0 +1,88 @@
+# Runs the research-question plans on GitHub's computers, one runner per question, all at the same time.
+# Needs no secrets and installs nothing (only Node.js, which the runner already has).
+# Start it by hand: GitHub -> Actions -> "Research questions" -> Run workflow (type 03,07 or leave "all").
+name: Research questions
+
+on:
+  workflow_dispatch:
+    inputs:
+      questions:
+        description: "Which questions: comma-separated numbers or names (for example 03,07,narrow-canal), or all"
+        required: false
+        default: "all"
+  push:
+    branches: [main]
+    paths:
+      - "research/questions/**"
+      - "lab/**"
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    name: List runnable question plans
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+      any: ${{ steps.list.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: list
+        name: Find question folders with at least one runnable plan
+        env:
+          WANTED: ${{ github.event.inputs.questions || 'all' }}
+        run: |
+          if [ -z "$WANTED" ] || [ "$WANTED" = "all" ]; then
+            node lab/run.js --questions --list --json > "$RUNNER_TEMP/list.json"
+          else
+            node lab/run.js --questions --only "$WANTED" --list --json > "$RUNNER_TEMP/list.json"
+          fi
+          node lab/run.js --questions --list
+          node -e '
+            const rows = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const include = rows.filter((r) => r.runnable > 0).map((r) => ({ name: r.name, folder: r.folder }));
+            console.log("matrix=" + JSON.stringify(include));
+            console.log("any=" + (include.length > 0));
+          ' "$RUNNER_TEMP/list.json" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  run:
+    name: "Question ${{ matrix.name }}"
+    needs: list
+    if: needs.list.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run this question's plans
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: node lab/run.js --questions --only "$FOLDER" --no-graph --status "$RUNNER_TEMP/status.json"
+      - name: Upload this question's output folder
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: question-${{ matrix.name }}
+          path: ${{ matrix.folder }}/output/
+          if-no-files-found: warn
+
+  lab-tests:
+    name: Lab tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test lab/tests/*.test.js
+      - run: node lab/graph/graph.js check

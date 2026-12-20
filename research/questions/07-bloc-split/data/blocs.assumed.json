@@ -1,0 +1,10 @@
+{
+  "ASSUMED": "PLACEHOLDER, NOT SOURCED. Picked by an AI only so the software can be tested. Pranav: replace this with a bloc list you choose from a named source (for example UN General Assembly voting alignment, or sanctions coalitions), write the source below, and say in the README that the bloc split is an assumption.",
+  "source": "none yet (placeholder)",
+  "made": "2026-12-20",
+  "rule": "A route between two different blocs is cross-bloc. A node in no bloc is 'unaligned' (a connector country): its routes are never cut.",
+  "blocs": {
+    "West": ["USA", "CAN", "MEX", "GBR", "FRA", "DEU", "WEUR", "SEUR", "NORDIC", "BALTIC", "EEUR", "BALKAN", "JPN", "KOR", "TWN", "AUS", "OCEANIA"],
+    "East": ["CHN", "RUS", "PRK", "CASIA", "EASIA"]
+  }
+}

@@ -31,6 +31,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** The observed 2023–24 flows are the test. Feasibility is Easy–Medium and novelty Medium–High, because validation itself is rare. Read existing post-ban analyses first ([USDA ERS](https://www.ers.usda.gov/data-products/charts-of-note/107638); [MPRA 123305](https://mpra.ub.uni-muenchen.de/123305/1/MPRA_paper_123305.pdf)), and check whether the FSC authors have published a hindcast.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing on rice. Today's model only has crude oil. The scoring idea (compare simulated and real changes in who buys from whom) could be tried on oil first, as practice.
+- **Needs a change inside agentcountry:** rice data (HS 1006) with non-EIA production numbers (change 3), a choice of shortage-sharing rules to compare (change 5), and an export-only shock for India's ban (change 6). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

@@ -27,6 +27,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Data, validation, ratings and novelty check.** Calibrate to Russia 2022 connector trade. Feasibility is Easy–Medium and novelty High. One honest caution: the notes did not search the long-running trade-misinvoicing literature, which has its own mirror-statistics methods. Check it first. This suits a member who likes data science more than simulation.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now, partly, with a `scenario.js`:** a **static** leak (before the run, move a known share of a banned exporter's flow so it goes through a connector country instead) and a noisy "mirror data" output (extra result columns, made with a fixed random seed so runs repeat). No model change is needed for that.
+- **Needs a change inside agentcountry:** a **dynamic** leak, where rerouting starts only when a ban starts, needs a rule inside the run (best built on change 6). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

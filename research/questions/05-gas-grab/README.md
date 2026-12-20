@@ -29,6 +29,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** The 2022 country import and demand drops above. Feasibility is Medium and novelty Medium–High. Check Oxford Institute for Energy Studies gas papers and *Energy Policy* 2023–25 first.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing on gas. Today's model only has crude oil.
+- **Needs a change inside agentcountry:** LNG data (HS 271111, change 3), a demand jump for Europe (change 7: raising demand in a scenario only raises production, so it is not a shock), term contracts that cannot be switched (change 8), and a "rich buyer goes first" sharing rule (change 5). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

@@ -50,6 +50,7 @@ You can work on several projects at once, one AI session per project.
 - **One session per project folder.** Open a terminal, `cd projects/<name>`, and start Claude Code there. Tell it which project it owns.
 - **Start each session the same way:** "Read ../../AGENTS.md and ../../lab/graph/GRAPH.md first. You may only change files in this folder, plus the lab graph."
 - **Do not run two sessions in the same project folder.** They will overwrite each other's work.
+- **Research questions: one worktree per question.** `scripts/new-workspace.sh <question>` makes a separate folder on its own branch. One session per worktree; it changes only its question folder and the lab graph. See "Working on many questions at once" in `README.md`.
 - **Graph changes are small and quick.** Use `graph.js add-node` / `add-edge` (they re-read the file each time), not big hand edits, so two sessions do not clash.
 - **One run at a time uses all the cores.** If two sessions both want to run experiments, give each `--workers 1`, or put both plans in one `node lab/run.js a/plan b/plan` command so they share the cores.
 - **Commit often, one project per commit.** Message it like `agentcountry: add stock assumption`.

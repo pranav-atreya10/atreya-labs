@@ -25,6 +25,13 @@ Needs a multi-stage network and ownership data
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing. The model has one stage (raw crude).
+- **Needs a change inside agentcountry:** several products (change 3) and several stages with their own capacity. See "Bigger changes" in `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

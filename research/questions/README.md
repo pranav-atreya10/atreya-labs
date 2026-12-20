@@ -4,6 +4,8 @@ One folder per question. The ranked write-up of all of them is `research/open-qu
 These folders are **not projects**: each question will run on the agentcountry model, through `node lab/run.js`.
 Made by `node research/make-question-folders.js`, which never overwrites a file that already exists.
 
+**Run them:** `node lab/run.js --questions` runs every runnable plan in every folder at the same time (`--only 03,07` for some, `--list` to see what is runnable, draft or locked). Each README has a "What runs today" section. Changes the model itself needs: `research/MODEL_CHANGES.md`. One AI session per question: `scripts/new-workspace.sh <number>`. Details: the lab `README.md`, "Research questions".
+
 ## Top ten
 
 | Rank | Question | Fits agentcountry | Feasibility | Novelty |

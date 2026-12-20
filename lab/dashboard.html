@@ -24,6 +24,12 @@
   .running span { background: #dbeafe; color: #1e40af; }
   .done span { background: #dcfce7; color: #166534; }
   .failed span { background: #fee2e2; color: #991b1b; }
+  .locked span { background: #fef3c7; color: #92400e; }
+  .draft span { background: #f5f5f4; color: #57534e; border: 1px dashed #a8a29e; }
+  .qtitle { margin: 26px 0 2px; font-size: 15px; font-weight: 600; }
+  .qmeta { color: var(--muted); font-size: 12px; margin-bottom: 8px; font-family: ui-monospace, Menlo, monospace; }
+  .note { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 34px 0 0; border-top: 1px solid var(--line); padding-top: 16px; }
   .error { grid-column: 1 / -1; color: #991b1b; font-size: 12px; white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; }
   .empty { color: var(--muted); background: #fff; border: 1px dashed var(--line); padding: 24px; border-radius: 8px; }
   code { background: #f5f5f4; padding: 1px 5px; border-radius: 4px; }
@@ -46,24 +52,46 @@
     const box = document.getElementById("plans");
     if (!S) {
       document.getElementById("meta").textContent = "";
-      box.innerHTML = '<div class="empty">No runs yet. From the lab folder run <code>node lab/run.js</code>. This page reads <code>lab/status.js</code> and refreshes every 3 seconds.</div>';
+      box.innerHTML = '<div class="empty">No runs yet. From the lab folder run <code>node lab/run.js</code> or <code>node lab/run.js --questions</code>. This page reads <code>lab/status.js</code> and refreshes every 3 seconds.</div>';
       return;
     }
     const counts = {}; S.plans.forEach((p) => (counts[p.state] = (counts[p.state] || 0) + 1));
     document.getElementById("meta").textContent =
       `Last update ${time(S.updated)} · ${S.workers} worker(s) · ` + Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ") + " · refreshes every 3 s";
-    const groups = {};
-    S.plans.forEach((p) => (groups[p.project || "(unknown project)"] = groups[p.project || "(unknown project)"] || []).push(p));
-    box.innerHTML = Object.entries(groups).map(([proj, ps]) => `<div class="project">${esc(proj)}</div>` + ps.map((p) => {
+    const card = (p) => {
       const pct = p.total ? Math.round((100 * p.done) / p.total) : 0;
+      const held = p.state === "locked" || p.state === "draft";
+      const words = { locked: "locked: no hypothesis yet", draft: "draft, not runnable" };
       return `<div class="plan">
         <div class="name">${esc(p.plan)}</div>
-        <div><div class="bar"><i style="width:${pct}%"></i></div><div style="font-size:12px;color:#78716c">${p.done} / ${p.total} runs · ${pct}%${p.started ? " · " + secs(p.started, p.finished) : ""}</div></div>
+        <div>${held ? `<div style="font-size:12px;color:#78716c">${p.state === "locked" ? "Write the hypothesis in this plan before it can run." : "Not runnable yet: it waits for a model change or a filled-in grid."}</div>`
+          : `<div class="bar"><i style="width:${pct}%"></i></div><div style="font-size:12px;color:#78716c">${p.done} / ${p.total} runs · ${pct}%${p.started ? " · " + secs(p.started, p.finished) : ""}</div>`}</div>
         <div class="state ${esc(p.state)}"><span>${esc(p.state)}</span></div>
         <div class="file">${esc(p.file || "")}${p.output && p.state === "done" ? " &rarr; " + esc(p.output) : ""}</div>
-        ${p.error ? `<div class="error">${esc(p.error.split("\n")[0])}</div>` : ""}
+        ${p.error && !held ? `<div class="error">${esc(p.error.split("\n")[0])}</div>` : ""}
+        ${held ? `<div class="note">${esc(words[p.state])}</div>` : ""}
       </div>`;
-    }).join("")).join("");
+    };
+    const questions = {}, projects = {};
+    S.plans.forEach((p) => {
+      if (p.kind === "question") (questions[p.question_folder] = questions[p.question_folder] || []).push(p);
+      else (projects[p.project || "(unknown project)"] = projects[p.project || "(unknown project)"] || []).push(p);
+    });
+    let html = "";
+    const qKeys = Object.keys(questions);
+    if (qKeys.length) {
+      html += "<h2>Research questions</h2>";
+      html += qKeys.map((k) => {
+        const ps = questions[k], q = ps[0];
+        return `<div class="qtitle">${esc(q.question_title || q.question)}</div><div class="qmeta">${esc(k)}${q.question_node ? " · " + esc(q.question_node) : ""} · project ${esc(q.project)}</div>` + ps.map(card).join("");
+      }).join("");
+    }
+    const pKeys = Object.keys(projects);
+    if (pKeys.length) {
+      if (qKeys.length) html += "<h2>Project plans</h2>";
+      html += pKeys.map((proj) => `<div class="project">${esc(proj)}</div>` + projects[proj].map(card).join("")).join("");
+    }
+    box.innerHTML = html;
   }
 
   function reload() {

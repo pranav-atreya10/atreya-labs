@@ -25,6 +25,13 @@ Needs the chokepoint layer plus edge capacities ([ADB WP822](https://www.adb.org
 
 See the "Also considered" section of `research/open-questions.md`.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** nothing that is a canal closure. A `scenario.js` can cap routes before the run, but not close them part-way through.
+- **Needs a change inside agentcountry:** chokepoint tags and closures (change 2) and a rule for who goes through first (change 5). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

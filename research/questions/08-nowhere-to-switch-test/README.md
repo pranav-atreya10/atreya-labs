@@ -29,6 +29,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** The 2023–26 export collapse and US import-share shift. Feasibility is Medium and novelty High. Several possibly overlapping works were found but not read: [ECB OP384](https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op384.en.pdf), [Klimek et al.](https://arxiv.org/pdf/1504.03508), [UI 2025](https://ui.se/globalassets/ui.se-eng/publications/other-publications/chinas-mineral-export-restrictions_market-impacts-and-implications_nkk_2025.pdf), [PNNL](https://www.pnnl.gov/publications/critical-minerals-and-global-supply-chain) and [arXiv 2607.17491](https://arxiv.org/pdf/2607.17491). Read them first.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** the switching side can be practised on oil: `routeGrowth` (how far a route may grow) is already a plan setting, so a plan can sweep it for a big exporter's shock. That is practice, not this question.
+- **Needs a change inside agentcountry:** the real product (a new commodity code and its production data, change 3). The feedstock link is a later, bigger step. See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.

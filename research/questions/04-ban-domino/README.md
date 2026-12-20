@@ -31,6 +31,13 @@ From `research/open-questions.md`. Links there point to the sources.
 
 **Validation, ratings and novelty check.** Validate on 2007–08 rice, 2010–11 wheat and 2022. India's 2023 rice ban is the contained case the model must *not* blow up. Feasibility is Medium and novelty High. This is the biggest novelty risk in the food area: search "endogenous export restrictions agent-based" and read "When Policy Responses Make Things Worse" ([ADB](https://www.adb.org/publications/when-policy-responses-make-things-worse-the-case-of-export-restrictions-on-agricultural-products)) before committing.
 
+## What runs today
+
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+
+- **Runs now:** only a one-country shock on oil. With `exportHit: 1` it also cuts that country's exports, but it always cuts production too, so it is not a ban.
+- **Needs a change inside agentcountry:** a food commodity (change 3), export-only shocks and a rule that starts a ban when a country is short or when `k` others have banned (change 6), several countries banning at once (change 1), and stock levels per country for a stock-based trigger (change 4). See `research/MODEL_CHANGES.md`.
+
 ## Before claiming anything is new
 
 Read "What must be checked before claiming anything is new" in `research/open-questions.md`, and search for papers newer than December 2026.
