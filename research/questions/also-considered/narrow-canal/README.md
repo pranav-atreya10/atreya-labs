@@ -1,6 +1,6 @@
 # The Narrow Canal
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: model version run overnight (20 December 2026), verdict not supported (H2 failed; H1 and H3 held).** See `RESULTS.md`. Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype: the result is about the model, not about the real Panama Canal. Ratings below are the research team's judgment, not results.
 > Graph node: `rq:choke-q5` (look it up with `node lab/graph/graph.js show rq:choke-q5`).
 
 | | |
@@ -27,10 +27,10 @@ See the "Also considered" section of `research/open-questions.md`.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20, after the overnight model changes (all off by default).
 
-- **Runs now:** nothing that is a canal closure. A `scenario.js` can cap routes before the run, but not close them part-way through.
-- **Needs a change inside agentcountry:** chokepoint tags and closures (change 2) and a rule for who goes through first (change 5). See `research/MODEL_CHANGES.md`.
+- **Runs now (done):** `main.json` caps Panama, Suez or Malacca at 100/75/50/25% of normal lane flow for 3/4/6/12 months (equal blocked flow), with three sharing rules (`allocation` proRata, history, needFirst; model change 5). `scenario.js` turns the scalars `lane`, `laneCut`, `blockedMonths` into a closure (model change 2), converting the severity because model routes can grow to 3 times their flow. 216 runs. Results: `RESULTS.md`.
+- **Still missing:** a lane-wide queue or slot auction (the cap is per route), ship sizes, detours, and a sourced score for the `priority` rule; validation against Panama 2023-24 (IMF PortWatch data not in the repository).
 
 ## Before claiming anything is new
 

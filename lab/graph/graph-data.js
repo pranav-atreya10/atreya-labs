@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:26:02.098Z",
+ "generated": "2026-12-20T08:27:50.291Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -746,14 +746,15 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
-   "status": "planned",
+   "status": "done",
    "paths": [
-    "research/questions/also-considered/narrow-canal/main.json"
+    "research/questions/also-considered/narrow-canal/main.json",
+    "research/questions/also-considered/narrow-canal/RESULTS.md"
    ],
    "id": "hypothesis:agentcountry:narrow-canal-cap",
    "type": "hypothesis",
    "title": "Narrow canal: a cap causes less shortage than a full closure of equal blocked flow, users keep more of it; history/needFirst shift it to/away from users",
-   "summary": "AI-drafted, approved for an overnight run; a claim about the unvalidated model only. Not yet tested.",
+   "summary": "AI-drafted, approved for an overnight run. Tested 2026-12-20: not supported by the fixed rules (H1 162/162 and H3 36/36, 50/50 held, but H2 only 42/162; for Malacca a cap pushes more shortage onto bystanders) in the unvalidated model only.",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },
@@ -1760,7 +1761,7 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
-   "status": "planned",
+   "status": "done",
    "paths": [
     "research/questions/also-considered/narrow-canal/main.json",
     "research/questions/also-considered/narrow-canal/scenario.js"
@@ -2075,6 +2076,37 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7",
    "finished": "2026-12-20T07:37:58.658Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/also-considered/narrow-canal/output/main.csv",
+    "research/questions/also-considered/narrow-canal/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:narrow-canal.main",
+   "type": "result",
+   "title": "Result: narrow-canal/main (216 runs)",
+   "summary": "216 runs of research/questions/also-considered/narrow-canal/main.json. Main plan. In the MODEL, how does a throughput cap on a chokepoint lane (like the 2023-24 Panama drought limits) differ from a full closure in how much shortage there is and who carries it, when both block the same amount of the lane's normal flow? And does the rule a short seller uses to share its exports (model change 5) change who carries it? Lanes: Panama, Suez, Malacca. Cuts of 100% (full closure, 3 months), 75% (4 months), 50% (6 months) and 25% (12 months) of the lane's normal flow: each blocks 3 lane-flow-months.",
+   "project": "agentcountry",
+   "runs": 216,
+   "manifest": "research/questions/also-considered/narrow-canal/output/main.manifest.json",
+   "code_fingerprint": "2f055bcf87b1ff8f0a562088cc9f906bccc28c3d2986f68f232b94205eb472d7",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/narrow-canal/scenario.js": "ea06c6113960234aa918e2cbfe06fb0160f596b511bfc55f7ababfc8260087fc"
+   },
+   "csv_sha256": "8aea7d6c04841eccbd2fa083d1e32d957481f5b8acaabef17968a5f8f4a60f3d",
+   "finished": "2026-12-20T08:26:13.055Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -3898,6 +3930,28 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:main_v4",
    "type": "produced_by",
    "to": "plan:agentcountry:main_v4"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "about",
+   "to": "hypothesis:agentcountry:narrow-canal-cap",
+   "note": "not supported by the pre-registered rules (H2 failed); prototype"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "answers",
+   "to": "rq:choke-q5",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:narrow-canal.main"
   },
   {
    "from": "result:agentcountry:narrow-canal.smoke",
