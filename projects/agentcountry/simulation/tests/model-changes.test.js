@@ -6,7 +6,7 @@ const { measure } = require("../js/metrics.js");
 const { buildOilNetwork } = require("../js/oil-network.js");
 const synthetic = require("../js/data.js");
 const { runOne, problems, TAG_NAMES } = require("../tools/experiment.js");
-const { DATA_VERSIONS, YEARS } = require("../js/oil-network.js");
+const { DATA_VERSIONS, YEARS, jodiStockDays } = require("../js/oil-network.js");
 const fs = require("fs"), path = require("path"), ROOT = path.join(__dirname, "..", "..");
 const sum = (v) => v.reduce((a, b) => a + b, 0), near = (a, b, why, t = 1e-6) => assert.ok(Math.abs(a - b) < t, `${why}: ${a} vs ${b}`);
 const ids = synthetic.countries.map((c) => c.id);
@@ -150,4 +150,60 @@ test("change 2: the route-tag file covers every route in every year and data ver
   // A few routes checked by eye against a map. Not independent evidence: the same AI chose the ports.
   assert.deepStrictEqual(tags["SAU>JPN"], ["hormuz", "malacca"]); assert.deepStrictEqual(tags["RUS>NORDIC"], []); assert.ok(tags["RUS>WEUR"].includes("danish-straits"));
   assert.ok(tags["CASIA>SEUR"].includes("turkish-straits")); assert.deepStrictEqual(tags["CAN>USA"], []);
+});
+
+// ---------- Change 4: stocks by node and a stock release ----------
+test("change 4: stockDaysByNode sets full stocks for the named nodes only; bad input throws", () => {
+  const run = simulate(synthetic, { target: ids[0], stockDays: 10, stockDaysByNode: { [ids[3]]: 40, [ids[4]]: 0 }, steps: 1 }), f = run.frames[0], d = run.settings.stepDays;
+  near(f.stock[3] + f.drawn[3] - f.stored[3], 100 * 40 / d, "named"); near(f.stock[4], 0, "zero"); near(f.stock[5] + f.drawn[5] - f.stored[5], 100 * 10 / d, "the rest use stockDays");
+  for (const bad of [{ XXX: 3 }, { [ids[0]]: -1 }, { [ids[0]]: "9" }, [5]]) assert.throws(() => simulate(synthetic, { target: ids[0], stockDaysByNode: bad }), JSON.stringify(bad));
+  for (const bad of [{ XXX: 3 }, { SAU: -1 }, { SAU: 400 }, [5]]) assert.ok(problems({ year: 2019, target: "SAU", stockDaysByNode: bad }).length > 0, JSON.stringify(bad));
+  assert.ok(problems({ year: 2019, target: "SAU", stocks: "jodi", stockDaysByNode: { SAU: 5 } }).length > 0);
+  assert.ok(problems({ year: 2019, target: "SAU", stocks: "iea" }).length > 0);
+  // stocks: "jodi" fills stockDaysByNode from the reported stock days, and only where JODI has them.
+  const net = buildOilNetwork(2019), jodi = jodiStockDays(net), viaRunner = runOne({ year: 2019, target: "SAU", stocks: "jodi" }).run;
+  assert.deepStrictEqual(viaRunner.settings.stockDaysByNode, jodi); assert.strictEqual(jodi.JPN, 127); assert.ok(!("CHN" in jodi));
+  const direct = simulate(net, { ...net.settings, target: "SAU", stockDaysByNode: jodi });
+  assert.deepStrictEqual(viaRunner.frames, direct.frames);
+});
+
+const RELEASE = { holders: [ids[2], ids[3]], startStep: 3, steps: 6, perStep: 0.25 };
+test("change 4: a release never takes stocks below 0, never releases more than the starting stock, and only holders release", () => {
+  for (const homePriority of [0, 0.5, 1]) for (const perStep of [0.1, 0.5, 1]) {
+    const run = simulate(synthetic, { target: ids[2], severity: 0.8, stockDays: 30, homePriority, steps: 25, release: { ...RELEASE, perStep } }), d = run.settings.stepDays;
+    const start = 100 * 30 / d, holders = new Set([2, 3]);
+    let total = run.net.ids.map(() => 0);
+    for (const f of run.frames) {
+      f.stock.forEach((x, i) => assert.ok(x >= -1e-9, "stock below 0"));
+      f.released.forEach((x, i) => { assert.ok(x >= -1e-12); if (!holders.has(i) || f.step < 3 || f.step >= 9) near(x, 0, "release outside holders or time"); total[i] += x; });
+      for (const i of holders) assert.ok(f.released[i] <= perStep * start + 1e-9, "at most perStep of the full stock each step");
+    }
+    total.forEach((x) => assert.ok(x <= start + 1e-9, "more than the starting stock"));
+    assert.ok(sum(total) > 0, "something was released");
+    balances(run);
+  }
+});
+
+test("change 4: with homePriority 1, a holder exports released oil only after its own gap is filled", () => {
+  const run = simulate(synthetic, { target: ids[2], severity: 0.9, stockDays: 60, homePriority: 1, steps: 25, release: { ...RELEASE, perStep: 0.5 } }), p = run.net;
+  let seen = 0;
+  for (const f of run.frames) for (const i of [2, 3]) {
+    const out = sum(p.routes.map((r, k) => (r.from === i ? f.shipped[k] : 0)));
+    if (f.released[i] > 1e-9 && out > 1e-9) { seen++; near(f.consumed[i] - f.drawn[i], p.demand[i], "home is full before any export of released oil"); }
+  }
+  assert.ok(seen > 0, "the case happens");
+  balances(run);
+});
+
+test("change 4: release settings are checked", () => {
+  const go = (release) => simulate(synthetic, { target: ids[0], stockDays: 10, release });
+  for (const bad of [{ ...RELEASE, holders: ["XXX"] }, { ...RELEASE, holders: [] }, { ...RELEASE, holders: [ids[1], ids[1]] }, { ...RELEASE, perStep: 0 }, { ...RELEASE, perStep: 2 }, { ...RELEASE, steps: 0 }, { ...RELEASE, startStep: 1.5 }, { ...RELEASE, extra: 1 }, [1]])
+    assert.throws(() => go(bad), JSON.stringify(bad));
+  const fine = { year: 2019, target: "SAU", stockDays: 10 }, r = { holders: ["USA", "JPN"], startStep: 3, steps: 6, perStep: 0.1 };
+  assert.deepStrictEqual(problems({ ...fine, release: r }), []);
+  assert.deepStrictEqual(problems({ year: 2019, target: "SAU", stocks: "jodi", release: r }), []);
+  assert.match(problems({ year: 2019, target: "SAU", release: r }).join(), /nothing to release/);
+  for (const bad of [{ ...r, holders: ["XXX"] }, { ...r, perStep: 0 }, { ...r, why: 1 }, { holders: ["USA"] }]) { assert.ok(problems({ ...fine, release: bad }).length > 0, JSON.stringify(bad)); assert.throws(() => runOne({ ...fine, release: bad })); }
+  // Through the runner on 2019 oil: barrels balance.
+  balances(runOne({ year: 2019, target: "SAU", stocks: "jodi", release: { ...r, holders: ["USA", "JPN", "KOR", "DEU"] } }).run);
 });

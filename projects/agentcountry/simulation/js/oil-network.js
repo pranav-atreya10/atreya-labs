@@ -72,6 +72,11 @@
     return tags.slice();
   }
 
+  /** Change 4: reported stock days (JODI) for each place that has them, as { ID: days }. Places without data are left out. */
+  function jodiStockDays(network) {
+    return Object.fromEntries(network.countries.filter((c) => typeof c.quality.stockDays === "number").map((c) => [c.id, c.quality.stockDays]));
+  }
+
   function buildOilNetwork(year, options) {
     for (const key of Object.keys(options || {})) if (!["routeGrowth", "data", "routeTags"].includes(key)) throw new Error("Unknown network option " + key);
     const tagged = !!(options && options.routeTags);   // change 2: add each route's chokepoint tags as a fifth element. Off by default
@@ -95,7 +100,7 @@
     };
   }
 
-  const api = { buildOilNetwork, placeSpare, unreliableIn, RESIDUAL, SPARE_PLACEMENTS, DATA_VERSIONS, SETTINGS, ROUTE_GROWTH, YEARS: Object.keys(data).map(Number) };
+  const api = { buildOilNetwork, placeSpare, jodiStockDays, unreliableIn, RESIDUAL, SPARE_PLACEMENTS, DATA_VERSIONS, SETTINGS, ROUTE_GROWTH, YEARS: Object.keys(data).map(Number) };
   root.OilNetwork = api;
   if (isNode) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -12,6 +12,8 @@ const ROOT = path.join(__dirname, "..", "..");
 const DEFAULT_OFF = {
   alsoTargets: [],
   closures: [],
+  stockDaysByNode: null,
+  release: null,
 };
 
 test("defaults: experiments/smoke_v4.json gives the committed CSV byte for byte", () => {
@@ -53,4 +55,10 @@ test("defaults (change 2): route tags on the network change nothing while no lan
     assert.deepStrictEqual(simulate(tagged, s).frames, simulate(plain, s).frames, target);
     assert.deepStrictEqual(simulate(tagged, { ...s, closures: [] }).frames, simulate(plain, s).frames, target);
   }
+});
+
+test("defaults (change 4): stockDaysByNode naming every node with the same days as stockDays changes nothing", () => {
+  const net = buildOilNetwork(2019), s = { ...net.settings, target: "SAU", stockDays: 20 }, all = Object.fromEntries(net.countries.map((c) => [c.id, 20]));
+  assert.deepStrictEqual(simulate(net, { ...s, stockDaysByNode: all }).frames, simulate(net, s).frames);
+  assert.deepStrictEqual(simulate(net, { ...s, stockDaysByNode: {} }).frames, simulate(net, s).frames);
 });

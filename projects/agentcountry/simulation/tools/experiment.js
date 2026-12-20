@@ -9,13 +9,14 @@
  */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const { simulate, DEFAULTS } = require("../js/model.js");
-const { buildOilNetwork, placeSpare, unreliableIn, RESIDUAL, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
+const { buildOilNetwork, placeSpare, jodiStockDays, unreliableIn, RESIDUAL, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
 const { measure } = require("../js/metrics.js");
 const geography = require("../js/geography.js");
 const ROOT = path.join(__dirname, "..", "..");
 
 const NODE_IDS = geography.nodes.map((n) => n.id);
 const ROUTE_TAGS = require("../js/route-tags.js"), TAG_NAMES = [...new Set(Object.values(ROUTE_TAGS).flat())].sort();
+const isMap = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const closureOk = (c) => c !== null && typeof c === "object" && !Array.isArray(c) && Object.keys(c).sort().join() === "duration,repair,severity,startStep,tag" &&
   TAG_NAMES.includes(c.tag) && typeof c.severity === "number" && c.severity >= 0 && c.severity <= 1 && ["startStep", "duration", "repair"].every((k) => Number.isInteger(c[k]) && c[k] >= 0 && c[k] <= 1000);
 const oneOf = (list) => [(v) => list.includes(v), "one of " + list.join(", ")];
@@ -32,6 +33,11 @@ const ALLOWED = {
   shockPath: [(v) => Array.isArray(v) && v.length > 0 && v.every((x) => x >= 0 && x <= 1), "a list of numbers from 0 to 1"],
   // Model changes drafted overnight (docs/model-changes-overnight.md). All off by default.
   closures: [(v) => Array.isArray(v) && v.every(closureOk), "a list of { tag, severity, startStep, duration, repair }, tag one of " + TAG_NAMES.join(", ") + ", severity from 0 to 1, the steps whole numbers from 0 to 1000"],
+  stockDaysByNode: [(v) => v === null || isMap(v) && Object.entries(v).every(([id, d]) => NODE_IDS.includes(id) && typeof d === "number" && d >= 0 && d <= 365), "null (off) or { ID: days } with node ids and days from 0 to 365"],
+  stocks: oneOf(["jodi"]),
+  release: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "holders,perStep,startStep,steps" && Array.isArray(v.holders) && v.holders.length > 0 && v.holders.every((id) => NODE_IDS.includes(id)) &&
+    new Set(v.holders).size === v.holders.length && Number.isInteger(v.startStep) && v.startStep >= 0 && v.startStep <= 1000 && Number.isInteger(v.steps) && v.steps >= 1 && v.steps <= 1000 &&
+    typeof v.perStep === "number" && v.perStep > 0 && v.perStep <= 1, "null (off) or { holders: [different node ids], startStep: 0 to 1000, steps: 1 to 1000, perStep: above 0, at most 1 }"],
   alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
@@ -58,6 +64,11 @@ function problems(settings) {
   if (!has("shockPath") && full.steps < full.startStep + full.duration + full.repair + 3) bad.push("steps is too small: the run would end before recovery can be measured");
   if (has("sellerStrength") && !strong) bad.push('sellerStrength only works with sellerRule "gradual" or "choice"');
   if (Array.isArray(settings.closures)) settings.closures.forEach((c, j) => { if (!closureOk(c)) bad.push(`closures[${j}] = ${JSON.stringify(c)} needs exactly tag (one of ${TAG_NAMES.join(", ")}), severity (0 to 1), startStep, duration and repair (whole numbers)`); });
+  if (isMap(settings.stockDaysByNode)) for (const id of Object.keys(settings.stockDaysByNode)) if (!NODE_IDS.includes(id)) bad.push(`stockDaysByNode: unknown node id "${id}"`);
+  if (isMap(settings.release) && Array.isArray(settings.release.holders)) for (const id of settings.release.holders) if (!NODE_IDS.includes(id)) bad.push(`release.holders: unknown node id "${id}"`);
+  if (has("stocks") && has("stockDaysByNode")) bad.push("use stocks (JODI stock days) or stockDaysByNode, not both");
+  if (isMap(settings.release) && !has("stocks") && !(full.stockDays > 0) && !(isMap(settings.stockDaysByNode) && (settings.release.holders || []).some((id) => settings.stockDaysByNode[id] > 0)))
+    bad.push("release has nothing to release: give stockDays, stocks or stockDaysByNode for the holders");
   if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }
@@ -70,12 +81,13 @@ function problems(settings) {
 function runOne(all, hooks = {}) {
   const bad = problems(all);
   if (bad.length) throw new Error(bad.join("; "));
-  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, ...settings } = all;
+  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, stocks, ...settings } = all;
   const options = Object.fromEntries(Object.entries({ data, routeGrowth }).filter(([, v]) => v !== undefined));
   if (Array.isArray(settings.closures) && settings.closures.length) options.routeTags = true;   // change 2: closures need the route tags
   let net = buildOilNetwork(year, options);
   if (hooks.network) net = hooks.network(net) || net;
   const full = { ...net.settings, ...settings };
+  if (stocks === "jodi") full.stockDaysByNode = jodiStockDays(net);   // change 4: reported stock days where JODI has them, stockDays elsewhere
   if (spareWhere) Object.assign(full, { spare: 0, spareAt: placeSpare(net, spareWhere, spareShare, spareResidual) });
   const run = simulate(net, full), still = simulate(net, { ...full, switching: 0 });
   const grade = (id) => (id ? net.countries.find((c) => c.id === id).quality.grade : "");

@@ -24,6 +24,8 @@ Choose a year (2017 to 2024) or the older synthetic network, pick a place to dis
 | Crude use | Worked out: production + imports − exports |
 | Data-quality grades, reported stocks | JODI-Oil |
 | Spare capacity, switching speed, rationing, usable stocks, route limits, repair time | **Assumed.** Adjustable or listed in `simulation/js/oil-network.js` |
+| Stock days by place (`stocks: "jodi"`, overnight draft) | JODI-Oil reported stocks, where reported (22 of 40 places in 2019). **Assumed:** that all reported stock is usable; places without data use `stockDays` |
+| Stock release: who releases, when, how much (`release`, overnight draft) | **Assumed.** Chosen in each plan. The rule that a holder only uses its offer for what its output cannot cover was picked by an AI |
 | Which chokepoints each route crosses (`closures`, overnight draft) | Sea paths from the `searoute` package 1.6.2 (Apache-2.0). **Assumed:** the port picked for each place, the shortest-port-pair rule, the Danish Straits boxes, and that every route is a sea route (pipelines are not told apart). Picked by an AI, to be checked. `data/route-tags.source.json` |
 
 Known data problems:

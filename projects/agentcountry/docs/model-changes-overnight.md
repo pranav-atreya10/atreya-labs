@@ -10,6 +10,8 @@ No research experiment was run with any of these settings, and nothing here is a
 |---|---|---|---|
 | 1. Several targets in one shock | `alsoTargets` | `[]` | done |
 | 2. Chokepoint tags and route closures | `closures` | `[]` | done |
+| 3. New commodities | (`product`) | | **skipped: needs data, see the end of this file** |
+| 4. Stocks by place, and a stock release | `stockDaysByNode`, `stocks`, `release` | `null`, absent, `null` | done |
 
 Units: the oil network uses thousand barrels a day; one step is one month.
 
@@ -65,3 +67,44 @@ Units: the oil network uses thousand barrels a day; one step is one month.
 - **Danish Straits** are found with hand-drawn boxes, because searoute has no such passage.
 
 Share of 2019 crude trade (by volume) on routes with each tag: Hormuz 39%, Malacca 29%, Suez and Bab-el-Mandeb 10% each, Cape 8%, Danish Straits 7%, Turkish Straits 5%, Panama 3%. These are a check of the tags, not a result.
+
+---
+
+## Change 4. Stocks by place, and a stock release: `stockDaysByNode`, `stocks`, `release`
+
+**In plain words.** Until now every place started with the same stocks (`stockDays` days of its normal use). Now a plan can give each place its own stock days, and can let some stock holders **sell from their stocks** for a while (like an IEA collective release).
+
+```json
+"fixed": { "year": 2019, "target": "SAU", "stocks": "jodi",
+           "release": { "holders": ["USA", "JPN", "KOR", "DEU", "FRA"], "startStep": 3, "steps": 6, "perStep": 0.1 } }
+```
+
+- `stockDaysByNode`: `{ "JPN": 127, "USA": 58 }`. Days of normal use, 0 to 365, for the places named. Other places keep `stockDays`. Unknown ids stop the run. `null` = off.
+- `stocks: "jodi"` (runner only): fills `stockDaysByNode` from the stock days reported to JODI for 2017-2024 (`quality.stockDays` in the oil data), for the places that have them; the others keep `stockDays`. Use one of `stocks` or `stockDaysByNode`, not both. **Assumed:** that every reported barrel of stock is usable. In 2019 JODI has stock days for 22 of the 40 places (Indonesia reports 0); China, Russia, the Middle East and most of Africa and Latin America have none.
+- `release`: `{ holders, startStep, steps, perStep }`. From `startStep`, for `steps` steps, each holder **offers** up to `perStep` × its full stock each step (never more than it still has). `null` = off.
+- The offer is added to the holder's supply **and to its export limit**, before the sharing step. From there the normal rules decide where it goes: home first or not, as `homePriority` says, then pro-rata to the holder's buyers, who can also switch orders to it. This is the "pro-rata" version of `research/MODEL_CHANGES.md`. The "highest bidder" and "worst-hit first" versions need change 5's allocation rules.
+- **A holder only uses as much of its offer as its output and arrivals cannot cover.** The rest stays in stock. So a release never replaces normal production (otherwise a healthy holder would simply produce less). This is a choice by the AI, written here so it can be changed.
+- Each frame gets `released` (one number per place) when `release` is on. The amounts balance every step: produced + arrived + released + drawn = consumed + shipped + unused + stored (tested).
+- The runner refuses a `release` when the holders have no stocks at all.
+
+**One thing seen while testing (not a result):** on the synthetic network, when the disrupted place itself is a holder and every place holds 60 days, the release *raised* the total shortage a little: the holder sold its stock abroad early and had less for itself later, while its buyers could have used their own stocks. Who should be a holder matters.
+
+---
+
+## Change 3. New commodities: skipped, waiting for data
+
+**Not built.** Change 3 needs trade and production files for each new product, and none is in the repository: `data/raw/` holds only `.source.json` records (the raw files are not committed because of size and terms), and nothing for rice, wheat, LNG or fertilizer. This session could not download anything (its network reaches only package registries and GitHub), so the files must be downloaded by Pranav. Nothing below was downloaded or checked by this session.
+
+**Where the URLs come from.** The repository records a URL only for BACI (`data/raw/baci/BACI_HS17_V202601.zip.source.json` and the graph node `dataset:baci`). The graph nodes `dataset:faostat`, `dataset:usda-psd`, `dataset:jodi-gas` and `dataset:giignl-report` say "not checked yet", and `research/open-questions.md` gives no URL for them. The other URLs below are **the usual public pages, written from the AI's general knowledge, not from the repository: open each one and check it before downloading.**
+
+| # | What | Dataset and URL | Product codes / items | Years | Put it in |
+|---|---|---|---|---|---|
+| 1 | Trade for every product | CEPII BACI HS17, release 202601: `https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip` (from `dataset:baci`; the **same file** as crude, so one download covers every product below) | rice HS 1006 (100610, 100620, 100630, 100640); wheat HS 1001 (100111, 100119, 100191, 100199); LNG 271111; urea 310210 | 2017-2024 (rice: at least 2022-2024 for the 2023 ban) | `data/raw/baci/` (same name; check the sha256 in its `.source.json`) |
+| 2 | Rice and wheat production | FAOSTAT "Crops and livestock products" (domain QCL), bulk file "All Data (Normalized)": `https://www.fao.org/faostat/en/#data/QCL` (check) | items Rice (paddy; convert to milled with a stated factor) and Wheat; element Production | 2017-2024 | `data/raw/faostat/` |
+| 3 | Rice and wheat production and stocks (alternative, and the only stock source) | USDA FAS PSD Online, downloads page, file `psd_grains_pulses_csv.zip`: `https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads` (check) | commodities Rice, Milled and Wheat; attributes Production, Ending Stocks, Domestic Consumption | marketing years 2017/18-2024/25 | `data/raw/usda_psd/` |
+| 4 | LNG and gas production | JODI-Gas World Database: `https://www.jodidata.org/gas/` (check; the oil files came from `jodidata.org`, see `dataset:jodi-oil`) | natural gas production, LNG imports and exports, closing stocks | 2017-2024 | `data/raw/jodi_gas/` |
+| 5 | LNG contracts (for change 8) | GIIGNL Annual Report: `https://giignl.org/` (check; **its terms must be read first**, `research/MODEL_CHANGES.md` says so) | contract volumes by importer | latest | `data/raw/giignl/` |
+
+For every file: write `<file>.source.json` next to it (url, date retrieved, bytes, sha256, licence, years), like the existing ones. Licences: FAOSTAT and USDA PSD are public (check the exact wording); BACI is Etalab 2.0 (recorded); JODI and GIIGNL terms are not recorded.
+
+**Then** the design in `research/MODEL_CHANGES.md` (section 3) applies: a general `buildNetwork(year, { product })`, a builder that takes `--product` and `--production <source>` (`src/aggregate_baci_network.py` already takes `--product`), a `volumePerStep` per product in place of the fixed `/ 1000` in `metrics.js`, and a plan setting `product` (default `"270900"`).

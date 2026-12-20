@@ -54,6 +54,8 @@
     // MODEL CHANGES (overnight draft, off by default; see docs/model-changes-overnight.md). Left at these values, results are unchanged.
     alsoTargets: [],      // change 1: more nodes hit by the same shock as target, e.g. ["MEAST"]
     closures: [],         // change 2: [{ tag, severity, startStep, duration, repair }], lanes that close. Needs routes with tags
+    stockDaysByNode: null, // change 4: { ID: days }, used instead of stockDays for the nodes it names
+    release: null,        // change 4: { holders: [ids], startStep, steps, perStep }, stock holders offer stock for sale
   };
   const EPS = 1e-9;
 
@@ -122,6 +124,37 @@
     return routes.map((r) => (r.tags || []).reduce((x, t) => x * (shut.has(t) ? shut.get(t) : 1), 1));
   }
 
+  /** Change 4: { ID: days } -> days by node index (only the named nodes), or null. */
+  function checkStockDays(byId, net) {
+    if (byId === null || byId === undefined) return null;
+    if (typeof byId !== "object" || Array.isArray(byId)) throw new Error("stockDaysByNode must be { ID: days }");
+    const out = [];
+    for (const [id, days] of Object.entries(byId)) {
+      if (!net.index.has(id)) throw new Error("Unknown country in stockDaysByNode: " + id);
+      if (!(typeof days === "number" && days >= 0 && days < Infinity)) throw new Error("stockDaysByNode " + id + " must be 0 or more");
+      out[net.index.get(id)] = days;
+    }
+    return out;
+  }
+
+  /** Change 4: check the release setting. */
+  function checkRelease(r, net) {
+    if (r === null || r === undefined) return null;
+    if (typeof r !== "object" || Array.isArray(r)) throw new Error("release must be { holders, startStep, steps, perStep }");
+    for (const key of Object.keys(r)) if (!["holders", "startStep", "steps", "perStep"].includes(key)) throw new Error("release: unknown key " + key);
+    if (!Array.isArray(r.holders) || !r.holders.length) throw new Error("release.holders must be a list of node ids");
+    const holders = new Set();
+    for (const id of r.holders) {
+      if (!net.index.has(id)) throw new Error("Unknown country in release.holders: " + id);
+      if (holders.has(net.index.get(id))) throw new Error("release.holders names " + id + " twice");
+      holders.add(net.index.get(id));
+    }
+    if (!(Number.isInteger(r.startStep) && r.startStep >= 0)) throw new Error("release.startStep must be a whole number, 0 or more");
+    if (!(Number.isInteger(r.steps) && r.steps >= 1)) throw new Error("release.steps must be a whole number above 0");
+    if (!(r.perStep > 0 && r.perStep <= 1)) throw new Error("release.perStep must be above 0 and at most 1");
+    return { holders, startStep: r.startStep, steps: r.steps, perStep: r.perStep };
+  }
+
   /** Run the whole simulation. Returns one frame per step. */
   function simulate(network, userSettings) {
     for (const key of Object.keys(userSettings || {})) if (!(key in DEFAULTS)) throw new Error("Unknown setting " + key);
@@ -139,6 +172,8 @@
       hit.add(net.index.get(id));
     }
     const closures = checkClosures(s.closures, routes);
+    const byNode = checkStockDays(s.stockDaysByNode, net);
+    const release = checkRelease(s.release, net);
     for (const key of ["severity", "switching", "homePriority", "returnRate", "exportHit"])
       if (!(s[key] >= 0 && s[key] <= 1)) throw new Error(key + " must be between 0 and 1");
     for (const key of ["spare", "stockDays", "startStep", "duration", "repair", "affectedAt"])
@@ -156,7 +191,9 @@
     const totalDemand = sum(demand);
     let orders = routes.map((r) => r.flow);
     let arrivals = net.importsOf.slice();     // goods on the way in before step 0
-    const fullStock = demand.map((d) => d * s.stockDays / s.stepDays);
+    const fullStock = byNode
+      ? demand.map((d, i) => d * (byNode[i] === undefined ? s.stockDays : byNode[i]) / s.stepDays)   // change 4
+      : demand.map((d) => d * s.stockDays / s.stepDays);
     let stock = fullStock.slice();
     const everAffected = new Set();
     const moved = { wanted: 0, away: 0 };    // orders buyers tried to move, and the part that reached a different seller
@@ -173,15 +210,20 @@
       const exportRoom = new Array(n).fill(0);
       const offered = new Array(n).fill(0);  // share of its orders each seller delivered
       const drawn = new Array(n).fill(0), stored = new Array(n).fill(0);
+      const releasing = release && step >= release.startStep && step < release.startStep + release.steps;
+      const released = release ? new Array(n).fill(0) : null;   // change 4: stock sold or used this step by a holder
 
       for (let i = 0; i < n; i++) {
         const working = hit.has(i) ? 1 - shock : 1;
         // 1. Output
         const usable = hit.has(i) && shock > EPS ? s.targetSpare : 1;
         const canProduce = (net.production[i] * (1 + s.spare * usable) + extra[i] * usable) * working;
-        const canExport = (net.exportsOf[i] * (1 + s.spare * usable) + extra[i] * usable) * (1 - s.exportHit * (1 - working));
+        let canExport = (net.exportsOf[i] * (1 + s.spare * usable) + extra[i] * usable) * (1 - s.exportHit * (1 - working));
         // 2. Supply on hand
-        const supply = canProduce + arrivals[i];
+        let supply = canProduce + arrivals[i];
+        // Change 4: while a release is on, a holder offers up to perStep x its full stock. It raises supply and export ability.
+        const offer = releasing && release.holders.has(i) ? Math.min(stock[i], release.perStep * fullStock[i]) : 0;
+        if (offer > 0) { supply += offer; canExport += offer; }
         // 3. Sharing
         let wanted = 0;
         routes.forEach((r, k) => { if (r.from === i) wanted += orders[k]; });
@@ -205,12 +247,16 @@
         }
         // Imports are used before anything is produced, so spare output is never wasted.
         const used = home[i] + exported;
-        produced[i] = Math.max(0, used - arrivals[i]);
+        // Change 4: released stock only covers what output and arrivals cannot. The rest of the offer stays in stock.
+        const out = offer > 0 ? Math.min(offer, Math.max(0, used - arrivals[i] - canProduce)) : 0;
+        if (released) released[i] = out;
+        produced[i] = Math.max(0, used - arrivals[i] - out);
         const left = Math.max(0, arrivals[i] - used);
+        const inStock = out > 0 ? stock[i] - out : stock[i];
         // Stocks: fill the gap at home. Only goods that arrive and are not needed refill them.
-        drawn[i] = Math.min(stock[i], Math.max(0, demand[i] - home[i]));
+        drawn[i] = Math.min(inStock, Math.max(0, demand[i] - home[i]));
         home[i] += drawn[i];
-        stored[i] = Math.min(left, fullStock[i] - stock[i]);
+        stored[i] = Math.min(left, fullStock[i] - inStock);
         unused[i] = left - stored[i];
         exportRoom[i] = Math.max(0, Math.min(canExport - exported, supply - used));
         offered[i] = wanted > EPS ? delivered : net.exportsOf[i] > EPS ? Math.min(1, exportRoom[i] / net.exportsOf[i]) : exportRoom[i] > EPS ? 1 : 0;
@@ -227,7 +273,7 @@
       const short = sum(shortage);
       lostSoFar += short;
       worst = Math.max(worst, short);
-      stock = stock.map((x, i) => x - drawn[i] + stored[i]);
+      stock = released ? stock.map((x, i) => x - released[i] - drawn[i] + stored[i]) : stock.map((x, i) => x - drawn[i] + stored[i]);
       frames.push({
         step, shock, orders: orders.slice(), shipped, arrivals: arrivals.slice(), produced, unused,
         drawn, stored, stock,
@@ -239,6 +285,7 @@
         recovery: worst > s.affectedAt * 0.1 * totalDemand ? 1 - short / worst : null,
       });
       if (open) frames[frames.length - 1].open = open;
+      if (released) frames[frames.length - 1].released = released;
 
       // 5 and 6. Orders for the next step
       orders = nextOrders(routes, orders, shipped, exportRoom, s, n, offered, moved, open);
