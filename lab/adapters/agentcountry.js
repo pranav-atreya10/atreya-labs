@@ -1,35 +1,33 @@
 /*
- * LAB ADAPTER FOR AGENTCOUNTRY, used by research-question plans (research/questions/**).
- * Node.js only. It never changes agentcountry: it only require()s agentcountry's own modules.
+ * LAB ADAPTER FOR AGENTCOUNTRY (version 4), used by research-question plans (research/questions/**).
+ * Node.js only. It does not copy agentcountry's logic: it calls agentcountry's own experiment.js
+ * (runOne, runsOf, planProblems, manifest), so the same checks, refusals, "vary" handling and CSV columns apply.
  *
- * runOne(settings, scenario) does exactly what projects/agentcountry/simulation/tools/experiment.js
- * does in its runOne:
- *     net   = buildOilNetwork(year, { routeGrowth })
- *     run   = simulate(net, { ...net.settings, ...settings })
- *     still = simulate(net, { ...net.settings, ...settings, switching: 0 })   // the no-switching baseline
- *     row   = measure(run, still)
- * With no scenario the row is identical to agentcountry's, so the CSV is byte-identical (a lab test checks this).
+ * runOne(settings, scenario) with no scenario returns exactly experiment.js's runOne(settings).result,
+ * so a question plan's CSV is byte-identical to agentcountry's own (a lab test checks this).
  *
  * A question folder may add a scenario.js with any of these (all optional):
  *   params:   ["blocs", ...]             setting names that belong to the scenario. They are taken out before
- *                                        simulate() sees the settings, and given to the hooks.
+ *                                        agentcountry sees the settings, and given to the hooks.
  *   settings(settings)          -> settings   change the settings before the network is built (year included)
- *   network(net, settings)      -> net        change the network (for example drop or cap routes) before simulate
+ *   network(net, settings)      -> net        change the network (for example drop or cap routes) before the run
  *   measure(run, still, net, settings) -> {}  extra result columns. They may not overwrite existing columns
  *   files:    ["data/x.json"]               extra files (relative to scenario.js) to fingerprint in the manifest
  *   about:    "one line"                     what the scenario does
  * Hooks must be pure: same input, same output, no random numbers without a fixed seed, no files written.
+ *
+ * Question plans may carry lab-only entries (LAB_KEYS below). They are removed, and so are a scenario's params,
+ * before agentcountry's planProblems() checks the plan.
  */
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const PROJECT = path.join(ROOT, "projects", "agentcountry");
-const JS = path.join(PROJECT, "simulation", "js");
-const { simulate } = require(path.join(JS, "model.js"));
-const { buildOilNetwork } = require(path.join(JS, "oil-network.js"));
-const { measure } = require(path.join(JS, "metrics.js"));
+const own = require(path.join(PROJECT, "simulation", "tools", "experiment.js"));
 
 const HOOKS = ["params", "settings", "network", "measure", "files", "about"];
+/** Plan entries that only the lab uses. agentcountry never sees them. */
+const LAB_KEYS = ["project", "scenario", "question_node", "status", "changes_needed"];
 
 /** Check a loaded scenario module. Returns a list of problems (empty = fine). */
 function checkScenario(scenario) {
@@ -41,24 +39,14 @@ function checkScenario(scenario) {
 }
 
 function runOne(input, scenario) {
-  if (!scenario) {
-    // Exactly experiment.js's runOne.
-    const { year, routeGrowth, ...settings } = input;
-    const net = buildOilNetwork(year, { routeGrowth });
-    const run = simulate(net, { ...net.settings, ...settings });
-    const still = simulate(net, { ...net.settings, ...settings, switching: 0 });
-    return measure(run, still);
-  }
+  if (!scenario) return own.runOne(input).result;
   let all = { ...input };
   if (scenario.settings) all = scenario.settings({ ...all }) || all;
-  const { year, routeGrowth, ...rest } = all;
-  const settings = {}, own = {};
-  for (const [k, v] of Object.entries(rest)) ((scenario.params || []).includes(k) ? own : settings)[k] = v;
-  let net = buildOilNetwork(year, { routeGrowth });
-  if (scenario.network) net = scenario.network(net, { ...all }) || net;
-  const run = simulate(net, { ...net.settings, ...settings });
-  const still = simulate(net, { ...net.settings, ...settings, switching: 0 });
-  const row = measure(run, still);
+  const settings = {};
+  for (const [k, v] of Object.entries(all)) if (!(scenario.params || []).includes(k)) settings[k] = v;
+  const hooks = scenario.network ? { network: (net) => scenario.network(net, { ...all }) } : {};
+  const { net, run, still, result } = own.runOne(settings, hooks);
+  const row = { ...result };
   if (scenario.measure) {
     const extra = scenario.measure(run, still, net, { ...all }) || {};
     for (const [k, v] of Object.entries(extra)) {
@@ -69,10 +57,35 @@ function runOne(input, scenario) {
   return row;
 }
 
-/** Same rule as agentcountry's combinations(). */
-function combinations(grid) {
-  return Object.entries(grid).reduce((all, [key, values]) => all.flatMap((c) => values.map((v) => ({ ...c, [key]: v }))), [{}]);
+/**
+ * The plan as agentcountry sees it: lab-only entries and scenario params removed, and a stand-in output path
+ * (question plans write inside their own folder, which the lab checks).
+ */
+function corePlan(plan, scenario) {
+  const params = (scenario && scenario.params) || [];
+  const core = JSON.parse(JSON.stringify(plan));
+  for (const k of LAB_KEYS) delete core[k];
+  core.output = "experiments/output/question.csv";
+  const drop = (obj) => { if (obj) for (const k of params) delete obj[k]; };
+  drop(core.fixed); drop(core.grid); drop(core.vary);
+  if (core.vary && !Object.keys(core.vary).length) delete core.vary;
+  if (core.skip) core.skip = core.skip.map((r) => { const c = { ...r }; drop(c); return c; }).filter((r) => Object.keys(r).length);
+  if (core.grid && !Object.keys(core.grid).length && core.fixed && Object.keys(core.fixed).length) {
+    // The grid only had scenario settings. Move one fixed setting into it so agentcountry has a grid to check.
+    const [k] = Object.keys(core.fixed);
+    core.grid = { [k]: [core.fixed[k]] };
+    delete core.fixed[k];
+  }
+  return core;
 }
+
+/** agentcountry's own checks, on the core plan. */
+function planProblems(plan, scenario) { return own.planProblems(corePlan(plan, scenario)); }
+/** agentcountry's own expansion (grid, vary, skip), on the full plan, so scenario settings stay in. */
+const runsOf = (plan) => own.runsOf(plan);
+const combinations = own.combinations;
+/** agentcountry's manifest fields for this plan (its "code" entry is replaced by the lab's fingerprints). */
+function manifest(plan, out, runs, scenario) { return own.manifest(corePlan(plan, scenario), out, runs); }
 
 /** Files whose fingerprint goes in every manifest, relative to the repo root. */
 const FILES = [
@@ -81,4 +94,4 @@ const FILES = [
   ...require(path.join(PROJECT, "lab.json")).fingerprint.map((f) => "projects/agentcountry/" + f),
 ];
 
-module.exports = { runOne, combinations, checkScenario, FILES, HOOKS };
+module.exports = { runOne, runsOf, planProblems, corePlan, manifest, combinations, checkScenario, FILES, HOOKS, LAB_KEYS };

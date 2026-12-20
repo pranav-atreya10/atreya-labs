@@ -4,7 +4,7 @@
 > Change it with `node lab/graph/graph.js add-node|add-edge`, then run `node lab/graph/graph.js check` and `node lab/graph/graph.js render`.
 > Interactive chart: open `lab/graph/index.html`. Schema: `lab/graph/SCHEMA.md`.
 
-**127 nodes, 279 edges.** project: 2, research_question: 21, hypothesis: 1, dataset: 23, assumption: 10, model_component: 12, experiment_plan: 6, result: 4, validation_event: 21, person: 1, agent: 2, decision: 24.
+**128 nodes, 280 edges.** project: 2, research_question: 21, hypothesis: 1, dataset: 23, assumption: 10, model_component: 12, experiment_plan: 6, result: 4, validation_event: 21, person: 1, agent: 2, decision: 25.
 
 ## Projects at a glance
 
@@ -142,8 +142,9 @@ graph LR
   n122["Move agentcountry into atreya-labs with its full Git history"]:::decision
   n123["Use the real 2017-2024 oil network (version 3)"]:::decision
   n124["Run all research questions at the same time"]:::decision
-  n125["One shared graph for all of Atreya Labs"]:::decision
-  n126["One shared runner for all projects"]:::decision
+  n125["The lab runs agentcountry version 4 plans with agentcountry's own rules"]:::decision
+  n126["One shared graph for all of Atreya Labs"]:::decision
+  n127["One shared runner for all projects"]:::decision
   n47 -->|part_of| n0
   n49 -->|part_of| n1
   n50 -->|about| n25
@@ -247,10 +248,11 @@ graph LR
   n122 -->|part_of| n1
   n123 -->|about| n65
   n123 -->|part_of| n1
-  n124 -->|about| n126
+  n124 -->|about| n127
   n124 -->|decided_by| n100
-  n125 -->|decided_by| n100
+  n125 -->|about| n127
   n126 -->|decided_by| n100
+  n127 -->|decided_by| n100
   n23 -->|answers| n2
   n23 -->|part_of| n1
   n69 -->|depends_on| n57
@@ -570,8 +572,8 @@ _The output of a finished plan (CSV + manifest)._
 | id | Title | Status | Project | Summary | Files | Links |
 |---|---|---|---|---|---|---|
 | `result:_template:smoke` | Result: _template/smoke (6 runs) | not_validated | _template | 6 runs of projects/_template/experiments/smoke.json. Software check only. Proves the lab runner works on the toy model. Not a result. | `projects/_template/experiments/output/smoke.csv`<br>`projects/_template/experiments/output/smoke.manifest.json` | part_of `project:_template`<br>produced_by `plan:_template:smoke` |
-| `result:agentcountry:03-clock-runs-out.smoke` | Result: 03-clock-runs-out/smoke (6 runs) | not_validated | agentcountry | 6 runs of research/questions/03-clock-runs-out/smoke.json. Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network. | `research/questions/03-clock-runs-out/output/smoke.csv`<br>`research/questions/03-clock-runs-out/output/smoke.manifest.json` | about `rq:choke-q4`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:03-clock-runs-out.smoke` |
-| `result:agentcountry:07-bloc-split.smoke` | Result: 07-bloc-split/smoke (3 runs) | not_validated | agentcountry | 3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2023 network) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works. | `research/questions/07-bloc-split/output/smoke.csv`<br>`research/questions/07-bloc-split/output/smoke.manifest.json` | about `rq:sanc-q8`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:07-bloc-split.smoke` |
+| `result:agentcountry:03-clock-runs-out.smoke` | Result: 03-clock-runs-out/smoke (6 runs) | not_validated | agentcountry | 6 runs of research/questions/03-clock-runs-out/smoke.json. Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2019 oil network (version 4 runner; software checks may use 2019 only). | `research/questions/03-clock-runs-out/output/smoke.csv`<br>`research/questions/03-clock-runs-out/output/smoke.manifest.json` | about `rq:choke-q4`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:03-clock-runs-out.smoke` |
+| `result:agentcountry:07-bloc-split.smoke` | Result: 07-bloc-split/smoke (3 runs) | not_validated | agentcountry | 3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2019 network; version 4 software checks may use 2019 only) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works. | `research/questions/07-bloc-split/output/smoke.csv`<br>`research/questions/07-bloc-split/output/smoke.manifest.json` | about `rq:sanc-q8`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:07-bloc-split.smoke` |
 | `result:agentcountry:smoke` | Result: agentcountry/smoke (3 runs) | not_validated | agentcountry | 3 runs of projects/agentcountry/experiments/smoke.json. Software check only. Three runs to prove the runner works. Not a result. | `projects/agentcountry/experiments/output/smoke.csv`<br>`projects/agentcountry/experiments/output/smoke.manifest.json` | part_of `project:agentcountry`<br>produced_by `plan:agentcountry:smoke` |
 
 ### validation_event (21)
@@ -619,7 +621,7 @@ _An AI tool or agent that works on the lab._
 | `agent:claude-code` | Claude Code (Claude Opus 5.5) | active |  | AI coding agent; wrote most agentcountry code and this lab scaffold. Every session is logged. | `projects/agentcountry/docs/ai-use-log.md`<br>`docs/ai-use-log.md`<br>`AGENTS.md` | `component:lab:agentcountry-adapter` produced_by this<br>`decision:agentcountry:audit-d1` produced_by this<br>`decision:agentcountry:audit-d2` produced_by this<br>`decision:agentcountry:audit-d3` produced_by this<br>`decision:agentcountry:audit-d4` produced_by this<br>`decision:agentcountry:audit-d5` produced_by this<br>`decision:agentcountry:audit-d6` produced_by this<br>`decision:agentcountry:audit-d7` produced_by this<br>`decision:agentcountry:audit-d8` produced_by this<br>`project:_template` produced_by this<br>`project:agentcountry` produced_by this |
 | `agent:github-copilot` | GitHub Copilot | retired |  | Wrote agentcountry's BACI crude-oil scripts and the PHASE3 documents (2026-12-17). | `projects/agentcountry/docs/ai-use-log.md` | `project:agentcountry` produced_by this |
 
-### decision (24)
+### decision (25)
 
 _A choice that was made, and why._
 
@@ -647,5 +649,6 @@ _A choice that was made, and why._
 | `decision:agentcountry:migrate-with-history` | Move agentcountry into atreya-labs with its full Git history | accepted | agentcountry | For now projects/agentcountry is a snapshot; once current agentcountry work is pushed, scripts/import-agentcountry.sh brings in the real repo via git subtree. | `MIGRATION.md`<br>`scripts/import-agentcountry.sh` | decided_by `person:pranav`<br>part_of `project:agentcountry` |
 | `decision:agentcountry:real-network` | Use the real 2017-2024 oil network (version 3) | accepted | agentcountry | The page and experiments now use BACI/EIA crude-oil data; the synthetic network stays as an option. | `projects/agentcountry/simulation/README.md` | about `component:agentcountry:oil-network`<br>part_of `project:agentcountry` |
 | `decision:lab:run-questions-together` | Run all research questions at the same time | accepted |  | node lab/run.js --questions runs every question's plans on one worker pool; GitHub Actions runs one runner per question; one git worktree per question for AI sessions. | `lab/run.js`<br>`scripts/new-workspace.sh`<br>`.github/workflows/questions.yml`<br>`README.md` | about `decision:lab:shared-runner`<br>decided_by `person:pranav` |
+| `decision:lab:runner-v4` | The lab runs agentcountry version 4 plans with agentcountry's own rules | accepted |  | lab/run.js and lab/adapters/agentcountry.js call experiment.js planProblems, runsOf, runOne and manifest, so the lab refuses exactly what agentcountry refuses (version 3 plans, no hypothesis, not approved, unstated choices) and writes the same CSV and manifest. Scenario network hooks go through a new optional hooks argument of runOne. Done overnight by Claude on 20 December 2026. | `lab/run.js`<br>`lab/adapters/agentcountry.js`<br>`projects/agentcountry/simulation/tools/experiment.js` | about `decision:lab:shared-runner` |
 | `decision:lab:shared-graph` | One shared graph for all of Atreya Labs | accepted |  | lab/graph/graph.json is the shared context for every project and agent; GRAPH.md is generated from it. | `LAB_RULES.md`<br>`lab/graph/SCHEMA.md` | decided_by `person:pranav` |
-| `decision:lab:shared-runner` | One shared runner for all projects | accepted |  | lab/run.js runs plans from every project across all CPU cores with the same gate, CSV and manifest rules. | `lab/run.js`<br>`LAB_RULES.md` | decided_by `person:pranav`<br>`decision:lab:run-questions-together` about this |
+| `decision:lab:shared-runner` | One shared runner for all projects | accepted |  | lab/run.js runs plans from every project across all CPU cores with the same gate, CSV and manifest rules. | `lab/run.js`<br>`LAB_RULES.md` | decided_by `person:pranav`<br>`decision:lab:run-questions-together` about this<br>`decision:lab:runner-v4` about this |

@@ -1,0 +1,90 @@
+{
+  "schema": "oil-network-v4",
+  "replaces": {
+    "reported": [],
+    "corrected": [
+      "implied price too low",
+      "implied price too high",
+      "quantity missing"
+    ],
+    "low_only": [
+      "implied price too low"
+    ],
+    "low_and_missing": [
+      "implied price too low",
+      "quantity missing"
+    ]
+  },
+  "barrels_per_tonne": 7.33,
+  "geography_sha256": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+  "sources": [
+    {
+      "file": "BACI_HS17_V202601.zip",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "16aaa22d3b000cc87744c2c28ac97ce44394c3adf315ec259451d5bb4fcae609",
+      "retrieved_at": "2026-12-12T21:08:42+00:00"
+    },
+    {
+      "file": "INTL.zip",
+      "url": "https://api.eia.gov/bulk/INTL.zip",
+      "sha256": "cad34382f994e332b1d9ee49c0a64c014ddf794ed43b9ff78260e7267095595a",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2017.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2017.csv",
+      "sha256": "e1ec1e41bce3b3ca8b7fa8f3cefbf03828e10d1900c1d5eae7542a786e13209d",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2018.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2018.csv",
+      "sha256": "eb9bdb984c4264aa58bc4ec69fa8f1b2b2c1a412f90d52511bb0d76542e895fe",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2019.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2019.csv",
+      "sha256": "1013d3351fc73d9df268451e7c3698bb6fc856637880e567c3973704247b1a23",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2020.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2020.csv",
+      "sha256": "fa12a096d21bde2e89da503b77e41ab8f7e7a56a2f00b586331994c5438562ff",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2021.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2021.csv",
+      "sha256": "5af388bfe0e5f0c443651875c4e6186482cdcbda487172b2898c303d21f36248",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2022.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2022.csv",
+      "sha256": "e0263b8a33248b154d6d3362de10a6bd7fe2a1f633e62359651c1ac474b86e68",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2023.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2023.csv",
+      "sha256": "34f170c90f39ec05850a8beee7aa196b83231fa5360662d02737deec0e75d26e",
+      "retrieved_at": "2026-12-19"
+    },
+    {
+      "file": "2024.csv",
+      "url": "https://www.jodidata.org/_resources/files/downloads/oil-data/annual-csv/primary/2024.csv",
+      "sha256": "99ffe47ceee11220b16a98c2a66987881b760f1d88f1fe9caa8e62bb9282b6ff",
+      "retrieved_at": "2026-12-19"
+    }
+  ],
+  "outputs": {
+    "data/oil_v4/node_flows.csv": "2380619721db4f51806b9bc2217abee7f3084dae6e6723dfcf9cda212a808ecd",
+    "data/oil_v4/node_balances.csv": "77dfaa5c4d84aaaca386a80b855389d59d7e809d28a08f38e3d8381a7cbc4e19",
+    "data/oil_v4/changed_quantities.csv": "22eb075e8300fef6d2552c38991287d231d4d6151af0f5cc42c9ccdd3650db26",
+    "data/oil_v4/version_comparison.csv": "caae743c0cd29fc6a07dd8179a877cfb59494831673afc0a4418790cd522bc6b",
+    "data/oil_v4/impossible_exporters.csv": "9fe788bf5f6a753781afd12a2a9c861e7f432cab378422ee0efba636c0e7965c",
+    "simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae"
+  }
+}
