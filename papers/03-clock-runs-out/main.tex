@@ -87,7 +87,7 @@ In the node-shock version, stocks buy at least their face value: with 30, 60 or 
 
 \paragraph{Who wrote it.} The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he had not read this exact wording before the run. The plan's disclosure states what the AI had seen before writing it: the smoke check (6 runs, a software check) and, by accident while timing the model, the totals of one run that is also in this grid (2022, corrected data, full loss, 12 months, 60 days of stocks: \texttt{lostByOthers} 1531, \texttt{worstMonth} 0.154). That run lies far beyond any clock the hypothesis predicts, so it says little about the claim, but full independence cannot be shown.
 
-\paragraph{Analysis rules (fixed before the runs).}
+\paragraph{Analysis rules (fixed before the runs).} A summary; the rules of both plans are quoted word for word in Appendix~\ref{app:rules}.
 \begin{enumerate}\itemsep0pt
 \item Outcome per run: \(r = \texttt{lostByOthersChecked} / \texttt{lostOutput}\), the total shortage over the whole run at places other than \texttt{MEAST} (excluding unreliable places), divided by the Middle East output that stopped.
 \item Stocks ``still save you'' if \(r \le 0.05\). The clock of a group (data, year, severity, stock days) is the longest grid duration \(D\) with \(r \le 0.05\) at \(D\) and at every shorter duration; 0 if 1 month already fails; ``12+'' if every duration passes.
@@ -111,7 +111,7 @@ In the strait version, stocks again buy at least their face value: with 30, 60 o
 
 \paragraph{Who wrote it.} The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. As for Experiment 1, Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he had not read this exact wording before the run. The plan's disclosure states that this hypothesis was \textbf{written after seeing all results of Experiment 1}, the normal flow on Hormuz-tagged routes, and \textbf{one strait run that is not in this grid}, made while timing the model: 2019, corrected data, full closure, 1 month, no stocks, with shortage outside the Gulf of 813 million barrels against 1,580 million barrels of blocked Hormuz flow (\(r = 0.51\)). That run bears directly on the claim ``with no stocks the clock is 0''. The AI had not seen any half-closure run. Full independence cannot be shown.
 
-\paragraph{Analysis rules (fixed before the runs).} The rules are those of Experiment 1 with three changes.
+\paragraph{Analysis rules (fixed before the runs).} The rules are those of Experiment 1 with three changes (summary; verbatim text in Appendix~\ref{app:rules}).
 \begin{enumerate}\itemsep0pt
 \item Outcome per run: \(r = \texttt{lostByOthersChecked} / \texttt{blockedHormuz}\), the total shortage over the whole run at places other than \texttt{MEAST} and \texttt{SAU} (excluding unreliable places), divided by the normal flow on all \texttt{hormuz}-tagged routes times the sum over months of the closure level: ``how much of the blocked Hormuz oil turned into shortage outside the Gulf''.
 \item Clock, required minimum \(m(S)\), Test A (36 checks, plus clock\((0)=0\)), Test B (30 comparisons of half against full closure), the verdict rule and the sanity check are as in Experiment 1, with closure size in place of severity.
@@ -175,10 +175,10 @@ Loss & Data & Year & 0 d & 15 d & 30 d & 60 d & 90 d \\
 
 \begin{table}[ht]
 \centering\small
-\caption{Clock in months under other rules. Left: median over the 12 groups. Right: range over the 6 full-loss groups.}\label{tab:sens}
+\caption{Clock in months under other rules. Left: range over the 6 half-loss groups. Right: range over the 6 full-loss groups.}\label{tab:sens}
 \begin{tabular}{lrrrrrrrrrr}
 \toprule
-& \multicolumn{5}{c}{Median, all groups} & \multicolumn{5}{c}{Full loss, range} \\
+& \multicolumn{5}{c}{Half loss, range} & \multicolumn{5}{c}{Full loss, range} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-11}
 Rule & 0 & 15 & 30 & 60 & 90 & 0 & 15 & 30 & 60 & 90 \\
 \midrule
@@ -205,7 +205,7 @@ Check & Result & Needed \\
 \end{tabular}
 \end{table}
 
-\paragraph{The half closure blocks nothing.} In all \nHalfRuns{} half-closure runs, the shortage outside the Gulf is zero (\(r = 0\) in \nHalfRunsZero{} of \nHalfRuns{} runs), even with no stocks and a 12-month closure, so every half-closure clock is 12+. The explanation below was found \emph{after} the results, by reading the model rules; it was not predicted and no extra run was made to test it. Each route can carry up to \routeGrowth{} times its normal flow, and a closure cuts a route's \emph{capacity}, not its flow. A route half closed can still carry \(\routeGrowth \times 0.5 = \halfOpenCap\) times its normal flow, so normal trade fits through a ``half-closed'' Hormuz. In this model a closure only starts to bite when more than \biteShare{} of the lane is closed. The pre-registered denominator still counts half the normal Hormuz flow as ``blocked'', which is why \(r = 0\). By the rules the verdict stands as mixed; but what failed is the meaning of ``half closed'' in the model, not the claim about stocks.
+\paragraph{The half closure blocks nothing.} In all \nHalfRuns{} half-closure runs, the shortage outside the Gulf is zero (\(r = 0\) in \nHalfRunsZero{} of \nHalfRuns{} runs), even with no stocks and a 12-month closure, so every half-closure clock is 12+. The explanation below was found \emph{after} the results, by reading the model rules; it was not predicted and no extra run was made to test it. Each route can carry up to \routeGrowth{} times its normal flow, and a closure cuts a route's \emph{capacity}, not its flow. A route half closed can still carry \(\routeGrowth \times 0.5 = \halfOpenCap\) times its normal flow, so normal trade fits through a ``half-closed'' Hormuz. So, as long as orders on these routes stay at their normal size, a closure in this model only starts to bite when more than \biteShare{} of the lane is closed (\(\routeGrowth \times (1-s) < 1\)); this too is read from the rules, not tested. The pre-registered denominator still counts half the normal Hormuz flow as ``blocked'', which is why \(r = 0\). By the rules the verdict stands as mixed; but what failed is the meaning of ``half closed'' in the model, not the claim about stocks.
 
 \begin{table}[ht]
 \centering\small
@@ -272,7 +272,7 @@ Rule & 0 & 15 & 30 & 60 & 90 \\
 \begin{itemize}\itemsep1pt
 \item \textbf{Unvalidated prototype.} agentcountry has never been compared with a real event. All results describe the model, not real countries.
 \item \textbf{A node shock is not a strait closure.} In Experiment 1 the whole \texttt{MEAST} node (14 countries) loses production. A real Hormuz closure would leave oil that leaves the region by pipeline and would not stop the region's own use \citep{eiachokepoints}. Experiment 2 models the closure, with the caveats below.
-\item \textbf{A closure cuts capacity, not flow.} In the model a closure of share \(s\) limits a route to \(\routeGrowth \times (1-s)\) times its normal flow, because routes have unsourced headroom (\texttt{routeGrowth} \routeGrowth). So ``half closed'' does not mean ``half the oil gets through'': a half closure blocks nothing, and any closure of up to \biteShare{} of the lane blocks nothing. This explains the mixed verdict, but the explanation was found after the results and was not tested with extra runs. A future plan should close more than \biteShare{} of the lane, or the model should cut routes to a share of their \emph{normal} flow.
+\item \textbf{A closure cuts capacity, not flow.} In the model a closure of share \(s\) limits a route to \(\routeGrowth \times (1-s)\) times its normal flow, because routes have unsourced headroom (\texttt{routeGrowth} \routeGrowth). So ``half closed'' does not mean ``half the oil gets through'': a half closure blocked nothing, and, reading the rules, any closure of up to \biteShare{} of the lane should block nothing while orders stay at their normal size. This explains the mixed verdict, but the explanation was found after the results and was not tested with extra runs. A future plan should close more than \biteShare{} of the lane, or the model should cut routes to a share of their \emph{normal} flow.
 \item \textbf{Assumed route tags.} Which routes cross Hormuz was computed with the \texttt{searoute} package between ports an AI picked by hand; nobody has checked them. Every \texttt{MEAST} export leaves from Kharg Island and every Saudi export from Ras Tanura, so \emph{all} \texttt{MEAST} and \texttt{SAU} exports cross Hormuz, although in reality Saudi crude can leave from Yanbu on the Red Sea through the East-West pipeline and UAE crude from Fujairah, both outside the strait, with about 4.7 million barrels a day of bypass capacity \citep{eiachokepoints}. Pipelines elsewhere (for example Canada to the United States, Russia to China and Europe) are treated as sea routes, since the model cannot tell pipeline from tanker flow. The closure in the model is therefore harsher than a real one would be, at least for Gulf exports.
 \item \textbf{Unaccepted model changes.} The closure rule and the tags are overnight model changes drafted by AI and not yet accepted. The strait runs used newer model code than the node-shock runs; according to the strait results file, all node-shock runs were recomputed with the newer code in a scratch check and matched the original output exactly, but that check is not part of the committed outputs.
 \item \textbf{One stock number for every place.} Real stocks differ greatly between countries; IEA members are obliged to hold at least 90 days of net imports \citep{ieasecurity} and many other countries hold far less or publish nothing.
@@ -319,5 +319,11 @@ Code, plans, outputs and this paper are in the repository \url{https://github.co
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+\section{Pre-registered analysis rules, word for word}\label{app:rules}
+The lists below are copied from the committed plan files (commits \texttt{344352c} and \texttt{\planCommitStrait}); only characters that \LaTeX{} cannot print as typed are escaped. Where the summaries in Sections 3.1 and 3.2 differ in wording, these texts are the rules.
+
+\input{tables/analysis_verbatim.tex}
 
 \end{document}
