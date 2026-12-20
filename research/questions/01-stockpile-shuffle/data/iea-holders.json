@@ -1,0 +1,16 @@
+{
+  "what": "Which agentcountry nodes count as IEA-member stock holders in The Stockpile Shuffle. See iea-holders.source.json: the member list is from the AI's general knowledge and MUST BE CHECKED against the IEA's own membership page.",
+  "iea_members_general_knowledge": ["Australia", "Austria", "Belgium", "Canada", "Czech Republic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Japan", "Korea", "Latvia", "Lithuania", "Luxembourg", "Mexico", "Netherlands", "New Zealand", "Norway", "Poland", "Portugal", "Slovak Republic", "Spain", "Sweden", "Switzerland", "Turkiye", "United Kingdom", "United States"],
+  "rule": "A single-country node is a holder if that country is a member. A region node is a holder if, by the AI's general-knowledge judgement, the members in it account for most of its crude use (NOT checked against data).",
+  "holders": ["USA", "CAN", "MEX", "JPN", "KOR", "AUS", "GBR", "FRA", "DEU", "TUR", "NORDIC", "BALTIC", "WEUR", "SEUR", "EEUR"],
+  "region_judgements": {
+    "NORDIC": "holder: Denmark, Finland, Norway, Sweden are members; Iceland is not",
+    "BALTIC": "holder: Estonia, Latvia, Lithuania are all members",
+    "WEUR": "holder: Austria, Belgium, Ireland, Luxembourg, Netherlands, Switzerland are members; Liechtenstein and Monaco are not (tiny)",
+    "SEUR": "holder: Italy, Spain, Portugal are members and are almost all of the crude use; Andorra, Malta, San Marino, Vatican are not",
+    "EEUR": "holder (borderline): Poland, Czech Republic, Hungary, Slovakia are members; Belarus, Moldova, Ukraine are not. Judged that the members are most of the crude use (Belarus refines a lot of Russian crude, so this is the weakest call)",
+    "BALKAN": "NOT a holder: only Greece is a member among 11 countries",
+    "OCEANIA": "NOT a holder: only New Zealand is a member among 13 countries (and New Zealand stopped refining crude in 2022)"
+  },
+  "not_members_note": "China, India, the Middle East, Southeast Asia, South Asia, Africa, Latin America (except Mexico), Russia and Central Asia are non-holders."
+}

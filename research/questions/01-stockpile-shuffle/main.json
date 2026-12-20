@@ -1,0 +1,63 @@
+{
+  "purpose": "Main plan. When the Gulf's oil stops (a Saudi + Middle East output loss, or a Hormuz lane closure), does a stock release by IEA-member nodes lower the total shortage outside the Gulf, and does the benefit reach non-members or does shortage move onto them? Release off vs an IEA-sized release vs a double one, crossed with four rules for how a short seller shares its exports.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c1",
+  "scenario": "scenario.js",
+  "hypothesis": "In the model, an IEA-sized stock release (every IEA-holder node offers up to 5% of its full stock a month for 4 months, about 20% of its stock, roughly 340 to 400 million barrels in all) lowers the total shortage outside the Gulf, and the non-holder places share in that benefit instead of being made worse off: compared with no release, the total checked shortage outside the Gulf falls by at least 1 million barrels in at least 80% of matched cases, the non-holders' checked shortage falls by at least 1 million barrels in at least 80% of matched cases and rises by 1 million barrels or more in at most 10%. Also, the 'worst-hit first' sharing rule (needFirst) gives non-holders at least as large a share of the benefit as the 'members first' rule (membersFirst). Reason (model rules only): a holder's offer is added to its supply and its export ability before sharing, and it is used only for what its output and arrivals cannot cover. For holders that mostly import (Japan, Korea, Germany, France), using released stock at home is close to what they would draw from stock anyway, so the release changes little there. For holders that export crude (United States, Canada, Norway in NORDIC, United Kingdom, Mexico), the offer lets them fill more of the orders their buyers move to them when Gulf oil stops, and many of those buyers are non-holders (China, India, Southeast Asia) that have no or few stocks in the JODI data, so released oil fills real gaps there. Holders that are short buy less from other sellers, which also leaves more for non-holders. membersFirst makes every short seller serve holder nodes first, which sends extra oil to holders that partly put it back into stock, while needFirst serves the places that were most short a step earlier, which are mostly non-holders without stocks. Against this: a holder that sells stock abroad has less for its own later shortage (seen once on the synthetic network, see projects/agentcountry/docs/model-changes-overnight.md), with 30 days of stocks for places without JODI data the buyers could have drawn their own stocks instead, and the needFirst rule reacts one to two steps late.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+    "Drafted on 20 December 2026 before this plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he has not read this exact wording yet.",
+    "The model (agentcountry version 4 with the overnight model changes 1, 2, 4 and 5, which Pranav has not accepted) is an unvalidated prototype. This is a claim about the model, not about real countries, and not about what the real March 2026 IEA release did.",
+    "What the AI had seen before writing it: the software check smoke.json (2019 network, 16 runs): only the column names, that every run finished, and that 'released' is above 0 exactly when releaseSize is above 0. It also ran analysis/check_double_count.js (2019), which prints only identities that must be 0; one of them (check 4) being 0 for the Hormuz runs implies that the Middle East node had no shortage in those 2019 runs. No outcome number of any year in this plan was seen.",
+    "The holder list (data/iea-holders.json) is from the AI's general knowledge of IEA membership and must be checked. The repository only sources the count (32 members)."
+  ],
+  "approved": true,
+  "analysis": [
+    "Outcomes (million barrels, whole run, places with unreliable data that year left out, Gulf = SAU and MEAST left out of both groups): LH = lostHoldersChecked, LN = lostNonHoldersChecked, L = LH + LN.",
+    "A matched pair = the run with releaseSize 0.05 and the run with releaseSize 0, with the same data, year, shock, stockDays and sharing. There are 2 x 3 x 2 x 2 x 4 = 96 pairs. Benefit B = L(off) - L(on); BH = LH(off) - LH(on); BN = LN(off) - LN(on).",
+    "Test 1 (total falls): B >= 1 in a pair. Also count pairs with B <= -1 (total rises).",
+    "Test 2 (non-holders gain, not moved onto them): count pairs with BN >= 1 (gain) and pairs with BN <= -1 (moved onto non-holders). Also report pairs with BH <= -1 (moved onto holders).",
+    "Test 3 (rules): for each data, year, shock and stockDays (2 x 3 x 2 x 2 = 24 comparisons) at releaseSize 0.05: non-holder share of benefit s = BN / B. The comparison holds if B >= 1 under both rules and s(needFirst) >= s(membersFirst) - 0.01. If B < 1 under either rule the comparison counts as not holding (and is reported).",
+    "Supported if Test 1 holds in at least 80% of the 96 pairs (77 or more) AND in more than half of the pairs within every year, data version, shock, stockDays value and sharing rule; AND BN >= 1 in at least 80% of the 96 pairs (77 or more) with BN <= -1 in at most 10% (9 or fewer); AND Test 3 holds in at least 80% of its 24 comparisons (20 or more). Not supported if Test 1 holds in 50% or fewer of the pairs (48 or fewer) OR BN >= 1 in 50% or fewer (48 or fewer). Anything else is mixed.",
+    "Descriptive, not part of the verdict: for every sharing rule and shock, the median non-holder share of the benefit s, next to the non-holders' share of the shortage without a release q = LN(off) / L(off); benefit per released barrel B / released; the same three tests for the double release (releaseSize 0.1 vs 0); the same tests with the unchecked columns (lostHolders, lostNonHolders); and lostGulf.",
+    "Report every year, data version, shock, stockDays and sharing rule, including those that disagree. 1 million barrels, 80%, 50%, 10% and 0.01 are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values."
+  ],
+  "notes": [
+    "288 runs: 2 data versions x 3 years x 2 shocks x 2 stockDays x 3 release sizes x 4 sharing rules.",
+    "Shock (both versions): severity 0.9 (Hormuz flows fell below 10% of normal, IEA, cited in research/open-questions.md), from step 2, full for 4 months (the closure began 28 February 2026 and transits were still low in July, USNI News, same file), then repaired over 4 months. gulfLoss = SAU with alsoTargets MEAST lose output; hormuz = a closure of the Hormuz lane (route tags are AI-assumed, see model-changes-overnight.md, change 2) with nobody losing output.",
+    "Release: holders = the 15 IEA-member nodes in data/iea-holders.json. It starts at step 3 (the IEA agreed on 11 March 2026, after the closure; one model step is a month) and lasts 4 steps. releaseSize 0.05 = up to 5% of a holder's full stock each step, 20% at most; with JODI stocks the holders hold about 1,700 to 2,000 million barrels in these years, so this is near the real 400 million barrels. 0.1 doubles it. A holder uses only what its output and arrivals cannot cover, so the barrels really released (column 'released') can be fewer.",
+    "Stocks: stocks 'jodi' (JODI-reported stock days, assumed all usable) where JODI has them; stockDays (0 or 30) everywhere else, which includes China, Russia, the Middle East and most of Asia, Africa and Latin America. Both are reported.",
+    "Sharing rules: proRata, history, needFirst, and membersFirst (= allocation 'priority' with priorityOf 1 for each holder node). membersFirst is a stand-in for 'richer IEA buyers outbid others', not a market. Every rule applies to every seller that is short, not only to released barrels; that is a limit of the model change.",
+    "Fixed settings copy main_v4.json (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3), switching 0.4 as in 03-clock-runs-out, steps 30.",
+    "Double counting: SAU and MEAST share no country, and analysis/check_double_count.js checks that the joint lostOutput equals the two single ones and that the three groups add up to agentcountry's 'lost'."
+  ],
+  "fixed": {
+    "target": "SAU",
+    "severity": 0.9,
+    "startStep": 2,
+    "duration": 4,
+    "repair": 4,
+    "steps": 30,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "spareResidual": 0.1,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "stocks": "jodi",
+    "releaseStart": 3,
+    "releaseSteps": 4
+  },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2020, 2022],
+    "shock": ["gulfLoss", "hormuz"],
+    "stockDays": [0, 30],
+    "releaseSize": [0, 0.05, 0.1],
+    "sharing": ["proRata", "history", "needFirst", "membersFirst"]
+  },
+  "output": "output/main.csv"
+}

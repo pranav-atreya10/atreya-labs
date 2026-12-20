@@ -1,0 +1,10 @@
+{
+  "file": "iea-holders.json",
+  "what": "IEA member countries (and the mapping of members to agentcountry nodes), used to choose the stock holders of the release and to split shortages into holders and non-holders.",
+  "source": "AI general knowledge (Claude), written 2026-12-20. NO membership list is in the repository. The only sourced fact in the repository is the COUNT: research/open-questions.md cites the IEA news release of March 2026 ('the 32 IEA members agreed to release 400 million barrels'), and the list here has 32 names, which matches.",
+  "url": "not recorded, check (the IEA lists its members at https://www.iea.org/about/membership, from general knowledge; not opened by this session)",
+  "count_source": "https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict/ (cited in research/open-questions.md; not opened by this session)",
+  "licence": "not applicable (a list of country names)",
+  "years": "membership as the AI believes it stood in 2026 (Latvia joined in 2024, from general knowledge). Applied to the 2018, 2020 and 2022 networks.",
+  "must_check": "Open the IEA membership page and compare. Check that no accession (for example Chile, Israel or India's association status) changes the list; association countries such as India and China are NOT members and do not hold IEA stock obligations."
+}

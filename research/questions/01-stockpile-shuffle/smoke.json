@@ -1,0 +1,19 @@
+{
+  "purpose": "Software check only. Not a result. 2019 network (version 4 software checks may use 2019 only). Proves scenario.js works: both shock versions, release off and on, all four sharing rules. Only column names, that every run finishes, and whether 'released' is above 0 were looked at before the main plan was written.",
+  "project": "agentcountry",
+  "question_node": "rq:energy-c1",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": {
+    "year": 2019, "data": "corrected", "target": "SAU", "severity": 0.9, "startStep": 2, "duration": 4, "repair": 4, "steps": 30,
+    "sellerRule": "choice", "sellerStrength": 30, "spareWhere": "even", "spareShare": 0.03, "spareResidual": 0.1, "targetSpare": 0,
+    "homePriority": 0.5, "returnRate": 0.3, "switching": 0.4, "stocks": "jodi", "stockDays": 0,
+    "releaseStart": 3, "releaseSteps": 4
+  },
+  "grid": {
+    "shock": ["gulfLoss", "hormuz"],
+    "releaseSize": [0, 0.05],
+    "sharing": ["proRata", "history", "needFirst", "membersFirst"]
+  },
+  "output": "output/smoke.csv"
+}

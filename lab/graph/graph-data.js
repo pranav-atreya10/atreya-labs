@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:10:50.199Z",
+ "generated": "2026-12-20T08:20:22.326Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1617,6 +1617,19 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "active",
+   "paths": [
+    "research/questions/01-stockpile-shuffle/smoke.json"
+   ],
+   "id": "plan:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "experiment_plan",
+   "title": "01-stockpile-shuffle smoke plan",
+   "summary": "Software check only. Not a result. 2019 network (version 4 software checks may use 2019 only). Proves scenario.js works: both shock versions, release off and on, all four sharing rules. Only column names, that every run finishes, and whether 'released' is above 0 were looked at before the main plan was written.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
    "status": "done",
    "paths": [
     "research/questions/03-clock-runs-out/main.json"
@@ -1753,6 +1766,38 @@ window.LAB_GRAPH = {
    "csv_sha256": "bb6a36ac476ada55b44700674301fb2ac6a7e3f6b0f4e0282c176c34e95f50cc",
    "finished": "2026-12-19T21:09:47.904Z",
    "last_updated": "2026-12-19"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/01-stockpile-shuffle/output/smoke.csv",
+    "research/questions/01-stockpile-shuffle/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "result",
+   "title": "Result: 01-stockpile-shuffle/smoke (16 runs)",
+   "summary": "16 runs of research/questions/01-stockpile-shuffle/smoke.json. Software check only. Not a result. 2019 network (version 4 software checks may use 2019 only). Proves scenario.js works: both shock versions, release off and on, all four sharing rules. Only column names, that every run finishes, and whether 'released' is above 0 were looked at before the main plan was written.",
+   "project": "agentcountry",
+   "runs": 16,
+   "manifest": "research/questions/01-stockpile-shuffle/output/smoke.manifest.json",
+   "code_fingerprint": "60be2e6c498aa785d2f0537c030ed0a2ab0b6014a5a45979e69160dcba7fe67d",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/01-stockpile-shuffle/data/iea-holders.json": "ad0e03e1f3e400e9698d55ce6ffe9c864f18f576130ae7424a43040b651a80be",
+    "research/questions/01-stockpile-shuffle/scenario.js": "196adc9fac0e7dfbd4b2e3d845a267baaf6f2193c95b814428df52d23a0b7c7c"
+   },
+   "csv_sha256": "674961662ed11499656508a3b6e69ea84cd4f0b951b7106dd2079ca2a66a3c0d",
+   "finished": "2026-12-20T08:20:22.306Z",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "not_validated",
@@ -3354,6 +3399,16 @@ window.LAB_GRAPH = {
    "to": "project:_template"
   },
   {
+   "from": "plan:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "about",
+   "to": "rq:energy-c1"
+  },
+  {
+   "from": "plan:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "plan:agentcountry:03-clock-runs-out.main",
    "type": "about",
    "to": "rq:choke-q4"
@@ -3521,6 +3576,22 @@ window.LAB_GRAPH = {
    "from": "result:_template:smoke",
    "type": "produced_by",
    "to": "plan:_template:smoke"
+  },
+  {
+   "from": "result:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "about",
+   "to": "rq:energy-c1",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:01-stockpile-shuffle.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:01-stockpile-shuffle.smoke"
   },
   {
    "from": "result:agentcountry:03-clock-runs-out.main",
