@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T13:06:40.845Z",
+ "generated": "2026-12-20T17:26:46.435Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -2820,6 +2820,20 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
+    "papers/01-stockpile-shuffle/main.tex",
+    "papers/01-stockpile-shuffle/main.pdf",
+    "papers/01-stockpile-shuffle/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-01-stockpile-shuffle",
+   "type": "decision",
+   "title": "Publish paper draft: 01 Stockpile Shuffle",
+   "summary": "AI-drafted paper (papers/01-stockpile-shuffle/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "open",
+   "paths": [
     "papers/03-clock-runs-out/main.tex",
     "papers/03-clock-runs-out/main.pdf",
     "papers/03-clock-runs-out/NUMBERS_CHECK.md"
@@ -3604,6 +3618,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:migrate-with-history",
    "type": "part_of",
    "to": "project:agentcountry"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-01-stockpile-shuffle",
+   "type": "about",
+   "to": "result:agentcountry:01-stockpile-shuffle.main"
   },
   {
    "from": "decision:agentcountry:publish-paper-03-clock-runs-out",

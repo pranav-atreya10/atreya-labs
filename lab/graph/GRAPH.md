@@ -4,14 +4,14 @@
 > Change it with `node lab/graph/graph.js add-node|add-edge`, then run `node lab/graph/graph.js check` and `node lab/graph/graph.js render`.
 > Interactive chart: open `lab/graph/index.html`. Schema: `lab/graph/SCHEMA.md`.
 
-**174 nodes, 390 edges.** project: 2, research_question: 21, hypothesis: 7, dataset: 24, assumption: 18, model_component: 19, experiment_plan: 16, result: 14, validation_event: 21, person: 1, agent: 2, decision: 29.
+**175 nodes, 391 edges.** project: 2, research_question: 21, hypothesis: 7, dataset: 24, assumption: 18, model_component: 19, experiment_plan: 16, result: 14, validation_event: 21, person: 1, agent: 2, decision: 30.
 
 ## Projects at a glance
 
 | Project | Status | Summary | Lead | Nodes |
 |---|---|---|---|---|
 | `project:_template` | toy | Copy this folder to start a project. Toy spread model on an invented 12-node network. Not research. | Pranav | 8 |
-| `project:agentcountry` | prototype | How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left. | Pranav | 101 |
+| `project:agentcountry` | prototype | How a loss of crude-oil production in one place leaves other places short as buyers compete for what is left. | Pranav | 102 |
 
 ## Diagram
 
@@ -182,15 +182,16 @@ graph LR
   n162["Model change 7: demand shocks"]:::decision
   n163["Model change 8: term-contract shares"]:::decision
   n164["Move agentcountry into atreya-labs with its full Git history"]:::decision
-  n165["Publish paper draft: 03 Clock Runs Out"]:::decision
-  n166["Publish paper draft: 06 Double Squeeze"]:::decision
-  n167["Publish paper draft: 07 Bloc Split"]:::decision
-  n168["Publish paper draft: agentcountry v4 main experiment"]:::decision
-  n169["Use the real 2017-2024 oil network (version 3)"]:::decision
-  n170["Run all research questions at the same time"]:::decision
-  n171["The lab runs agentcountry version 4 plans with agentcountry's own rules"]:::decision
-  n172["One shared graph for all of Atreya Labs"]:::decision
-  n173["One shared runner for all projects"]:::decision
+  n165["Publish paper draft: 01 Stockpile Shuffle"]:::decision
+  n166["Publish paper draft: 03 Clock Runs Out"]:::decision
+  n167["Publish paper draft: 06 Double Squeeze"]:::decision
+  n168["Publish paper draft: 07 Bloc Split"]:::decision
+  n169["Publish paper draft: agentcountry v4 main experiment"]:::decision
+  n170["Use the real 2017-2024 oil network (version 3)"]:::decision
+  n171["Run all research questions at the same time"]:::decision
+  n172["The lab runs agentcountry version 4 plans with agentcountry's own rules"]:::decision
+  n173["One shared graph for all of Atreya Labs"]:::decision
+  n174["One shared runner for all projects"]:::decision
   n54 -->|part_of| n0
   n59 -->|uses_data| n47
   n61 -->|part_of| n1
@@ -322,19 +323,20 @@ graph LR
   n163 -->|about| n88
   n164 -->|decided_by| n142
   n164 -->|part_of| n1
-  n165 -->|about| n110
-  n165 -->|about| n111
-  n166 -->|about| n113
-  n167 -->|about| n115
-  n168 -->|about| n118
-  n168 -->|about| n119
-  n169 -->|about| n84
-  n169 -->|part_of| n1
-  n170 -->|about| n173
-  n170 -->|decided_by| n142
-  n171 -->|about| n173
-  n172 -->|decided_by| n142
+  n165 -->|about| n108
+  n166 -->|about| n110
+  n166 -->|about| n111
+  n167 -->|about| n113
+  n168 -->|about| n115
+  n169 -->|about| n118
+  n169 -->|about| n119
+  n170 -->|about| n84
+  n170 -->|part_of| n1
+  n171 -->|about| n174
+  n171 -->|decided_by| n142
+  n172 -->|about| n174
   n173 -->|decided_by| n142
+  n174 -->|decided_by| n142
   n23 -->|answers| n8
   n24 -->|answers| n6
   n25 -->|answers| n6
@@ -760,7 +762,7 @@ _The output of a finished plan (CSV + manifest)._
 | id | Title | Status | Project | Summary | Files | Links |
 |---|---|---|---|---|---|---|
 | `result:_template:smoke` | Result: _template/smoke (6 runs) | not_validated | _template | 6 runs of projects/_template/experiments/smoke.json. Software check only. Proves the lab runner works on the toy model. Not a result. | `projects/_template/experiments/output/smoke.csv`<br>`projects/_template/experiments/output/smoke.manifest.json` | part_of `project:_template`<br>produced_by `plan:_template:smoke` |
-| `result:agentcountry:01-stockpile-shuffle.main` | Result: 01-stockpile-shuffle/main (108 runs) | not_validated | agentcountry | 108 runs of research/questions/01-stockpile-shuffle/main.json. Main plan. During a full closure of the Strait of Hormuz in the model, does a coordinated stock release by IEA-member stock holders cut total shortage, or mostly move it (for example from IEA members onto non-IEA importers)? No release vs release, under three allocation rules (proRata, history, needFirst), three closure lengths, two data versions and three years as in main_v4.json. | `research/questions/01-stockpile-shuffle/output/main.csv`<br>`research/questions/01-stockpile-shuffle/output/main.manifest.json` | about `hypothesis:agentcountry:01-stockpile-main`<br>answers `rq:energy-c1`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:01-stockpile-shuffle.main` |
+| `result:agentcountry:01-stockpile-shuffle.main` | Result: 01-stockpile-shuffle/main (108 runs) | not_validated | agentcountry | 108 runs of research/questions/01-stockpile-shuffle/main.json. Main plan. During a full closure of the Strait of Hormuz in the model, does a coordinated stock release by IEA-member stock holders cut total shortage, or mostly move it (for example from IEA members onto non-IEA importers)? No release vs release, under three allocation rules (proRata, history, needFirst), three closure lengths, two data versions and three years as in main_v4.json. | `research/questions/01-stockpile-shuffle/output/main.csv`<br>`research/questions/01-stockpile-shuffle/output/main.manifest.json` | about `hypothesis:agentcountry:01-stockpile-main`<br>answers `rq:energy-c1`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:01-stockpile-shuffle.main`<br>`decision:agentcountry:publish-paper-01-stockpile-shuffle` about this |
 | `result:agentcountry:01-stockpile-shuffle.smoke` | Result: 01-stockpile-shuffle/smoke (4 runs) | not_validated | agentcountry | 4 runs of research/questions/01-stockpile-shuffle/smoke.json. Software check only. Not a result. Four runs on the 2019 oil network: full Hormuz closure for 6 months, JODI stocks, with and without a release by IEA-member nodes, under two allocation rules. | `research/questions/01-stockpile-shuffle/output/smoke.csv`<br>`research/questions/01-stockpile-shuffle/output/smoke.manifest.json` | about `rq:energy-c1`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:01-stockpile-shuffle.smoke` |
 | `result:agentcountry:03-clock-runs-out.main` | Result: 03-clock-runs-out/main (420 runs) | not_validated | agentcountry | 420 runs of research/questions/03-clock-runs-out/main.json. Main plan, NODE-SHOCK VERSION (not a real strait closure). How many months can the whole Middle East (MEAST) node lose its oil output before stocks stop saving the places outside it? Swept over how long the loss lasts and how many days of stocks every place has (one number for every place). | `research/questions/03-clock-runs-out/output/main.csv`<br>`research/questions/03-clock-runs-out/output/main.manifest.json` | about `hypothesis:agentcountry:03-clock-main`<br>answers `rq:choke-q4`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:03-clock-runs-out.main`<br>`decision:agentcountry:publish-paper-03-clock-runs-out` about this |
 | `result:agentcountry:03-clock-runs-out.main_strait` | Result: 03-clock-runs-out/main_strait (420 runs) | not_validated | agentcountry | 420 runs of research/questions/03-clock-runs-out/main_strait.json. Main plan, STRAIT VERSION. How many months can the Strait of Hormuz stay closed before stocks stop saving the places outside the Gulf? Uses model change 2 (route closures on chokepoint tags): routes tagged 'hormuz' are closed, production everywhere carries on. Swept over how long the closure lasts, how much of the lane is closed, and how many days of stocks every place has (one number for every place). | `research/questions/03-clock-runs-out/output/main_strait.csv`<br>`research/questions/03-clock-runs-out/output/main_strait.manifest.json` | about `hypothesis:agentcountry:03-clock-strait`<br>answers `rq:choke-q4`<br>part_of `project:agentcountry`<br>produced_by `plan:agentcountry:03-clock-runs-out.main_strait`<br>`decision:agentcountry:publish-paper-03-clock-runs-out` about this |
@@ -819,7 +821,7 @@ _An AI tool or agent that works on the lab._
 | `agent:claude-code` | Claude Code (Claude Opus 5.5) | active |  | AI coding agent; wrote most agentcountry code and this lab scaffold. Every session is logged. | `projects/agentcountry/docs/ai-use-log.md`<br>`docs/ai-use-log.md`<br>`AGENTS.md` | `component:lab:agentcountry-adapter` produced_by this<br>`decision:agentcountry:audit-d1` produced_by this<br>`decision:agentcountry:audit-d2` produced_by this<br>`decision:agentcountry:audit-d3` produced_by this<br>`decision:agentcountry:audit-d4` produced_by this<br>`decision:agentcountry:audit-d5` produced_by this<br>`decision:agentcountry:audit-d6` produced_by this<br>`decision:agentcountry:audit-d7` produced_by this<br>`decision:agentcountry:audit-d8` produced_by this<br>`project:_template` produced_by this<br>`project:agentcountry` produced_by this |
 | `agent:github-copilot` | GitHub Copilot | retired |  | Wrote agentcountry's BACI crude-oil scripts and the PHASE3 documents (2026-12-17). | `projects/agentcountry/docs/ai-use-log.md` | `project:agentcountry` produced_by this |
 
-### decision (29)
+### decision (30)
 
 _A choice that was made, and why._
 
@@ -845,6 +847,7 @@ _A choice that was made, and why._
 | `decision:agentcountry:mc7-demand-shock` | Model change 7: demand shocks | open | agentcountry | Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject. | `research/MODEL_CHANGES.md`<br>`projects/agentcountry/docs/model-changes-overnight.md` | about `component:agentcountry:demand-shock`<br>about `component:agentcountry:model`<br>`rq:energy-c2` depends_on this<br>`rq:energy-c6` depends_on this |
 | `decision:agentcountry:mc8-term-contracts` | Model change 8: term-contract shares | open | agentcountry | A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject. | `research/MODEL_CHANGES.md`<br>`projects/agentcountry/docs/model-changes-overnight.md` | about `component:agentcountry:model`<br>about `component:agentcountry:term-contracts`<br>`rq:energy-c2` depends_on this |
 | `decision:agentcountry:migrate-with-history` | Move agentcountry into atreya-labs with its full Git history | accepted | agentcountry | For now projects/agentcountry is a snapshot; once current agentcountry work is pushed, scripts/import-agentcountry.sh brings in the real repo via git subtree. | `MIGRATION.md`<br>`scripts/import-agentcountry.sh` | decided_by `person:pranav`<br>part_of `project:agentcountry` |
+| `decision:agentcountry:publish-paper-01-stockpile-shuffle` | Publish paper draft: 01 Stockpile Shuffle | open | agentcountry | AI-drafted paper (papers/01-stockpile-shuffle/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post | `papers/01-stockpile-shuffle/main.tex`<br>`papers/01-stockpile-shuffle/main.pdf`<br>`papers/01-stockpile-shuffle/NUMBERS_CHECK.md` | about `result:agentcountry:01-stockpile-shuffle.main` |
 | `decision:agentcountry:publish-paper-03-clock-runs-out` | Publish paper draft: 03 Clock Runs Out | open | agentcountry | AI-drafted paper (papers/03-clock-runs-out/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post | `papers/03-clock-runs-out/main.tex`<br>`papers/03-clock-runs-out/main.pdf`<br>`papers/03-clock-runs-out/NUMBERS_CHECK.md` | about `result:agentcountry:03-clock-runs-out.main`<br>about `result:agentcountry:03-clock-runs-out.main_strait` |
 | `decision:agentcountry:publish-paper-06-double-squeeze` | Publish paper draft: 06 Double Squeeze | open | agentcountry | AI-drafted paper (papers/06-double-squeeze/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post | `papers/06-double-squeeze/main.tex`<br>`papers/06-double-squeeze/main.pdf`<br>`papers/06-double-squeeze/NUMBERS_CHECK.md` | about `result:agentcountry:06-double-squeeze.main` |
 | `decision:agentcountry:publish-paper-07-bloc-split` | Publish paper draft: 07 Bloc Split | open | agentcountry | AI-drafted paper (papers/07-bloc-split/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post | `papers/07-bloc-split/main.tex`<br>`papers/07-bloc-split/main.pdf`<br>`papers/07-bloc-split/NUMBERS_CHECK.md` | about `result:agentcountry:07-bloc-split.main` |
