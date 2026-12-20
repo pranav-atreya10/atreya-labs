@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:31:57.124Z",
+ "generated": "2026-12-20T07:34:41.210Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -681,14 +681,15 @@ window.LAB_GRAPH = {
    "folder": "research/questions/07-bloc-split"
   },
   {
-   "status": "planned",
+   "status": "done",
    "paths": [
-    "research/questions/03-clock-runs-out/main.json"
+    "research/questions/03-clock-runs-out/main.json",
+    "research/questions/03-clock-runs-out/RESULTS.md"
    ],
    "id": "hypothesis:agentcountry:03-clock-main",
    "type": "hypothesis",
    "title": "03 clock: stocks buy at least their face value (node-shock version)",
-   "summary": "AI-drafted, approved for an overnight run: with S days of stocks a Middle East output loss can last at least S/30 months before others short >5% of lost output; half loss clock >= full loss clock. Claim about the unvalidated model only.",
+   "summary": "AI-drafted, approved for an overnight run: with S days of stocks a Middle East output loss can last at least S/30 months before others short >5% of lost output; half-loss clock >= full-loss clock. Tested 2026-12-20: supported by the fixed rules (34/36, 30/30) in the unvalidated model only.",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },
@@ -1378,7 +1379,7 @@ window.LAB_GRAPH = {
    ]
   },
   {
-   "status": "planned",
+   "status": "done",
    "paths": [
     "research/questions/03-clock-runs-out/main.json"
    ],
@@ -1462,6 +1463,35 @@ window.LAB_GRAPH = {
    "csv_sha256": "bb6a36ac476ada55b44700674301fb2ac6a7e3f6b0f4e0282c176c34e95f50cc",
    "finished": "2026-12-19T21:09:47.904Z",
    "last_updated": "2026-12-19"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/03-clock-runs-out/output/main.csv",
+    "research/questions/03-clock-runs-out/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:03-clock-runs-out.main",
+   "type": "result",
+   "title": "Result: 03-clock-runs-out/main (420 runs)",
+   "summary": "420 runs of research/questions/03-clock-runs-out/main.json. Main plan, NODE-SHOCK VERSION (not a real strait closure). How many months can the whole Middle East (MEAST) node lose its oil output before stocks stop saving the places outside it? Swept over how long the loss lasts and how many days of stocks every place has (one number for every place).",
+   "project": "agentcountry",
+   "runs": 420,
+   "manifest": "research/questions/03-clock-runs-out/output/main.manifest.json",
+   "code_fingerprint": "1781dc36d5e62afca24047bd6640f0a1521b1623e22ac6ee46553508c1e5948f",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+    "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
+   },
+   "csv_sha256": "94276846fb5247de95ead0bc9e73719c1dc251eadf6bc36545b6cec8ed33b18b",
+   "finished": "2026-12-20T07:32:10.696Z",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "not_validated",
@@ -2865,6 +2895,28 @@ window.LAB_GRAPH = {
    "from": "result:_template:smoke",
    "type": "produced_by",
    "to": "plan:_template:smoke"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main",
+   "type": "about",
+   "to": "hypothesis:agentcountry:03-clock-main",
+   "note": "supported by the pre-registered rules; prototype, node-shock version"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main",
+   "type": "answers",
+   "to": "rq:choke-q4",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:03-clock-runs-out.main"
   },
   {
    "from": "result:agentcountry:03-clock-runs-out.smoke",
