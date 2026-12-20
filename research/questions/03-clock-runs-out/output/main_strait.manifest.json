@@ -1,0 +1,183 @@
+{
+  "plan": {
+    "purpose": "Main plan, STRAIT VERSION (a second, separate study next to main.json, the node-shock version). How many months can the Strait of Hormuz stay (partly) shut before stocks stop saving the places outside the Gulf? The Gulf keeps producing; only shipping on routes tagged 'hormuz' is cut (model change 2). Swept over how long the closure lasts, how much of the normal flow it stops, and stocks: the same days for every place ('uniform') or the days each place reports to JODI, with the swept days only for places that report none ('jodi', model change 4).",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q4",
+    "scenario": "scenario_strait.js",
+    "hypothesis": "In the strait version: (A) with the same stocks everywhere, stocks still buy at least their face value: with 30, 60 or 90 days for every place the clock is at least 1, 2 or 3 months, in at least 80% of the checks and in more than half of the checks for every year, data version and severity; the failures, if any, will be a full closure with only 30 days of stocks. (B) With the reported JODI stocks and no stocks at the places that report none, the clock is 0 for both a half and a full closure. (C) At 60 and 90 days, the JODI version has a clock no longer than the uniform version with the same days. Reason (model rules and input data only): a full closure stops about 17 to 18.5 million barrels a day of normal flow (all exports of SAU and MEAST in the assumed tags), about a quarter of the crude use outside the Gulf, while spare output outside the Gulf is only about 1.6 million barrels a day, so most blocked oil must become shortage or be covered by stocks; switching spreads the gap over many buyers, so each place's monthly gap is well below its whole use and S days of stocks last longer than S days of closure. But the closure also keeps hurting during the 4 repair months, and Japan, Taiwan, Korea, South Asia and Oceania get 65% to 95% of their crude through Hormuz, so with only 30 days the most dependent places run dry early. Stocks are used only at home and never change trade, so each place's shortage depends only on its own stocks. China, South-East Asia, South Asia and most of Africa and Latin America report no JODI stocks and are large Hormuz buyers, so with no stocks there the shortage outside the Gulf passes 5% of the blocked oil at once (B). At 60 and 90 days, most large Hormuz buyers that report to JODI report fewer days (India 9 to 12, Korea 36 to 45, Taiwan 28 to 37); only Japan reports many more (127 to 151), so the JODI version should be worse or equal (C).",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+      "Drafted on 20 December 2026 before this plan or any strait-closure run was made. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he has not read this exact wording yet.",
+      "What the AI had seen before writing it: the node-shock results of this question (main.json, RESULTS.md: clocks for a loss of Middle East output), and input data only for the strait (Hormuz flows, each place's share of crude through Hormuz, spare output, JODI stock days, all computed from the network files, no simulation run). The hypothesis and these analysis rules were written BEFORE the software check smoke_strait.json (2019 only) was run; that check was run only to make sure the new columns work, and it is disclosed in RESULTS_strait.md.",
+      "The model (agentcountry version 4, with the overnight model changes 2 and 4, which Pranav has not accepted) is an unvalidated prototype. This is a claim about the model, not about real countries.",
+      "Strait version: the route tags (which routes cross Hormuz) rest on ASSUMED port choices (projects/agentcountry/data/route-tags.json). Saudi Arabia exports only through Ras Tanura there, so every Saudi route crosses Hormuz; in reality the East-West pipeline to Yanbu and the Habshan-Fujairah pipeline bypass the strait. Pipeline flows cannot be told apart from tanker flows in the model."
+    ],
+    "approved": true,
+    "analysis": [
+      "Outcome per run: r = outsideRatio = shortOutsideGulfChecked / hormuzBlocked. shortOutsideGulfChecked is the total shortage (million barrels, whole run) at every place except SAU and MEAST (the 'Gulf': every one of their exports crosses Hormuz in the assumed tags), leaving out the places whose data are unreliable that year. hormuzBlocked is the normal flow on Hormuz routes that the closure stops, summed over the run (flow x share closed, every step). r is 'how much of the oil that normally passes the strait, and could not, turned into shortage outside the Gulf'. A closure is not a loss of output: the Gulf keeps producing, so the node-shock outcome (shortage / lost output) does not exist here.",
+      "Stocks 'still save you' in a run if r <= 0.05 (5%). The clock for one group (data, year, closureSeverity, stockMode, stockDays) = the longest closureMonths D in the grid such that r <= 0.05 for D and every shorter D in the grid. 0 if r > 0.05 already at 1 month. If every D passes, the clock is written '12 or more' (stored as 12).",
+      "Required minimum m(S): m(0) = 0, m(15) = 0, m(30) = 1, m(60) = 2, m(90) = 3 months.",
+      "Test A: stockMode uniform, for each data version, year and closureSeverity (12 groups) and each S in 30, 60, 90: clock(S) >= m(S). 36 checks. Passes if it holds in at least 80% of the 36 (at least 29) AND in more than half of the checks for every year, every data version and every severity.",
+      "Test B: stockMode jodi with stockDays 0 (places that report no JODI stocks hold none), for each data version, year and closureSeverity: clock = 0. 12 groups. Passes if it holds in at least 10 of 12.",
+      "Test C: for each data version, year, closureSeverity and S in 60, 90: clock(jodi, S) <= clock(uniform, S) (a tie counts as holding). 24 checks. Passes if it holds in at least 80% (at least 20 of 24).",
+      "Verdict: supported if Tests A, B and C all pass. Mixed if exactly two pass. Not supported if one or none passes.",
+      "Expectations stated in advance but NOT part of the verdict: (i) with uniform stocks of 0 days and a 1-month closure, r >= 0.75 in every data version, year and severity; (ii) for the same data version, year, severity and uniform S, the strait clock is no longer than the node-shock clock in analysis/clocks.csv (60 matched pairs; the two 'severity' settings mean different things: share of MEAST output lost there, share of the normal Hormuz flow stopped here). Both are reported descriptively and change neither this verdict nor the node-shock verdict.",
+      "Sanity check, not part of the verdict: within each stockMode the clock should never fall as stockDays rises (stocks never change trade in the model). If it falls anywhere, report it as a possible bug. Also report shortGulf (the Gulf's own shortage, expected near 0).",
+      "Sensitivity, not part of the verdict: the clock with 2% and 10% thresholds instead of 5%, and the clock that uses worstMonthOutside <= 0.005 (no month in which the checked places outside the Gulf are short by more than 0.5% of their use).",
+      "Report every year, data version, severity and stock mode, including those that disagree. 5%, 80%, m(S) and the Gulf = SAU + MEAST are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values."
+    ],
+    "notes": [
+      "840 runs: 2 data versions x 3 years x 2 closure severities x 7 closure lengths x 2 stock modes x 5 stock levels.",
+      "Fixed settings copy main.json / main_v4.json (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, switching 0.4, steps 40). The closure starts at step 2 and is repaired over 4 steps, like the node shock in main.json.",
+      "agentcountry needs a target for every run. It is MEAST with severity 0 (and duration 0, repair 0), so no place loses output and targetSpare has no effect. Measures timed from the main shock (recoverySteps, lostOutput, passedOnPerLostBarrel) mean nothing in this plan; the scenario columns are used instead.",
+      "hormuzRoom 'flow' (fixed): every Hormuz route's capacity is set to its normal flow before the run. In unchanged agentcountry a closed lane carries capacity x share open and capacity is 3 x normal flow, so a closure of 50% would block nothing. See scenario_strait.js and notes/strait-version.md.",
+      "In stockMode jodi, stockDays is the fallback for places with no JODI stock days (in 2018-2022, 18 or 19 of the 40 places, among them CHN, RUS, MEAST, SASIA, SEASIA, EASIA, most of Africa and Latin America). Places that report keep their reported days whatever stockDays is.",
+      "Severity 0.5 here = half of the normal Hormuz flow cannot pass. Severity 0.5 in main.json = half of MEAST's output is lost. They are not the same shock."
+    ],
+    "fixed": {
+      "target": "MEAST",
+      "severity": 0,
+      "startStep": 2,
+      "duration": 0,
+      "repair": 0,
+      "sellerRule": "choice",
+      "sellerStrength": 30,
+      "spareWhere": "even",
+      "spareShare": 0.03,
+      "spareResidual": 0.1,
+      "targetSpare": 0,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "switching": 0.4,
+      "steps": 40,
+      "closureStart": 2,
+      "closureRepair": 4,
+      "hormuzRoom": "flow"
+    },
+    "grid": {
+      "data": [
+        "reported",
+        "corrected"
+      ],
+      "year": [
+        2018,
+        2020,
+        2022
+      ],
+      "closureSeverity": [
+        0.5,
+        1
+      ],
+      "closureMonths": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        12
+      ],
+      "stockMode": [
+        "uniform",
+        "jodi"
+      ],
+      "stockDays": [
+        0,
+        15,
+        30,
+        60,
+        90
+      ]
+    },
+    "output": "output/main_strait.csv"
+  },
+  "runs": 840,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/03-clock-runs-out/scenario_strait.js": "4cd0cb6813ca5b39b08471c2cb1b4c6d646d53c01215a03acde131f9e44758b7"
+  },
+  "git_commit": "701156469ba5754c7791dd0ad281e206294fccfb",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "0c5aaa867defc5bc4397e1c4f71174d502540506b72b5ef7b0122fe3d93334ff",
+  "excluded_from_place_conclusions": {
+    "2018": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CAN": "Graded poor in 2018 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2020": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CARIB": "Graded poor in 2020 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2022": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "ZAF": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "OCEANIA": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "WAFR": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "CARIB": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    }
+  },
+  "question": "research/questions/03-clock-runs-out",
+  "question_node": "rq:choke-q4",
+  "project": "agentcountry",
+  "scenario": "research/questions/03-clock-runs-out/scenario_strait.js"
+}

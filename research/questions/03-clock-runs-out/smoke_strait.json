@@ -1,0 +1,55 @@
+{
+  "purpose": "SOFTWARE CHECK for the strait version (not a result): do the scenario columns work, is there no shortage without a closure, and does a 50% closure block anything when Hormuz routes keep agentcountry's 3 x flow capacity (hormuzRoom 'model')? 2019 only, 48 runs.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q4",
+  "scenario": "scenario_strait.js",
+  "software_check": true,
+  "notes": [
+    "Run AFTER main_strait.json (hypothesis and analysis) was committed as 7011564."
+  ],
+  "fixed": {
+    "target": "MEAST",
+    "severity": 0,
+    "startStep": 2,
+    "duration": 0,
+    "repair": 0,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "spareResidual": 0.1,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "steps": 40,
+    "closureStart": 2,
+    "closureRepair": 4,
+    "data": "corrected",
+    "year": 2019
+  },
+  "grid": {
+    "closureSeverity": [
+      0,
+      0.5,
+      1
+    ],
+    "hormuzRoom": [
+      "flow",
+      "model"
+    ],
+    "closureMonths": [
+      1,
+      3
+    ],
+    "stockMode": [
+      "uniform",
+      "jodi"
+    ],
+    "stockDays": [
+      0,
+      30
+    ]
+  },
+  "output": "output/smoke_strait.csv"
+}

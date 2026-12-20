@@ -112,3 +112,7 @@ From `output/main.manifest.json` (git commit `344352c`, no uncommitted model cha
 - `projects/agentcountry/simulation/tools/experiment.js`: `5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d`
 - `lab/adapters/agentcountry.js`: `e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81`
 - Other files (oil data, network, geography): see the manifest.
+
+## Strait version
+
+Strait version: see RESULTS_strait.md

@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:10:50.199Z",
+ "generated": "2026-12-20T08:25:53.693Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -690,6 +690,19 @@ window.LAB_GRAPH = {
    "type": "hypothesis",
    "title": "03 clock: stocks buy at least their face value (node-shock version)",
    "summary": "AI-drafted, approved for an overnight run: with S days of stocks a Middle East output loss can last at least S/30 months before others short >5% of lost output; half-loss clock >= full-loss clock. Tested 2026-12-20: supported by the fixed rules (34/36, 30/30) in the unvalidated model only.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/03-clock-runs-out/main_strait.json",
+    "research/questions/03-clock-runs-out/RESULTS_strait.md"
+   ],
+   "id": "hypothesis:agentcountry:03-clock-strait",
+   "type": "hypothesis",
+   "title": "03 clock, strait version: face value with uniform stocks; JODI stocks give a 0 clock",
+   "summary": "AI-drafted, approved for an overnight run: in a Hormuz closure (model change 2), uniform S days of stocks give a clock >= S/30 months (A); JODI stocks with none elsewhere give clock 0 (B); JODI clock <= uniform clock at 60/90 days (C). Tested 2026-12-20: mixed by the fixed rules (A failed 24/36, full closure at 30 and 60 days; B 12/12; C 24/24), unvalidated model only.",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },
@@ -1630,6 +1643,20 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
+   "status": "done",
+   "paths": [
+    "research/questions/03-clock-runs-out/main_strait.json",
+    "research/questions/03-clock-runs-out/scenario_strait.js"
+   ],
+   "id": "plan:agentcountry:03-clock-runs-out.main_strait",
+   "type": "experiment_plan",
+   "title": "03-clock-runs-out main_strait plan",
+   "summary": "Strait version: Hormuz closure (assumed route tags) swept over closureMonths 1-12, closureSeverity 0.5/1 (share of normal flow), stocks uniform 0-90 days or JODI with 0-90 fallback, 2018/2020/2022, both data versions. 840 runs. Scenario scenario_strait.js.",
+   "project": "agentcountry",
+   "needs_hypothesis": true,
+   "last_updated": "2026-12-20"
+  },
+  {
    "status": "active",
    "paths": [
     "research/questions/03-clock-runs-out/smoke.json"
@@ -1641,6 +1668,19 @@ window.LAB_GRAPH = {
    "project": "agentcountry",
    "needs_hypothesis": false,
    "last_updated": "2026-12-19"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/03-clock-runs-out/smoke_strait.json"
+   ],
+   "id": "plan:agentcountry:03-clock-runs-out.smoke_strait",
+   "type": "experiment_plan",
+   "title": "03-clock-runs-out smoke_strait plan",
+   "summary": "Software check for the strait scenario (2019, 48 runs): columns work, no shortage without a closure, and with agentcountry capacity (3 x flow) a 50% closure blocks nothing. Not a result.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
   },
   {
    "status": "active",
@@ -1781,6 +1821,37 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "94276846fb5247de95ead0bc9e73719c1dc251eadf6bc36545b6cec8ed33b18b",
    "finished": "2026-12-20T07:32:10.696Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/03-clock-runs-out/output/main_strait.csv",
+    "research/questions/03-clock-runs-out/output/main_strait.manifest.json"
+   ],
+   "id": "result:agentcountry:03-clock-runs-out.main_strait",
+   "type": "result",
+   "title": "Result: 03-clock-runs-out/main_strait (840 runs)",
+   "summary": "840 runs of research/questions/03-clock-runs-out/main_strait.json. Main plan, STRAIT VERSION (a second, separate study next to main.json, the node-shock version). How many months can the Strait of Hormuz stay (partly) shut before stocks stop saving the places outside the Gulf? The Gulf keeps producing; only shipping on routes tagged 'hormuz' is cut (model change 2). Swept over how long the closure lasts, how much of the normal flow it stops, and stocks: the same days for every place ('uniform') or the days each place reports to JODI, with the swept days only for places that report none ('jodi', model change 4).",
+   "project": "agentcountry",
+   "runs": 840,
+   "manifest": "research/questions/03-clock-runs-out/output/main_strait.manifest.json",
+   "code_fingerprint": "a44bae3fead7b8588eac4035973941a2e601f582033afe6b3265d4b85647fe49",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/03-clock-runs-out/scenario_strait.js": "4cd0cb6813ca5b39b08471c2cb1b4c6d646d53c01215a03acde131f9e44758b7"
+   },
+   "csv_sha256": "0c5aaa867defc5bc4397e1c4f71174d502540506b72b5ef7b0122fe3d93334ff",
+   "finished": "2026-12-20T08:22:31.962Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -3313,6 +3384,12 @@ window.LAB_GRAPH = {
    "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
   },
   {
+   "from": "hypothesis:agentcountry:03-clock-strait",
+   "type": "answers",
+   "to": "rq:choke-q4",
+   "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+  },
+  {
    "from": "hypothesis:agentcountry:07-bloc-main",
    "type": "answers",
    "to": "rq:sanc-q8"
@@ -3369,12 +3446,47 @@ window.LAB_GRAPH = {
    "to": "hypothesis:agentcountry:03-clock-main"
   },
   {
+   "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+   "type": "about",
+   "to": "rq:choke-q4"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc2-chokepoint-tags"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+   "type": "depends_on",
+   "to": "decision:agentcountry:mc4-stocks-release"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.main_strait",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:03-clock-strait"
+  },
+  {
    "from": "plan:agentcountry:03-clock-runs-out.smoke",
    "type": "about",
    "to": "rq:choke-q4"
   },
   {
    "from": "plan:agentcountry:03-clock-runs-out.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.smoke_strait",
+   "type": "about",
+   "to": "rq:choke-q4"
+  },
+  {
+   "from": "plan:agentcountry:03-clock-runs-out.smoke_strait",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -3543,6 +3655,28 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:03-clock-runs-out.main",
    "type": "produced_by",
    "to": "plan:agentcountry:03-clock-runs-out.main"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main_strait",
+   "type": "about",
+   "to": "hypothesis:agentcountry:03-clock-strait",
+   "note": "mixed by the pre-registered rules; prototype, assumed route tags"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main_strait",
+   "type": "answers",
+   "to": "rq:choke-q4",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main_strait",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:03-clock-runs-out.main_strait",
+   "type": "produced_by",
+   "to": "plan:agentcountry:03-clock-runs-out.main_strait"
   },
   {
    "from": "result:agentcountry:03-clock-runs-out.smoke",

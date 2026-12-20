@@ -1,0 +1,200 @@
+{
+  "verdict": "mixed",
+  "testA": {
+    "pass": 24,
+    "of": 36,
+    "share": 0.667,
+    "passes_test": false,
+    "by": {
+      "data=reported": "12/18",
+      "data=corrected": "12/18",
+      "year=2018": "8/12",
+      "year=2020": "8/12",
+      "year=2022": "8/12",
+      "severity=0.5": "18/18",
+      "severity=1": "6/18",
+      "stockDays=30": "6/12",
+      "stockDays=60": "6/12",
+      "stockDays=90": "12/12"
+    },
+    "fails": [
+      [
+        "reported",
+        2018,
+        1,
+        30
+      ],
+      [
+        "reported",
+        2018,
+        1,
+        60
+      ],
+      [
+        "reported",
+        2020,
+        1,
+        30
+      ],
+      [
+        "reported",
+        2020,
+        1,
+        60
+      ],
+      [
+        "reported",
+        2022,
+        1,
+        30
+      ],
+      [
+        "reported",
+        2022,
+        1,
+        60
+      ],
+      [
+        "corrected",
+        2018,
+        1,
+        30
+      ],
+      [
+        "corrected",
+        2018,
+        1,
+        60
+      ],
+      [
+        "corrected",
+        2020,
+        1,
+        30
+      ],
+      [
+        "corrected",
+        2020,
+        1,
+        60
+      ],
+      [
+        "corrected",
+        2022,
+        1,
+        30
+      ],
+      [
+        "corrected",
+        2022,
+        1,
+        60
+      ]
+    ]
+  },
+  "testB": {
+    "pass": 12,
+    "of": 12,
+    "passes_test": true,
+    "fails": []
+  },
+  "testC": {
+    "pass": 24,
+    "of": 24,
+    "share": 1.0,
+    "passes_test": true,
+    "fails": []
+  },
+  "sanity_clock_falls": [],
+  "max_shortGulf": 0.0,
+  "expectation_i_r_uniform0_1month": {
+    "min": 0.8164,
+    "max": 0.9747,
+    "holds": 12,
+    "of": 12,
+    "values": {
+      "reported 2018 sev0.5": 0.8352,
+      "reported 2018 sev1": 0.9701,
+      "reported 2020 sev0.5": 0.8241,
+      "reported 2020 sev1": 0.9747,
+      "reported 2022 sev0.5": 0.8199,
+      "reported 2022 sev1": 0.9554,
+      "corrected 2018 sev0.5": 0.835,
+      "corrected 2018 sev1": 0.9666,
+      "corrected 2020 sev0.5": 0.8164,
+      "corrected 2020 sev1": 0.9546,
+      "corrected 2022 sev0.5": 0.8172,
+      "corrected 2022 sev1": 0.9532
+    }
+  },
+  "expectation_ii_strait_le_node": {
+    "holds": 60,
+    "of": 60
+  },
+  "median_clock": {
+    "r<=5% (verdict)": {
+      "uniform": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 1.0,
+        "60": 3.5,
+        "90": 6.0
+      },
+      "jodi": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 0.0,
+        "60": 0.0,
+        "90": 0.0
+      }
+    },
+    "r<=2%": {
+      "uniform": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 0.5,
+        "60": 2.0,
+        "90": 4.0
+      },
+      "jodi": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 0.0,
+        "60": 0.0,
+        "90": 0.0
+      }
+    },
+    "r<=10%": {
+      "uniform": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 1.5,
+        "60": 4.5,
+        "90": 8.0
+      },
+      "jodi": {
+        "0": 0.0,
+        "15": 0.5,
+        "30": 1.0,
+        "60": 1.0,
+        "90": 1.0
+      }
+    },
+    "worstMonthOutside<=0.005": {
+      "uniform": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 0.5,
+        "60": 2.0,
+        "90": 3.0
+      },
+      "jodi": {
+        "0": 0.0,
+        "15": 0.0,
+        "30": 0.0,
+        "60": 0.0,
+        "90": 0.0
+      }
+    }
+  }
+}
