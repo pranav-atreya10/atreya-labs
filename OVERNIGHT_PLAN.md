@@ -8,6 +8,7 @@ Tick items (`[x]`) as they finish, add blockers under each item, and push this f
 - AI-drafted hypotheses may be used, and plans may be approved and run. Every plan, result and paper must say: **"Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run."** The model is an **unvalidated prototype**: never present simulation output as a real-world finding.
 - Push straight to `main` of `pranav-atreya10/atreya-labs`, only after all tests pass: `node --test lab/tests/*.test.js`, `node --test projects/_template/tests/*.test.js`, `cd projects/agentcountry && node --test simulation/tests/*.test.js`, `node lab/graph/graph.js check`. Never force-push. Commit with `-c user.name="Atreya Labs" -c user.email="lab@atreya.invalid"`.
 - Papers: author line "Pranav Atreya, Atreya Labs", with a plain AI-assistance statement. Do not submit anything anywhere.
+- Data downloads: the workspace shell only reaches package registries and GitHub. If a raw data file (for example CEPII BACI for a new product) cannot be fetched, do not try other routes (no Playwright, browser or mirror workarounds). Skip that item and list in `MORNING_SUMMARY.md` exactly which files Pranav should download and where to put them.
 - Work in parallel: one subagent per independent item, each in its own worktree (`scripts/new-workspace.sh`), touching only its own files plus the graph. Turn on the graph merge driver first (`scripts/setup-graph-merge.sh`), merge branches, re-run all tests, then push.
 
 ## Done before the runs (01:30)
