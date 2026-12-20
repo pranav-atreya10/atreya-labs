@@ -67,12 +67,13 @@
     "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
     "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
     "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
-    "research/questions/07-bloc-split/scenario.js": "55f9fb118b1a7ce7a5ee5209007da5add2dc171934017dbf657ff5d466b0388a"
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+    "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
   },
-  "git_commit": "f44e2e6afcab6ba273e8e3284ada0c00d3b5d0a5",
-  "uncommitted_changes": true,
+  "git_commit": "a99925f9d664273f6a796eeab59e5a0d2cb3eb4d",
+  "uncommitted_changes": false,
   "node_version": "v22.23.5",
-  "results_sha256": "41a386cc07f597889cde36bf03b82415d7eb1c519c05d823e87d94876f3265c3",
+  "results_sha256": "592a1a355725a31502befadf6d12c7d07316ff7f8762de727b1d990f3fea628f",
   "excluded_from_place_conclusions": {
     "2019": {
       "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",

@@ -651,6 +651,18 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "proposed",
+      "paths": [
+        "research/questions/07-bloc-split/main.json"
+      ],
+      "id": "hypothesis:agentcountry:07-bloc-main",
+      "type": "hypothesis",
+      "title": "Bloc cap: no effect for a Russia shock, shifts shortage to the West otherwise",
+      "summary": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. (A) Russia shock: capping cross-bloc routes changes lost by <=1%. (B) SAU/USA/MEAST shocks: cap raises West shortage and lowers unaligned shortage. Claim about the model, not real countries.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "hypothesis:agentcountry:main",
       "type": "hypothesis",
@@ -927,6 +939,24 @@
       "last_updated": "2026-12-19"
     },
     {
+      "status": "active",
+      "paths": [
+        "research/questions/07-bloc-split/data/blocs.sanctions2022.source.json"
+      ],
+      "id": "dataset:russia-unfriendly-list-2022",
+      "type": "dataset",
+      "title": "Russia unfriendly countries list (March 2022)",
+      "summary": "Russian government list (Order 430-r, March 2022) of countries that imposed or joined sanctions on Russia; read via Al Jazeera 8 Mar 2022 and Wikipedia, accessed 2026-12-20.",
+      "source_url": "https://www.aljazeera.com/news/2022/3/8/russia-deals-with-unfriendly-countries-require-moscow-approval",
+      "source_urls": [
+        "https://www.aljazeera.com/news/2022/3/8/russia-deals-with-unfriendly-countries-require-moscow-approval",
+        "https://en.wikipedia.org/wiki/Unfriendly_countries_and_territories_list"
+      ],
+      "licence": "not recorded, check",
+      "years": "2022",
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "proposed",
       "paths": [
         "research/questions.json",
@@ -1030,7 +1060,7 @@
       ]
     },
     {
-      "status": "assumed",
+      "status": "retired",
       "paths": [
         "research/questions/07-bloc-split/data/blocs.assumed.json",
         "research/questions/07-bloc-split/scenario.js"
@@ -1038,10 +1068,25 @@
       "id": "assumption:agentcountry:bloc-list-placeholder",
       "type": "assumption",
       "title": "Bloc list for The Bloc Split (PLACEHOLDER)",
-      "summary": "Which node is in which trade bloc. Picked by an AI only to test the software; not sourced. Pranav must replace it.",
+      "summary": "REPLACED for research runs by assumption:agentcountry:bloc-list-sanctions2022 (data/blocs.sanctions2022.json). Kept unchanged only for smoke.json and the lab tests; not sourced.",
       "project": "agentcountry",
       "setting": "blocs",
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "research/questions/07-bloc-split/data/blocs.sanctions2022.json",
+        "research/questions/07-bloc-split/data/blocs.sanctions2022.source.json",
+        "research/questions/07-bloc-split/analysis/check_blocs.js"
+      ],
+      "id": "assumption:agentcountry:bloc-list-sanctions2022",
+      "type": "assumption",
+      "title": "Bloc list: 2022 sanctions blocs",
+      "summary": "West = nodes where most member countries are on the March 2022 sanctions (unfriendly) list (15 nodes); East = RUS only; all others unaligned. Mapping rule is a judgement call.",
+      "project": "agentcountry",
+      "setting": "blocList",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -1375,6 +1420,19 @@
       "last_updated": "2026-12-19"
     },
     {
+      "status": "active",
+      "paths": [
+        "research/questions/07-bloc-split/smoke.sanctions.json"
+      ],
+      "id": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "experiment_plan",
+      "title": "07-bloc-split smoke.sanctions plan",
+      "summary": "Software check only. Not a result. Two runs (blocs off and cap) of a Germany shock on the 2019 network with the SOURCED 2022 sanctions bloc list (blocList sanctions2022), to prove the new bloc file and columns work. Germany and 2019 are on purpose NOT in main.json, so this check says nothing about the main plan's shocks.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "plan:agentcountry:main",
       "type": "experiment_plan",
@@ -1492,7 +1550,7 @@
       "project": "agentcountry",
       "runs": 3,
       "manifest": "research/questions/07-bloc-split/output/smoke.manifest.json",
-      "code_fingerprint": "eeb7402707d2b4557b043cf919889044bf7fed3c2a1fde5a3adce92c9c8dd8cf",
+      "code_fingerprint": "bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65",
       "code_files": {
         "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
         "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
@@ -1504,10 +1562,43 @@
         "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
         "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
         "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
-        "research/questions/07-bloc-split/scenario.js": "55f9fb118b1a7ce7a5ee5209007da5add2dc171934017dbf657ff5d466b0388a"
+        "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+        "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
       },
-      "csv_sha256": "41a386cc07f597889cde36bf03b82415d7eb1c519c05d823e87d94876f3265c3",
-      "finished": "2026-12-20T07:26:39.514Z",
+      "csv_sha256": "592a1a355725a31502befadf6d12c7d07316ff7f8762de727b1d990f3fea628f",
+      "finished": "2026-12-20T07:40:23.021Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/07-bloc-split/output/smoke.sanctions.csv",
+        "research/questions/07-bloc-split/output/smoke.sanctions.manifest.json"
+      ],
+      "id": "result:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "result",
+      "title": "Result: 07-bloc-split/smoke.sanctions (2 runs)",
+      "summary": "2 runs of research/questions/07-bloc-split/smoke.sanctions.json. Software check only. Not a result. Two runs (blocs off and cap) of a Germany shock on the 2019 network with the SOURCED 2022 sanctions bloc list (blocList sanctions2022), to prove the new bloc file and columns work. Germany and 2019 are on purpose NOT in main.json, so this check says nothing about the main plan's shocks.",
+      "project": "agentcountry",
+      "runs": 2,
+      "manifest": "research/questions/07-bloc-split/output/smoke.sanctions.manifest.json",
+      "code_fingerprint": "bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+        "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+        "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+        "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
+        "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+        "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
+      },
+      "csv_sha256": "73113683695d5a4452f14a75a4e70491d27718090966cd2092c6766c9b19e007",
+      "finished": "2026-12-20T07:40:23.193Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -2147,6 +2238,11 @@
       "to": "project:_template"
     },
     {
+      "from": "assumption:agentcountry:bloc-list-sanctions2022",
+      "type": "uses_data",
+      "to": "dataset:russia-unfriendly-list-2022"
+    },
+    {
       "from": "assumption:agentcountry:fixed-demand",
       "type": "part_of",
       "to": "project:agentcountry"
@@ -2701,6 +2797,11 @@
       "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
     },
     {
+      "from": "hypothesis:agentcountry:07-bloc-main",
+      "type": "answers",
+      "to": "rq:sanc-q8"
+    },
+    {
       "from": "hypothesis:agentcountry:main",
       "type": "answers",
       "to": "rq:agentcountry:switching"
@@ -2767,6 +2868,16 @@
     },
     {
       "from": "plan:agentcountry:07-bloc-split.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "about",
+      "to": "rq:sanc-q8"
+    },
+    {
+      "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -2906,6 +3017,22 @@
       "from": "result:agentcountry:07-bloc-split.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:07-bloc-split.smoke"
+    },
+    {
+      "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "about",
+      "to": "rq:sanc-q8",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
+      "type": "produced_by",
+      "to": "plan:agentcountry:07-bloc-split.smoke.sanctions"
     },
     {
       "from": "result:agentcountry:smoke",
@@ -3668,6 +3795,11 @@
       "type": "depends_on",
       "to": "assumption:agentcountry:bloc-list-placeholder",
       "note": "the scenario uses it; replace before any main run"
+    },
+    {
+      "from": "rq:sanc-q8",
+      "type": "depends_on",
+      "to": "assumption:agentcountry:bloc-list-sanctions2022"
     },
     {
       "from": "rq:sanc-q8",

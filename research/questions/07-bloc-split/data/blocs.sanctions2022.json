@@ -1,0 +1,39 @@
+{
+  "what": "Which agentcountry node is in which bloc for The Bloc Split, based on which countries imposed sanctions on Russia in 2022. The bloc split is an ASSUMPTION built from a sourced list; the mapping rule below is a judgement call.",
+  "made": "2026-12-20, by an AI (Claude) for an overnight run; Pranav Atreya to check.",
+  "source": "Russia's government list of 'unfriendly' countries and territories of 5-7 March 2022 (Government Order No. 430-r), as reported by Al Jazeera on 8 March 2022 and listed on Wikipedia. The list names the countries that imposed or joined sanctions on Russia after the invasion of Ukraine. See blocs.sanctions2022.source.json.",
+  "list_used": "March 2022 version: the 27 EU member states, Albania, Andorra, Australia, Canada, Iceland, Japan, Liechtenstein, Micronesia, Monaco, Montenegro, New Zealand, North Macedonia, Norway, San Marino, Singapore, South Korea, Switzerland, Taiwan, Ukraine, United Kingdom, United States. Later additions (Bahamas, July 2022) are not used.",
+  "rule": "1) A standalone-country node is West if that country is on the March 2022 list. 2) A region node is West if MORE THAN HALF of its member countries (the 'countries' in projects/agentcountry/simulation/js/geography.js; territories are not counted) are on the list; otherwise it is unaligned. 3) East = the Russia node only. Belarus (Russia's closest ally) sits inside the Eastern Europe region, which rule 2 makes West, so it cannot be East. 4) Every other node is unaligned (a connector). A route between West and East is cross-bloc; routes touching an unaligned node are never cut.",
+  "regions": {
+    "NORDIC":  { "members": "DK FI IS NO SE", "on_list": "DK FI IS NO SE", "share": "5/5", "bloc": "West" },
+    "BALTIC":  { "members": "EE LV LT", "on_list": "EE LV LT", "share": "3/3", "bloc": "West" },
+    "WEUR":    { "members": "AT BE IE LI LU MC NL CH", "on_list": "AT BE IE LI LU MC NL CH", "share": "8/8", "bloc": "West" },
+    "SEUR":    { "members": "AD IT MT PT SM ES VA", "on_list": "AD IT MT PT SM ES", "share": "6/7", "bloc": "West" },
+    "EEUR":    { "members": "BY CZ HU MD PL SK UA", "on_list": "CZ HU PL SK UA", "share": "5/7", "bloc": "West" },
+    "BALKAN":  { "members": "AL BA BG HR GR XK ME MK RO RS SI", "on_list": "AL BG HR GR ME MK RO SI", "share": "8/11", "bloc": "West" },
+    "CASIA":   { "members": "AM AZ GE KZ KG MN TJ TM UZ", "on_list": "", "share": "0/9", "bloc": "unaligned" },
+    "MEAST":   { "members": "BH CY IR IQ IL JO KW LB OM PS QA SY AE YE", "on_list": "CY", "share": "1/14", "bloc": "unaligned" },
+    "SASIA":   { "members": "AF BD BT MV NP PK LK", "on_list": "", "share": "0/7", "bloc": "unaligned" },
+    "SEASIA":  { "members": "BN KH LA MY MM PH SG TH TL VN", "on_list": "SG", "share": "1/10", "bloc": "unaligned" },
+    "EASIA":   { "members": "(no countries; territories HK MO)", "on_list": "", "share": "0/0", "bloc": "unaligned" },
+    "OCEANIA": { "members": "FJ KI MH FM NR NZ PW PG WS SB TO TV VU", "on_list": "FM NZ", "share": "2/13", "bloc": "unaligned" },
+    "NAFR":    { "members": "DZ EG LY MA SD TN", "on_list": "", "share": "0/6", "bloc": "unaligned" },
+    "WAFR":    { "members": "BJ BF CV CI GM GH GN GW LR ML MR NE NG SN SL TG", "on_list": "", "share": "0/16", "bloc": "unaligned" },
+    "CAFR":    { "members": "AO CM CF TD CG CD GQ GA ST", "on_list": "", "share": "0/9", "bloc": "unaligned" },
+    "EAFR":    { "members": "BI KM DJ ER ET KE MG MW MU MZ RW SC SO SS UG TZ ZM ZW", "on_list": "", "share": "0/18", "bloc": "unaligned" },
+    "SAFR":    { "members": "BW LS NA SZ", "on_list": "", "share": "0/4", "bloc": "unaligned" },
+    "CAMER":   { "members": "BZ CR SV GT HN NI PA", "on_list": "", "share": "0/7", "bloc": "unaligned" },
+    "CARIB":   { "members": "AG BS BB CU DM DO GD GY HT JM KN LC SR VC TT", "on_list": "", "share": "0/15 (Bahamas was added only in July 2022)", "bloc": "unaligned" },
+    "ANDEAN":  { "members": "BO CO EC PE VE", "on_list": "", "share": "0/5", "bloc": "unaligned" },
+    "SCONE":   { "members": "AR CL PY UY", "on_list": "", "share": "0/4", "bloc": "unaligned" }
+  },
+  "standalone": {
+    "West": "AUS CAN DEU FRA GBR JPN KOR TWN USA (on the list)",
+    "East": "RUS",
+    "unaligned": "BRA CHN IDN IND MEX PRK SAU TUR ZAF (not on the list)"
+  },
+  "blocs": {
+    "West": ["AUS", "CAN", "DEU", "FRA", "GBR", "JPN", "KOR", "TWN", "USA", "NORDIC", "BALTIC", "WEUR", "SEUR", "EEUR", "BALKAN"],
+    "East": ["RUS"]
+  }
+}
