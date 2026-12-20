@@ -1,0 +1,168 @@
+{
+  "plan": {
+    "purpose": "Main plan. In the MODEL, how does a throughput cap on a chokepoint lane (like the 2023-24 Panama drought limits) differ from a full closure in how much shortage there is and who carries it, when both block the same amount of the lane's normal flow? And does the rule a short seller uses to share its exports (model change 5) change who carries it? Lanes: Panama, Suez, Malacca. Cuts of 100% (full closure, 3 months), 75% (4 months), 50% (6 months) and 25% (12 months) of the lane's normal flow: each blocks 3 lane-flow-months.",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q5",
+    "scenario": "scenario.js",
+    "hypothesis": "For the same blocked lane flow, a throughput cap causes less total shortage than a full closure, and a larger share of it stays with the lane's own users. H1: total shortage at checked places is at least 1% lower for each partial cut (75%, 50%, 25%) than for the full closure of the same lane, sharing rule, year and data version, in at least 80% of 162 comparisons. H2: the lane users' share of that shortage is higher under each partial cut than under the full closure, in at least 80% of the same 162 comparisons. H3: the sharing rule moves shortage the way its definition says: compared with pro-rata sharing, 'history' (old customers first) gives lane users a larger share of the shortage, and 'needFirst' (the shortest buyers first) gives them a smaller share, in at least 80% of the comparisons where the rule makes a difference of more than 0.005. Reason (model rules only): buyers move 40% of their unfilled orders a month to sellers on open routes, so a gap that is a quarter as big each month but four times as long is mostly switched away before it turns into much shortage, while a full closure leaves a big gap in the first months before switching catches up. Shortage is passed on to bystanders only when the sellers that switching buyers turn to run out of spare output (3%) and must cut all their buyers; a smaller monthly gap fits into spare output more often, so less is passed on and the users keep a larger share. Under 'history' a short seller serves each route in proportion to its normal flow, so the extra orders that lane users switched onto it are served last; under 'needFirst' the places that were shortest the step before, usually the lane users, are served first.",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+      "Drafted on 20 December 2026 before this plan was run. Pranav decided in advance that AI-drafted hypotheses may be used for this overnight run and that this plan may be approved and run; he has not read this exact wording yet.",
+      "What the AI had seen before writing it: the column names and row count of smoke.json (2019, 4 runs) and its closeMonths and closureSeverity columns, which come from the settings, not from the simulation; from the normal networks only (no simulation), how many checked places are lane users (Panama 6-7, Suez 16-17, Malacca 5-7). Earlier the same night the same AI ran and analysed exposure-scorecard (full closures of every lane for 1 and 6 months, RESULTS.md in that folder), so it had seen that a longer full closure spreads more shortage to bystanders and how big full-closure shortages are; it had seen no partial closure and no allocation rule other than pro-rata.",
+      "The model (agentcountry version 4 with the overnight model changes, off by default) is an unvalidated prototype. This is a claim about the model, not about real countries or the real Panama Canal. The route tags rest on ASSUMED ports, and the cap is per route: the model has no lane-wide queue or slot auction."
+    ],
+    "approved": true,
+    "analysis": [
+      "Outcomes per run (scenario.js columns): worldShortChecked (total shortage, million barrels, at places whose data are not on agentcountry's unreliable list that year) and userShare (share of it at lane users: checked places whose normal imports through the lane are at least 1% of their normal use).",
+      "H1: for each lane, sharing rule (proRata, history, needFirst), year and data version, and each partial cut c in 0.75, 0.5, 0.25: worldShortChecked(c) <= 0.99 x worldShortChecked(1). 3 x 3 x 3 x 3 x 2 = 162 comparisons.",
+      "H2: for the same 162 pairs: userShare(c) > userShare(1) + 0.005.",
+      "H3a: for each lane, cut (all four), year and data version: d = userShare(history) - userShare(proRata). 3 x 4 x 6 = 72 comparisons. Counted only where |d| > 0.005; holds if d > 0.005. H3b: the same with d = userShare(needFirst) - userShare(proRata); holds if d < -0.005. Report how many comparisons show no difference (|d| <= 0.005).",
+      "Supported if H1 holds in at least 80% of 162 AND in more than half of the comparisons in every lane, cut, rule, year and data version, AND H2 holds in at least 80% of 162, AND H3a and H3b each hold in at least 80% of the comparisons that differ, with at least 10 differing comparisons each. Not supported if H1 or H2 holds in 50% or fewer. Anything else is mixed (including the case where a rule changes nothing in 63 or more of its 72 comparisons).",
+      "Reported, not part of the verdict: every lane x cut x rule (median over years and data versions) of worldShortChecked, userShare, topPlace and topShare, and placesHurt; and the share of the lane's normal trade.",
+      "Report every lane, cut, rule, year and data version, including those that disagree. 1%, 0.005, 80% and the 1% user threshold are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values."
+    ],
+    "notes": [
+      "216 runs: 3 lanes x 4 cuts x 3 sharing rules x 3 years (2018, 2020, 2022) x 2 data versions.",
+      "Each cut blocks the same 3 lane-flow-months: laneCut 1 for 3 months, 0.75 for 4, 0.5 for 6, 0.25 for 12, each starting in month 2 and ending at once (repair 0). The closure severity is converted for route headroom (see scenario.js): 1 - (1 - laneCut) / 3.",
+      "The fourth sharing rule, 'priority', is left out: it needs a score for every place (for example willingness to pay), and no sourced score exists in the repository. history and needFirst stand for 'old customers first' and 'neediest first'.",
+      "Closure-only runs: target AUS with severity 0 (no output lost anywhere). The standard columns that leave out the target (lostByOthers, ...) therefore leave out AUS; the scenario's own columns cover every checked place.",
+      "Fixed settings copy the overnight defaults: sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, switching 0.4, stockDays 0 (as main_v4.json). steps 36, so 20 months follow the longest cap."
+    ],
+    "fixed": {
+      "target": "AUS",
+      "severity": 0,
+      "startStep": 2,
+      "duration": 1,
+      "repair": 0,
+      "steps": 36,
+      "blockedMonths": 3,
+      "sellerRule": "choice",
+      "sellerStrength": 30,
+      "spareWhere": "even",
+      "spareShare": 0.03,
+      "spareResidual": 0.1,
+      "targetSpare": 0,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "switching": 0.4,
+      "stockDays": 0
+    },
+    "grid": {
+      "data": [
+        "reported",
+        "corrected"
+      ],
+      "year": [
+        2018,
+        2020,
+        2022
+      ],
+      "lane": [
+        "panama",
+        "suez",
+        "malacca"
+      ],
+      "laneCut": [
+        1,
+        0.75,
+        0.5,
+        0.25
+      ],
+      "allocation": [
+        "proRata",
+        "history",
+        "needFirst"
+      ]
+    },
+    "output": "output/main.csv"
+  },
+  "runs": 216,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/narrow-canal/scenario.js": "ea06c6113960234aa918e2cbfe06fb0160f596b511bfc55f7ababfc8260087fc"
+  },
+  "git_commit": "20d4a64f816843125560b9619445848de5073603",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "8aea7d6c04841eccbd2fa083d1e32d957481f5b8acaabef17968a5f8f4a60f3d",
+  "excluded_from_place_conclusions": {
+    "2018": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CAN": "Graded poor in 2018 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2020": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CARIB": "Graded poor in 2020 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2022": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "ZAF": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "OCEANIA": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "WAFR": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "CARIB": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    }
+  },
+  "question": "research/questions/also-considered/narrow-canal",
+  "question_node": "rq:choke-q5",
+  "project": "agentcountry",
+  "scenario": "research/questions/also-considered/narrow-canal/scenario.js"
+}

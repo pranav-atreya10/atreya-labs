@@ -1,6 +1,6 @@
 # The Exposure Scorecard
 
-> **Status: proposed.** Nothing has been run yet. Ratings are the research team's judgment, not results.
+> **Status: model version run overnight (20 December 2026), verdict mixed.** See `RESULTS.md`. Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype: the result is about the model, not about real chokepoint damage. Ratings below are the research team's judgment, not results.
 > Graph node: `rq:choke-q3` (look it up with `node lab/graph/graph.js show rq:choke-q3`).
 
 | | |
@@ -27,10 +27,10 @@ See the "Also considered" section of `research/open-questions.md`.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20, after the overnight model changes (all off by default).
 
-- **Runs now:** an exposure score can be worked out from the route list itself (no simulation) once each route has hand-made chokepoint tags, for example as extra columns from a `scenario.js`.
-- **Needs a change inside agentcountry:** to test the score against simulated closures, chokepoint tags and closures (change 2). See `research/MODEL_CHANGES.md`.
+- **Runs now (done):** `main.json` closes each of the 8 tagged lanes in turn (model change 2, `closures`), through `scenario.js`, which turns the scalar settings `lane` and `closeMonths` into a closure and adds per-place damage and two exposure indices (use exposure, import exposure) as columns. 96 runs. Results: `RESULTS.md`.
+- **Still missing:** detours (a closed lane just stops; ships cannot go the long way round), so the detour-length part of the index cannot be tested; real damage data (IMF PortWatch) for the validation events in `validation/`; the ports behind the route tags are ASSUMED.
 
 ## Before claiming anything is new
 

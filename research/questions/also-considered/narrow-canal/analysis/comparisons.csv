@@ -1,0 +1,307 @@
+test,lane,cut,rule,year,data,full_short,cap_short,full_userShare,cap_userShare,H1,H2,H3_d
+H1/H2,panama,0.75,proRata,2018,reported,26.588693,19.545564,0.998571,0.999155,True,False,
+H1/H2,panama,0.5,proRata,2018,reported,26.588693,12.749953,0.998571,0.999457,True,False,
+H1/H2,panama,0.25,proRata,2018,reported,26.588693,6.366721,0.998571,1.0,True,False,
+H1/H2,panama,0.75,proRata,2020,reported,50.383774,35.916009,0.999159,0.999911,True,False,
+H1/H2,panama,0.5,proRata,2020,reported,50.383774,20.806543,0.999159,1.0,True,False,
+H1/H2,panama,0.25,proRata,2020,reported,50.383774,6.969304,0.999159,1.0,True,False,
+H1/H2,panama,0.75,proRata,2022,reported,44.251193,31.827887,0.990154,0.999999,True,True,
+H1/H2,panama,0.5,proRata,2022,reported,44.251193,20.133398,0.990154,1.0,True,True,
+H1/H2,panama,0.25,proRata,2022,reported,44.251193,9.20232,0.990154,1.0,True,True,
+H1/H2,panama,0.75,proRata,2018,corrected,26.52137,19.524755,0.998487,0.999126,True,False,
+H1/H2,panama,0.5,proRata,2018,corrected,26.52137,12.746396,0.998487,0.999457,True,False,
+H1/H2,panama,0.25,proRata,2018,corrected,26.52137,6.366721,0.998487,1.0,True,False,
+H1/H2,panama,0.75,proRata,2020,corrected,49.557105,35.438142,0.998813,0.99921,True,False,
+H1/H2,panama,0.5,proRata,2020,corrected,49.557105,20.530364,0.998813,0.99913,True,False,
+H1/H2,panama,0.25,proRata,2020,corrected,49.557105,6.87043,0.998813,0.999432,True,False,
+H1/H2,panama,0.75,proRata,2022,corrected,44.108909,31.751957,0.989008,0.999871,True,True,
+H1/H2,panama,0.5,proRata,2022,corrected,44.108909,20.57228,0.989008,0.999859,True,True,
+H1/H2,panama,0.25,proRata,2022,corrected,44.108909,9.35812,0.989008,0.999933,True,True,
+H1/H2,panama,0.75,history,2018,reported,26.666693,19.602397,0.998758,0.999164,True,False,
+H1/H2,panama,0.5,history,2018,reported,26.666693,12.761661,0.998758,0.999469,True,False,
+H1/H2,panama,0.25,history,2018,reported,26.666693,6.366721,0.998758,1.0,True,False,
+H1/H2,panama,0.75,history,2020,reported,50.401318,35.929235,0.999931,1.0,True,False,
+H1/H2,panama,0.5,history,2020,reported,50.401318,20.869203,0.999931,1.0,True,False,
+H1/H2,panama,0.25,history,2020,reported,50.401318,7.012882,0.999931,1.0,True,False,
+H1/H2,panama,0.75,history,2022,reported,43.95256,31.857273,0.999972,1.0,True,False,
+H1/H2,panama,0.5,history,2022,reported,43.95256,20.195747,0.999972,1.0,True,False,
+H1/H2,panama,0.25,history,2022,reported,43.95256,9.238932,0.999972,1.0,True,False,
+H1/H2,panama,0.75,history,2018,corrected,26.596247,19.561388,0.99866,0.999163,True,False,
+H1/H2,panama,0.5,history,2018,corrected,26.596247,12.758504,0.99866,0.999469,True,False,
+H1/H2,panama,0.25,history,2018,corrected,26.596247,6.366721,0.99866,1.0,True,False,
+H1/H2,panama,0.75,history,2020,corrected,49.493426,35.433192,0.999789,0.999931,True,False,
+H1/H2,panama,0.5,history,2020,corrected,49.493426,20.571872,0.999789,1.0,True,False,
+H1/H2,panama,0.25,history,2020,corrected,49.493426,6.904744,0.999789,1.0,True,False,
+H1/H2,panama,0.75,history,2022,corrected,43.812342,31.786198,0.999658,0.999999,True,False,
+H1/H2,panama,0.5,history,2022,corrected,43.812342,20.67442,0.999658,1.0,True,False,
+H1/H2,panama,0.25,history,2022,corrected,43.812342,9.387157,0.999658,1.0,True,False,
+H1/H2,panama,0.75,needFirst,2018,reported,26.470475,19.525699,0.997088,0.999082,True,False,
+H1/H2,panama,0.5,needFirst,2018,reported,26.470475,12.749953,0.997088,0.999457,True,False,
+H1/H2,panama,0.25,needFirst,2018,reported,26.470475,6.366721,0.997088,1.0,True,False,
+H1/H2,panama,0.75,needFirst,2020,reported,50.436554,35.484779,0.964802,0.988803,True,True,
+H1/H2,panama,0.5,needFirst,2020,reported,50.436554,20.652079,0.964802,0.999261,True,True,
+H1/H2,panama,0.25,needFirst,2020,reported,50.436554,6.959452,0.964802,0.998672,True,True,
+H1/H2,panama,0.75,needFirst,2022,reported,46.055135,32.17652,0.913424,0.978223,True,True,
+H1/H2,panama,0.5,needFirst,2022,reported,46.055135,20.017213,0.913424,1.0,True,True,
+H1/H2,panama,0.25,needFirst,2022,reported,46.055135,9.175939,0.913424,1.0,True,True,
+H1/H2,panama,0.75,needFirst,2018,corrected,26.39976,19.514075,0.996982,0.999067,True,False,
+H1/H2,panama,0.5,needFirst,2018,corrected,26.39976,12.746396,0.996982,0.999457,True,False,
+H1/H2,panama,0.25,needFirst,2018,corrected,26.39976,6.366721,0.996982,1.0,True,False,
+H1/H2,panama,0.75,needFirst,2020,corrected,49.260822,35.044302,0.974592,0.988807,True,True,
+H1/H2,panama,0.5,needFirst,2020,corrected,49.260822,20.412868,0.974592,0.996786,True,True,
+H1/H2,panama,0.25,needFirst,2020,corrected,49.260822,6.875521,0.974592,0.997163,True,True,
+H1/H2,panama,0.75,needFirst,2022,corrected,44.354186,31.82833,0.939816,0.979187,True,True,
+H1/H2,panama,0.5,needFirst,2022,corrected,44.354186,20.359135,0.939816,0.999823,True,True,
+H1/H2,panama,0.25,needFirst,2022,corrected,44.354186,9.309591,0.939816,0.999902,True,True,
+H1/H2,suez,0.75,proRata,2018,reported,356.133502,267.951455,0.985595,0.985873,True,False,
+H1/H2,suez,0.5,proRata,2018,reported,356.133502,153.146534,0.985595,0.988281,True,False,
+H1/H2,suez,0.25,proRata,2018,reported,356.133502,46.924951,0.985595,0.996785,True,True,
+H1/H2,suez,0.75,proRata,2020,reported,231.376731,167.265257,0.994289,0.996919,True,False,
+H1/H2,suez,0.5,proRata,2020,reported,231.376731,88.696908,0.994289,0.998401,True,False,
+H1/H2,suez,0.25,proRata,2020,reported,231.376731,31.422216,0.994289,0.999815,True,True,
+H1/H2,suez,0.75,proRata,2022,reported,274.739766,203.080049,0.984327,0.989921,True,True,
+H1/H2,suez,0.5,proRata,2022,reported,274.739766,122.22447,0.984327,0.995493,True,True,
+H1/H2,suez,0.25,proRata,2022,reported,274.739766,49.70004,0.984327,0.998793,True,True,
+H1/H2,suez,0.75,proRata,2018,corrected,355.850187,267.457266,0.985823,0.986135,True,False,
+H1/H2,suez,0.5,proRata,2018,corrected,355.850187,152.614934,0.985823,0.988437,True,False,
+H1/H2,suez,0.25,proRata,2018,corrected,355.850187,46.737877,0.985823,0.99701,True,True,
+H1/H2,suez,0.75,proRata,2020,corrected,232.301231,167.956624,0.997304,0.99789,True,False,
+H1/H2,suez,0.5,proRata,2020,corrected,232.301231,89.174806,0.997304,0.998986,True,False,
+H1/H2,suez,0.25,proRata,2020,corrected,232.301231,31.793367,0.997304,0.999858,True,False,
+H1/H2,suez,0.75,proRata,2022,corrected,274.064994,202.458639,0.984364,0.989626,True,True,
+H1/H2,suez,0.5,proRata,2022,corrected,274.064994,121.604035,0.984364,0.995189,True,True,
+H1/H2,suez,0.25,proRata,2022,corrected,274.064994,49.385795,0.984364,0.998725,True,True,
+H1/H2,suez,0.75,history,2018,reported,360.644639,274.096178,0.997146,0.997607,True,False,
+H1/H2,suez,0.5,history,2018,reported,360.644639,168.136501,0.997146,0.998583,True,False,
+H1/H2,suez,0.25,history,2018,reported,360.644639,49.619966,0.997146,0.999762,True,False,
+H1/H2,suez,0.75,history,2020,reported,235.166302,172.093651,0.99887,0.99996,True,False,
+H1/H2,suez,0.5,history,2020,reported,235.166302,97.108479,0.99887,0.999976,True,False,
+H1/H2,suez,0.25,history,2020,reported,235.166302,32.420119,0.99887,1.0,True,False,
+H1/H2,suez,0.75,history,2022,reported,284.309784,210.048363,0.999258,0.999475,True,False,
+H1/H2,suez,0.5,history,2022,reported,284.309784,132.907533,0.999258,0.999577,True,False,
+H1/H2,suez,0.25,history,2022,reported,284.309784,52.420101,0.999258,0.999581,True,False,
+H1/H2,suez,0.75,history,2018,corrected,358.902483,272.892091,0.997126,0.997615,True,False,
+H1/H2,suez,0.5,history,2018,corrected,358.902483,166.918452,0.997126,0.998592,True,False,
+H1/H2,suez,0.25,history,2018,corrected,358.902483,49.040537,0.997126,0.999955,True,False,
+H1/H2,suez,0.75,history,2020,corrected,235.655022,171.675005,0.999778,0.999964,True,False,
+H1/H2,suez,0.5,history,2020,corrected,235.655022,97.108318,0.999778,0.999999,True,False,
+H1/H2,suez,0.25,history,2020,corrected,235.655022,32.687965,0.999778,1.0,True,False,
+H1/H2,suez,0.75,history,2022,corrected,284.14101,209.574537,0.999071,0.999357,True,False,
+H1/H2,suez,0.5,history,2022,corrected,284.14101,132.664499,0.999071,0.999529,True,False,
+H1/H2,suez,0.25,history,2022,corrected,284.14101,52.134354,0.999071,0.999569,True,False,
+H1/H2,suez,0.75,needFirst,2018,reported,324.196188,263.814284,0.930772,0.92398,True,False,
+H1/H2,suez,0.5,needFirst,2018,reported,324.196188,148.286301,0.930772,0.943529,True,True,
+H1/H2,suez,0.25,needFirst,2018,reported,324.196188,44.059673,0.930772,0.994822,True,True,
+H1/H2,suez,0.75,needFirst,2020,reported,214.000175,149.099977,0.948551,0.959617,True,True,
+H1/H2,suez,0.5,needFirst,2020,reported,214.000175,82.362932,0.948551,0.98799,True,True,
+H1/H2,suez,0.25,needFirst,2020,reported,214.000175,30.239769,0.948551,0.999552,True,True,
+H1/H2,suez,0.75,needFirst,2022,reported,260.827745,199.214434,0.944033,0.956555,True,True,
+H1/H2,suez,0.5,needFirst,2022,reported,260.827745,115.366006,0.944033,0.977341,True,True,
+H1/H2,suez,0.25,needFirst,2022,reported,260.827745,47.825049,0.944033,0.998916,True,True,
+H1/H2,suez,0.75,needFirst,2018,corrected,321.887993,260.68674,0.92939,0.924776,True,False,
+H1/H2,suez,0.5,needFirst,2018,corrected,321.887993,146.851644,0.92939,0.946877,True,True,
+H1/H2,suez,0.25,needFirst,2018,corrected,321.887993,43.791267,0.92939,0.998301,True,True,
+H1/H2,suez,0.75,needFirst,2020,corrected,214.921151,147.830713,0.964645,0.966535,True,False,
+H1/H2,suez,0.5,needFirst,2020,corrected,214.921151,83.067476,0.964645,0.993717,True,True,
+H1/H2,suez,0.25,needFirst,2020,corrected,214.921151,30.737003,0.964645,0.999628,True,True,
+H1/H2,suez,0.75,needFirst,2022,corrected,259.878699,196.875327,0.946416,0.957136,True,True,
+H1/H2,suez,0.5,needFirst,2022,corrected,259.878699,114.731117,0.946416,0.978004,True,True,
+H1/H2,suez,0.25,needFirst,2022,corrected,259.878699,47.567665,0.946416,0.998828,True,True,
+H1/H2,malacca,0.75,proRata,2018,reported,1113.618113,1021.350022,0.883245,0.860415,True,False,
+H1/H2,malacca,0.5,proRata,2018,reported,1113.618113,843.250447,0.883245,0.81935,True,False,
+H1/H2,malacca,0.25,proRata,2018,reported,1113.618113,417.311566,0.883245,0.788068,True,False,
+H1/H2,malacca,0.75,proRata,2020,reported,1185.138326,1077.193579,0.87756,0.846385,True,False,
+H1/H2,malacca,0.5,proRata,2020,reported,1185.138326,881.861271,0.87756,0.812597,True,False,
+H1/H2,malacca,0.25,proRata,2020,reported,1185.138326,471.204893,0.87756,0.782825,True,False,
+H1/H2,malacca,0.75,proRata,2022,reported,1254.035263,1152.45242,0.830484,0.797261,True,False,
+H1/H2,malacca,0.5,proRata,2022,reported,1254.035263,963.616369,0.830484,0.751674,True,False,
+H1/H2,malacca,0.25,proRata,2022,reported,1254.035263,548.05359,0.830484,0.726048,True,False,
+H1/H2,malacca,0.75,proRata,2018,corrected,1113.170887,1021.885969,0.883252,0.860717,True,False,
+H1/H2,malacca,0.5,proRata,2018,corrected,1113.170887,845.548202,0.883252,0.818087,True,False,
+H1/H2,malacca,0.25,proRata,2018,corrected,1113.170887,419.354194,0.883252,0.783268,True,False,
+H1/H2,malacca,0.75,proRata,2020,corrected,1195.095924,1083.825576,0.876137,0.844123,True,False,
+H1/H2,malacca,0.5,proRata,2020,corrected,1195.095924,899.176217,0.876137,0.808038,True,False,
+H1/H2,malacca,0.25,proRata,2020,corrected,1195.095924,499.617293,0.876137,0.783496,True,False,
+H1/H2,malacca,0.75,proRata,2022,corrected,1252.039797,1152.251823,0.836106,0.805362,True,False,
+H1/H2,malacca,0.5,proRata,2022,corrected,1252.039797,965.365562,0.836106,0.753563,True,False,
+H1/H2,malacca,0.25,proRata,2022,corrected,1252.039797,553.285387,0.836106,0.731003,True,False,
+H1/H2,malacca,0.75,history,2018,reported,1174.025647,1102.61561,0.995489,0.995005,True,False,
+H1/H2,malacca,0.5,history,2018,reported,1174.025647,972.334649,0.995489,0.994168,True,False,
+H1/H2,malacca,0.25,history,2018,reported,1174.025647,671.581293,0.995489,0.994866,True,False,
+H1/H2,malacca,0.75,history,2020,reported,1242.286343,1154.739397,0.997185,0.996509,True,False,
+H1/H2,malacca,0.5,history,2020,reported,1242.286343,1001.726338,0.997185,0.996046,True,False,
+H1/H2,malacca,0.25,history,2020,reported,1242.286343,694.584245,0.997185,0.996773,True,False,
+H1/H2,malacca,0.75,history,2022,reported,1279.982626,1196.695214,0.99753,0.997722,True,False,
+H1/H2,malacca,0.5,history,2022,reported,1279.982626,1047.942502,0.99753,0.997702,True,False,
+H1/H2,malacca,0.25,history,2022,reported,1279.982626,742.240724,0.99753,0.998851,True,False,
+H1/H2,malacca,0.75,history,2018,corrected,1172.824817,1101.576564,0.995517,0.995094,True,False,
+H1/H2,malacca,0.5,history,2018,corrected,1172.824817,972.010176,0.995517,0.994275,True,False,
+H1/H2,malacca,0.25,history,2018,corrected,1172.824817,665.654713,0.995517,0.99412,True,False,
+H1/H2,malacca,0.75,history,2020,corrected,1248.890384,1153.519047,0.997168,0.996474,True,False,
+H1/H2,malacca,0.5,history,2020,corrected,1248.890384,998.65348,0.997168,0.99605,True,False,
+H1/H2,malacca,0.25,history,2020,corrected,1248.890384,693.775227,0.997168,0.997231,True,False,
+H1/H2,malacca,0.75,history,2022,corrected,1280.439825,1195.709241,0.997451,0.997695,True,False,
+H1/H2,malacca,0.5,history,2022,corrected,1280.439825,1044.626901,0.997451,0.997656,True,False,
+H1/H2,malacca,0.25,history,2022,corrected,1280.439825,731.323443,0.997451,0.997433,True,False,
+H1/H2,malacca,0.75,needFirst,2018,reported,1077.044102,993.851504,0.795794,0.758891,True,False,
+H1/H2,malacca,0.5,needFirst,2018,reported,1077.044102,803.679872,0.795794,0.662564,True,False,
+H1/H2,malacca,0.25,needFirst,2018,reported,1077.044102,393.643067,0.795794,0.650944,True,False,
+H1/H2,malacca,0.75,needFirst,2020,reported,1149.023837,1058.201172,0.757983,0.7384,True,False,
+H1/H2,malacca,0.5,needFirst,2020,reported,1149.023837,848.497717,0.757983,0.687943,True,False,
+H1/H2,malacca,0.25,needFirst,2020,reported,1149.023837,460.633879,0.757983,0.645094,True,False,
+H1/H2,malacca,0.75,needFirst,2022,reported,1246.821313,1139.222304,0.684996,0.654556,True,False,
+H1/H2,malacca,0.5,needFirst,2022,reported,1246.821313,959.576719,0.684996,0.603486,True,False,
+H1/H2,malacca,0.25,needFirst,2022,reported,1246.821313,536.806444,0.684996,0.581432,True,False,
+H1/H2,malacca,0.75,needFirst,2018,corrected,1078.403433,989.920098,0.798092,0.764204,True,False,
+H1/H2,malacca,0.5,needFirst,2018,corrected,1078.403433,803.419743,0.798092,0.671078,True,False,
+H1/H2,malacca,0.25,needFirst,2018,corrected,1078.403433,391.982039,0.798092,0.66168,True,False,
+H1/H2,malacca,0.75,needFirst,2020,corrected,1157.387107,1065.871824,0.759913,0.732303,True,False,
+H1/H2,malacca,0.5,needFirst,2020,corrected,1157.387107,871.065199,0.759913,0.688765,True,False,
+H1/H2,malacca,0.25,needFirst,2020,corrected,1157.387107,490.611303,0.759913,0.641785,True,False,
+H1/H2,malacca,0.75,needFirst,2022,corrected,1249.172077,1147.943922,0.694319,0.662405,True,False,
+H1/H2,malacca,0.5,needFirst,2022,corrected,1249.172077,945.245186,0.694319,0.589069,True,False,
+H1/H2,malacca,0.25,needFirst,2022,corrected,1249.172077,551.681534,0.694319,0.608714,True,False,
+H3 history,panama,1.0,history,2018,reported,,,,,,,0.00018700000000004824
+H3 needFirst,panama,1.0,needFirst,2018,reported,,,,,,,-0.001483000000000012
+H3 history,panama,1.0,history,2020,reported,,,,,,,0.0007719999999999949
+H3 needFirst,panama,1.0,needFirst,2020,reported,,,,,,,-0.03435699999999997
+H3 history,panama,1.0,history,2022,reported,,,,,,,0.009817999999999993
+H3 needFirst,panama,1.0,needFirst,2022,reported,,,,,,,-0.07672999999999996
+H3 history,panama,1.0,history,2018,corrected,,,,,,,0.00017299999999997873
+H3 needFirst,panama,1.0,needFirst,2018,corrected,,,,,,,-0.0015049999999999786
+H3 history,panama,1.0,history,2020,corrected,,,,,,,0.0009760000000000879
+H3 needFirst,panama,1.0,needFirst,2020,corrected,,,,,,,-0.024220999999999937
+H3 history,panama,1.0,history,2022,corrected,,,,,,,0.010650000000000048
+H3 needFirst,panama,1.0,needFirst,2022,corrected,,,,,,,-0.049192000000000013
+H3 history,panama,0.75,history,2018,reported,,,,,,,9.000000000036756e-06
+H3 needFirst,panama,0.75,needFirst,2018,reported,,,,,,,-7.299999999998974e-05
+H3 history,panama,0.75,history,2020,reported,,,,,,,8.900000000000574e-05
+H3 needFirst,panama,0.75,needFirst,2020,reported,,,,,,,-0.011108000000000007
+H3 history,panama,0.75,history,2022,reported,,,,,,,1.0000000000287557e-06
+H3 needFirst,panama,0.75,needFirst,2022,reported,,,,,,,-0.021776000000000018
+H3 history,panama,0.75,history,2018,corrected,,,,,,,3.700000000006476e-05
+H3 needFirst,panama,0.75,needFirst,2018,corrected,,,,,,,-5.899999999992023e-05
+H3 history,panama,0.75,history,2020,corrected,,,,,,,0.0007209999999999717
+H3 needFirst,panama,0.75,needFirst,2020,corrected,,,,,,,-0.010403000000000051
+H3 history,panama,0.75,history,2022,corrected,,,,,,,0.000128000000000017
+H3 needFirst,panama,0.75,needFirst,2022,corrected,,,,,,,-0.020683999999999925
+H3 history,panama,0.5,history,2018,reported,,,,,,,1.2000000000012001e-05
+H3 needFirst,panama,0.5,needFirst,2018,reported,,,,,,,0.0
+H3 history,panama,0.5,history,2020,reported,,,,,,,0.0
+H3 needFirst,panama,0.5,needFirst,2020,reported,,,,,,,-0.0007390000000000452
+H3 history,panama,0.5,history,2022,reported,,,,,,,0.0
+H3 needFirst,panama,0.5,needFirst,2022,reported,,,,,,,0.0
+H3 history,panama,0.5,history,2018,corrected,,,,,,,1.2000000000012001e-05
+H3 needFirst,panama,0.5,needFirst,2018,corrected,,,,,,,0.0
+H3 history,panama,0.5,history,2020,corrected,,,,,,,0.0008700000000000374
+H3 needFirst,panama,0.5,needFirst,2020,corrected,,,,,,,-0.0023440000000000127
+H3 history,panama,0.5,history,2022,corrected,,,,,,,0.00014099999999994672
+H3 needFirst,panama,0.5,needFirst,2022,corrected,,,,,,,-3.6000000000036e-05
+H3 history,panama,0.25,history,2018,reported,,,,,,,0.0
+H3 needFirst,panama,0.25,needFirst,2018,reported,,,,,,,0.0
+H3 history,panama,0.25,history,2020,reported,,,,,,,0.0
+H3 needFirst,panama,0.25,needFirst,2020,reported,,,,,,,-0.0013279999999999959
+H3 history,panama,0.25,history,2022,reported,,,,,,,0.0
+H3 needFirst,panama,0.25,needFirst,2022,reported,,,,,,,0.0
+H3 history,panama,0.25,history,2018,corrected,,,,,,,0.0
+H3 needFirst,panama,0.25,needFirst,2018,corrected,,,,,,,0.0
+H3 history,panama,0.25,history,2020,corrected,,,,,,,0.0005680000000000129
+H3 needFirst,panama,0.25,needFirst,2020,corrected,,,,,,,-0.0022689999999999655
+H3 history,panama,0.25,history,2022,corrected,,,,,,,6.700000000003925e-05
+H3 needFirst,panama,0.25,needFirst,2022,corrected,,,,,,,-3.100000000000325e-05
+H3 history,suez,1.0,history,2018,reported,,,,,,,0.011550999999999978
+H3 needFirst,suez,1.0,needFirst,2018,reported,,,,,,,-0.054822999999999955
+H3 history,suez,1.0,history,2020,reported,,,,,,,0.004581000000000057
+H3 needFirst,suez,1.0,needFirst,2020,reported,,,,,,,-0.045737999999999945
+H3 history,suez,1.0,history,2022,reported,,,,,,,0.014931000000000028
+H3 needFirst,suez,1.0,needFirst,2022,reported,,,,,,,-0.04029399999999994
+H3 history,suez,1.0,history,2018,corrected,,,,,,,0.011302999999999952
+H3 needFirst,suez,1.0,needFirst,2018,corrected,,,,,,,-0.056432999999999955
+H3 history,suez,1.0,history,2020,corrected,,,,,,,0.0024739999999999762
+H3 needFirst,suez,1.0,needFirst,2020,corrected,,,,,,,-0.032658999999999994
+H3 history,suez,1.0,history,2022,corrected,,,,,,,0.014707000000000026
+H3 needFirst,suez,1.0,needFirst,2022,corrected,,,,,,,-0.03794799999999998
+H3 history,suez,0.75,history,2018,reported,,,,,,,0.011734000000000022
+H3 needFirst,suez,0.75,needFirst,2018,reported,,,,,,,-0.061892999999999976
+H3 history,suez,0.75,history,2020,reported,,,,,,,0.0030409999999999604
+H3 needFirst,suez,0.75,needFirst,2020,reported,,,,,,,-0.037301999999999946
+H3 history,suez,0.75,history,2022,reported,,,,,,,0.009553999999999951
+H3 needFirst,suez,0.75,needFirst,2022,reported,,,,,,,-0.03336600000000001
+H3 history,suez,0.75,history,2018,corrected,,,,,,,0.011480000000000046
+H3 needFirst,suez,0.75,needFirst,2018,corrected,,,,,,,-0.06135899999999994
+H3 history,suez,0.75,history,2020,corrected,,,,,,,0.0020739999999999092
+H3 needFirst,suez,0.75,needFirst,2020,corrected,,,,,,,-0.03135500000000002
+H3 history,suez,0.75,history,2022,corrected,,,,,,,0.009731000000000045
+H3 needFirst,suez,0.75,needFirst,2022,corrected,,,,,,,-0.03249000000000002
+H3 history,suez,0.5,history,2018,reported,,,,,,,0.010302000000000033
+H3 needFirst,suez,0.5,needFirst,2018,reported,,,,,,,-0.044752000000000014
+H3 history,suez,0.5,history,2020,reported,,,,,,,0.001574999999999993
+H3 needFirst,suez,0.5,needFirst,2020,reported,,,,,,,-0.010410999999999948
+H3 history,suez,0.5,history,2022,reported,,,,,,,0.0040840000000000876
+H3 needFirst,suez,0.5,needFirst,2022,reported,,,,,,,-0.018151999999999946
+H3 history,suez,0.5,history,2018,corrected,,,,,,,0.010155000000000025
+H3 needFirst,suez,0.5,needFirst,2018,corrected,,,,,,,-0.04156000000000004
+H3 history,suez,0.5,history,2020,corrected,,,,,,,0.0010129999999999306
+H3 needFirst,suez,0.5,needFirst,2020,corrected,,,,,,,-0.005269000000000079
+H3 history,suez,0.5,history,2022,corrected,,,,,,,0.0043400000000000105
+H3 needFirst,suez,0.5,needFirst,2022,corrected,,,,,,,-0.017185000000000006
+H3 history,suez,0.25,history,2018,reported,,,,,,,0.0029770000000000074
+H3 needFirst,suez,0.25,needFirst,2018,reported,,,,,,,-0.001963000000000048
+H3 history,suez,0.25,history,2020,reported,,,,,,,0.00018499999999999073
+H3 needFirst,suez,0.25,needFirst,2020,reported,,,,,,,-0.0002630000000000132
+H3 history,suez,0.25,history,2022,reported,,,,,,,0.0007880000000000109
+H3 needFirst,suez,0.25,needFirst,2022,reported,,,,,,,0.00012299999999998423
+H3 history,suez,0.25,history,2018,corrected,,,,,,,0.0029450000000000864
+H3 needFirst,suez,0.25,needFirst,2018,corrected,,,,,,,0.0012910000000000421
+H3 history,suez,0.25,history,2020,corrected,,,,,,,0.00014199999999997548
+H3 needFirst,suez,0.25,needFirst,2020,corrected,,,,,,,-0.0002300000000000635
+H3 history,suez,0.25,history,2022,corrected,,,,,,,0.0008440000000000669
+H3 needFirst,suez,0.25,needFirst,2022,corrected,,,,,,,0.00010300000000007525
+H3 history,malacca,1.0,history,2018,reported,,,,,,,0.11224400000000001
+H3 needFirst,malacca,1.0,needFirst,2018,reported,,,,,,,-0.08745099999999995
+H3 history,malacca,1.0,history,2020,reported,,,,,,,0.11962499999999998
+H3 needFirst,malacca,1.0,needFirst,2020,reported,,,,,,,-0.11957700000000004
+H3 history,malacca,1.0,history,2022,reported,,,,,,,0.16704600000000003
+H3 needFirst,malacca,1.0,needFirst,2022,reported,,,,,,,-0.14548799999999995
+H3 history,malacca,1.0,history,2018,corrected,,,,,,,0.11226499999999995
+H3 needFirst,malacca,1.0,needFirst,2018,corrected,,,,,,,-0.08516000000000001
+H3 history,malacca,1.0,history,2020,corrected,,,,,,,0.121031
+H3 needFirst,malacca,1.0,needFirst,2020,corrected,,,,,,,-0.1162240000000001
+H3 history,malacca,1.0,history,2022,corrected,,,,,,,0.16134499999999996
+H3 needFirst,malacca,1.0,needFirst,2022,corrected,,,,,,,-0.141787
+H3 history,malacca,0.75,history,2018,reported,,,,,,,0.13459
+H3 needFirst,malacca,0.75,needFirst,2018,reported,,,,,,,-0.10152400000000006
+H3 history,malacca,0.75,history,2020,reported,,,,,,,0.15012399999999992
+H3 needFirst,malacca,0.75,needFirst,2020,reported,,,,,,,-0.10798500000000011
+H3 history,malacca,0.75,history,2022,reported,,,,,,,0.200461
+H3 needFirst,malacca,0.75,needFirst,2022,reported,,,,,,,-0.14270499999999997
+H3 history,malacca,0.75,history,2018,corrected,,,,,,,0.13437700000000008
+H3 needFirst,malacca,0.75,needFirst,2018,corrected,,,,,,,-0.09651299999999996
+H3 history,malacca,0.75,history,2020,corrected,,,,,,,0.15235100000000001
+H3 needFirst,malacca,0.75,needFirst,2020,corrected,,,,,,,-0.11181999999999992
+H3 history,malacca,0.75,history,2022,corrected,,,,,,,0.19233299999999998
+H3 needFirst,malacca,0.75,needFirst,2022,corrected,,,,,,,-0.142957
+H3 history,malacca,0.5,history,2018,reported,,,,,,,0.17481800000000003
+H3 needFirst,malacca,0.5,needFirst,2018,reported,,,,,,,-0.15678599999999998
+H3 history,malacca,0.5,history,2020,reported,,,,,,,0.18344899999999997
+H3 needFirst,malacca,0.5,needFirst,2020,reported,,,,,,,-0.12465400000000004
+H3 history,malacca,0.5,history,2022,reported,,,,,,,0.24602800000000002
+H3 needFirst,malacca,0.5,needFirst,2022,reported,,,,,,,-0.148188
+H3 history,malacca,0.5,history,2018,corrected,,,,,,,0.176188
+H3 needFirst,malacca,0.5,needFirst,2018,corrected,,,,,,,-0.14700900000000006
+H3 history,malacca,0.5,history,2020,corrected,,,,,,,0.18801199999999996
+H3 needFirst,malacca,0.5,needFirst,2020,corrected,,,,,,,-0.11927300000000007
+H3 history,malacca,0.5,history,2022,corrected,,,,,,,0.244093
+H3 needFirst,malacca,0.5,needFirst,2022,corrected,,,,,,,-0.16449400000000003
+H3 history,malacca,0.25,history,2018,reported,,,,,,,0.20679800000000004
+H3 needFirst,malacca,0.25,needFirst,2018,reported,,,,,,,-0.13712400000000002
+H3 history,malacca,0.25,history,2020,reported,,,,,,,0.21394800000000003
+H3 needFirst,malacca,0.25,needFirst,2020,reported,,,,,,,-0.13773100000000005
+H3 history,malacca,0.25,history,2022,reported,,,,,,,0.272803
+H3 needFirst,malacca,0.25,needFirst,2022,reported,,,,,,,-0.14461600000000008
+H3 history,malacca,0.25,history,2018,corrected,,,,,,,0.21085200000000004
+H3 needFirst,malacca,0.25,needFirst,2018,corrected,,,,,,,-0.12158799999999992
+H3 history,malacca,0.25,history,2020,corrected,,,,,,,0.213735
+H3 needFirst,malacca,0.25,needFirst,2020,corrected,,,,,,,-0.14171099999999992
+H3 history,malacca,0.25,history,2022,corrected,,,,,,,0.26643000000000006
+H3 needFirst,malacca,0.25,needFirst,2022,corrected,,,,,,,-0.12228899999999998

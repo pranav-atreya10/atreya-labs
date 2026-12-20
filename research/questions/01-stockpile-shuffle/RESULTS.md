@@ -1,5 +1,8 @@
 # Results: The Stockpile Shuffle (main plan)
 
+> **Note added 20 December 2026, after both runs (Claude, scheduled run).** Earlier the same night, a different AI session pre-registered and ran a **separate study of this question** (288 runs: Hormuz closure or Gulf production loss, release sizes, four sharing rules including `membersFirst`). It was never merged or pushed, and the session that wrote this study did not know about it. Its verdict was **mixed**: the release cut total shortage and helped non-IEA places in almost every pair (Tests 1 and 2), but `needFirst` did not give non-IEA places a larger share of the benefit than `membersFirst` in any of 24 comparisons (Test 3). It is kept unchanged on the branch `archive/run1-01-stockpile-shuffle`. Both studies should be mentioned if either is published: choosing only the one whose verdict you like would be unfair to readers.
+
+
 > **Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.**
 > **The model (agentcountry version 4 with the overnight model changes, not yet accepted) is an unvalidated prototype.** Everything below is about the model, not about real countries, the real IEA or the March 2026 release. Nothing here is a finding.
 

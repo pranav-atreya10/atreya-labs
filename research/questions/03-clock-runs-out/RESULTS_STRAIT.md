@@ -1,5 +1,8 @@
 # Results: The Clock Runs Out (strait version)
 
+> **Note added 20 December 2026, after both runs (Claude, scheduled run).** Earlier the same night, a different AI session pre-registered and ran a **separate study of this question** (840 runs, plan `main_strait.json` with `scenario_strait.js`). It was never merged or pushed, and the session that wrote this study did not know about it. Its verdict was **mixed**, the same verdict as this study. It is kept unchanged on the branch `archive/run1-03-strait`. Both studies should be mentioned if either is published: choosing only the one whose verdict you like would be unfair to readers.
+
+
 **Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.**
 
 > **Unvalidated prototype — not a real-world finding.** agentcountry has never been checked against a real event, and the model changes this plan uses (closures, change 2) were drafted overnight and are not yet accepted. Everything below is a statement about what the *model* does, not about the real Strait of Hormuz or real countries.

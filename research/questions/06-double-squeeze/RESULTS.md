@@ -1,5 +1,8 @@
 # Results: The Double Squeeze (main plan)
 
+> **Note added 20 December 2026, after both runs (Claude, scheduled run).** Earlier the same night, a different AI session pre-registered and ran a **separate study of this question** (432 runs, lane-closure version; its hypothesis was the opposite one: that closing two lanes together causes at most 10% more shortage than the two closures added up (R <= 1.10)). It was never merged or pushed, and the session that wrote this study did not know about it. Its verdict was **mixed**: 28 of 36 judged groups (78%) had R <= 1.10, just under the 80% needed. That fits this study's finding that the double closure was not worse than the sum. It is kept unchanged on the branch `archive/run1-06-double-squeeze`. Both studies should be mentioned if either is published: choosing only the one whose verdict you like would be unfair to readers.
+
+
 > **Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.**
 > The model (agentcountry version 4) is an **unvalidated prototype**. Everything below is about what the model does, **not** about real countries or real straits. No real-event test (rule 4) has been done for this question.
 
