@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T18:44:48.312Z",
+ "generated": "2026-12-20T18:48:20.457Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -736,6 +736,32 @@ window.LAB_GRAPH = {
   {
    "status": "done",
    "paths": [
+    "research/questions/04-ban-domino/main.json",
+    "research/questions/04-ban-domino/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:04-ban-domino-main",
+   "type": "hypothesis",
+   "title": "Ban domino: a tipping point in theta, rice with stocks contained, stocks damp chains",
+   "summary": "AI-drafted, approved by Pranav. MIXED: rice tips between theta 0.02 and 0.05; wheat never cascades; stocks never add bans but do not contain the rice chain at 0.02.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/05-gas-grab/main.json",
+    "research/questions/05-gas-grab/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:05-gas-grab-main",
+   "type": "hypothesis",
+   "title": "Gas grab: a priority buyer hurts South Asia, term contracts protect a lot, 2022 direction reproduced",
+   "summary": "AI-drafted, approved by Pranav. NOT SUPPORTED: priority hurts South Asia (4/4) and the 2022 direction holds, but 80% term contracts cut South Asia shortage by only 4-51% (H2 fails in 7 of 8 series).",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
     "research/questions/06-double-squeeze/main.json",
     "research/questions/06-double-squeeze/RESULTS.md"
    ],
@@ -760,6 +786,32 @@ window.LAB_GRAPH = {
    "project": "agentcountry",
    "last_updated": "2026-12-20",
    "verdict": "not supported"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/08-nowhere-to-switch-test/main.json",
+    "research/questions/08-nowhere-to-switch-test/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:08-nowhere-main",
+   "type": "hypothesis",
+   "title": "Nowhere to switch (HS 811292 bundle, NOT gallium): most of a Chinese cut passes on; room to grow and stocks help",
+   "summary": "AI-drafted, approved by Pranav. MIXED: passShare 0.57-0.72 at growth 1.2; stocks cut shortage 58-99%; room to grow barely helps and once makes it worse.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/10-fertilizer-ripple/main.json",
+    "research/questions/10-fertilizer-ripple/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:10-fertilizer-main",
+   "type": "hypothesis",
+   "title": "Fertilizer ripple (urea part): shortage reaches non-Gulf buyers; food exposure is a different list; longer closure reaches more",
+   "summary": "AI-drafted, approved by Pranav. MIXED: 15-16 low-Gulf-share places short under proRata (3-4 under history); food-exposure rank correlation 0.19-0.57 (fails in 2 of 8). Crop link not built.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "done",
@@ -1891,6 +1943,58 @@ window.LAB_GRAPH = {
   {
    "status": "active",
    "paths": [
+    "research/questions/04-ban-domino/main.json"
+   ],
+   "id": "plan:agentcountry:04-ban-domino.main",
+   "type": "experiment_plan",
+   "title": "04-ban-domino main plan",
+   "summary": "Main plan. Does one big exporter's export ban set off a chain of bans by other exporters in the model? Rice (India bans, 2022 network) and wheat (Russia bans, 2021 network), with peers that ban when their own shortage passes theta or when kPeers other peers already ban (model change 6), with and without USDA PSD stocks (change 4), on the new product networks (change 3).",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/04-ban-domino/smoke.json"
+   ],
+   "id": "plan:agentcountry:04-ban-domino.smoke",
+   "type": "experiment_plan",
+   "title": "04-ban-domino smoke plan",
+   "summary": "Software check only. Not a result. Two runs on the 2019 wheat network: a Russian export ban with the peer ban rule on.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/05-gas-grab/main.json"
+   ],
+   "id": "plan:agentcountry:05-gas-grab.main",
+   "type": "experiment_plan",
+   "title": "05-gas-grab main plan",
+   "summary": "Main plan. When Europe's LNG demand jumps (a stand-in for lost Russian pipeline gas in 2022), does a rich buyer that is served first push shortage onto spot-dependent South Asian importers (SASIA: Pakistan, Bangladesh and others; IND), and how much do term contracts protect them? LNG network 2021 (model change 3, product 271111), demand jump (change 7), priority sharing (change 5, set by the scenario setting 'rule'), term-contract shares (change 8).",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/05-gas-grab/smoke.json"
+   ],
+   "id": "plan:agentcountry:05-gas-grab.smoke",
+   "type": "experiment_plan",
+   "title": "05-gas-grab smoke plan",
+   "summary": "Software check only. Not a result. Two runs on the 2019 LNG network (production 'trade'): Europe's demand jumps, proRata vs priority, no term contracts.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
     "research/questions/06-double-squeeze/main.json"
    ],
    "id": "plan:agentcountry:06-double-squeeze.main",
@@ -1949,6 +2053,58 @@ window.LAB_GRAPH = {
    "type": "experiment_plan",
    "title": "07-bloc-split smoke.sanctions plan",
    "summary": "Software check only. Not a result. Two runs (blocs off and cap) of a Germany shock on the 2019 network with the SOURCED 2022 sanctions bloc list (blocList sanctions2022), to prove the new bloc file and columns work. Germany and 2019 are on purpose NOT in main.json, so this check says nothing about the main plan's shocks.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/08-nowhere-to-switch-test/main.json"
+   ],
+   "id": "plan:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "experiment_plan",
+   "title": "08-nowhere-to-switch-test main plan",
+   "summary": "Main plan. When China cuts exports of a product it dominates and other sellers can grow only a little, how much of the cut becomes shortage elsewhere, and how much do stocks and room to grow help? Run on HS 811292 (model change 3), which BUNDLES gallium with six other metals and is NOT gallium; export-only shock (change 6); routeGrowth as the cap on how far other sellers' routes can grow.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/08-nowhere-to-switch-test/smoke.json"
+   ],
+   "id": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "experiment_plan",
+   "title": "08-nowhere-to-switch-test smoke plan",
+   "summary": "Software check only. Not a result. Two runs on the 2019 HS 811292 network (a bundle of seven metals, not gallium): a Chinese export cut, two route-growth caps.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/10-fertilizer-ripple/main.json"
+   ],
+   "id": "plan:agentcountry:10-fertilizer-ripple.main",
+   "type": "experiment_plan",
+   "title": "10-fertilizer-ripple main plan",
+   "summary": "Main plan, FIRST PART of the question only. A full closure of the Strait of Hormuz on the urea network (model change 3, product 310210; change 2, closures): which places run short of urea, including places that buy little urea from the Gulf, and (as an analysis-side stand-in for the missing crop link) which places are exposed through the places they buy rice and wheat from. The crop-yield link itself is NOT in the model.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/10-fertilizer-ripple/smoke.json"
+   ],
+   "id": "plan:agentcountry:10-fertilizer-ripple.smoke",
+   "type": "experiment_plan",
+   "title": "10-fertilizer-ripple smoke plan",
+   "summary": "Software check only. Not a result. One run on the 2019 urea network: full Hormuz closure for 3 months.",
    "project": "agentcountry",
    "needs_hypothesis": false,
    "last_updated": "2026-12-20"
@@ -2318,6 +2474,170 @@ window.LAB_GRAPH = {
   {
    "status": "not_validated",
    "paths": [
+    "research/questions/04-ban-domino/output/main.csv",
+    "research/questions/04-ban-domino/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:04-ban-domino.main",
+   "type": "result",
+   "title": "Result: 04-ban-domino/main (48 runs)",
+   "summary": "48 runs of research/questions/04-ban-domino/main.json. Main plan. Does one big exporter's export ban set off a chain of bans by other exporters in the model? Rice (India bans, 2022 network) and wheat (Russia bans, 2021 network), with peers that ban when their own shortage passes theta or when kPeers other peers already ban (model change 6), with and without USDA PSD stocks (change 4), on the new product networks (change 3).",
+   "project": "agentcountry",
+   "runs": 48,
+   "manifest": "research/questions/04-ban-domino/output/main.manifest.json",
+   "code_fingerprint": "11abdd1d97be4312c76aaadebff1ad3140471850bf1e94a6162fcb606e8b6e7c",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/04-ban-domino/scenario.js": "aec7ae5a815a8bdd444b72bd34aefce3b17d61436263a4c2db87dc037a7d4084"
+   },
+   "csv_sha256": "4f4161169b088385f2b3d3b0ccabb2b06bc84755d95b047438e245135fbd5d5b",
+   "finished": "2026-12-20T18:43:30.584Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/04-ban-domino/output/smoke.csv",
+    "research/questions/04-ban-domino/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:04-ban-domino.smoke",
+   "type": "result",
+   "title": "Result: 04-ban-domino/smoke (2 runs)",
+   "summary": "2 runs of research/questions/04-ban-domino/smoke.json. Software check only. Not a result. Two runs on the 2019 wheat network: a Russian export ban with the peer ban rule on.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/04-ban-domino/output/smoke.manifest.json",
+   "code_fingerprint": "11abdd1d97be4312c76aaadebff1ad3140471850bf1e94a6162fcb606e8b6e7c",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/04-ban-domino/scenario.js": "aec7ae5a815a8bdd444b72bd34aefce3b17d61436263a4c2db87dc037a7d4084"
+   },
+   "csv_sha256": "c8e351c41deab5b64b16fa3bb1346f7cb31908c937a28dbeb94ae3447db5f0e7",
+   "finished": "2026-12-20T18:43:21.099Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/05-gas-grab/output/main.csv",
+    "research/questions/05-gas-grab/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:05-gas-grab.main",
+   "type": "result",
+   "title": "Result: 05-gas-grab/main (24 runs)",
+   "summary": "24 runs of research/questions/05-gas-grab/main.json. Main plan. When Europe's LNG demand jumps (a stand-in for lost Russian pipeline gas in 2022), does a rich buyer that is served first push shortage onto spot-dependent South Asian importers (SASIA: Pakistan, Bangladesh and others; IND), and how much do term contracts protect them? LNG network 2021 (model change 3, product 271111), demand jump (change 7), priority sharing (change 5, set by the scenario setting 'rule'), term-contract shares (change 8).",
+   "project": "agentcountry",
+   "runs": 24,
+   "manifest": "research/questions/05-gas-grab/output/main.manifest.json",
+   "code_fingerprint": "789f2a149004ac47febc0e5dd5c4f3c6ea676d5d35a82e8f24eb447c55017ad1",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/05-gas-grab/scenario.js": "77901864a1facffde175e4b433a8f82751776e3bed5ab13944d1c2a261504a34"
+   },
+   "csv_sha256": "085121a2dc476b689511a0d0c24874b5a1ef315cba18c3c58a71112bf42ec30a",
+   "finished": "2026-12-20T18:43:31.989Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/05-gas-grab/output/smoke.csv",
+    "research/questions/05-gas-grab/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:05-gas-grab.smoke",
+   "type": "result",
+   "title": "Result: 05-gas-grab/smoke (2 runs)",
+   "summary": "2 runs of research/questions/05-gas-grab/smoke.json. Software check only. Not a result. Two runs on the 2019 LNG network (production 'trade'): Europe's demand jumps, proRata vs priority, no term contracts.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/05-gas-grab/output/smoke.manifest.json",
+   "code_fingerprint": "789f2a149004ac47febc0e5dd5c4f3c6ea676d5d35a82e8f24eb447c55017ad1",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/05-gas-grab/scenario.js": "77901864a1facffde175e4b433a8f82751776e3bed5ab13944d1c2a261504a34"
+   },
+   "csv_sha256": "d3a0b2b84f99576594ba6ef9167baa58ccf454c467acfa7aa9125625e3a6408c",
+   "finished": "2026-12-20T18:43:21.385Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
     "research/questions/06-double-squeeze/output/main.csv",
     "research/questions/06-double-squeeze/output/main.manifest.json"
    ],
@@ -2471,6 +2791,170 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "73113683695d5a4452f14a75a4e70491d27718090966cd2092c6766c9b19e007",
    "finished": "2026-12-20T07:40:23.193Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/08-nowhere-to-switch-test/output/main.csv",
+    "research/questions/08-nowhere-to-switch-test/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "result",
+   "title": "Result: 08-nowhere-to-switch-test/main (12 runs)",
+   "summary": "12 runs of research/questions/08-nowhere-to-switch-test/main.json. Main plan. When China cuts exports of a product it dominates and other sellers can grow only a little, how much of the cut becomes shortage elsewhere, and how much do stocks and room to grow help? Run on HS 811292 (model change 3), which BUNDLES gallium with six other metals and is NOT gallium; export-only shock (change 6); routeGrowth as the cap on how far other sellers' routes can grow.",
+   "project": "agentcountry",
+   "runs": 12,
+   "manifest": "research/questions/08-nowhere-to-switch-test/output/main.manifest.json",
+   "code_fingerprint": "b17d124728b564a55fcabb3aa74584bed6f63d2b340b23df0924ca806a178934",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/08-nowhere-to-switch-test/scenario.js": "0bfe20183208194e3baf93bbb1fedee25d14f060fc182ddfd146411ad338e2ec"
+   },
+   "csv_sha256": "fbf675fd8405522034aaf97927d82f032e63eccd57eba6fb1aded681556ffe9c",
+   "finished": "2026-12-20T18:43:32.895Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/08-nowhere-to-switch-test/output/smoke.csv",
+    "research/questions/08-nowhere-to-switch-test/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "result",
+   "title": "Result: 08-nowhere-to-switch-test/smoke (2 runs)",
+   "summary": "2 runs of research/questions/08-nowhere-to-switch-test/smoke.json. Software check only. Not a result. Two runs on the 2019 HS 811292 network (a bundle of seven metals, not gallium): a Chinese export cut, two route-growth caps.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/08-nowhere-to-switch-test/output/smoke.manifest.json",
+   "code_fingerprint": "b17d124728b564a55fcabb3aa74584bed6f63d2b340b23df0924ca806a178934",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/08-nowhere-to-switch-test/scenario.js": "0bfe20183208194e3baf93bbb1fedee25d14f060fc182ddfd146411ad338e2ec"
+   },
+   "csv_sha256": "80d8a751d781b96424d363e55c6872fda52ab90754d08dd604826864911d1250",
+   "finished": "2026-12-20T18:43:21.667Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/10-fertilizer-ripple/output/main.csv",
+    "research/questions/10-fertilizer-ripple/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:10-fertilizer-ripple.main",
+   "type": "result",
+   "title": "Result: 10-fertilizer-ripple/main (8 runs)",
+   "summary": "8 runs of research/questions/10-fertilizer-ripple/main.json. Main plan, FIRST PART of the question only. A full closure of the Strait of Hormuz on the urea network (model change 3, product 310210; change 2, closures): which places run short of urea, including places that buy little urea from the Gulf, and (as an analysis-side stand-in for the missing crop link) which places are exposed through the places they buy rice and wheat from. The crop-yield link itself is NOT in the model.",
+   "project": "agentcountry",
+   "runs": 8,
+   "manifest": "research/questions/10-fertilizer-ripple/output/main.manifest.json",
+   "code_fingerprint": "c75ea4325b967f4b92189d19c1484a6d0972a0a085ed3dc0c6aec2512457b702",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/10-fertilizer-ripple/scenario.js": "3669104369ec3f4ad56f283b98d245465bd8ca037eeeb6962f3ebbaf44941a86"
+   },
+   "csv_sha256": "ff5ef5bd5dafeec10ce7faacfe0bbd688c2d82e11df427a2e57524679b4cda7d",
+   "finished": "2026-12-20T18:43:33.620Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/10-fertilizer-ripple/output/smoke.csv",
+    "research/questions/10-fertilizer-ripple/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:10-fertilizer-ripple.smoke",
+   "type": "result",
+   "title": "Result: 10-fertilizer-ripple/smoke (1 runs)",
+   "summary": "1 runs of research/questions/10-fertilizer-ripple/smoke.json. Software check only. Not a result. One run on the 2019 urea network: full Hormuz closure for 3 months.",
+   "project": "agentcountry",
+   "runs": 1,
+   "manifest": "research/questions/10-fertilizer-ripple/output/smoke.manifest.json",
+   "code_fingerprint": "c75ea4325b967f4b92189d19c1484a6d0972a0a085ed3dc0c6aec2512457b702",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/10-fertilizer-ripple/scenario.js": "3669104369ec3f4ad56f283b98d245465bd8ca037eeeb6962f3ebbaf44941a86"
+   },
+   "csv_sha256": "1a3f9314257044f9a535d3488a7403add1b66360cd542f70a61df8237034ce7c",
+   "finished": "2026-12-20T18:43:21.932Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -2701,6 +3185,19 @@ window.LAB_GRAPH = {
    "type": "validation_event",
    "title": "India rice export restrictions July 2023 - Sept 2024 (BACI import changes 2022 -> 2023-24)",
    "summary": "Real-event test for rice, rules written before the run: the model FAILED (best rule beat the exposure baseline in 2 of 8 cells; 5 needed). First real-event test for any agentcountry product.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "failed",
+   "paths": [
+    "research/questions/05-gas-grab/validation/README.md",
+    "research/questions/05-gas-grab/RESULTS.md"
+   ],
+   "id": "validation:agentcountry:05-lng-2022",
+   "type": "validation_event",
+   "title": "LNG 2022: Europe +65%, India+Pakistan+Bangladesh -18% (EIA)",
+   "summary": "Check written before the run: South Asia imports must fall 9-36% in more than half the 65%-jump runs. Model FAILED narrowly (6 of 12).",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },
@@ -4192,6 +4689,16 @@ window.LAB_GRAPH = {
    "note": "AI-drafted, approved by Pranav for overnight run; prototype model, assumed route tags"
   },
   {
+   "from": "hypothesis:agentcountry:04-ban-domino-main",
+   "type": "answers",
+   "to": "rq:food-a"
+  },
+  {
+   "from": "hypothesis:agentcountry:05-gas-grab-main",
+   "type": "answers",
+   "to": "rq:energy-c2"
+  },
+  {
    "from": "hypothesis:agentcountry:06-double-main",
    "type": "answers",
    "to": "rq:choke-q1"
@@ -4200,6 +4707,16 @@ window.LAB_GRAPH = {
    "from": "hypothesis:agentcountry:07-bloc-main",
    "type": "answers",
    "to": "rq:sanc-q8"
+  },
+  {
+   "from": "hypothesis:agentcountry:08-nowhere-main",
+   "type": "answers",
+   "to": "rq:energy-c3"
+  },
+  {
+   "from": "hypothesis:agentcountry:10-fertilizer-main",
+   "type": "answers",
+   "to": "rq:choke-q2"
   },
   {
    "from": "hypothesis:agentcountry:exposure-use-index",
@@ -4373,6 +4890,66 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "about",
+   "to": "rq:food-a"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:ban-trigger"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:04-ban-domino-main"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.smoke",
+   "type": "about",
+   "to": "rq:food-a"
+  },
+  {
+   "from": "plan:agentcountry:04-ban-domino.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:05-gas-grab.main",
+   "type": "about",
+   "to": "rq:energy-c2"
+  },
+  {
+   "from": "plan:agentcountry:05-gas-grab.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:lng-production"
+  },
+  {
+   "from": "plan:agentcountry:05-gas-grab.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:05-gas-grab.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:05-gas-grab-main"
+  },
+  {
+   "from": "plan:agentcountry:05-gas-grab.smoke",
+   "type": "about",
+   "to": "rq:energy-c2"
+  },
+  {
+   "from": "plan:agentcountry:05-gas-grab.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "plan:agentcountry:06-double-squeeze.main",
    "type": "about",
    "to": "rq:choke-q1"
@@ -4449,6 +5026,76 @@ window.LAB_GRAPH = {
   },
   {
    "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "about",
+   "to": "rq:energy-c3"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:hs811292-is-gallium"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:production-from-trade"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:08-nowhere-main"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "about",
+   "to": "rq:energy-c3"
+  },
+  {
+   "from": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.main",
+   "type": "about",
+   "to": "rq:choke-q2"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:production-from-trade"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:route-tags"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:10-fertilizer-main"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.smoke",
+   "type": "about",
+   "to": "rq:choke-q2"
+  },
+  {
+   "from": "plan:agentcountry:10-fertilizer-ripple.smoke",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -4590,6 +5237,11 @@ window.LAB_GRAPH = {
    "from": "project:agentcountry",
    "type": "validated_by",
    "to": "validation:agentcountry:02-india-rice-ban-2023"
+  },
+  {
+   "from": "project:agentcountry",
+   "type": "validated_by",
+   "to": "validation:agentcountry:05-lng-2022"
   },
   {
    "from": "project:agentcountry",
@@ -4741,6 +5393,75 @@ window.LAB_GRAPH = {
    "to": "plan:agentcountry:03-clock-runs-out.smoke"
   },
   {
+   "from": "result:agentcountry:04-ban-domino.main",
+   "type": "answers",
+   "to": "rq:food-a",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:04-ban-domino.main"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.smoke",
+   "type": "about",
+   "to": "rq:food-a",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:04-ban-domino.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:04-ban-domino.smoke"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.main",
+   "type": "answers",
+   "to": "rq:energy-c2",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.main",
+   "type": "contradicts",
+   "to": "hypothesis:agentcountry:05-gas-grab-main"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:05-gas-grab.main"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.smoke",
+   "type": "about",
+   "to": "rq:energy-c2",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:05-gas-grab.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:05-gas-grab.smoke"
+  },
+  {
    "from": "result:agentcountry:06-double-squeeze.main",
    "type": "answers",
    "to": "rq:choke-q1",
@@ -4830,6 +5551,70 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
    "type": "produced_by",
    "to": "plan:agentcountry:07-bloc-split.smoke.sanctions"
+  },
+  {
+   "from": "result:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "answers",
+   "to": "rq:energy-c3",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:08-nowhere-to-switch-test.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:08-nowhere-to-switch-test.main"
+  },
+  {
+   "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "about",
+   "to": "rq:energy-c3",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:08-nowhere-to-switch-test.smoke"
+  },
+  {
+   "from": "result:agentcountry:10-fertilizer-ripple.main",
+   "type": "answers",
+   "to": "rq:choke-q2",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:10-fertilizer-ripple.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:10-fertilizer-ripple.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:10-fertilizer-ripple.main"
+  },
+  {
+   "from": "result:agentcountry:10-fertilizer-ripple.smoke",
+   "type": "about",
+   "to": "rq:choke-q2",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:10-fertilizer-ripple.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:10-fertilizer-ripple.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:10-fertilizer-ripple.smoke"
   },
   {
    "from": "result:agentcountry:exposure-scorecard.main",
