@@ -1,0 +1,211 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\sloppy
+
+\input{tables/numbers.tex}
+\newcommand{\hash}[1]{\expandafter\nolinkurl\expandafter{#1}}
+
+\title{The Stockpile Shuffle: Does a Coordinated Oil Stock Release Cut Shortage During a Hormuz Closure, or Just Move It?\\[0.3em]
+\large A simulation study with an unvalidated prototype trade model}
+\author{Pranav Atreya, Atreya Labs}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+When IEA members release emergency oil stocks during a supply crisis, do the released barrels lower the total shortage, or do they mostly move it, for example from members onto non-member importers? We study this in agentcountry, a prototype monthly model of the crude-oil trade network built from CEPII BACI trade and EIA production data, in which buyers switch suppliers when orders go unfilled. The model has never been tested against a real event. In a pre-registered sweep of \nRuns{} deterministic runs we closed the Strait of Hormuz fully for 3, 6 or 12 months, with and without a coordinated release by the stock holders we map to IEA members, under three rules for how a short seller shares its exports (\texttt{proRata}, \texttt{history}, \texttt{needFirst}), two versions of the trade data and the years 2018, 2020 and 2022. Stocks come from JODI where reported and are zero elsewhere. By the pre-registered rules the hypothesis that the release cuts shortage rather than moving it is \textbf{\verdict}: total shortage outside the Gulf fell in \testHoldsA{} of \nGroups{} groups, non-IEA shortage did not rise in \testHoldsB{} of \nGroups{}, and the cut was at least 25\% of the released stock in \testHoldsC{} of \nGroups{}. The median cut was \effMed{} barrels per barrel released (range \effMin{} to \effMax{}), and in 48 of the \nGroups{} groups most of the cut went to non-IEA places. The four groups that fail the 25\% test are all \texttt{needFirst} in 2018; in the two of them with 12-month closures, IEA holders themselves ended up worse off. The release size is not that of the real 2026 release, and every result is a statement about an unvalidated model, not about real countries or the real IEA.
+\end{abstract}
+
+\paragraph{Status.} Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype. Nothing in this paper is a real-world finding. This paper is an AI draft that Pranav Atreya has not yet read.
+
+\section{Introduction}
+
+On 11 March 2026 the International Energy Agency announced that its members would carry out the largest oil stock release in its history, 400 million barrels, amid disruptions from the Middle East conflict; about 20 million barrels a day, around a quarter of seaborne oil trade, had passed through the Strait of Hormuz in 2025 \citep{iea2026release}. Each IEA country is obliged to hold oil stocks equal to at least 90 days of its net oil imports \citep{ieasecurity}. Many of the importers most exposed to Hormuz are not IEA members: Hormuz carried about 20\% of Pakistan's imports and 12\% of India's \citep{bcg2026}. Shipping through Hormuz stayed low for months \citep{usni2026}.
+
+A release can help in two ways and fail in two ways. Released barrels can fill gaps that nothing else would fill, so the total shortage falls. Or they can mostly change \emph{who} is short: a member that sells its stock early has less for itself later, and barrels that go to one buyer may simply replace barrels that buyer would have got elsewhere. This paper asks the question in a model: during a full Hormuz closure, does a coordinated release by IEA-member stock holders cut total shortage, or just move it?
+
+\paragraph{Related work.} Network studies of the oil trade remove or shock countries and follow how the network recovers \citep{wei2024}. Verschuur et al.\ estimate the systemic impacts of disruptions at maritime chokepoints worldwide \citep{verschuur2025}, and Devetak et al.\ use an agent-based shipping model with adaptive rerouting, finding that losses from a Hormuz closure grow faster than the closure's length \citep{devetak2026}. The Food Shock Cascade model, for food, combines country nodes, stocks and allocation rules \citep{heslin2020}. These studies do not model a coordinated stock release together with switching buyers and a split of the shortage between members and non-members. Our search was limited and the event is recent, so we make no novelty claim.
+
+\paragraph{This paper.} We run the simplest version of the question the model allows. We pre-registered a hypothesis with three tests and fixed analysis rules, and we report every group by those rules, including the groups that disagree.
+
+\section{Model and data}
+
+\paragraph{Model.} agentcountry (version 4, with overnight model changes not yet accepted by Pranav Atreya) is a deterministic monthly model of crude-oil trade between 40 places: 19 countries on their own and 21 regions, together covering 197 countries. One step is one month. Each step, in order: (1) each place can produce up to its normal output plus a share of spare capacity, cut by any disruption; (2) supply on hand is possible output plus goods that arrived since the last step (shipments take one step) plus any stock drawn; (3) if supply cannot cover home needs and export orders, the place rations, with a ``home priority'' deciding who is cut first; (4) a short seller shares its exports by the allocation rule; (5) buyers move part of every unfilled order to other suppliers, up to each route's capacity (three times its normal flow, an assumption), without seeing that others do the same; (6) buyers drift back to a usual supplier once it has room. Demand is fixed: there are no prices.
+
+\paragraph{Stocks (model change 4).} With \texttt{stocks: "jodi"} each place starts with the stock days it reports to JODI-Oil \citep{jodi}, and with 0 days if it reports none. In 2019 JODI has stock days for 22 of the 40 places (21 or 22 in the grid years); China, Russia, the Middle East region node (MEAST; Saudi Arabia does report) and most of Africa and Latin America have none in the model. Every reported barrel is assumed usable. JODI stocks are total stocks, not only government emergency stocks. Across the six data/year combinations the IEA holders' full stocks are \stockMin{} to \stockMax{} million barrels.
+
+\paragraph{Release rule (model change 4).} A release names holders, a start step, a number of steps and a share. From the start, for that many steps, each holder \emph{offers} up to the share times its \emph{full} stock each step (never more than it still has). The offer is added to the holder's supply and to its export limit before the sharing step, and from there the ordinary rules decide where it goes: home first or not as home priority says, then to buyers by the allocation rule, and buyers can switch orders onto the new export room. A holder uses only as much of its offer as its own output and arrivals cannot cover; the rest stays in stock, so a release never replaces production. This rule was chosen by the AI. In this study the holders are every IEA-member node, the release starts with the closure (step 2) and lasts 6 steps, and each holder offers 10\% of its full stock per step. Holders without JODI stocks release nothing. The holders actually released \relMin{} to \relMax{} million barrels per run, depending on data, year, rule and closure length. \textbf{This does not match the real 400 million barrel release}, and the release is not timed to the real one.
+
+\paragraph{Allocation rules (model change 5).} When a seller cannot fill its export orders: \texttt{proRata} gives every buyer the same share of its order; \texttt{history} shares in proportion to each route's \emph{normal} flow, so old customers keep their usual share; \texttt{needFirst} serves first the buyers that were shortest in the step before (shortage divided by normal use), so it reacts one to two steps late because goods take a step to arrive. A fourth rule, \texttt{priority} (for example highest bidder), was not run, because it needs an assumed score for every place.
+
+\paragraph{IEA membership.} We use the IEA's 2026 list of \nMembers{} members \citep{ieamembers}. The 32 names in the data file were written by the AI from general knowledge before the runs; after the runs (20 December 2026) they were checked line by line against the IEA membership page, and all 32 match it. The same 2026 list is used for 2018, 2020 and 2022, although Lithuania joined in 2022 and Latvia in 2024. Members are mapped to nodes by an \textbf{assumed} rule: a country node is IEA if its country is a member; a region node is IEA if more than half of its listed countries are members, after leaving out microstates. This gives \nIEAnodes{} IEA nodes: \ieaNodes. Eastern Europe (EEUR) counts as IEA by a narrow count (4 of 7) although Ukraine and Belarus are large non-members; the Balkans and Oceania count as non-IEA although Greece and New Zealand are members.
+
+\paragraph{Closure and route tags (model change 2).} Each route carries the list of sea lanes a tanker on it would pass, computed with the \texttt{searoute} package \citep{searoute} between ports hand-picked by an AI. A closure of severity 1 on the \texttt{hormuz} tag shuts every route with that tag from step 2 for 3, 6 or 12 months and then reopens it linearly over 4 months. A closure scales a route's \emph{capacity}, not its flow. The tags are \textbf{assumed}: pipelines are treated as sea routes, and all exports of Saudi Arabia (SAU) and the Middle East region (MEAST) cross Hormuz, with no Yanbu or Fujairah bypass, although EIA lists Saudi and UAE pipelines that can bypass Hormuz \citep{eiachokepoints}. The model's closure is therefore harsher than a real one.
+
+\paragraph{Data and assumptions.} Table~\ref{tab:data} separates data from assumptions, following the project's own table.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{What is data and what is assumed in the model as used here.}\label{tab:data}
+\begin{tabular}{p{5.2cm}p{9.3cm}}
+\toprule
+Item & Source \\
+\midrule
+Trade between places & CEPII BACI, HS17 270900 (crude oil), in tonnes \citep{gaulier2010} \\
+Production & U.S. EIA, crude oil including lease condensate \citep{eiaintl} \\
+Crude use & Worked out: production + imports $-$ exports \\
+Data-quality grades, reported stocks & JODI-Oil \citep{jodi} \\
+Stock days by place & JODI where reported; 0 elsewhere. \textbf{Assumed}: all reported stock is usable \\
+Stock release: who, when, how much; the rule that a holder only uses what its output cannot cover & \textbf{Assumed}, chosen in the plan and by the AI \\
+Allocation rule & \textbf{Assumed}; no rule is known to be right \\
+IEA membership by node & 2026 member list (checked against the IEA page after the runs); \textbf{assumed} region-majority rule \\
+Spare capacity, switching speed, rationing, route limits (3$\times$ normal flow), repair time & \textbf{Assumed} \\
+Chokepoint tags of each route & Sea paths from \texttt{searoute} 1.6.2. \textbf{Assumed}: the ports, the shortest-pair rule, and that every route is a sea route \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Two versions of the trade quantities are used: \texttt{reported} (exactly as in BACI; missing quantities count as zero) and \texttt{corrected} (implausibly low, high or missing quantities replaced by value divided by a median price). Places whose data are unreliable in a year are kept in the network but left out of the outcome: \exclA{} in 2018; \exclB{} in 2020; \exclC{} in 2022. The Gulf nodes MEAST and SAU are also left out of the outcome.
+
+\section{Experiment design}
+
+\paragraph{Grid.} \nRuns{} runs: 2 data versions \(\times\) 3 years (2018, 2020, 2022) \(\times\) 3 allocation rules \(\times\) 3 closure lengths (3, 6, 12 months) \(\times\) 2 release cases (none, IEA). The runner requires a disrupted ``target'', so MEAST (with SAU) is the target with severity 0: no one loses output and only Hormuz closes. Other fixed settings were copied from the model's main plan where they apply: \texttt{sellerRule} \texttt{choice}, \texttt{sellerStrength} 30, spare output 3\% (\texttt{spareWhere} \texttt{even}, \texttt{spareResidual} 0.1), \texttt{targetSpare} 0, \texttt{homePriority} 0.5, \texttt{returnRate} 0.3, switching 0.4, 30 steps.
+
+\paragraph{Pre-registered hypothesis (verbatim).} The plan was committed (commit \texttt{adb4a15}) before it was run. Its hypothesis reads:
+
+\begin{quote}\small
+\input{tables/hypothesis.tex}
+\end{quote}
+
+\paragraph{Who wrote it.} The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. Pranav decided in advance that AI-drafted hypotheses may be used and that plans may be approved and run overnight; he had not read this exact wording before the run. \textbf{Before writing it, the AI had seen the smoke run}: a \nSmoke-run software check (2019, not in this grid; 6-month full closure; JODI stocks). In that check the release cut total shortage outside the Gulf from 2171 to 1803 million barrels (\texttt{proRata}) and from 2185 to 1839 (\texttt{needFirst}), about 44\% and 42\% of the roughly 835 million barrels released, and non-IEA shortage fell in both (figures as recorded in the plan's status notes). So the AI had seen the direction in one setting; the 25\% line was set below what it saw. Full independence cannot be shown.
+
+\paragraph{Deviation: no \texttt{needs\_hypothesis} flag.} The lab rules say the runner refuses a plan marked \texttt{"needs\_hypothesis":} \texttt{true} with an empty hypothesis. This plan does not carry that flag, because the lab runner treats any plan with a \texttt{needs\_hypothesis} entry as an old (version 3) plan and refuses it. The version 4 runner instead requires a non-empty hypothesis and \texttt{"approved": true} for every research plan, which this plan has.
+
+\paragraph{Analysis rules (fixed before the runs, verbatim).}
+\begin{enumerate}\itemsep0pt\small
+\input{tables/analysis_rules.tex}
+\end{enumerate}
+
+\section{Results}
+
+\paragraph{Sanity checks.} \texttt{releasedIEA} was 0 in every no-release run, and IEA plus non-IEA shortage equalled \texttt{lostByOthersChecked} in every run (\nSanityProblems{} problems). The Gulf nodes' own shortage was at most \gulfMax{} million barrels in every run (they lose no output and need no imports through Hormuz). Without a release, total shortage outside the Gulf ranged from \Tzmin{} to \Tzmax{} million barrels.
+
+\paragraph{Verdict.} By the pre-registered rules the hypothesis is \textbf{\verdict} (Table~\ref{tab:verdict}). Test 1 and Test 2 held in every group. Test 3 held in \testHoldsC{} of \nGroups{} groups (\testPctC\%) and in at least \testMinLevelC\% of groups at every level of every setting (Table~\ref{tab:levels}). In the model, the release mostly \emph{cuts} shortage and does not push it onto non-IEA importers; no group had higher non-IEA shortage with the release (\nNonIEAworse{} groups).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pre-registered verdict checks (54 groups). ``Lowest level'': the lowest share of groups passing at any single level of data, year, allocation or closure length.}\label{tab:verdict}
+\begin{tabular}{p{6.4cm}lp{4.6cm}}
+\toprule
+Test & Holds in & Lowest level \\
+\midrule
+\input{tables/verdict_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Share of groups (\%) passing each test, at each level of each setting.}\label{tab:levels}
+\begin{tabular}{llrrr}
+\toprule
+Setting & Level & Test 1 & Test 2 & Test 3 \\
+\midrule
+\input{tables/levels_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{How much is cut, and for whom.} The cut ranged from \cutMin{} to \cutMax{} million barrels (median \cutMed). Per barrel released, the cut was a median \effMed{} barrels (range \effMin{} to \effMax{}; Figure~\ref{fig:cut}). So even at best a released barrel lowered total shortage by about half a barrel in the model; the rest did not lower the total. Where it went was not measured; possible readings, not tested, are that holders used it at home in place of barrels they would otherwise have drawn later, or that it arrived before or after the worst gap. Non-IEA places received most of the cut: by rule, the median non-IEA share of the cut was \shareMedLo\% to \shareMedHi\% (Table~\ref{tab:alloc}). Across groups it ranged from \shareMin\% to \shareMax\%; a share above 100\% means IEA places were worse off with the release. \texttt{proRata} gave the largest median cut and \texttt{needFirst} the smallest. Figure~\ref{fig:change} shows the change at IEA and non-IEA places in every group.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{By allocation rule: medians over 18 groups each, million barrels over the run. $\Delta I$, $\Delta N$: change in shortage at IEA and non-IEA places (negative = less shortage). Efficiency = cut / released.}\label{tab:alloc}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Rule & Groups & Cut & $\Delta I$ & $\Delta N$ & Non-IEA share of cut & Efficiency & Test 3 \\
+\midrule
+\input{tables/alloc_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/cut_vs_released.png}
+\caption{Stock released by the IEA holders against the cut in total shortage outside the Gulf, every group, with the 25\% line of Test 3. Unvalidated prototype model.}\label{fig:cut}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/change_by_group.png}
+\caption{Change in shortage at IEA and non-IEA places with the release, every group, one panel per allocation rule (negative = less shortage). Unvalidated prototype model.}\label{fig:change}
+\end{figure}
+
+\paragraph{Where it disagrees.} The \nFail{} groups that fail Test 3 are all \texttt{needFirst} in 2018 (bold in Table~\ref{tab:groups}). In the two 12-month closures, the release cut the total by only \worseCutA{} (corrected data) and \worseCutB{} (reported data) million barrels out of \worseRelA{} and \worseRelB{} released (efficiency \worseEffA{} and \worseEffB), and \textbf{IEA members ended up worse off}, by \worseDIA{} and \worseDIB{} million barrels, while non-IEA places gained (\worseDNA{} and \worseDNB). These are the \nIEAworse{} groups where IEA shortage rose. A reading of the pattern, not tested: holders sold stock early toward the places that were shortest the month before, and had less for themselves later in the long closure, which is the effect seen on the synthetic network in the model-change tests. This is the ``moving'' effect the question asked about, but it moves shortage onto the holders, not onto non-members, and only in these settings. The two 3-month \texttt{needFirst} groups in 2018 just miss the 25\% line (efficiency \threeEffs).
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Every group. Million barrels over the run, outside the Gulf, checked places only. $T_0$, $T_1$: total shortage without and with the release; Rel.: stock released; $\Delta I$, $\Delta N$: change at IEA and non-IEA places; Eff.: cut / released; N-share: non-IEA share of the cut; T1--T3: tests. Bold: Test 3 fails.}\label{tab:groups}
+\begin{tabular}{lllrrrrrrrrrlll}
+\toprule
+Data & Year & Rule & Mo. & $T_0$ & $T_1$ & Rel. & Cut & $\Delta I$ & $\Delta N$ & Eff. & N-share & T1 & T2 & T3 \\
+\midrule
+\input{tables/groups_rows.tex}
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Unvalidated prototype.} agentcountry has never been compared with a real event, and the overnight model changes used here (closures, stocks by place, the release rule, allocation rules) have not been accepted by Pranav Atreya. All results describe the model, not real countries, the real IEA or the March 2026 release.
+\item \textbf{Release size and timing.} Each holder offered 10\% of its full stock per month for 6 months, so \relMin{} to \relMax{} million barrels were released per run. This is not the real 400 million barrel release \citep{iea2026release}, and the real release did not start at the closure's first month.
+\item \textbf{2026 member list applied to past years}, mapped to nodes by an assumed region-majority rule. The list itself matches the IEA page (checked after the runs). EEUR counts as IEA by a narrow count; Greece and New Zealand sit in non-IEA regions.
+\item \textbf{Stock data gaps favour non-members.} Places that do not report to JODI, including China, Russia, the Middle East region node (MEAST) and most of Africa and Latin America, start with no stock at all. This favours a release helping non-members, because many of them have nothing else to draw on. A run where non-members hold stocks might look different. JODI stocks are total stocks, not only government emergency stocks, and every barrel is assumed usable.
+\item \textbf{Excluded places still release.} Places left out of the outcome (for example CAN in 2018, TUR in every year) are still holders when the data give them stock, and their releases count in ``released''. Their own shortage is not counted.
+\item \textbf{Closure cuts capacity, not flow.} A closure scales a route's capacity, which is assumed to be three times its normal flow (no source). A full closure removes the route; partial closures behave very differently, and none were run.
+\item \textbf{Route-tag caveats.} The tags are sea paths between AI-picked ports. Pipelines are treated as sea routes; all Saudi and Middle East exports cross Hormuz (no Yanbu or Fujairah bypass), so the closure is harsher than a real one; the shortest port pair is assumed; tanker size is ignored.
+\item \textbf{Assumed behaviour.} Switching speed, the seller-choice rule and strength, spare capacity and its location, home priority, return rate, route limits, repair time, the release rule and the allocation rules are all assumed, with no evidence for the values used. There are no prices and no demand response; buyers do not anticipate how long a closure will last; the \texttt{priority} (highest-bidder) rule was not run.
+\item \textbf{Data problems listed by the model's authors.} Some BACI quantities are impossible; they are replaced by a fixed price rule in the corrected data, and each replacement is listed. BACI gives yearly trade, so every month of a year looks the same. Trade by sanctioned exporters can be missing or recorded under another country. Crude use is graded good only for places making up 66\% to 78\% of world use, depending on the year; places graded poor in a year are left out of conclusions for that year, and Turkey and Taiwan always are (Section 2).
+\item \textbf{No validation.} No comparison with observed 2026 import, stock or shipping data has been made.
+\item \textbf{Deterministic runs, judgement thresholds.} There is no randomness and the runs are not independent samples, so no uncertainty intervals or p-values are given. The thresholds 1 million barrels, 25\%, 80\% and 50\% are judgement calls fixed before the runs.
+\item \textbf{Hypothesis independence.} The AI that wrote the hypothesis had seen the 2019 smoke run, in which the release cut the total and helped non-members (Section 3).
+\end{itemize}
+
+\paragraph{Future work.} Match the real release size and timing; give non-members assumed stocks; run the \texttt{priority} rule; split Saudi exports between Ras Tanura and Yanbu; and write and run a pre-registered test against 2026 data before any result is read as a finding.
+
+\section*{AI-use statement}
+This statement is taken from the project's AI-use logs (\nolinkurl{research/questions/01-stockpile-shuffle/docs/ai-use-log.md} and the agentcountry project log). AI (Claude, Opus 5.5, in Claude Code) wrote much of the agentcountry model code at the student's request, including the closures, stocks by place, release rule and allocation rules (model changes 1, 2, 4 and 5) during an unattended overnight run. For this question the AI created the question folder, wrote the IEA member file and its mapping rule, the scenario file, the software check and the main plan (the hypothesis, analysis rules and grid, all AI-drafted and labelled), committed the plan before the main run, ran the \nRuns{} runs, and wrote the analysis script, figures and results summary. In the same overnight run, the AI also wrote this paper, its table script and its reference list, reusing structure and wording from the lab's sibling papers. Pranav Atreya set the project's direction, decided in advance that AI-drafted hypotheses may be used and that plans could be approved and run overnight, and is the author who must review, correct and take responsibility for this draft. \textbf{This paper is an AI draft that Pranav Atreya has not yet read.}
+
+\section*{Data and code availability}
+Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private). The question folder is \nolinkurl{research/questions/01-stockpile-shuffle/}; the plan is \texttt{main.json}, the scenario \texttt{scenario.js}, the member list \nolinkurl{data/iea-members.json}, the output \texttt{output/main.csv} with \nolinkurl{output/main.manifest.json}, and the analysis \texttt{analysis/analyze.py}. The paper's tables are generated by \nolinkurl{papers/01-stockpile-shuffle/make_figures.py} from those files. From the manifest: git commit \hash{\gitCommit} (no uncommitted changes), Node.js \nodeVersion{}, and sha256 fingerprints:
+{\footnotesize
+\begin{itemize}\itemsep0pt
+\item results CSV: \hash{\resultsSha}
+\item \texttt{model.js}: \hash{\shaModel}
+\item \texttt{metrics.js}: \hash{\shaMetrics}
+\item \texttt{experiment.js}: \hash{\shaExperiment}
+\item \texttt{oil-data-v4.js}: \hash{\shaOilData}
+\item \texttt{oil-network.js}: \hash{\shaNetwork}
+\item \texttt{route-tags.js}: \hash{\shaRouteTags}
+\item \texttt{iea-members.json}: \hash{\shaMembers}
+\item \texttt{scenario.js}: \hash{\shaScenario}
+\item \texttt{lab/adapters/agentcountry.js}: \hash{\shaAdapter}
+\end{itemize}}
+\noindent Raw BACI, EIA and JODI files are not included because of their size and terms; their sources are recorded in the repository.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

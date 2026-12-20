@@ -1,0 +1,7 @@
+\item Per run, from the scenario columns (million barrels, whole run, places in net.excluded left out, the Gulf nodes MEAST and SAU left out): I = lostIEA, N = lostNonIEA, T = I + N. R = releasedIEA (stock the holders actually released).
+\item A group = data, year, allocation, closeMonths (2 x 3 x 3 x 3 = 54 groups). In each group compare releaseCase 'iea' (subscript 1) with 'none' (subscript 0): cut = T0 - T1, dI = I1 - I0, dN = N1 - N0, efficiency e = cut / R1.
+\item Test 1 (cut): T1 $<$ T0 - 1 (more than 1 million barrels lower). Test 2 (not moved onto non-members): N1 $\leq$ N0 + 1. Test 3 (mostly cut, not moved): e $\geq$ 0.25.
+\item Verdict: SUPPORTED if each of Tests 1, 2 and 3 holds in at least 80\% of the 54 groups AND each holds in more than half of the groups at every single level of data, year, allocation and closeMonths. NOT SUPPORTED if Test 1 holds in 50\% or fewer of the groups, OR Test 2 holds in 50\% or fewer of the groups. Anything else is MIXED.
+\item Also reported, not part of the verdict: cut, dI, dN and e per group; the share of the cut that went to non-IEA places, (N0 - N1) / cut; results by allocation rule; and lostGulf.
+\item Sanity checks, not part of the verdict: releasedIEA is 0 in every 'none' run; I + N equals lostByOthersChecked. If not, report it as a possible bug.
+\item 1 million barrels, 25\%, 80\% and 50\% are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values. Report every group, including those that disagree.
