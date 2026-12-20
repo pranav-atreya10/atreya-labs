@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\input{tables/numbers.tex}
+\newcommand{\hash}[1]{\expandafter\nolinkurl\expandafter{#1}}
+
+\title{How Long Do Oil Stocks Protect Importers When Middle East Output Stops?\\[0.3em]
+\large A simulation study with an unvalidated prototype trade model, using a production shock to the whole Middle East node (not a closure of the Strait of Hormuz)}
+\author{Pranav Atreya, Atreya Labs}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We ask how long a loss of crude-oil production in the whole Middle East can last before emergency stocks stop protecting places outside the region. We use agentcountry, a prototype monthly model of the crude-oil trade network built from CEPII BACI trade and EIA production data, in which buyers switch suppliers and places draw down their own stocks. The model has never been tested against a real event. In a pre-registered sweep of \nRuns{} deterministic runs (two versions of the trade data, the years 2018, 2020 and 2022, a half or full loss of output, loss durations of 1 to 12 months and 0 to 90 days of stocks held equally by every place) we define the ``clock'' as the longest loss for which shortage outside the Middle East stays at or below 5\% of the lost output. By the rules fixed before the runs, the hypothesis that stocks buy at least their face value in time is supported: it holds in 34 of 36 checks, and the two failures are 2018 with a full loss and 30 days of stocks. The test was easy to pass. The clocks are far longer than the minimum the hypothesis asked for: with a full loss the clock is 0 to 1 month with 30 days of stocks, 4 to 6 months with 60 days and 9 to 12 or more months with 90 days. With no stocks, 58 to 64\% of the lost output becomes shortage elsewhere within one month. These are statements about the model only. The shock removes production from 14 countries; it is not a strait closure, every place holds the same stocks, demand never responds and the model is not validated.
+\end{abstract}
+
+\paragraph{Status.} Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype. Nothing in this paper is a real-world finding.
+
+\section{Introduction}
+
+Emergency oil stocks exist to buy time. Each member country of the International Energy Agency (IEA) has an obligation to hold oil stocks equivalent to at least 90 days of net oil imports \citep{ieasecurity}. In March 2026, during the disruption of shipping through the Strait of Hormuz, IEA members agreed to release 400 million barrels, the largest collective release so far; the IEA noted that an average of 20 million barrels a day of crude and products had passed through the strait in 2025, about a quarter of seaborne oil trade \citep{iea2026release}. EIA estimates a similar flow, about 20.9 million barrels a day in the first half of 2025, and notes that Saudi and UAE pipelines could bypass the strait with about 4.7 million barrels a day of capacity \citep{eiachokepoints}. Transits stayed low months later: Lloyd's List Intelligence counted 78 transits in one week of July 2026 \citep{usni2026}.
+
+How long a buffer lasts depends on more than its size. A two-week stop can be bridged by inventories, while a months-long stop becomes a structural problem that only rerouting or re-sourcing can solve \citep{bcg2026}. Importers also differ: Pakistan relied on the strait for about 20\% of its imports and India for 12\% \citep{bcg2026}. And when one supplier fails, buyers turn to others, which can pass the shortage on to third parties.
+
+\paragraph{Related work.} Network studies of the oil trade remove or shock countries and measure how the network recovers \citep{wei2024}. Verschuur et al.\ estimate the systemic impacts of disruptions at maritime chokepoints, with assumed closure durations \citep{verschuur2025}. Devetak et al.\ use an agent-based shipping model and find that losses from a Hormuz closure grow faster than the closure length, because ships cannot reroute around it, and that knowing the closure window in advance reduces losses for reroutable chokepoints \citep{devetak2026}. Shock-cascade models of food trade, with country nodes, stocks and rules for sharing a shortage, are structurally close to the model used here \citep{heslin2020}. We did not find a study that asks, for a crude-oil network with stocks and supplier switching, how long a supply loss can last before stocks stop protecting importers. This search was limited, so we make no novelty claim.
+
+\paragraph{This paper.} We run the simplest version of that question that the current model allows: the whole Middle East node loses half or all of its oil output for 1 to 12 months, and every place holds the same number of days of stocks. We pre-registered a hypothesis and fixed analysis rules, and report the result by those rules, including where they disagree and where the test was weak.
+
+\section{Model and data}
+
+\paragraph{Model.} agentcountry (version 4) is a deterministic monthly model of crude-oil trade between 40 places: 19 countries on their own and 21 regions, together covering 197 countries. The Middle East region (\texttt{MEAST}) groups 14 countries. One step is one month; units are thousand barrels a day. Each step, in order: (1) each place can produce up to its normal output plus a share of spare capacity, cut by any disruption; (2) supply on hand is possible output plus goods that arrived since the last step (shipments take one step); (3) if supply cannot cover home needs and export orders, the place rations, with a ``home priority'' deciding who is cut first, and then stocks, if any, fill the gap at home; (4) each buyer receives the same fraction of its order from a given seller; (5) buyers move part of every unfilled order to their other suppliers, up to each route's capacity, without seeing that others do the same; (6) buyers drift back to a usual supplier once it has room. Under the version 4 \texttt{choice} rule, the amount a buyer moves is \(W = \text{switching} \times \sum(\text{ordered} - \text{delivered})\), split across sellers in proportion to free room \(\times\) reliability\(^{p}\), never above a seller's free room.
+
+\paragraph{Stocks.} A place starts with \(\text{stockDays}/30.4\) months of its normal use in stock. Stocks are drawn only to fill the place's own gap at home, after trade is decided. They are never exported or released to others, and they refill only from oil that arrives and is not needed. Demand is fixed: there are no prices, rationing by price or demand response.
+
+\paragraph{Data and assumptions.} Table~\ref{tab:data} separates data from assumptions, following the project's own table.
+
+\begin{table}[ht]
+\centering\small
+\caption{What is data and what is assumed in the model as used here.}\label{tab:data}
+\begin{tabular}{p{5.2cm}p{9.3cm}}
+\toprule
+Item & Source \\
+\midrule
+Trade between places & CEPII BACI, HS17 270900 (crude oil), in tonnes \citep{gaulier2010} \\
+Production & U.S. EIA, crude oil including lease condensate \citep{eiaintl} \\
+Crude use & Worked out: production + imports $-$ exports \\
+Data-quality grades & JODI-Oil \citep{jodi} \\
+Spare capacity, switching speed, rationing, usable stocks, route limits, repair time & \textbf{Assumed} \\
+Stock days for every place & \textbf{Assumed}: one number for every place, swept in the plan \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Two versions of the trade quantities are used: \texttt{reported} (exactly as in BACI; missing quantities count as zero) and \texttt{corrected} (implausibly low, high or missing quantities replaced by value divided by a median price). Places whose data are unreliable in a year are kept in the network but left out of the outcome: \exclA{} in 2018; \exclB{} in 2020; \exclC{} in 2022.
+
+\section{Experiment design}
+
+\paragraph{Grid.} \nRuns{} runs: 2 data versions \(\times\) 3 years (2018, 2020, 2022) \(\times\) 2 severities (0.5 = half of output lost, 1 = all) \(\times\) 7 durations (1, 2, 3, 4, 6, 9, 12 months) \(\times\) 5 stock levels (0, 15, 30, 60, 90 days of normal use, the same for every place). Each loss starts in month 2, stays at full strength for the stated duration, and is then repaired linearly over 4 months; each run lasts 40 months. Fixed settings: \texttt{sellerRule} \texttt{choice}, \texttt{sellerStrength} 30, spare output 3\% of world production placed by output (\texttt{spareWhere} \texttt{even}, \texttt{spareResidual} 0.1), the Middle East cannot use its own spare while disrupted (\texttt{targetSpare} 0), \texttt{homePriority} 0.5, \texttt{returnRate} 0.3, \texttt{switching} 0.4.
+
+\paragraph{Pre-registered hypothesis (verbatim).} The plan was committed (commit \texttt{344352c}) before it was run. Its hypothesis reads:
+
+\begin{quote}\small
+In the node-shock version, stocks buy at least their face value: with 30, 60 or 90 days of stocks for every place, a loss of Middle East output can last at least 1, 2 or 3 months respectively (its `clock') before shortage at checked places outside the Middle East passes 5\% of the output lost, and with no stocks the clock is 0. The clock is also never shorter for a half loss than for a full loss. Reason (model rules only): stocks are drawn only to fill a place's own gap at home, after trade is decided, so they never change trade and more stocks can never make any place worse off; most places get only part of their oil from the Middle East, and spare output elsewhere plus supplier switching cover part of the gap, so a place's monthly gap is smaller than its whole use and S days of stocks should last longer than S days of the loss. Against this: output is still partly lost during the 4 repair months after the full loss ends, stocks can never be shipped to the place that needs them, and they refill only from oil that arrives and is not needed, so the most dependent places may run dry early.
+\end{quote}
+
+\paragraph{Who wrote it.} The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he had not read this exact wording before the run. The plan's disclosure states what the AI had seen before writing it: the smoke check (6 runs, a software check) and, by accident while timing the model, the totals of one run that is also in this grid (2022, corrected data, full loss, 12 months, 60 days of stocks: \texttt{lostByOthers} 1531, \texttt{worstMonth} 0.154). That run lies far beyond any clock the hypothesis predicts, so it says little about the claim, but full independence cannot be shown.
+
+\paragraph{Analysis rules (fixed before the runs).}
+\begin{enumerate}\itemsep0pt
+\item Outcome per run: \(r = \texttt{lostByOthersChecked} / \texttt{lostOutput}\), the total shortage over the whole run at places other than \texttt{MEAST} (excluding unreliable places), divided by the Middle East output that stopped.
+\item Stocks ``still save you'' if \(r \le 0.05\). The clock of a group (data, year, severity, stock days) is the longest grid duration \(D\) with \(r \le 0.05\) at \(D\) and at every shorter duration; 0 if 1 month already fails; ``12+'' if every duration passes.
+\item Required minimum: \(m(0)=0\), \(m(15)=0\), \(m(30)=1\), \(m(60)=2\), \(m(90)=3\) months.
+\item Test A: in each of the 12 groups and for \(S \in \{30, 60, 90\}\), clock\((S) \ge m(S)\) (36 checks); also clock\((0)=0\).
+\item Test B: for each data version, year and stock level, the clock at severity 0.5 is at least the clock at severity 1 (30 comparisons).
+\item \emph{Supported} if Test A holds in at least 80\% of checks and in more than half of the checks for every year, data version and severity, clock\((0)=0\) in at least 10 of 12 groups, and Test B holds in at least 80\%. \emph{Not supported} if Test A holds in 50\% or fewer. Otherwise \emph{mixed}.
+\item Not part of the verdict: a sanity check that the clock never falls as stocks rise; sensitivity with 2\% and 10\% thresholds; and a clock based on \texttt{worstMonth} \(\le 0.005\), which also counts the Middle East's own shortage.
+\end{enumerate}
+The runs contain no randomness and are not independent samples, so no statistical tests or p-values are reported. The thresholds (5\%, 80\%, \(m(S)\)) are judgement calls.
+
+\section{Results}
+
+\paragraph{Verdict.} By the pre-registered rules the hypothesis is \textbf{supported} (Table~\ref{tab:tests}). Test A holds in 34 of 36 checks, and in more than half of the checks for every year, data version and severity. The clock with no stocks is 0 in all 12 groups. Test B holds in all 30 comparisons. The clock never falls as stocks rise.
+
+\begin{table}[ht]
+\centering\small
+\caption{Pre-registered tests. Counts are checks passed.}\label{tab:tests}
+\begin{tabular}{lll}
+\toprule
+Check & Result & Needed \\
+\midrule
+\input{tables/tests_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{The test was easy.} The minimum the hypothesis asked for (1, 2 and 3 months for 30, 60 and 90 days) is far below most of the clocks the model produced (Table~\ref{tab:clock}, Figure~\ref{fig:clock}). ``Supported'' therefore mainly means that stocks are worth at least their face value in this model. The hypothesis did not predict the size of the effect.
+
+\begin{table}[ht]
+\centering\small
+\caption{The clock in months (\(r \le 5\%\)), for every severity, data version and year. Columns are days of stocks held by every place. ``12+'' means no duration up to 12 months failed. Bold entries are the only failures of Test A.}\label{tab:clock}
+\begin{tabular}{lllrrrrr}
+\toprule
+Loss & Data & Year & 0 d & 15 d & 30 d & 60 d & 90 d \\
+\midrule
+\input{tables/clock_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/clock_vs_stocks.png}
+\caption{The clock against days of stocks, for every year and data version; left a half loss, right a full loss. The grey step is the hypothesis minimum \(m(S)\). Points are offset sideways so they do not overlap. Node-shock version, unvalidated prototype model.}\label{fig:clock}
+\end{figure}
+
+\paragraph{Key numbers.}
+\begin{itemize}\itemsep0pt
+\item With no stocks, \rZeroOneLo{}\% to \rZeroOneHi{}\% of the lost Middle East output becomes shortage outside the Middle East in a 1-month loss, in every year, data version and severity.
+\item With 15 days of stocks and a full loss, \(r\) at 1 month is \rFifteenFullLo{}\% to \rFifteenFullHi{}\%, so the clock is 0 (the hypothesis required only 0).
+\item With 30 days of stocks and a full loss, the clock is 0 or 1 month. In 2018 \(r\) is already \rThirtyEighteenLo{}\% at 1 month (both data versions), just above the threshold; in 2020 and 2022 it is \rThirtyLaterLo{}\% to \rThirtyLaterHi{}\%.
+\item With 60 days, a full loss can last 4 to 6 months, and a half loss 9 to 12+ months, before \(r\) passes 5\%.
+\item With 90 days, a full loss can last 9 to 12+ months; at 12 months \(r\) is \rNinetyTwelveLo{}\% to \rNinetyTwelveHi{}\%.
+\item Tripling stocks from 30 to 90 days lengthens the full-loss clock from about 1 month to 9 or more.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/share_vs_duration_2022.png}
+\caption{The outcome \(r\) against the length of the full-strength loss, 2022 with corrected data, for each stock level; left a half loss, right a full loss. The dotted line is the 5\% threshold. Node-shock version, unvalidated prototype model.}\label{fig:share}
+\end{figure}
+
+\paragraph{Where the results disagree.} The only failures of Test A are 2018 with a full loss and 30 days of stocks, in both data versions. In the model the lost output for a 1-month full loss is \lostOneA{} million barrels in 2018, against \lostOneB{} in 2020 and \lostOneC{} in 2022, so the same number of days of stocks covers a smaller share of the gap. The two data versions give the same clock in every group.
+
+\paragraph{Sensitivity (not part of the verdict).} Table~\ref{tab:sens} repeats the clock with other thresholds. The threshold matters: with 2\% the full-loss clock at 90 days is 6 to 9 months, with 10\% it is 12+ in every group. The \texttt{worstMonth} rule, which also counts the Middle East's own shortage, gives a much shorter clock for a full loss: 0 months with 30 days and only 2 months even with 90 days. The pre-registered outcome looks only at places outside the Middle East, as the hypothesis stated; the Middle East itself runs short much sooner.
+
+\begin{table}[ht]
+\centering\small
+\caption{Clock in months under other rules. Left: median over the 12 groups. Right: range over the 6 full-loss groups.}\label{tab:sens}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+& \multicolumn{5}{c}{Median, all groups} & \multicolumn{5}{c}{Full loss, range} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Rule & 0 & 15 & 30 & 60 & 90 & 0 & 15 & 30 & 60 & 90 \\
+\midrule
+\input{tables/sens_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{An unexplained pattern.} With no stocks and a long loss, \(r\) is higher for a half loss (\rZeroTwelveHalfLo{}\% to \rZeroTwelveHalfHi{}\% at 12 months) than for a full loss (\rZeroTwelveFullLo{}\% to \rZeroTwelveFullHi{}\%). A possible reason is that \(r\) divides by all lost Middle East output, including oil the region would have used itself, and the home-priority rule changes how a smaller loss is shared between home use and exports. We did not investigate this further.
+
+\paragraph{Why stocks last so long in the model.} This is a reading of the model rules, not a tested result. Supplier switching spreads the missing Middle East oil across many buyers, so many places each have a small gap that they fill from their own stocks. A place short by 20\% of its use can make 90 days of stocks last about 450 days. Real stocks are very uneven, and many countries hold little, so this mechanism is likely to flatter the result.
+
+\section{Limitations}
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Unvalidated prototype.} agentcountry has never been compared with a real event. All results describe the model, not real countries.
+\item \textbf{A node shock is not a strait closure.} The whole \texttt{MEAST} node (14 countries) loses production. A real Hormuz closure would leave oil that leaves the region by pipeline and would not stop the region's own use \citep{eiachokepoints}. Modelling it needs chokepoint tags on routes.
+\item \textbf{One stock number for every place.} Real stocks differ greatly between countries; IEA members are obliged to hold at least 90 days of net imports \citep{ieasecurity} and many other countries hold far less or publish nothing.
+\item \textbf{Assumed behaviour.} Switching speed, the seller-choice rule and strength, spare capacity and its location, home priority, return rate, route limits, repair time and usable stocks are all assumed, with no evidence for the values used.
+\item \textbf{Fixed demand, no look-ahead, no release.} Demand never falls and there are no prices. Buyers never anticipate how long a loss will last, so a known or unknown end date changes nothing. Stocks are never released to others. Only one pattern was run (one loss, then 4 months of repair); close--reopen--close was not.
+\item \textbf{Data problems listed by the model's authors.} Some BACI quantities are impossible; they are replaced by a fixed price rule in the corrected data. BACI is yearly, so every month of a year looks the same. Trade by sanctioned exporters can be missing or recorded under another country. Crude use is graded good only for places making up 66\% to 78\% of world use, depending on the year. The \texttt{reported} version also drops oil whose quantity is missing although its value is known, and the rule for prices that look too high has weak support.
+\item \textbf{Excluded places.} Turkey and Taiwan are always left out of the outcome, and other places in years they are graded poor (Section 2). The Middle East region is ``unchecked'' against JODI in every year.
+\item \textbf{Coarse clock and judgement thresholds.} The clock can only take the grid values 0, 1, 2, 3, 4, 6, 9 or 12+; ``6'' means at least 6 and less than 9. The 5\% threshold, the 80\% rule and \(m(S)\) are judgement calls; Table~\ref{tab:sens} shows the clock depends on them.
+\item \textbf{Deterministic runs.} There is no randomness and the runs are not independent samples, so no uncertainty intervals or p-values are given.
+\item \textbf{Hypothesis independence.} The AI that wrote the hypothesis had seen one run of the grid by accident (Section 3).
+\end{itemize}
+
+\paragraph{Future work.} The natural next step is a Hormuz-closure version, in which only trade on routes tagged as crossing the strait is cut, combined with per-country stock days from JODI where reported. A test against observed 2026 import data is needed before any result can be read as a finding.
+
+\section*{AI-use statement}
+This statement is taken from the project's AI-use logs. AI (Claude, Opus 5.5, in Claude Code) wrote most of the agentcountry model code, the oil network builder, the stock rule, the outcome measures and the experiment runner, at the student's request. For this question, the AI created the question folder, wrote and ran the smoke check, drafted the hypothesis and the analysis rules, wrote and committed the main plan before running it, ran the 420 runs, wrote the analysis script, the figures and the results summary. In an unattended overnight run, the AI also wrote this paper, its tables and figure script and its reference list, and checked each reference with a web search. Pranav Atreya set the project's direction, specified the cascade concept, controls and integrity rules, decided in advance that AI-drafted hypotheses may be used and that this plan could be approved and run overnight, and is the author who must review, correct and take responsibility for this draft. At the time of writing he had not yet reviewed the hypothesis wording, the results or this paper.
+
+\section*{Data and code availability}
+Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs}. The question folder is \nolinkurl{research/questions/03-clock-runs-out/}; the plan is \texttt{main.json}, the output is \texttt{output/main.csv} with \nolinkurl{output/main.manifest.json}, and the analysis is \texttt{analysis/analyze.py}. The paper's tables are generated by \nolinkurl{papers/03-clock-runs-out/make_figures.py} from those files. From the manifest: git commit \hash{\gitCommit} (no uncommitted changes), Node.js \nodeVersion{}, and sha256 fingerprints:
+{\footnotesize
+\begin{itemize}\itemsep0pt
+\item results CSV: \hash{\resultsSha}
+\item \texttt{model.js}: \hash{\shaModel}
+\item \texttt{metrics.js}: \hash{\shaMetrics}
+\item \texttt{experiment.js}: \hash{\shaExperiment}
+\item \texttt{oil-data-v4.js}: \hash{\shaOilData}
+\item \texttt{oil-network.js}: \hash{\shaNetwork}
+\item \texttt{lab/adapters/agentcountry.js}: \hash{\shaAdapter}
+\end{itemize}}
+\noindent Raw BACI, EIA and JODI files are not included because of their size and terms; their sources are recorded in the repository.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
