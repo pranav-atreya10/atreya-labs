@@ -105,8 +105,8 @@ test("--only picks question folders by number, name or path; unknown names are a
   let r = node(lab, "lab/run.js", "--questions", "--only", "03,bloc-split", "--list", "--json");
   assert.strictEqual(r.status, 0, r.stderr);
   assert.deepStrictEqual(JSON.parse(r.stdout).map((q) => q.name), ["03-clock-runs-out", "07-bloc-split"]);
-  r = node(lab, "lab/run.js", "--only", "research/questions/also-considered/narrow-canal", "--list", "--json");
-  assert.deepStrictEqual(JSON.parse(r.stdout).map((q) => [q.name, q.runnable]), [["narrow-canal", 0]]);
+  r = node(lab, "lab/run.js", "--only", "research/questions/also-considered/oil-swap", "--list", "--json");
+  assert.deepStrictEqual(JSON.parse(r.stdout).map((q) => [q.name, q.runnable]), [["oil-swap", 0]]);
   clearOutputs(lab);
   r = node(lab, "lab/run.js", "--questions", "--only", "07", "--no-graph", "--quiet");
   assert.strictEqual(r.status, 0, r.stderr);
