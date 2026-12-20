@@ -1409,6 +1409,19 @@
     {
       "status": "active",
       "paths": [
+        "research/questions/07-bloc-split/main.json"
+      ],
+      "id": "plan:agentcountry:07-bloc-split.main",
+      "type": "experiment_plan",
+      "title": "07-bloc-split main plan",
+      "summary": "Main plan. For identical oil outages, does a two-bloc network (cross-bloc oil routes capped at their normal flow) change who runs short compared with one world? Blocs from a sourced list: West = nodes where most countries are on Russia's March 2022 'unfriendly countries' (sanctioning) list, East = Russia, everyone else unaligned (data/blocs.sanctions2022.json).",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
         "research/questions/07-bloc-split/smoke.json"
       ],
       "id": "plan:agentcountry:07-bloc-split.smoke",
@@ -1535,6 +1548,38 @@
       },
       "csv_sha256": "a816c69dec445125fd54d8065d734bb9ebb3982035daea60d0d4e3d3dd6fff43",
       "finished": "2026-12-20T07:26:39.648Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/07-bloc-split/output/main.csv",
+        "research/questions/07-bloc-split/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:07-bloc-split.main",
+      "type": "result",
+      "title": "Result: 07-bloc-split/main (192 runs)",
+      "summary": "192 runs of research/questions/07-bloc-split/main.json. Main plan. For identical oil outages, does a two-bloc network (cross-bloc oil routes capped at their normal flow) change who runs short compared with one world? Blocs from a sourced list: West = nodes where most countries are on Russia's March 2022 'unfriendly countries' (sanctioning) list, East = Russia, everyone else unaligned (data/blocs.sanctions2022.json).",
+      "project": "agentcountry",
+      "runs": 192,
+      "manifest": "research/questions/07-bloc-split/output/main.manifest.json",
+      "code_fingerprint": "bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+        "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+        "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+        "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
+        "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+        "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
+      },
+      "csv_sha256": "9e185c562ddfc2e001ef63716add63ca22b69080284012e8cdff14cb3aa3dab2",
+      "finished": "2026-12-20T07:41:57.045Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -2857,6 +2902,21 @@
       "to": "project:agentcountry"
     },
     {
+      "from": "plan:agentcountry:07-bloc-split.main",
+      "type": "about",
+      "to": "rq:sanc-q8"
+    },
+    {
+      "from": "plan:agentcountry:07-bloc-split.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:07-bloc-split.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:07-bloc-main"
+    },
+    {
       "from": "plan:agentcountry:07-bloc-split.smoke",
       "type": "about",
       "to": "rq:sanc-q8"
@@ -3001,6 +3061,22 @@
       "from": "result:agentcountry:03-clock-runs-out.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:03-clock-runs-out.smoke"
+    },
+    {
+      "from": "result:agentcountry:07-bloc-split.main",
+      "type": "answers",
+      "to": "rq:sanc-q8",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:07-bloc-split.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:07-bloc-split.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:07-bloc-split.main"
     },
     {
       "from": "result:agentcountry:07-bloc-split.smoke",
