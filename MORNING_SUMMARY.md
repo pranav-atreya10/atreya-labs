@@ -61,7 +61,7 @@ Each folder also has `main.tex` (the source), `references.bib`, the figures, `NU
 ## Fixed after the overnight runs (12:55)
 
 - IEA member list source note updated: checked line by line against the IEA page, all 32 match.
-- The leftover branch `overnight/import` was deleted (it was already fully merged into `main`).
+- The leftover branch `overnight/import` is fully merged into `main` and safe to delete, but this session is not allowed to delete branches. Delete it on GitHub (Branches page, trash icon) if you want.
 - Not changed on purpose: question 07's plan still says 48 pairs. It is the plan written before the run, so it stays as it was; the correction is in its `RESULTS.md`.
 
 ## To publish (checklist)
