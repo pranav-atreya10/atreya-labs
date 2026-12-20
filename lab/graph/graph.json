@@ -640,6 +640,20 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/01-stockpile-shuffle/main.json",
+        "research/questions/01-stockpile-shuffle/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:01-stockpile-main",
+      "type": "hypothesis",
+      "title": "Stockpile shuffle: an IEA stock release cuts shortage in a Hormuz closure, not mostly moves it",
+      "summary": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. Tested 2026-12-20: SUPPORTED by the pre-registered rules (total cut in 54/54 groups, non-IEA not worse in 54/54, cut >= 25% of released in 50/54; median efficiency 0.40). Exception: needFirst 2018 12-month closures, IEA holders worse off. Claim about the unvalidated model, not real countries.",
+      "project": "agentcountry",
+      "verdict": "supported",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/03-clock-runs-out/main.json",
         "research/questions/03-clock-runs-out/RESULTS.md"
       ],
@@ -1101,6 +1115,19 @@
       "paths": [
         "projects/_template/model/model.js"
       ]
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/data/iea-members.json",
+        "research/questions/01-stockpile-shuffle/data/iea-members.json.source.json"
+      ],
+      "id": "assumption:agentcountry:01-iea-membership",
+      "type": "assumption",
+      "title": "IEA membership mapped to nodes (01 Stockpile Shuffle)",
+      "summary": "2026 IEA list (32 members, from general knowledge; count checked by web search, list not checked line by line) applied to all years; region node is IEA if more than half its non-microstate countries are members.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
     },
     {
       "status": "assumed",
@@ -1601,6 +1628,32 @@
       ]
     },
     {
+      "status": "active",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/main.json"
+      ],
+      "id": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "experiment_plan",
+      "title": "01-stockpile-shuffle main plan",
+      "summary": "Main plan. During a full closure of the Strait of Hormuz in the model, does a coordinated stock release by IEA-member stock holders cut total shortage, or mostly move it (for example from IEA members onto non-IEA importers)? No release vs release, under three allocation rules (proRata, history, needFirst), three closure lengths, two data versions and three years as in main_v4.json.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/smoke.json"
+      ],
+      "id": "plan:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "experiment_plan",
+      "title": "01-stockpile-shuffle smoke plan",
+      "summary": "Software check only. Not a result. Four runs on the 2019 oil network: full Hormuz closure for 6 months, JODI stocks, with and without a release by IEA-member nodes, under two allocation rules.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "done",
       "paths": [
         "research/questions/03-clock-runs-out/main.json"
@@ -1779,6 +1832,70 @@
       "csv_sha256": "bb6a36ac476ada55b44700674301fb2ac6a7e3f6b0f4e0282c176c34e95f50cc",
       "finished": "2026-12-19T21:09:47.904Z",
       "last_updated": "2026-12-19"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/output/main.csv",
+        "research/questions/01-stockpile-shuffle/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "result",
+      "title": "Result: 01-stockpile-shuffle/main (108 runs)",
+      "summary": "108 runs of research/questions/01-stockpile-shuffle/main.json. Main plan. During a full closure of the Strait of Hormuz in the model, does a coordinated stock release by IEA-member stock holders cut total shortage, or mostly move it (for example from IEA members onto non-IEA importers)? No release vs release, under three allocation rules (proRata, history, needFirst), three closure lengths, two data versions and three years as in main_v4.json.",
+      "project": "agentcountry",
+      "runs": 108,
+      "manifest": "research/questions/01-stockpile-shuffle/output/main.manifest.json",
+      "code_fingerprint": "461c56f793ce43a4b943d8fbc25903cd084bdbcfa370b46ccd6a7aab755f655f",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/01-stockpile-shuffle/data/iea-members.json": "d52e5ecda93db5c2479e9566acebcca894591af9e04895f388d2f2a9c159a1fe",
+        "research/questions/01-stockpile-shuffle/scenario.js": "d3f3010a34545c6430f50ee4be2e4dfe7d33cccb890cfd790efe959703846ca0"
+      },
+      "csv_sha256": "5b84f6efce2268a3014d8fefe540e83dccd8e2b67f29814be4493de6108f2524",
+      "finished": "2026-12-20T13:02:56.144Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/01-stockpile-shuffle/output/smoke.csv",
+        "research/questions/01-stockpile-shuffle/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "result",
+      "title": "Result: 01-stockpile-shuffle/smoke (4 runs)",
+      "summary": "4 runs of research/questions/01-stockpile-shuffle/smoke.json. Software check only. Not a result. Four runs on the 2019 oil network: full Hormuz closure for 6 months, JODI stocks, with and without a release by IEA-member nodes, under two allocation rules.",
+      "project": "agentcountry",
+      "runs": 4,
+      "manifest": "research/questions/01-stockpile-shuffle/output/smoke.manifest.json",
+      "code_fingerprint": "461c56f793ce43a4b943d8fbc25903cd084bdbcfa370b46ccd6a7aab755f655f",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/01-stockpile-shuffle/data/iea-members.json": "d52e5ecda93db5c2479e9566acebcca894591af9e04895f388d2f2a9c159a1fe",
+        "research/questions/01-stockpile-shuffle/scenario.js": "d3f3010a34545c6430f50ee4be2e4dfe7d33cccb890cfd790efe959703846ca0"
+      },
+      "csv_sha256": "e2352b10358e6f332dcf557eb616c6d24ffbc1aca58afceb5d4bf62fad820b91",
+      "finished": "2026-12-20T13:02:10.868Z",
+      "last_updated": "2026-12-20"
     },
     {
       "status": "not_validated",
@@ -3512,6 +3629,11 @@
       "to": "person:pranav"
     },
     {
+      "from": "hypothesis:agentcountry:01-stockpile-main",
+      "type": "answers",
+      "to": "rq:energy-c1"
+    },
+    {
       "from": "hypothesis:agentcountry:03-clock-main",
       "type": "answers",
       "to": "rq:choke-q4",
@@ -3568,6 +3690,56 @@
       "from": "plan:_template:smoke",
       "type": "part_of",
       "to": "project:_template"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "about",
+      "to": "rq:energy-c1"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:01-iea-membership"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:allocation-rule"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:release-tops-up"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:route-tags"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:usable-stocks"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:01-stockpile-main"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "about",
+      "to": "rq:energy-c1"
+    },
+    {
+      "from": "plan:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
     },
     {
       "from": "plan:agentcountry:03-clock-runs-out.main",
@@ -3787,6 +3959,43 @@
       "from": "result:_template:smoke",
       "type": "produced_by",
       "to": "plan:_template:smoke"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "about",
+      "to": "hypothesis:agentcountry:01-stockpile-main"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "answers",
+      "to": "rq:energy-c1",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:01-stockpile-shuffle.main"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "about",
+      "to": "rq:energy-c1",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:01-stockpile-shuffle.smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:01-stockpile-shuffle.smoke"
     },
     {
       "from": "result:agentcountry:03-clock-runs-out.main",

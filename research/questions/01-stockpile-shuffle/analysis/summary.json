@@ -1,0 +1,116 @@
+{
+  "groups": 54,
+  "overall": {
+    "test1": 1.0,
+    "test2": 1.0,
+    "test3": 0.9259259259259259
+  },
+  "by_level": {
+    "test1": {
+      "data": {
+        "corrected": 1.0,
+        "reported": 1.0
+      },
+      "year": {
+        "2018": 1.0,
+        "2020": 1.0,
+        "2022": 1.0
+      },
+      "allocation": {
+        "history": 1.0,
+        "needFirst": 1.0,
+        "proRata": 1.0
+      },
+      "closeMonths": {
+        "12": 1.0,
+        "3": 1.0,
+        "6": 1.0
+      }
+    },
+    "test2": {
+      "data": {
+        "corrected": 1.0,
+        "reported": 1.0
+      },
+      "year": {
+        "2018": 1.0,
+        "2020": 1.0,
+        "2022": 1.0
+      },
+      "allocation": {
+        "history": 1.0,
+        "needFirst": 1.0,
+        "proRata": 1.0
+      },
+      "closeMonths": {
+        "12": 1.0,
+        "3": 1.0,
+        "6": 1.0
+      }
+    },
+    "test3": {
+      "data": {
+        "corrected": 0.9259259259259259,
+        "reported": 0.9259259259259259
+      },
+      "year": {
+        "2018": 0.7777777777777778,
+        "2020": 1.0,
+        "2022": 1.0
+      },
+      "allocation": {
+        "history": 1.0,
+        "needFirst": 0.7777777777777778,
+        "proRata": 1.0
+      },
+      "closeMonths": {
+        "12": 0.8888888888888888,
+        "3": 0.8888888888888888,
+        "6": 1.0
+      }
+    }
+  },
+  "every_level_above_half": true,
+  "verdict": "supported",
+  "by_allocation": {
+    "history": {
+      "groups": 18,
+      "medianCut": 285.59676350000063,
+      "medianEfficiency": 0.3755814369999563,
+      "medianNonIEAshareOfCut": 0.6915138696766386,
+      "medianDI": -97.51782799999998,
+      "medianDN": -187.7417094999999,
+      "test1": 1.0,
+      "test2": 1.0,
+      "test3": 1.0
+    },
+    "needFirst": {
+      "groups": 18,
+      "medianCut": 270.2361470000002,
+      "medianEfficiency": 0.3235826785410558,
+      "medianNonIEAshareOfCut": 0.6444486223754865,
+      "medianDI": -106.09415649999998,
+      "medianDN": -144.69072950000003,
+      "test1": 1.0,
+      "test2": 1.0,
+      "test3": 0.7777777777777778
+    },
+    "proRata": {
+      "groups": 18,
+      "medianCut": 327.35050699999965,
+      "medianEfficiency": 0.4156580194574342,
+      "medianNonIEAshareOfCut": 0.6095818161718882,
+      "medianDI": -137.44530600000007,
+      "medianDN": -193.99214500000005,
+      "test1": 1.0,
+      "test2": 1.0,
+      "test3": 1.0
+    }
+  },
+  "efficiency_min": 0.024311530144285293,
+  "efficiency_max": 0.5218815604055012,
+  "efficiency_median": 0.3958257082091776,
+  "groups_where_IEA_worse": 2,
+  "groups_where_nonIEA_worse": 0,
+  "sanity_problems": []
+}
