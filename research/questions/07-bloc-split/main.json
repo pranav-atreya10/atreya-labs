@@ -1,0 +1,57 @@
+{
+  "purpose": "Main plan. For identical oil outages, does a two-bloc network (cross-bloc oil routes capped at their normal flow) change who runs short compared with one world? Blocs from a sourced list: West = nodes where most countries are on Russia's March 2022 'unfriendly countries' (sanctioning) list, East = Russia, everyone else unaligned (data/blocs.sanctions2022.json).",
+  "project": "agentcountry",
+  "question_node": "rq:sanc-q8",
+  "scenario": "scenario.js",
+  "hypothesis": "Two predictions, reasoned only from the model's rules. (A) When Russia is the disrupted place, capping cross-bloc routes changes total shortage (lost) by 1% or less. Reason: with East = Russia alone, every capped route starts or ends at Russia. The cap only stops orders on a route growing ABOVE its normal flow. While Russia is disrupted nobody can get extra oil from it anyway, buyers may still move their orders away from Russia, and returning to usual suppliers only goes back up to normal flow, which the cap allows. Russia buys almost no crude from the West, so the West-to-Russia caps hardly bind either. (B) When Saudi Arabia, the USA or the Middle East is disrupted, the cap makes shortage at West places (the disrupted place left out) larger, and shortage at unaligned places smaller. Reason: in the model a buyer can only switch onto routes it already has, up to their capacity (3 times normal flow). Without the cap, West buyers that lose oil (Europe, Japan, Korea) move part of their unfilled orders onto their Russian routes and share Russia's spare output with unaligned buyers such as China, India and Turkey. With the cap, the West buyers have zero room on Russian routes, so Russia's spare output goes only to unaligned buyers, and the West buyers' orders pile onto the other healthy sellers instead, where they compete harder with each other. Total demand is fixed and switching cannot create oil, so the cap mostly moves shortage from one group to the other rather than changing the total. Against (B): West orders pushed onto other sellers also swamp those sellers' unaligned customers, so unaligned places may not gain; and unaligned buyers still swamp Russia, which rations its usual West customers whatever the cap.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model (agentcountry version 4) is an unvalidated prototype; this is a claim about the model, not about real countries.",
+    "Drafted on 20 December 2026, before any run of this plan. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he has not read this exact wording yet.",
+    "What the AI had seen before writing it: (1) the model code (model.js, oil-network.js, experiment.js); (2) the old smoke check output/smoke.csv (2019, Russia shock, the PLACEHOLDER blocs, which put China and others in East): there the cap lowered lost from 872 to 840 and passedOn from 71 to 36 million barrels; (3) the new software check output/smoke.sanctions.csv (2019, Germany shock, the sourced blocs): no shortage outside Germany with or without the cap. Neither 2019 nor Germany is in this plan, and neither check used the sourced blocs with any target in this plan, but full independence cannot be shown.",
+    "The bloc split is an assumption built from a sourced list (Russia's March 2022 'unfriendly countries' list, used as a proxy for 'imposed sanctions'). The cap is not a real embargo: cross-bloc oil keeps flowing at its normal level, it just cannot grow. The 2022 split is applied to 2018, 2020 and 2022 networks as a 'what if' assumption."
+  ],
+  "approved": true,
+  "analysis": [
+    "A pair = the cap run and the off run with the same data, year, target, severity and switching (48 pairs: 12 with target RUS, 36 with targets SAU, USA, MEAST). For any column x, delta x = x(cap) - x(off). All amounts in million barrels over the whole run.",
+    "Test A (Russia, 12 pairs): holds in a pair if |delta lost| <= 0.01 x lost(off).",
+    "Test B1 (SAU, USA, MEAST, 36 pairs): holds in a pair if delta lostWestChecked > +0.1. lostWestChecked = shortage at West nodes, leaving out the disrupted node and the places whose data are unreliable that year.",
+    "Test B2 (the same 36 pairs): holds in a pair if delta lostUnalignedChecked < -0.1. lostUnalignedChecked = shortage at unaligned nodes, leaving out the disrupted node and unreliable places.",
+    "0.1 million barrels counts as 'no difference' in B1 and B2; 1% in A. These, and 80%, are judgement calls fixed before running.",
+    "Verdict: SUPPORTED if Test A holds in at least 10 of 12 pairs AND Test B1 and Test B2 each hold in at least 80% of the 36 pairs AND each holds in more than half of the pairs for every target, every year and every data version. NOT SUPPORTED if Test A holds in 6 or fewer of 12 pairs, or B1 or B2 holds in 50% or fewer of the 36 pairs. Anything else is MIXED. Report the verdict for A, B1 and B2 separately too.",
+    "Descriptive, not part of the verdict: for every pair report delta lost, delta lostByOthersChecked, delta lostWest, delta lostEast, delta lostUnaligned and crossBlocRoutes; and whether the size of the deltas is larger at switching 0.8 than at 0.2. The Middle East target (12 pairs) is also reported on its own, because its data cannot be checked against JODI.",
+    "Sanity checks, not part of the verdict: every off run must have the same lost as the plain model; crossBlocRoutes must be the same for cap and off in a pair.",
+    "Report every target, year, data version, severity and switching, including those that disagree. The runs have no randomness and are not independent samples, so no p-values."
+  ],
+  "notes": [
+    "192 runs: 2 data versions x 3 years x 4 targets x 2 severities x 2 switching x 2 bloc modes.",
+    "Fixed settings copy main_v4.json (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, stockDays 0, homePriority 0.5, returnRate 0.3, duration 6, repair 4, steps 30). sellerStrength and spareWhere are not swept, to keep the plan small.",
+    "blocs 'cap' (with blocCap 1) is compared with 'off'. 'drop' is NOT used: removing routes makes agentcountry work out production again from demand + exports - imports, so Russia and its buyers would produce different amounts BEFORE the shock starts. That would mix 'a different world' with 'a different reaction to the same shock'. 'cap' keeps every normal flow, so the world before the shock is identical and only switching across the bloc line is blocked.",
+    "blocList sanctions2022 = data/blocs.sanctions2022.json (sourced; see its .source.json). The placeholder data/blocs.assumed.json is kept only for smoke.json and the lab tests.",
+    "crossBlocRoutes now uses the same data version as the run (scenario.js was fixed before this plan was written; it used the baseline quantities before)."
+  ],
+  "fixed": {
+    "blocList": "sanctions2022",
+    "blocCap": 1,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "spareResidual": 0.1,
+    "targetSpare": 0,
+    "stockDays": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "duration": 6,
+    "repair": 4,
+    "steps": 30
+  },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2020, 2022],
+    "target": ["RUS", "SAU", "USA", "MEAST"],
+    "severity": [0.1, 0.5],
+    "switching": [0.2, 0.8],
+    "blocs": ["off", "cap"]
+  },
+  "output": "output/main.csv"
+}

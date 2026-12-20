@@ -1,0 +1,10 @@
+{
+  "purpose": "Software check only. Not a result. Two runs (blocs off and cap) of a Germany shock on the 2019 network with the SOURCED 2022 sanctions bloc list (blocList sanctions2022), to prove the new bloc file and columns work. Germany and 2019 are on purpose NOT in main.json, so this check says nothing about the main plan's shocks.",
+  "project": "agentcountry",
+  "question_node": "rq:sanc-q8",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "target": "DEU", "blocList": "sanctions2022" },
+  "grid": { "blocs": ["off", "cap"] },
+  "output": "output/smoke.sanctions.csv"
+}

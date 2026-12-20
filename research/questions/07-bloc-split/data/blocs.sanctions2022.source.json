@@ -1,0 +1,23 @@
+{
+  "file": "blocs.sanctions2022.json",
+  "what": "Which countries imposed (or joined) economic sanctions on Russia in 2022, used as the 'West' bloc. Taken from the Russian government's list of 'unfriendly' countries and territories of March 2022, which names the countries that imposed sanctions on Russia after its invasion of Ukraine. The country-to-node mapping rule is ours (see 'rule' in the data file).",
+  "sources": [
+    {
+      "title": "Russia issues list of 'unfriendly' countries amid Ukraine crisis (Al Jazeera, 8 March 2022)",
+      "url": "https://www.aljazeera.com/news/2022/3/8/russia-deals-with-unfriendly-countries-require-moscow-approval",
+      "accessed": "2026-12-20 (read through a web-fetch tool; the tool served a stored copy dated 2026-12-04)",
+      "covers": "The March 2022 list itself: EU member states, Albania, Andorra, Australia, United Kingdom (incl. Jersey, Anguilla, British Virgin Islands, Gibraltar), Iceland, Canada, Liechtenstein, Micronesia, Monaco, New Zealand, Norway, South Korea, San Marino, North Macedonia, Singapore, United States, Taiwan, Ukraine, Montenegro, Switzerland, Japan. Describes them as countries taking 'unfriendly actions' after imposing sanctions.",
+      "licence": "not recorded, check (news article, copyright Al Jazeera). Only the list of country names is used."
+    },
+    {
+      "title": "Unfriendly countries and territories list (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Unfriendly_countries_and_territories_list",
+      "accessed": "2026-12-20 (read through a web-fetch tool; the tool served a stored copy dated 2026-07-25)",
+      "covers": "The list and its later changes (July 2022: Bahamas, Croatia, Denmark, Greece, Slovakia, Slovenia listed separately from the EU; October 2022: British overseas territories; 2023: other changes). Says the 2022 expansion covered countries that imposed sanctions on Russia. Its combined list matches the Al Jazeera March 2022 list plus the later additions.",
+      "licence": "not recorded, check (Wikipedia text is normally CC BY-SA 4.0, but the fetched copy did not state it)"
+    }
+  ],
+  "checks": "The two sources agree on the March 2022 members. One inconsistency in the Wikipedia copy: it says Norway was added in August 2023, but Norway is in the Al Jazeera March 2022 list; we follow the March 2022 article (Norway is in the NORDIC node, which is West either way, 5/5 or 4/5).",
+  "years": "The list is from March 2022. It is applied to the 2018, 2020 and 2022 networks as a 'what if the 2022 split existed' assumption.",
+  "proxy_warning": "This is Russia's own list of countries it calls unfriendly, used as a proxy for 'countries that sanctioned Russia'. It is not a list of crude-oil embargoes. The EU crude embargo started only in December 2022, so 2022 trade data still contain large Russia-EU crude flows."
+}

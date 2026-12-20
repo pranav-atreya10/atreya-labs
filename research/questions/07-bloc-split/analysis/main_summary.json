@@ -1,0 +1,81 @@
+{
+  "label": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+  "verdict": "NOT SUPPORTED",
+  "A": {
+    "held": 18,
+    "of": 24,
+    "part": "mixed"
+  },
+  "B1": {
+    "held": 56,
+    "of": 72,
+    "share": 0.778,
+    "groups": {
+      "target=MEAST": "20/24",
+      "target=SAU": "12/24",
+      "target=USA": "24/24",
+      "year=2018": "19/24",
+      "year=2020": "19/24",
+      "year=2022": "18/24",
+      "data=corrected": "27/36",
+      "data=reported": "29/36"
+    },
+    "every_group_over_half": false,
+    "part": "mixed"
+  },
+  "B2": {
+    "held": 24,
+    "of": 72,
+    "share": 0.333,
+    "groups": {
+      "target=MEAST": "12/24",
+      "target=SAU": "8/24",
+      "target=USA": "4/24",
+      "year=2018": "6/24",
+      "year=2020": "8/24",
+      "year=2022": "10/24",
+      "data=corrected": "12/36",
+      "data=reported": "12/36"
+    },
+    "every_group_over_half": false,
+    "part": "fails"
+  },
+  "sanity_off_equals_plain_model": true,
+  "sanity_crossBlocRoutes_equal_in_pairs": true,
+  "crossBlocRoutes": {
+    "corrected 2018": 13.0,
+    "corrected 2020": 13.0,
+    "corrected 2022": 13.0,
+    "reported 2018": 13.0,
+    "reported 2020": 13.0,
+    "reported 2022": 13.0
+  },
+  "mean_abs_delta_by_switching": {
+    "lost": {
+      "0.2": 4.485,
+      "0.8": 2.894
+    },
+    "lostByOthersChecked": {
+      "0.2": 3.966,
+      "0.8": 2.245
+    },
+    "lostWest": {
+      "0.2": 3.469,
+      "0.8": 2.909
+    },
+    "lostEast": {
+      "0.2": 0.0,
+      "0.8": 0.0
+    },
+    "lostUnaligned": {
+      "0.2": 2.219,
+      "0.8": 1.618
+    }
+  },
+  "bigger_at_high_switching_share": {
+    "lost": "26/48",
+    "lostWestChecked": "22/48",
+    "lostUnalignedChecked": "22/48"
+  },
+  "plan_counting_mistake": "main.json said 48 pairs (12 RUS, 36 others); the grid has 96 (24 RUS, 72 others). Thresholds read as the same shares."
+}
