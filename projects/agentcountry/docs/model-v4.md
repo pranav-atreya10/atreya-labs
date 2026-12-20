@@ -4,6 +4,8 @@
 
 Units are thousand barrels a day. One step is one month.
 
+**Later draft settings** (model changes 1, 2 and 4 to 8, drafted overnight on 20 December 2026, all off by default): see `docs/model-changes-overnight.md`.
+
 ## D1. How buyers choose a seller
 
 Each month a buyer tries to move part of its unfilled orders:

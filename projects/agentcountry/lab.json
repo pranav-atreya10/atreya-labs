@@ -12,7 +12,8 @@
     "simulation/js/oil-data.js",
     "simulation/js/oil-data-v4.js",
     "simulation/js/data-issues.js",
-    "simulation/js/geography.js"
+    "simulation/js/geography.js",
+    "simulation/js/route-tags.js"
   ],
   "lead": "Pranav",
   "status": "prototype, not validated"

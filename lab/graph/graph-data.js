@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T07:43:48.543Z",
+ "generated": "2026-12-20T08:10:50.199Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -694,6 +694,20 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
+   "status": "done",
+   "paths": [
+    "research/questions/07-bloc-split/main.json",
+    "research/questions/07-bloc-split/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:07-bloc-main",
+   "type": "hypothesis",
+   "title": "Bloc cap: no effect for a Russia shock, shifts shortage to the West otherwise",
+   "summary": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. Tested 2026-12-20: NOT SUPPORTED (A 18/24, B1 56/72, B2 24/72). Claim about the unvalidated model, not real countries.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20",
+   "verdict": "not supported"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "hypothesis:agentcountry:main",
    "type": "hypothesis",
@@ -983,19 +997,38 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-19"
   },
   {
-   "status": "proposed",
+   "status": "active",
+   "paths": [
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.source.json"
+   ],
+   "id": "dataset:russia-unfriendly-list-2022",
+   "type": "dataset",
+   "title": "Russia unfriendly countries list (March 2022)",
+   "summary": "Russian government list (Order 430-r, March 2022) of countries that imposed or joined sanctions on Russia; read via Al Jazeera 8 Mar 2022 and Wikipedia, accessed 2026-12-20.",
+   "source_url": "https://www.aljazeera.com/news/2022/3/8/russia-deals-with-unfriendly-countries-require-moscow-approval",
+   "source_urls": [
+    "https://www.aljazeera.com/news/2022/3/8/russia-deals-with-unfriendly-countries-require-moscow-approval",
+    "https://en.wikipedia.org/wiki/Unfriendly_countries_and_territories_list"
+   ],
+   "licence": "not recorded, check",
+   "years": "2022",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
    "paths": [
     "research/questions.json",
-    "research/open-questions.md"
+    "research/open-questions.md",
+    "projects/agentcountry/data/route-tags.source.json"
    ],
    "id": "dataset:searoute",
    "type": "dataset",
    "title": "searoute (sea-route calculator)",
-   "summary": "Software that computes shipping routes between ports. Marked unverified in the report.",
-   "source_url": "not checked yet (see research/open-questions.md)",
-   "licence": "not checked yet (see research/open-questions.md)",
-   "years": "not checked yet (see research/open-questions.md)",
-   "last_updated": "2026-12-19"
+   "summary": "Python package that computes shortest sea paths and the passages they cross. Used overnight (20 Dec 2026) for agentcountry route tags.",
+   "source_url": "https://github.com/genthalili/searoute-py (PyPI package searoute 1.6.2)",
+   "licence": "Apache-2.0 (package); bundled sea-network data licence not checked separately",
+   "years": "not year-specific",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "proposed",
@@ -1088,16 +1121,70 @@ window.LAB_GRAPH = {
   {
    "status": "assumed",
    "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:allocation-rule",
+   "type": "assumption",
+   "title": "Shortage-sharing rule",
+   "summary": "How a short seller shares its exports among buyers (pro-rata by default). No rule is known to be right; priority scores are chosen per plan.",
+   "project": "agentcountry",
+   "setting": "allocation",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:ban-trigger",
+   "type": "assumption",
+   "title": "Export-ban trigger (theta, k, length, cut)",
+   "summary": "A peer bans when its shortage share is above theta (or stock share below theta) or k other peers ban; no source for any value.",
+   "project": "agentcountry",
+   "setting": "banRule",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "retired",
+   "paths": [
     "research/questions/07-bloc-split/data/blocs.assumed.json",
     "research/questions/07-bloc-split/scenario.js"
    ],
    "id": "assumption:agentcountry:bloc-list-placeholder",
    "type": "assumption",
    "title": "Bloc list for The Bloc Split (PLACEHOLDER)",
-   "summary": "Which node is in which trade bloc. Picked by an AI only to test the software; not sourced. Pranav must replace it.",
+   "summary": "REPLACED for research runs by assumption:agentcountry:bloc-list-sanctions2022 (data/blocs.sanctions2022.json). Kept unchanged only for smoke.json and the lab tests; not sourced.",
    "project": "agentcountry",
    "setting": "blocs",
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "assumed",
+   "paths": [
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.json",
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.source.json",
+    "research/questions/07-bloc-split/analysis/check_blocs.js"
+   ],
+   "id": "assumption:agentcountry:bloc-list-sanctions2022",
+   "type": "assumption",
+   "title": "Bloc list: 2022 sanctions blocs",
+   "summary": "West = nodes where most member countries are on the March 2022 sanctions (unfriendly) list (15 nodes); East = RUS only; all others unaligned. Mapping rule is a judgement call.",
+   "project": "agentcountry",
+   "setting": "blocList",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:demand-shock-orders",
+   "type": "assumption",
+   "title": "Extra demand is ordered by normal flow",
+   "summary": "During a demand shock, extra need is spread over the buyer routes by normal flow up to capacity; shortage is measured against shocked demand. Picked by an AI.",
+   "project": "agentcountry",
+   "setting": "demandShock",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1143,6 +1230,19 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:release-tops-up",
+   "type": "assumption",
+   "title": "Released stock only tops up output",
+   "summary": "A releasing holder uses its offer only for what its own output and arrivals cannot cover; the rest stays in stock. Picked by an AI.",
+   "project": "agentcountry",
+   "setting": "release",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "assumption:agentcountry:repair-time",
    "type": "assumption",
@@ -1171,6 +1271,20 @@ window.LAB_GRAPH = {
     "projects/agentcountry/simulation/js/oil-network.js",
     "projects/agentcountry/README.md"
    ]
+  },
+  {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/data/route-tags.source.json",
+    "projects/agentcountry/src/build_route_tags.py"
+   ],
+   "id": "assumption:agentcountry:route-tags",
+   "type": "assumption",
+   "title": "Route chokepoint tags (ports, shortest pair, sea only)",
+   "summary": "Hand-picked ports per node and shortest sea path decide which chokepoints a route crosses; pipelines are treated as sea routes. Picked by an AI, to be checked.",
+   "project": "agentcountry",
+   "setting": "closures",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1203,6 +1317,19 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "assumed",
+   "paths": [
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "assumption:agentcountry:term-shares",
+   "type": "assumption",
+   "title": "Term-contract shares",
+   "summary": "Share of each buyer imports on fixed contracts (termShare); chosen per plan, real terms mostly not public.",
+   "project": "agentcountry",
+   "setting": "termShare",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "assumption:agentcountry:usable-stocks",
    "type": "assumption",
@@ -1231,6 +1358,20 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:allocation-rule",
+   "type": "model_component",
+   "title": "Shortage-sharing rule (allocation, priorityOf)",
+   "summary": "Swappable rule for how a short seller shares exports: proRata (default), history, priority, needFirst. Draft.",
+   "project": "agentcountry",
+   "setting": "allocation",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "component:agentcountry:benchmark",
    "type": "model_component",
@@ -1255,6 +1396,20 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:demand-shock",
+   "type": "model_component",
+   "title": "Demand shocks (demandShock)",
+   "summary": "Demand rises at chosen nodes for a while; they place extra orders spread by normal flow. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "demandShock",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "component:agentcountry:experiment-runner",
    "type": "model_component",
@@ -1265,6 +1420,20 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/simulation/tools/experiment.js"
    ]
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:export-ban-rule",
+   "type": "model_component",
+   "title": "Export-only shocks and export-ban rule (shockKind, banRule)",
+   "summary": "shockKind export cuts only exports; banRule lets peers ban when short, low on stock or when k others ban. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "banRule",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1304,6 +1473,20 @@ window.LAB_GRAPH = {
    ]
   },
   {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:multi-target",
+   "type": "model_component",
+   "title": "Several targets in one shock (alsoTargets)",
+   "summary": "Optional list of extra nodes hit by the same shock as target. Off by default (empty list); draft, not accepted.",
+   "project": "agentcountry",
+   "setting": "alsoTargets",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "component:agentcountry:oil-data",
    "type": "model_component",
@@ -1341,6 +1524,48 @@ window.LAB_GRAPH = {
     "projects/agentcountry/simulation/js/view.js",
     "projects/agentcountry/simulation/js/app.js"
    ]
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:route-closures",
+   "type": "model_component",
+   "title": "Chokepoint tags and route closures (closures)",
+   "summary": "Routes carry chokepoint tags (data/route-tags.json); closures cut shipping on tagged routes mid-run without cutting production. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "closures",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:stock-release",
+   "type": "model_component",
+   "title": "Stocks by place and stock release (stockDaysByNode, stocks, release)",
+   "summary": "Per-place stock days (or JODI-reported ones) and a rule letting holders sell from stocks for a while. Off by default; draft.",
+   "project": "agentcountry",
+   "setting": "release",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "draft",
+   "paths": [
+    "projects/agentcountry/simulation/js/model.js",
+    "projects/agentcountry/docs/model-changes-overnight.md"
+   ],
+   "id": "component:agentcountry:term-contracts",
+   "type": "model_component",
+   "title": "Term-contract shares (termShare)",
+   "summary": "Share of each route normal flow on a fixed contract: filled first, never switched. Off by default (0); draft.",
+   "project": "agentcountry",
+   "setting": "termShare",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1420,6 +1645,19 @@ window.LAB_GRAPH = {
   {
    "status": "active",
    "paths": [
+    "research/questions/07-bloc-split/main.json"
+   ],
+   "id": "plan:agentcountry:07-bloc-split.main",
+   "type": "experiment_plan",
+   "title": "07-bloc-split main plan",
+   "summary": "Main plan. For identical oil outages, does a two-bloc network (cross-bloc oil routes capped at their normal flow) change who runs short compared with one world? Blocs from a sourced list: West = nodes where most countries are on Russia's March 2022 'unfriendly countries' (sanctioning) list, East = Russia, everyone else unaligned (data/blocs.sanctions2022.json).",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
     "research/questions/07-bloc-split/smoke.json"
    ],
    "id": "plan:agentcountry:07-bloc-split.smoke",
@@ -1429,6 +1667,19 @@ window.LAB_GRAPH = {
    "project": "agentcountry",
    "needs_hypothesis": false,
    "last_updated": "2026-12-19"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/07-bloc-split/smoke.sanctions.json"
+   ],
+   "id": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "experiment_plan",
+   "title": "07-bloc-split smoke.sanctions plan",
+   "summary": "Software check only. Not a result. Two runs (blocs off and cap) of a Germany shock on the 2019 network with the SOURCED 2022 sanctions bloc list (blocList sanctions2022), to prove the new bloc file and columns work. Germany and 2019 are on purpose NOT in main.json, so this check says nothing about the main plan's shocks.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1564,17 +1815,17 @@ window.LAB_GRAPH = {
   {
    "status": "not_validated",
    "paths": [
-    "research/questions/07-bloc-split/output/smoke.csv",
-    "research/questions/07-bloc-split/output/smoke.manifest.json"
+    "research/questions/07-bloc-split/output/main.csv",
+    "research/questions/07-bloc-split/output/main.manifest.json"
    ],
-   "id": "result:agentcountry:07-bloc-split.smoke",
+   "id": "result:agentcountry:07-bloc-split.main",
    "type": "result",
-   "title": "Result: 07-bloc-split/smoke (3 runs)",
-   "summary": "3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2019 network; version 4 software checks may use 2019 only) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
+   "title": "Result: 07-bloc-split/main (192 runs)",
+   "summary": "192 runs of research/questions/07-bloc-split/main.json. Main plan. For identical oil outages, does a two-bloc network (cross-bloc oil routes capped at their normal flow) change who runs short compared with one world? Blocs from a sourced list: West = nodes where most countries are on Russia's March 2022 'unfriendly countries' (sanctioning) list, East = Russia, everyone else unaligned (data/blocs.sanctions2022.json).",
    "project": "agentcountry",
-   "runs": 3,
-   "manifest": "research/questions/07-bloc-split/output/smoke.manifest.json",
-   "code_fingerprint": "eeb7402707d2b4557b043cf919889044bf7fed3c2a1fde5a3adce92c9c8dd8cf",
+   "runs": 192,
+   "manifest": "research/questions/07-bloc-split/output/main.manifest.json",
+   "code_fingerprint": "bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65",
    "code_files": {
     "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
     "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
@@ -1586,10 +1837,75 @@ window.LAB_GRAPH = {
     "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
     "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
     "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
-    "research/questions/07-bloc-split/scenario.js": "55f9fb118b1a7ce7a5ee5209007da5add2dc171934017dbf657ff5d466b0388a"
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+    "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
    },
-   "csv_sha256": "41a386cc07f597889cde36bf03b82415d7eb1c519c05d823e87d94876f3265c3",
-   "finished": "2026-12-20T07:26:39.514Z",
+   "csv_sha256": "9e185c562ddfc2e001ef63716add63ca22b69080284012e8cdff14cb3aa3dab2",
+   "finished": "2026-12-20T07:41:57.045Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/07-bloc-split/output/smoke.csv",
+    "research/questions/07-bloc-split/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:07-bloc-split.smoke",
+   "type": "result",
+   "title": "Result: 07-bloc-split/smoke (3 runs)",
+   "summary": "3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2019 network; version 4 software checks may use 2019 only) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
+   "project": "agentcountry",
+   "runs": 3,
+   "manifest": "research/questions/07-bloc-split/output/smoke.manifest.json",
+   "code_fingerprint": "bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+    "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+    "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
+   },
+   "csv_sha256": "592a1a355725a31502befadf6d12c7d07316ff7f8762de727b1d990f3fea628f",
+   "finished": "2026-12-20T07:40:23.021Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/07-bloc-split/output/smoke.sanctions.csv",
+    "research/questions/07-bloc-split/output/smoke.sanctions.manifest.json"
+   ],
+   "id": "result:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "result",
+   "title": "Result: 07-bloc-split/smoke.sanctions (2 runs)",
+   "summary": "2 runs of research/questions/07-bloc-split/smoke.sanctions.json. Software check only. Not a result. Two runs (blocs off and cap) of a Germany shock on the 2019 network with the SOURCED 2022 sanctions bloc list (blocList sanctions2022), to prove the new bloc file and columns work. Germany and 2019 are on purpose NOT in main.json, so this check says nothing about the main plan's shocks.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/07-bloc-split/output/smoke.sanctions.manifest.json",
+   "code_fingerprint": "bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+    "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
+    "research/questions/07-bloc-split/data/blocs.sanctions2022.json": "506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56",
+    "research/questions/07-bloc-split/scenario.js": "8870d12d42505acca75954f29c6cf029666c369eb2289ab3854367608b03cad5"
+   },
+   "csv_sha256": "73113683695d5a4452f14a75a4e70491d27718090966cd2092c6766c9b19e007",
+   "finished": "2026-12-20T07:40:23.193Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -2100,106 +2416,114 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc1-multi-target",
    "type": "decision",
    "title": "Model change 1: several targets in one shock",
-   "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration.",
+   "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 1,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc2-chokepoint-tags",
    "type": "decision",
    "title": "Model change 2: chokepoint tags on routes and route closures",
-   "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration.",
+   "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 2,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc3-commodities",
    "type": "decision",
    "title": "Model change 3: new commodities",
-   "summary": "A product-code setting and non-EIA production data, so rice, wheat, LNG, fertilizer and minerals can run on the same model. To do in the agentcountry repo after migration.",
+   "summary": "A product-code setting and non-EIA production data, so rice, wheat, LNG, fertilizer and minerals can run on the same model. To do in the agentcountry repo after migration. Skipped overnight 20 Dec 2026 (no data in the repo, none could be downloaded); the files to download are listed in projects/agentcountry/docs/model-changes-overnight.md.",
    "project": "agentcountry",
    "order": 3,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc4-stocks-release",
    "type": "decision",
    "title": "Model change 4: per-country stocks and a stock-release rule",
-   "summary": "Stock days per country (for example from JODI) and a rule that lets holders release stocks onto the market. To do in the agentcountry repo after migration.",
+   "summary": "Stock days per country (for example from JODI) and a rule that lets holders release stocks onto the market. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 4,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc5-allocation-rule",
    "type": "decision",
    "title": "Model change 5: swappable allocation rule",
-   "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration.",
+   "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 5,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc6-export-ban-rule",
    "type": "decision",
    "title": "Model change 6: export-only shocks and an export-ban trigger rule",
-   "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration.",
+   "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 6,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc7-demand-shock",
    "type": "decision",
    "title": "Model change 7: demand shocks",
-   "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration.",
+   "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 7,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "open",
    "paths": [
-    "research/MODEL_CHANGES.md"
+    "research/MODEL_CHANGES.md",
+    "projects/agentcountry/docs/model-changes-overnight.md"
    ],
    "id": "decision:agentcountry:mc8-term-contracts",
    "type": "decision",
    "title": "Model change 8: term-contract shares",
-   "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration.",
+   "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
    "project": "agentcountry",
    "order": 8,
-   "last_updated": "2026-12-19"
+   "last_updated": "2026-12-20"
   },
   {
    "status": "accepted",
@@ -2285,6 +2609,11 @@ window.LAB_GRAPH = {
    "to": "project:_template"
   },
   {
+   "from": "assumption:agentcountry:bloc-list-sanctions2022",
+   "type": "uses_data",
+   "to": "dataset:russia-unfriendly-list-2022"
+  },
+  {
    "from": "assumption:agentcountry:fixed-demand",
    "type": "part_of",
    "to": "project:agentcountry"
@@ -2345,6 +2674,21 @@ window.LAB_GRAPH = {
    "to": "dataset:_template:toy-network"
   },
   {
+   "from": "component:agentcountry:allocation-rule",
+   "type": "assumes",
+   "to": "assumption:agentcountry:allocation-rule"
+  },
+  {
+   "from": "component:agentcountry:allocation-rule",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:allocation-rule",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "component:agentcountry:benchmark",
    "type": "depends_on",
    "to": "component:agentcountry:experiment-runner"
@@ -2380,6 +2724,21 @@ window.LAB_GRAPH = {
    "to": "dataset:un-hs-correlation"
   },
   {
+   "from": "component:agentcountry:demand-shock",
+   "type": "assumes",
+   "to": "assumption:agentcountry:demand-shock-orders"
+  },
+  {
+   "from": "component:agentcountry:demand-shock",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:demand-shock",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "component:agentcountry:experiment-runner",
    "type": "depends_on",
    "to": "component:agentcountry:metrics"
@@ -2396,6 +2755,21 @@ window.LAB_GRAPH = {
   },
   {
    "from": "component:agentcountry:experiment-runner",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:export-ban-rule",
+   "type": "assumes",
+   "to": "assumption:agentcountry:ban-trigger"
+  },
+  {
+   "from": "component:agentcountry:export-ban-rule",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:export-ban-rule",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -2432,6 +2806,16 @@ window.LAB_GRAPH = {
   },
   {
    "from": "component:agentcountry:model",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:multi-target",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:multi-target",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -2520,6 +2904,61 @@ window.LAB_GRAPH = {
   },
   {
    "from": "component:agentcountry:page",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "assumes",
+   "to": "assumption:agentcountry:route-tags"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:route-closures",
+   "type": "uses_data",
+   "to": "dataset:searoute"
+  },
+  {
+   "from": "component:agentcountry:stock-release",
+   "type": "assumes",
+   "to": "assumption:agentcountry:release-tops-up"
+  },
+  {
+   "from": "component:agentcountry:stock-release",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:stock-release",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "component:agentcountry:stock-release",
+   "type": "uses_data",
+   "to": "dataset:jodi-oil"
+  },
+  {
+   "from": "component:agentcountry:term-contracts",
+   "type": "assumes",
+   "to": "assumption:agentcountry:term-shares"
+  },
+  {
+   "from": "component:agentcountry:term-contracts",
+   "type": "part_of",
+   "to": "component:agentcountry:model"
+  },
+  {
+   "from": "component:agentcountry:term-contracts",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -2752,9 +3191,19 @@ window.LAB_GRAPH = {
    "to": "component:agentcountry:model"
   },
   {
+   "from": "decision:agentcountry:mc1-multi-target",
+   "type": "about",
+   "to": "component:agentcountry:multi-target"
+  },
+  {
    "from": "decision:agentcountry:mc2-chokepoint-tags",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc2-chokepoint-tags",
+   "type": "about",
+   "to": "component:agentcountry:route-closures"
   },
   {
    "from": "decision:agentcountry:mc3-commodities",
@@ -2767,6 +3216,16 @@ window.LAB_GRAPH = {
    "to": "component:agentcountry:model"
   },
   {
+   "from": "decision:agentcountry:mc4-stocks-release",
+   "type": "about",
+   "to": "component:agentcountry:stock-release"
+  },
+  {
+   "from": "decision:agentcountry:mc5-allocation-rule",
+   "type": "about",
+   "to": "component:agentcountry:allocation-rule"
+  },
+  {
    "from": "decision:agentcountry:mc5-allocation-rule",
    "type": "about",
    "to": "component:agentcountry:model"
@@ -2774,7 +3233,17 @@ window.LAB_GRAPH = {
   {
    "from": "decision:agentcountry:mc6-export-ban-rule",
    "type": "about",
+   "to": "component:agentcountry:export-ban-rule"
+  },
+  {
+   "from": "decision:agentcountry:mc6-export-ban-rule",
+   "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc7-demand-shock",
+   "type": "about",
+   "to": "component:agentcountry:demand-shock"
   },
   {
    "from": "decision:agentcountry:mc7-demand-shock",
@@ -2785,6 +3254,11 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:mc8-term-contracts",
    "type": "about",
    "to": "component:agentcountry:model"
+  },
+  {
+   "from": "decision:agentcountry:mc8-term-contracts",
+   "type": "about",
+   "to": "component:agentcountry:term-contracts"
   },
   {
    "from": "decision:agentcountry:migrate-with-history",
@@ -2837,6 +3311,11 @@ window.LAB_GRAPH = {
    "type": "answers",
    "to": "rq:choke-q4",
    "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+  },
+  {
+   "from": "hypothesis:agentcountry:07-bloc-main",
+   "type": "answers",
+   "to": "rq:sanc-q8"
   },
   {
    "from": "hypothesis:agentcountry:main",
@@ -2900,6 +3379,26 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "plan:agentcountry:07-bloc-split.main",
+   "type": "about",
+   "to": "rq:sanc-q8"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.main",
+   "type": "assumes",
+   "to": "assumption:agentcountry:bloc-list-sanctions2022"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:07-bloc-main"
+  },
+  {
    "from": "plan:agentcountry:07-bloc-split.smoke",
    "type": "about",
    "to": "rq:sanc-q8"
@@ -2911,6 +3410,16 @@ window.LAB_GRAPH = {
   },
   {
    "from": "plan:agentcountry:07-bloc-split.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "about",
+   "to": "rq:sanc-q8"
+  },
+  {
+   "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -3052,6 +3561,27 @@ window.LAB_GRAPH = {
    "to": "plan:agentcountry:03-clock-runs-out.smoke"
   },
   {
+   "from": "result:agentcountry:07-bloc-split.main",
+   "type": "answers",
+   "to": "rq:sanc-q8",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.main",
+   "type": "contradicts",
+   "to": "hypothesis:agentcountry:07-bloc-main"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:07-bloc-split.main"
+  },
+  {
    "from": "result:agentcountry:07-bloc-split.smoke",
    "type": "about",
    "to": "rq:sanc-q8",
@@ -3066,6 +3596,22 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:07-bloc-split.smoke",
    "type": "produced_by",
    "to": "plan:agentcountry:07-bloc-split.smoke"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "about",
+   "to": "rq:sanc-q8",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "produced_by",
+   "to": "plan:agentcountry:07-bloc-split.smoke.sanctions"
   },
   {
    "from": "result:agentcountry:main_v4",
@@ -3860,6 +4406,11 @@ window.LAB_GRAPH = {
    "type": "depends_on",
    "to": "assumption:agentcountry:bloc-list-placeholder",
    "note": "the scenario uses it; replace before any main run"
+  },
+  {
+   "from": "rq:sanc-q8",
+   "type": "depends_on",
+   "to": "assumption:agentcountry:bloc-list-sanctions2022"
   },
   {
    "from": "rq:sanc-q8",

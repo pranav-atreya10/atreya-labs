@@ -972,19 +972,20 @@
       "last_updated": "2026-12-20"
     },
     {
-      "status": "proposed",
+      "status": "active",
       "paths": [
         "research/questions.json",
-        "research/open-questions.md"
+        "research/open-questions.md",
+        "projects/agentcountry/data/route-tags.source.json"
       ],
       "id": "dataset:searoute",
       "type": "dataset",
       "title": "searoute (sea-route calculator)",
-      "summary": "Software that computes shipping routes between ports. Marked unverified in the report.",
-      "source_url": "not checked yet (see research/open-questions.md)",
-      "licence": "not checked yet (see research/open-questions.md)",
-      "years": "not checked yet (see research/open-questions.md)",
-      "last_updated": "2026-12-19"
+      "summary": "Python package that computes shortest sea paths and the passages they cross. Used overnight (20 Dec 2026) for agentcountry route tags.",
+      "source_url": "https://github.com/genthalili/searoute-py (PyPI package searoute 1.6.2)",
+      "licence": "Apache-2.0 (package); bundled sea-network data licence not checked separately",
+      "years": "not year-specific",
+      "last_updated": "2026-12-20"
     },
     {
       "status": "proposed",
@@ -1075,6 +1076,32 @@
       ]
     },
     {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "assumption:agentcountry:allocation-rule",
+      "type": "assumption",
+      "title": "Shortage-sharing rule",
+      "summary": "How a short seller shares its exports among buyers (pro-rata by default). No rule is known to be right; priority scores are chosen per plan.",
+      "project": "agentcountry",
+      "setting": "allocation",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "assumption:agentcountry:ban-trigger",
+      "type": "assumption",
+      "title": "Export-ban trigger (theta, k, length, cut)",
+      "summary": "A peer bans when its shortage share is above theta (or stock share below theta) or k other peers ban; no source for any value.",
+      "project": "agentcountry",
+      "setting": "banRule",
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "retired",
       "paths": [
         "research/questions/07-bloc-split/data/blocs.assumed.json",
@@ -1101,6 +1128,19 @@
       "summary": "West = nodes where most member countries are on the March 2022 sanctions (unfriendly) list (15 nodes); East = RUS only; all others unaligned. Mapping rule is a judgement call.",
       "project": "agentcountry",
       "setting": "blocList",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "assumption:agentcountry:demand-shock-orders",
+      "type": "assumption",
+      "title": "Extra demand is ordered by normal flow",
+      "summary": "During a demand shock, extra need is spread over the buyer routes by normal flow up to capacity; shortage is measured against shocked demand. Picked by an AI.",
+      "project": "agentcountry",
+      "setting": "demandShock",
       "last_updated": "2026-12-20"
     },
     {
@@ -1147,6 +1187,19 @@
       ]
     },
     {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "assumption:agentcountry:release-tops-up",
+      "type": "assumption",
+      "title": "Released stock only tops up output",
+      "summary": "A releasing holder uses its offer only for what its own output and arrivals cannot cover; the rest stays in stock. Picked by an AI.",
+      "project": "agentcountry",
+      "setting": "release",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "assumption:agentcountry:repair-time",
       "type": "assumption",
@@ -1175,6 +1228,20 @@
         "projects/agentcountry/simulation/js/oil-network.js",
         "projects/agentcountry/README.md"
       ]
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/data/route-tags.source.json",
+        "projects/agentcountry/src/build_route_tags.py"
+      ],
+      "id": "assumption:agentcountry:route-tags",
+      "type": "assumption",
+      "title": "Route chokepoint tags (ports, shortest pair, sea only)",
+      "summary": "Hand-picked ports per node and shortest sea path decide which chokepoints a route crosses; pipelines are treated as sea routes. Picked by an AI, to be checked.",
+      "project": "agentcountry",
+      "setting": "closures",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -1207,6 +1274,19 @@
       ]
     },
     {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "assumption:agentcountry:term-shares",
+      "type": "assumption",
+      "title": "Term-contract shares",
+      "summary": "Share of each buyer imports on fixed contracts (termShare); chosen per plan, real terms mostly not public.",
+      "project": "agentcountry",
+      "setting": "termShare",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "assumption:agentcountry:usable-stocks",
       "type": "assumption",
@@ -1235,6 +1315,20 @@
       ]
     },
     {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:allocation-rule",
+      "type": "model_component",
+      "title": "Shortage-sharing rule (allocation, priorityOf)",
+      "summary": "Swappable rule for how a short seller shares exports: proRata (default), history, priority, needFirst. Draft.",
+      "project": "agentcountry",
+      "setting": "allocation",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "component:agentcountry:benchmark",
       "type": "model_component",
@@ -1259,6 +1353,20 @@
       ]
     },
     {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:demand-shock",
+      "type": "model_component",
+      "title": "Demand shocks (demandShock)",
+      "summary": "Demand rises at chosen nodes for a while; they place extra orders spread by normal flow. Off by default; draft.",
+      "project": "agentcountry",
+      "setting": "demandShock",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "component:agentcountry:experiment-runner",
       "type": "model_component",
@@ -1269,6 +1377,20 @@
       "paths": [
         "projects/agentcountry/simulation/tools/experiment.js"
       ]
+    },
+    {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:export-ban-rule",
+      "type": "model_component",
+      "title": "Export-only shocks and export-ban rule (shockKind, banRule)",
+      "summary": "shockKind export cuts only exports; banRule lets peers ban when short, low on stock or when k others ban. Off by default; draft.",
+      "project": "agentcountry",
+      "setting": "banRule",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -1308,6 +1430,20 @@
       ]
     },
     {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:multi-target",
+      "type": "model_component",
+      "title": "Several targets in one shock (alsoTargets)",
+      "summary": "Optional list of extra nodes hit by the same shock as target. Off by default (empty list); draft, not accepted.",
+      "project": "agentcountry",
+      "setting": "alsoTargets",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "component:agentcountry:oil-data",
       "type": "model_component",
@@ -1345,6 +1481,48 @@
         "projects/agentcountry/simulation/js/view.js",
         "projects/agentcountry/simulation/js/app.js"
       ]
+    },
+    {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:route-closures",
+      "type": "model_component",
+      "title": "Chokepoint tags and route closures (closures)",
+      "summary": "Routes carry chokepoint tags (data/route-tags.json); closures cut shipping on tagged routes mid-run without cutting production. Off by default; draft.",
+      "project": "agentcountry",
+      "setting": "closures",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:stock-release",
+      "type": "model_component",
+      "title": "Stocks by place and stock release (stockDaysByNode, stocks, release)",
+      "summary": "Per-place stock days (or JODI-reported ones) and a rule letting holders sell from stocks for a while. Off by default; draft.",
+      "project": "agentcountry",
+      "setting": "release",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "draft",
+      "paths": [
+        "projects/agentcountry/simulation/js/model.js",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "component:agentcountry:term-contracts",
+      "type": "model_component",
+      "title": "Term-contract shares (termShare)",
+      "summary": "Share of each route normal flow on a fixed contract: filled first, never switched. Off by default (0); draft.",
+      "project": "agentcountry",
+      "setting": "termShare",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -2195,106 +2373,114 @@
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc1-multi-target",
       "type": "decision",
       "title": "Model change 1: several targets in one shock",
-      "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration.",
+      "summary": "Let one shock hit several nodes at once (alsoTargets), so Gulf-wide, multi-ban and multi-sanction scenarios can run. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 1,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc2-chokepoint-tags",
       "type": "decision",
       "title": "Model change 2: chokepoint tags on routes and route closures",
-      "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration.",
+      "summary": "Tag each route with the sea lanes it crosses and let a closure cut tagged routes mid-run, without cutting production. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 2,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc3-commodities",
       "type": "decision",
       "title": "Model change 3: new commodities",
-      "summary": "A product-code setting and non-EIA production data, so rice, wheat, LNG, fertilizer and minerals can run on the same model. To do in the agentcountry repo after migration.",
+      "summary": "A product-code setting and non-EIA production data, so rice, wheat, LNG, fertilizer and minerals can run on the same model. To do in the agentcountry repo after migration. Skipped overnight 20 Dec 2026 (no data in the repo, none could be downloaded); the files to download are listed in projects/agentcountry/docs/model-changes-overnight.md.",
       "project": "agentcountry",
       "order": 3,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc4-stocks-release",
       "type": "decision",
       "title": "Model change 4: per-country stocks and a stock-release rule",
-      "summary": "Stock days per country (for example from JODI) and a rule that lets holders release stocks onto the market. To do in the agentcountry repo after migration.",
+      "summary": "Stock days per country (for example from JODI) and a rule that lets holders release stocks onto the market. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 4,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc5-allocation-rule",
       "type": "decision",
       "title": "Model change 5: swappable allocation rule",
-      "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration.",
+      "summary": "Choose how a short seller shares out its exports (pro-rata today; history, priority, need-first). To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 5,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc6-export-ban-rule",
       "type": "decision",
       "title": "Model change 6: export-only shocks and an export-ban trigger rule",
-      "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration.",
+      "summary": "Cut exports without cutting production, and let countries start bans when short or when k peers have banned. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 6,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc7-demand-shock",
       "type": "decision",
       "title": "Model change 7: demand shocks",
-      "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration.",
+      "summary": "Let a node's demand jump during a run (demand is fixed today), with production still worked out from normal demand. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 7,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "open",
       "paths": [
-        "research/MODEL_CHANGES.md"
+        "research/MODEL_CHANGES.md",
+        "projects/agentcountry/docs/model-changes-overnight.md"
       ],
       "id": "decision:agentcountry:mc8-term-contracts",
       "type": "decision",
       "title": "Model change 8: term-contract shares",
-      "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration.",
+      "summary": "A share of each route's normal flow is a contract that is served first and cannot be switched. To do in the agentcountry repo after migration. Implemented overnight 20 Dec 2026 by Claude on branch overnight/model-changes, off by default; Pranav to accept or reject.",
       "project": "agentcountry",
       "order": 8,
-      "last_updated": "2026-12-19"
+      "last_updated": "2026-12-20"
     },
     {
       "status": "accepted",
@@ -2445,6 +2631,21 @@
       "to": "dataset:_template:toy-network"
     },
     {
+      "from": "component:agentcountry:allocation-rule",
+      "type": "assumes",
+      "to": "assumption:agentcountry:allocation-rule"
+    },
+    {
+      "from": "component:agentcountry:allocation-rule",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:allocation-rule",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
       "from": "component:agentcountry:benchmark",
       "type": "depends_on",
       "to": "component:agentcountry:experiment-runner"
@@ -2480,6 +2681,21 @@
       "to": "dataset:un-hs-correlation"
     },
     {
+      "from": "component:agentcountry:demand-shock",
+      "type": "assumes",
+      "to": "assumption:agentcountry:demand-shock-orders"
+    },
+    {
+      "from": "component:agentcountry:demand-shock",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:demand-shock",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
       "from": "component:agentcountry:experiment-runner",
       "type": "depends_on",
       "to": "component:agentcountry:metrics"
@@ -2496,6 +2712,21 @@
     },
     {
       "from": "component:agentcountry:experiment-runner",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:export-ban-rule",
+      "type": "assumes",
+      "to": "assumption:agentcountry:ban-trigger"
+    },
+    {
+      "from": "component:agentcountry:export-ban-rule",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:export-ban-rule",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -2532,6 +2763,16 @@
     },
     {
       "from": "component:agentcountry:model",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:multi-target",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:multi-target",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -2620,6 +2861,61 @@
     },
     {
       "from": "component:agentcountry:page",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:route-closures",
+      "type": "assumes",
+      "to": "assumption:agentcountry:route-tags"
+    },
+    {
+      "from": "component:agentcountry:route-closures",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:route-closures",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:route-closures",
+      "type": "uses_data",
+      "to": "dataset:searoute"
+    },
+    {
+      "from": "component:agentcountry:stock-release",
+      "type": "assumes",
+      "to": "assumption:agentcountry:release-tops-up"
+    },
+    {
+      "from": "component:agentcountry:stock-release",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:stock-release",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:stock-release",
+      "type": "uses_data",
+      "to": "dataset:jodi-oil"
+    },
+    {
+      "from": "component:agentcountry:term-contracts",
+      "type": "assumes",
+      "to": "assumption:agentcountry:term-shares"
+    },
+    {
+      "from": "component:agentcountry:term-contracts",
+      "type": "part_of",
+      "to": "component:agentcountry:model"
+    },
+    {
+      "from": "component:agentcountry:term-contracts",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -2852,9 +3148,19 @@
       "to": "component:agentcountry:model"
     },
     {
+      "from": "decision:agentcountry:mc1-multi-target",
+      "type": "about",
+      "to": "component:agentcountry:multi-target"
+    },
+    {
       "from": "decision:agentcountry:mc2-chokepoint-tags",
       "type": "about",
       "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:mc2-chokepoint-tags",
+      "type": "about",
+      "to": "component:agentcountry:route-closures"
     },
     {
       "from": "decision:agentcountry:mc3-commodities",
@@ -2867,6 +3173,16 @@
       "to": "component:agentcountry:model"
     },
     {
+      "from": "decision:agentcountry:mc4-stocks-release",
+      "type": "about",
+      "to": "component:agentcountry:stock-release"
+    },
+    {
+      "from": "decision:agentcountry:mc5-allocation-rule",
+      "type": "about",
+      "to": "component:agentcountry:allocation-rule"
+    },
+    {
       "from": "decision:agentcountry:mc5-allocation-rule",
       "type": "about",
       "to": "component:agentcountry:model"
@@ -2874,7 +3190,17 @@
     {
       "from": "decision:agentcountry:mc6-export-ban-rule",
       "type": "about",
+      "to": "component:agentcountry:export-ban-rule"
+    },
+    {
+      "from": "decision:agentcountry:mc6-export-ban-rule",
+      "type": "about",
       "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:mc7-demand-shock",
+      "type": "about",
+      "to": "component:agentcountry:demand-shock"
     },
     {
       "from": "decision:agentcountry:mc7-demand-shock",
@@ -2885,6 +3211,11 @@
       "from": "decision:agentcountry:mc8-term-contracts",
       "type": "about",
       "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:mc8-term-contracts",
+      "type": "about",
+      "to": "component:agentcountry:term-contracts"
     },
     {
       "from": "decision:agentcountry:migrate-with-history",

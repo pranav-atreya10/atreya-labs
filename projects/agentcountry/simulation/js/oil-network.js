@@ -13,6 +13,7 @@
   const data = isNode ? require("./oil-data.js") : root.OIL_DATA;
   const versions = isNode ? require("./oil-data-v4.js") : root.OIL_DATA_V4;
   const issues = isNode ? require("./data-issues.js") : root.DATA_ISSUES;
+  const routeTags = isNode ? require("./route-tags.js") : root.ROUTE_TAGS;   // change 2. ASSUMED tags: see data/route-tags.source.json
   const ROUTE_GROWTH = 3;      // a route can carry up to 3 times its normal flow. No source: test other values
   const SETTINGS = {
     target: "SAU", severity: 0.5, switching: 0.4, spare: 0.03, homePriority: 0.5, stockDays: 0, exportHit: 0,
@@ -65,8 +66,21 @@
     return out;
   }
 
+  function tagsOf(from, to) {
+    const tags = routeTags[from + ">" + to];
+    if (!tags) throw new Error("No route tags for " + from + ">" + to);
+    return tags.slice();
+  }
+
+  /** Change 4: reported stock days (JODI) for each place that has them, as { ID: days }. Places without data are left out. */
+  function jodiStockDays(network) {
+    return Object.fromEntries(network.countries.filter((c) => typeof c.quality.stockDays === "number").map((c) => [c.id, c.quality.stockDays]));
+  }
+
   function buildOilNetwork(year, options) {
-    for (const key of Object.keys(options || {})) if (key !== "routeGrowth" && key !== "data") throw new Error("Unknown network option " + key);
+    for (const key of Object.keys(options || {})) if (!["routeGrowth", "data", "routeTags"].includes(key)) throw new Error("Unknown network option " + key);
+    const tagged = !!(options && options.routeTags);   // change 2: add each route's chokepoint tags as a fifth element. Off by default
+    if (tagged && !routeTags) throw new Error("route-tags.js is not loaded");
     const version = (options && options.data) || "baseline";
     if (!DATA_VERSIONS.includes(version)) throw new Error("Unknown data version " + version);
     const growth = options && options.routeGrowth !== undefined ? options.routeGrowth : ROUTE_GROWTH, source = (version === "baseline" ? data : versions[version])[year];
@@ -82,11 +96,11 @@
     return {
       label: "Crude oil " + year, real: true, year, data: version, excluded: Object.keys(unreliable), issues: unreliable, impossible: source.impossible || [], unit: "thousand barrels a day", scale: 40,
       directShare: 0.01,       // "buys from it directly" = at least 1% of what the buyer uses
-      settings: SETTINGS, countries, routes: source.routes.map(([from, to, flow]) => [from, to, flow, flow * growth]),
+      settings: SETTINGS, countries, routes: source.routes.map(([from, to, flow]) => (tagged ? [from, to, flow, flow * growth, tagsOf(from, to)] : [from, to, flow, flow * growth])),
     };
   }
 
-  const api = { buildOilNetwork, placeSpare, unreliableIn, RESIDUAL, SPARE_PLACEMENTS, DATA_VERSIONS, SETTINGS, ROUTE_GROWTH, YEARS: Object.keys(data).map(Number) };
+  const api = { buildOilNetwork, placeSpare, jodiStockDays, unreliableIn, RESIDUAL, SPARE_PLACEMENTS, DATA_VERSIONS, SETTINGS, ROUTE_GROWTH, YEARS: Object.keys(data).map(Number) };
   root.OilNetwork = api;
   if (isNode) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

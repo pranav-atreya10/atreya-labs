@@ -20,7 +20,8 @@
   function measure(run, still, exclude) {
     const s = run.settings, loss = lossByNode(run), base = lossByNode(still), demand = run.net.demand;
     const volume = s.stepDays / 1000;                                // thousand barrels a day x steps -> million barrels
-    const others = run.net.ids.map((_, i) => i).filter((i) => i !== run.target);
+    const hitSet = new Set(run.targets || [run.target]);                // change 1: every node the shock hits is left out of "others"
+    const others = run.net.ids.map((_, i) => i).filter((i) => !hitSet.has(i));
     const total = sum(loss), active = run.frames.filter((f) => f.shock > 1e-9).length;
     // Share of a node's normal use lost while the disruption lasts. Very small users are left out.
     const left = new Set((exclude || []).map((id) => run.net.index.get(id))), checked = others.filter((i) => !left.has(i));
@@ -43,7 +44,8 @@
       recoverySteps: calm < 0 ? "" : calm - end,
     };
     if (!exclude) return result;
-    const lostOutput = sum(run.frames.map((f) => f.shock)) * run.net.production[run.target] * volume;      // normal output that stopped
+    const hitOutput = hitSet.size === 1 ? run.net.production[run.target] : sum([...hitSet].map((i) => run.net.production[i]));
+    const lostOutput = sum(run.frames.map((f) => f.shock)) * hitOutput * volume;      // normal output that stopped
     const short = checked.filter((i) => run.frames.some((f) => demand[i] > 1e-9 && f.shortage[i] >= s.affectedAt * demand[i]));
     return Object.assign(result, {
       excludedPlaces: exclude.join("+"),

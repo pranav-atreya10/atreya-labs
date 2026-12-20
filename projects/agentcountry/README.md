@@ -8,6 +8,8 @@ An interactive map of how a loss of crude-oil production in one place can leave 
 
 **Version 4 is a draft waiting for approval.** The page still opens with version 3's rules. Version 4 adds a new rule for choosing sellers, three places to put spare capacity and four versions of the trade quantities, under "Model assumptions". See `CHANGELOG.md`, `docs/model-v4.md` and `docs/D1_D8_COMPLETION_REPORT.md`.
 
+**Model changes drafted overnight (20 December 2026)** are on branch `overnight/model-changes`, all off by default and waiting for approval: `docs/model-changes-overnight.md`.
+
 ## Run it
 Download the repository and double-click `simulation/index.html`. No install is needed.
 
@@ -22,6 +24,13 @@ Choose a year (2017 to 2024) or the older synthetic network, pick a place to dis
 | Crude use | Worked out: production + imports − exports |
 | Data-quality grades, reported stocks | JODI-Oil |
 | Spare capacity, switching speed, rationing, usable stocks, route limits, repair time | **Assumed.** Adjustable or listed in `simulation/js/oil-network.js` |
+| Stock days by place (`stocks: "jodi"`, overnight draft) | JODI-Oil reported stocks, where reported (22 of 40 places in 2019). **Assumed:** that all reported stock is usable; places without data use `stockDays` |
+| Stock release: who releases, when, how much (`release`, overnight draft) | **Assumed.** Chosen in each plan. The rule that a holder only uses its offer for what its output cannot cover was picked by an AI |
+| Shortage-sharing rule and buyer scores (`allocation`, `priorityOf`, overnight draft) | **Assumed.** No rule is known to be right; scores are chosen in each plan |
+| Ban trigger and strength (`banRule`: theta, k, length, cut; overnight draft) | **Assumed.** Chosen in each plan; no source |
+| Demand jumps (`demandShock`, overnight draft) and how extra orders are spread (by normal flow) | **Assumed.** Size and timing chosen in each plan; the spreading rule was picked by an AI |
+| Term-contract shares (`termShare`, overnight draft) | **Assumed.** Chosen in each plan; real contract terms are mostly not public |
+| Which chokepoints each route crosses (`closures`, overnight draft) | Sea paths from the `searoute` package 1.6.2 (Apache-2.0). **Assumed:** the port picked for each place, the shortest-port-pair rule, the Danish Straits boxes, and that every route is a sea route (pipelines are not told apart). Picked by an AI, to be checked. `data/route-tags.source.json` |
 
 Known data problems:
 - Some BACI quantities are impossible. They are replaced by a fixed price rule, and each one is listed in `data/oil/replaced_quantities.csv`.

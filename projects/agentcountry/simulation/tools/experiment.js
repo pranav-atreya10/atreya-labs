@@ -9,11 +9,16 @@
  */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
 const { simulate, DEFAULTS } = require("../js/model.js");
-const { buildOilNetwork, placeSpare, unreliableIn, RESIDUAL, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
+const { buildOilNetwork, placeSpare, jodiStockDays, unreliableIn, RESIDUAL, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
 const { measure } = require("../js/metrics.js");
 const geography = require("../js/geography.js");
 const ROOT = path.join(__dirname, "..", "..");
 
+const NODE_IDS = geography.nodes.map((n) => n.id);
+const ROUTE_TAGS = require("../js/route-tags.js"), TAG_NAMES = [...new Set(Object.values(ROUTE_TAGS).flat())].sort();
+const isMap = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const closureOk = (c) => c !== null && typeof c === "object" && !Array.isArray(c) && Object.keys(c).sort().join() === "duration,repair,severity,startStep,tag" &&
+  TAG_NAMES.includes(c.tag) && typeof c.severity === "number" && c.severity >= 0 && c.severity <= 1 && ["startStep", "duration", "repair"].every((k) => Number.isInteger(c[k]) && c[k] >= 0 && c[k] <= 1000);
 const oneOf = (list) => [(v) => list.includes(v), "one of " + list.join(", ")];
 const between = (low, high) => [(v) => typeof v === "number" && v >= low && v <= high, `a number from ${low} to ${high}`];
 const whole = (low, high) => [(v) => Number.isInteger(v) && v >= low && v <= high, `a whole number from ${low} to ${high}`];
@@ -26,6 +31,26 @@ const ALLOWED = {
   spare: between(0, 1), stockDays: between(0, 365), affectedAt: between(0, 1), stepDays: between(0.01, 366),
   startStep: whole(0, 1000), duration: whole(0, 1000), repair: whole(0, 1000), steps: whole(1, 2000),
   shockPath: [(v) => Array.isArray(v) && v.length > 0 && v.every((x) => x >= 0 && x <= 1), "a list of numbers from 0 to 1"],
+  // Model changes drafted overnight (docs/model-changes-overnight.md). All off by default.
+  closures: [(v) => Array.isArray(v) && v.every(closureOk), "a list of { tag, severity, startStep, duration, repair }, tag one of " + TAG_NAMES.join(", ") + ", severity from 0 to 1, the steps whole numbers from 0 to 1000"],
+  stockDaysByNode: [(v) => v === null || isMap(v) && Object.entries(v).every(([id, d]) => NODE_IDS.includes(id) && typeof d === "number" && d >= 0 && d <= 365), "null (off) or { ID: days } with node ids and days from 0 to 365"],
+  stocks: oneOf(["jodi"]),
+  release: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "holders,perStep,startStep,steps" && Array.isArray(v.holders) && v.holders.length > 0 && v.holders.every((id) => NODE_IDS.includes(id)) &&
+    new Set(v.holders).size === v.holders.length && Number.isInteger(v.startStep) && v.startStep >= 0 && v.startStep <= 1000 && Number.isInteger(v.steps) && v.steps >= 1 && v.steps <= 1000 &&
+    typeof v.perStep === "number" && v.perStep > 0 && v.perStep <= 1, "null (off) or { holders: [different node ids], startStep: 0 to 1000, steps: 1 to 1000, perStep: above 0, at most 1 }"],
+  allocation: oneOf(["proRata", "history", "priority", "needFirst"]),
+  priorityOf: [(v) => v === null || isMap(v) && Object.entries(v).every(([id, x]) => NODE_IDS.includes(id) && typeof x === "number" && Number.isFinite(x)), "null (off) or { ID: score } with node ids and numbers"],
+  shockKind: oneOf(["output", "export"]),
+  banRule: [(v) => v === null || isMap(v) && Object.keys(v).every((key) => ["peers", "theta", "k", "length", "cut", "trigger"].includes(key)) && Array.isArray(v.peers) && v.peers.length > 0 &&
+    v.peers.every((id) => NODE_IDS.includes(id)) && new Set(v.peers).size === v.peers.length && typeof v.theta === "number" && v.theta >= 0 && v.theta <= 1 && Number.isInteger(v.k) && v.k >= 1 &&
+    Number.isInteger(v.length) && v.length >= 1 && v.length <= 1000 && typeof v.cut === "number" && v.cut >= 0 && v.cut <= 1 && (v.trigger === undefined || ["shortage", "stock"].includes(v.trigger)),
+    'null (off) or { peers: [different node ids], theta: 0 to 1, k: whole number 1 or more, length: 1 to 1000, cut: 0 to 1, trigger (optional): "shortage" or "stock" }'],
+  demandShock: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "duration,jump,nodes,repair,startStep" && Array.isArray(v.nodes) && v.nodes.length > 0 && v.nodes.every((id) => NODE_IDS.includes(id)) &&
+    new Set(v.nodes).size === v.nodes.length && typeof v.jump === "number" && v.jump >= 0 && v.jump <= 10 && ["startStep", "duration", "repair"].every((k) => Number.isInteger(v[k]) && v[k] >= 0 && v[k] <= 1000),
+    "null (off) or { nodes: [different node ids], jump: 0 to 10, startStep, duration, repair: whole numbers from 0 to 1000 }"],
+  termShare: [(v) => (typeof v === "number" && v >= 0 && v <= 1) || isMap(v) && Object.entries(v).every(([id, x]) => NODE_IDS.includes(id) && typeof x === "number" && x >= 0 && x <= 1),
+    "a number from 0 to 1, or { buyer ID: share from 0 to 1 }"],
+  alsoTargets: [(v) => Array.isArray(v) && v.every((id) => NODE_IDS.includes(id)) && new Set(v).size === v.length, "a list of different node ids (" + "see simulation/js/geography.js)"],
 };
 
 const cache = new Map();
@@ -50,6 +75,20 @@ function problems(settings) {
   const full = { ...SETTINGS, ...settings };
   if (!has("shockPath") && full.steps < full.startStep + full.duration + full.repair + 3) bad.push("steps is too small: the run would end before recovery can be measured");
   if (has("sellerStrength") && !strong) bad.push('sellerStrength only works with sellerRule "gradual" or "choice"');
+  if (Array.isArray(settings.closures)) settings.closures.forEach((c, j) => { if (!closureOk(c)) bad.push(`closures[${j}] = ${JSON.stringify(c)} needs exactly tag (one of ${TAG_NAMES.join(", ")}), severity (0 to 1), startStep, duration and repair (whole numbers)`); });
+  if (isMap(settings.stockDaysByNode)) for (const id of Object.keys(settings.stockDaysByNode)) if (!NODE_IDS.includes(id)) bad.push(`stockDaysByNode: unknown node id "${id}"`);
+  if (isMap(settings.release) && Array.isArray(settings.release.holders)) for (const id of settings.release.holders) if (!NODE_IDS.includes(id)) bad.push(`release.holders: unknown node id "${id}"`);
+  if (has("stocks") && has("stockDaysByNode")) bad.push("use stocks (JODI stock days) or stockDaysByNode, not both");
+  if (isMap(settings.release) && !has("stocks") && !(full.stockDays > 0) && !(isMap(settings.stockDaysByNode) && (settings.release.holders || []).some((id) => settings.stockDaysByNode[id] > 0)))
+    bad.push("release has nothing to release: give stockDays, stocks or stockDaysByNode for the holders");
+  if (isMap(settings.priorityOf)) for (const id of Object.keys(settings.priorityOf)) if (!NODE_IDS.includes(id)) bad.push(`priorityOf: unknown node id "${id}"`);
+  if (settings.allocation === "priority" && !isMap(settings.priorityOf)) bad.push('allocation "priority" needs priorityOf: { ID: score }');
+  if (isMap(settings.priorityOf) && settings.allocation !== "priority") bad.push('priorityOf only works with allocation "priority"');
+  if (isMap(settings.banRule) && Array.isArray(settings.banRule.peers)) for (const id of settings.banRule.peers) if (!NODE_IDS.includes(id)) bad.push(`banRule.peers: unknown node id "${id}"`);
+  if (isMap(settings.banRule) && settings.banRule.trigger === "stock" && !has("stocks") && !(full.stockDays > 0) && !isMap(settings.stockDaysByNode)) bad.push('banRule trigger "stock" needs stocks: give stockDays, stocks or stockDaysByNode');
+  if (isMap(settings.demandShock) && Array.isArray(settings.demandShock.nodes)) for (const id of settings.demandShock.nodes) if (!NODE_IDS.includes(id)) bad.push(`demandShock.nodes: unknown node id "${id}"`);
+  if (isMap(settings.termShare)) for (const id of Object.keys(settings.termShare)) if (!NODE_IDS.includes(id)) bad.push(`termShare: unknown node id "${id}"`);
+  if (Array.isArray(settings.alsoTargets)) for (const id of settings.alsoTargets) if (!NODE_IDS.includes(id)) bad.push(`alsoTargets: unknown node id "${id}"`); else if (id === settings.target) bad.push(`alsoTargets repeats the target ${id}`);
   return bad;
 }
 
@@ -61,19 +100,22 @@ function problems(settings) {
 function runOne(all, hooks = {}) {
   const bad = problems(all);
   if (bad.length) throw new Error(bad.join("; "));
-  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, ...settings } = all;
+  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, stocks, ...settings } = all;
   const options = Object.fromEntries(Object.entries({ data, routeGrowth }).filter(([, v]) => v !== undefined));
+  if (Array.isArray(settings.closures) && settings.closures.length) options.routeTags = true;   // change 2: closures need the route tags
   let net = buildOilNetwork(year, options);
   if (hooks.network) net = hooks.network(net) || net;
   const full = { ...net.settings, ...settings };
+  if (stocks === "jodi") full.stockDaysByNode = jodiStockDays(net);   // change 4: reported stock days where JODI has them, stockDays elsewhere
   if (spareWhere) Object.assign(full, { spare: 0, spareAt: placeSpare(net, spareWhere, spareShare, spareResidual) });
   const run = simulate(net, full), still = simulate(net, { ...full, switching: 0 });
   const grade = (id) => (id ? net.countries.find((c) => c.id === id).quality.grade : "");
   const result = measure(run, still, net.excluded);
   // Spare output that can be used while the disruption is at its worst
-  const own = net.countries.map((c, i) => run.net.production[i] * run.settings.spare + ((run.settings.spareAt || {})[c.id] || 0)), hit = run.target;
-  const usableSpare = own.reduce((t, x, i) => t + (i === hit ? x * run.settings.targetSpare * (1 - Math.max(...run.frames.map((f) => f.shock))) : x), 0);
-  const lostAtWorst = run.net.production[hit] * Math.max(...run.frames.map((f) => f.shock)), spareCoverage = lostAtWorst > 0 ? usableSpare / lostAtWorst : 0;
+  const own = net.countries.map((c, i) => run.net.production[i] * run.settings.spare + ((run.settings.spareAt || {})[c.id] || 0)), hit = new Set(run.targets || [run.target]);
+  const usableSpare = own.reduce((t, x, i) => t + (hit.has(i) ? x * run.settings.targetSpare * (1 - Math.max(...run.frames.map((f) => f.shock))) : x), 0);
+  const hitOutput = hit.size === 1 ? run.net.production[run.target] : [...hit].reduce((t, i) => t + run.net.production[i], 0);
+  const lostAtWorst = hitOutput * Math.max(...run.frames.map((f) => f.shock)), spareCoverage = lostAtWorst > 0 ? usableSpare / lostAtWorst : 0;
   // Of the orders buyers tried to move, the share that ended up with a different seller
   const movedAwayShare = run.moved.wanted > 0 ? run.moved.away / run.moved.wanted : 0;
   return { net, run, still, result: { ...result, usableSpare, spareCoverage, movedAwayShare, targetGrade: grade(full.target), hardestHitGrade: grade(result.hardestHit) } };
@@ -139,10 +181,18 @@ function git(...args) { try { return execFileSync("git", args, { cwd: ROOT, enco
 
 /** What is needed to repeat a run: the plan, every file it used, the code version, and a fingerprint of the results. */
 function manifest(plan, out, runs) {
-  const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
+  const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "js/route-tags.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
   return { plan, runs, model_defaults: DEFAULTS, network_defaults: { ...SETTINGS, spareResidual: RESIDUAL }, code: Object.fromEntries(used.map((f) => [path.relative(ROOT, f), hash(f)])),
     git_commit: git("rev-parse", "HEAD"), uncommitted_changes: git("status", "--porcelain", "--", "simulation", "experiments/*.json") !== "",
     node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
+}
+
+/** Every run of a plan and the CSV text main() writes. A list or object setting in the grid is written as quoted JSON. */
+function planCsv(plan) {
+  const rows = runsOf(plan).map((c) => { const { varied, ...settings } = c; return { ...c, ...runOne({ ...plan.fixed, ...settings }).result }; });
+  const keys = Object.keys(rows[0]);
+  const show = (v) => (typeof v === "number" ? +v.toFixed(6) : v !== null && typeof v === "object" ? '"' + JSON.stringify(v).replace(/"/g, '""') + '"' : v);
+  return { rows, text: [keys.join(","), ...rows.map((r) => keys.map((k) => show(r[k])).join(","))].join("\n") + "\n" };
 }
 
 function main(args) {
@@ -154,11 +204,10 @@ function main(args) {
   if (checkOnly) return console.log(`The plan is valid: ${list.length} runs. Nothing was run.`);
   if (research && !(plan.hypothesis || "").trim()) stop("Write your hypothesis in " + path.relative(ROOT, file) + " first. That way nobody can say it was chosen after seeing the results.");
   if (research && plan.approved !== true) stop('This plan is not approved yet. When you accept the revised model, set "approved": true in ' + path.relative(ROOT, file) + ".");
-  const rows = list.map((c) => { const { varied, ...settings } = c; return { ...c, ...runOne({ ...plan.fixed, ...settings }).result }; });
-  const keys = Object.keys(rows[0]), show = (v) => (typeof v === "number" ? +v.toFixed(6) : v);
+  const { rows, text } = planCsv(plan);
   const out = path.join(ROOT, plan.output);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, [keys.join(","), ...rows.map((r) => keys.map((k) => show(r[k])).join(","))].join("\n") + "\n");
+  fs.writeFileSync(out, text);
   fs.writeFileSync(out.replace(/\.csv$/, ".manifest.json"), JSON.stringify(manifest(plan, out, rows.length), null, 2) + "\n");
   console.log(`${rows.length} runs written to ${plan.output}`);
 }
@@ -174,4 +223,4 @@ if (require.main === module) {
     }));
   } else main(process.argv.slice(2));
 }
-module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest };
+module.exports = { runOne, combinations, runsOf, problems, planProblems, manifest, planCsv, ALLOWED, TAG_NAMES };

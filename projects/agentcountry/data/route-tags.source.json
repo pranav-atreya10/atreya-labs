@@ -1,0 +1,12 @@
+{
+  "file": "data/route-tags.json (and simulation/js/route-tags.js, the same tags only)",
+  "made_by": "src/build_route_tags.py, run on 20 December 2026 by Claude (AI) on branch overnight/model-changes",
+  "method": "For every FROM>TO pair of the 40 nodes, the shortest sea path between one export port of the seller and one import port of the buyer, computed with the searoute package and its own sea network. The passages searoute reports become tags (ormuz -> hormuz, malacca, suez, babalmandab -> bab-el-mandeb, bosporus or dardanelles -> turkish-straits, panama, south_africa -> cape). Danish Straits: hand-made boxes around the Baltic Sea and the straits, because searoute has no such passage.",
+  "package": "searoute (Python), https://github.com/genthalili/searoute-py, installed from PyPI with pip",
+  "version": "1.6.2",
+  "licence": "Apache-2.0 (package metadata and its LICENCE.txt). The licence of the sea network data shipped inside the package was not checked separately: check.",
+  "date": "2026-12-20",
+  "years": "Not tied to a year: the same tags are used for 2017 to 2024",
+  "assumed": "ASSUMED, picked by an AI, to be checked: the port coordinates for each node (the map markers in geography.js sit inland and snap to the wrong sea for Russia, the United States, Canada, Mexico and Germany), the rule that a route uses the shortest port pair, the Danish Straits boxes, and the idea that every route is a sea route. Pipelines are not ships, and the model cannot tell pipeline from tanker flow. Shortest paths ignore tanker size (e.g. Venezuela to China is sent through Panama).",
+  "not_used": "The Verschuur et al. routing data (Zenodo 10.5281/zenodo.13841881) were not used: no download was possible from this session."
+}
