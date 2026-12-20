@@ -1,0 +1,39 @@
+{
+  "purpose": "Main experiment. When does switching suppliers reduce crude-oil shortages, and when does it pass them on to other places?",
+  "hypothesis": "Easier supplier switching will pass on more shortage per barrel of lost output when a disruption is large than when it is small. Reason: demand in the model is fixed, so switching cannot create oil. It can only lead buyers to spare output or to oil that other buyers normally receive. A small loss leaves more spare output per barrel lost, so buyers who switch can be served without taking from others. A large loss uses that spare up, so each further order that moves competes with a healthy seller's usual customers.",
+  "hypothesis_status": [
+    "Drafted by an AI (Claude) at the student's request on 20 December 2026, before any run of this plan. The student must check it, change it as needed and own it. Fair rules may not allow AI to write it: check before entering.",
+    "The AI had already read 2019 results. The reasoning uses only the model's rules, not those results, but full independence cannot be shown. That is why 2019 is not in this plan.",
+    "It is a claim about this model, not about real countries."
+  ],
+  "approved": false,
+  "analysis": [
+    "Outcome y = passedOnPerLostBarrel: extra shortage at other places because of switching, divided by the output lost. Unreliable places are left out.",
+    "Effect of switching E = y at 80% switching minus y at 20%, with everything else equal.",
+    "One comparison = E at a 50% loss minus E at a 10% loss, with the same year, target, data, strength and spare placement. A difference of 0.001 or less counts as no difference.",
+    "Main test: Saudi Arabia, Russia and the USA, 162 comparisons. Supported if the difference is positive in at least 80% of them AND in more than half of them for every target, strength, placement, year and data version. Not supported if it is positive in 50% or fewer. Anything else is mixed.",
+    "The Middle East region (54 comparisons) is reported separately, because its data cannot be checked against JODI.",
+    "80% and 0.001 are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values.",
+    "Report every strength and placement, including those that disagree. Use spareCoverage (usable spare / lost output) to describe the results, not to choose them."
+  ],
+  "notes": [
+    "PROPOSAL, not run. 864 runs instead of 7,776.",
+    "Years 2018, 2020 and 2022: neighboring years share most of their trade (8% to 13% of flow differs). With reported quantities, 2017, 2023 and 2024 are impossible, so these years allow both data versions everywhere.",
+    "low_only was dropped: in these years its trade is within 0.5% of reported or corrected.",
+    "targetSpare is fixed at 0, so the disrupted place really loses the stated share. sensitivity_v4.json tests 1.",
+    "Stocks are fixed at 0 because nobody knows how much is usable. sensitivity_v4.json tests 10 days.",
+    "Switching keeps its low and high values. 40% was dropped because the hypothesis compares the ends. A curve cannot be read from two points.",
+    "Severity was added, because without it the hypothesis cannot be tested while total spare capacity stays constant."
+  ],
+  "fixed": { "duration": 6, "repair": 4, "homePriority": 0.5, "returnRate": 0.3, "steps": 30, "sellerRule": "choice", "spareShare": 0.03, "spareResidual": 0.1, "targetSpare": 0, "stockDays": 0 },
+  "grid": {
+    "data": ["reported", "corrected"],
+    "year": [2018, 2020, 2022],
+    "target": ["SAU", "RUS", "USA", "MEAST"],
+    "sellerStrength": [3, 30, 300],
+    "spareWhere": ["even", "saudi", "middle_east"],
+    "severity": [0.1, 0.5],
+    "switching": [0.2, 0.8]
+  },
+  "output": "experiments/output/main_v4.csv"
+}
