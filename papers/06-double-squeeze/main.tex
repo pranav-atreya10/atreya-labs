@@ -1,0 +1,241 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\input{tables/numbers.tex}
+\newcommand{\hash}[1]{\expandafter\nolinkurl\expandafter{#1}}
+
+\title{The Double Squeeze: Do Crude-Oil Shortages Add Up When Two Chokepoints Close at Once?\\[0.3em]
+\large A simulation study with an unvalidated prototype trade model and assumed chokepoint tags}
+\author{Pranav Atreya, Atreya Labs}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+When two maritime chokepoints close at the same time, is the resulting oil shortage the sum of the shortages from closing each alone, or more? We study this in agentcountry, a prototype monthly model of the crude-oil trade network built from CEPII BACI trade and EIA production data, in which buyers switch suppliers when orders go unfilled. Each route carries chokepoint tags computed from sea paths between hand-picked ports; the model has never been tested against a real event. In a pre-registered sweep of \nRuns{} deterministic runs we closed the Strait of Hormuz, Bab-el-Mandeb, or both, for 3, 6 or 12 months, half or fully, across two versions of the trade data, the years 2018, 2020 and 2022, and two switching speeds. The pre-registered hypothesis, that the joint closure causes more than the sum of the single closures (ratio above 1.02) in most settings, is \textbf{not supported}: among the \mainCounted{} counted groups (all full closures), \mainMore{} were more than additive, \mainAbout{} about additive and \mainLess{} less than additive, with a median ratio of \mainRmed{} (range \mainRmin{} to \mainRmax{}). All \mainTooSmall{} half-closure groups were excluded by a pre-registered ``too small'' rule because each lane alone caused zero shortage, while both together caused \halfMainJointMin{} to \halfMainJointMax{} million barrels; we explain this, after seeing the results, as an effect of the model's assumed route headroom (three times normal flow). An exploratory second pair, Malacca + Suez, with no hypothesis and no verdict, was more than additive in all \secCounted{} counted groups (median ratio \secRmed{}); in the route tags, Suez and Bab-el-Mandeb mark exactly the same routes. All results are statements about an unvalidated model, not about real straits.
+\end{abstract}
+
+\paragraph{Status.} Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. The model is an unvalidated prototype. Nothing in this paper is a real-world finding. This paper is an AI draft that Pranav Atreya has not yet read.
+
+\section{Introduction}
+
+A small number of narrow sea passages carry a large share of the world's oil. EIA estimates that about 20.9 million barrels a day passed through the Strait of Hormuz in the first half of 2025, and lists Bab-el-Mandeb, Suez and Malacca among the other main oil chokepoints \citep{eiachokepoints}. In 2026 these passages were disrupted at the same time: shipping through Hormuz stayed low months after February 2026, while shipping in the Red Sea had returned after the 2023--2024 Houthi campaign but ``never reached its pre-2023 levels'' (citing Lloyd's List Intelligence), and Houthi attacks resumed in July \citep{usni2026}. A natural question is whether two closures together hurt more than the sum of the two apart.
+
+There is a plausible mechanism for ``more than additive''. When buyers lose oil from one region, they switch to other suppliers. If some of those replacement supplies travel through a second chokepoint, closing it as well removes the escape routes, and the damage could compound. There is also a mechanism for ``less than additive'': a cargo whose route crosses both chokepoints is lost in each single closure, but only once when both close.
+
+\paragraph{Related work.} Verschuur et al.\ estimate the systemic impacts of disruptions at maritime chokepoints worldwide; they note that compound and co-occurring hazards were not considered in their risk estimates, and call for scenario analysis of multiple chokepoint disruptions as future work \citep{verschuur2025}. Devetak et al.\ use an agent-based shipping model with adaptive rerouting and find that a simultaneous closure of Suez, Panama and Malacca is close to additive at the global level in the reroutable scenarios they study \citep{devetak2026}. Wong, Fuchs and Leibovici study how dependence on maritime routes shapes vulnerability, and find that disruptions affecting several nearby chokepoints at once, such as around Taiwan, could be especially costly \citep{wong2026}. These studies measure ship arrivals, shipping days or economic losses. Network studies of the oil trade shock countries and track the network's recovery \citep{wei2024}. We did not find a study that asks whether joint closures compound into commodity \emph{shortages} once buyers switch suppliers. Our search was limited, so we make no novelty claim.
+
+\paragraph{This paper.} We run the simplest version of that question the current model allows, with one main pair (Hormuz + Bab-el-Mandeb) and one exploratory pair (Malacca + Suez). We pre-registered a hypothesis and fixed analysis rules, and we report the result by those rules, including results that point the other way and those the rules left out.
+
+\section{Model and data}
+
+\paragraph{Model.} agentcountry (version 4) is a deterministic monthly model of crude-oil trade between 40 places: 19 countries on their own and 21 regions, together covering 197 countries. One step is one month; units are thousand barrels a day. Each step, in order: (1) each place can produce up to its normal output plus a share of spare capacity, cut by any disruption; (2) supply on hand is possible output plus goods that arrived since the last step (shipments take one step); (3) if supply cannot cover home needs and export orders, the place rations, with a ``home priority'' deciding who is cut first; (4) each buyer receives the same fraction of its order from a given seller; (5) buyers move part of every unfilled order to their other suppliers, up to each route's capacity, without seeing that others do the same; (6) buyers drift back to a usual supplier once it has room. Under the version 4 \texttt{choice} rule, the amount a buyer moves is \(W = \text{switching} \times \sum(\text{ordered} - \text{delivered})\), split across sellers in proportion to free room \(\times\) reliability\(^{p}\), never above a seller's free room. Demand is fixed: there are no prices, and in this study no stocks.
+
+\paragraph{Route capacity.} A route can carry up to three times its normal flow (\texttt{ROUTE\_GROWTH = 3} in \texttt{oil-network.js}). This value is an assumption with no source, and it matters for the results below.
+
+\paragraph{Chokepoint tags and closures (model change 2).} Each route carries the list of sea lanes that a tanker on it would pass, for example \texttt{hormuz} and \texttt{malacca} for Saudi Arabia to Japan. A closure has a lane, a severity (the share of the lane shut), a start, a duration at full strength and a linear repair. Each step, the share open on a route is the product over its tags of \((1-\text{closure})\); two closures on one route multiply, so two half closures leave 25\% open. A route then carries at most its \emph{capacity} \(\times\) share open. What does not fit stays with the seller as export room, and buyers can switch to it in the next step. Switching counts free room on a route as capacity \(\times\) share open minus the order, so buyers never move orders onto a closed lane. A closure therefore scales a route's capacity, not its normal flow.
+
+The tags come from the \texttt{searoute} Python package, version 1.6.2 (Apache-2.0) \citep{searoute}, which computes the shortest sea path between two points on its own sea network and reports the passages crossed. Several inputs were \textbf{assumed, picked by an AI, and not yet checked}:
+\begin{itemize}\itemsep0pt
+\item \textbf{Hand-picked ports.} The map markers sit inland for many places, so each place has hand-picked export and import ports. Saudi Arabia uses Ras Tanura only, so \emph{every} Saudi route crosses Hormuz; in reality some Saudi crude leaves from Yanbu on the Red Sea through the East--West pipeline, and EIA lists Saudi and UAE pipelines that can bypass Hormuz \citep{eiachokepoints}. The whole Middle East region exports through Kharg Island, so all its exports cross Hormuz.
+\item \textbf{Shortest port pair.} A route uses the export and import ports with the shortest sea path between them.
+\item \textbf{Pipelines are treated as sea routes.} Canada to the United States, Russia to China and to Europe (Druzhba) and Kazakhstan to the Black Sea move largely by pipeline, but every route gets the tags of a sea path.
+\item \textbf{Tanker size is ignored}, for example Venezuela to China is sent through Panama.
+\item \textbf{Suez and Bab-el-Mandeb tag exactly the same routes.} In our runs, closing Suez alone and closing Bab-el-Mandeb alone gave \suezSame{} results in all \suezPairs{} matched settings. The exploratory pair Malacca + Suez is therefore really Malacca + the Red Sea.
+\item The Verschuur et al.\ routing data (Zenodo, DOI 10.5281/zenodo.13841881) were not used, because no download was possible during the overnight session.
+\end{itemize}
+Table~\ref{tab:flow} gives the share of normal crude trade (by volume) on routes with each tag in the runs. This is a check of the tags, not a result.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Share of normal crude trade (\%, by volume) on routes whose assumed tags include lane A, lane B, and both. Diagnostic column \texttt{flowShare*} of the results file.}\label{tab:flow}
+\begin{tabular}{lllrrr}
+\toprule
+Pair (A + B) & Data & Year & A & B & both \\
+\midrule
+\input{tables/flow_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{Data and assumptions.} Table~\ref{tab:data} separates data from assumptions, following the project's own table.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{What is data and what is assumed in the model as used here.}\label{tab:data}
+\begin{tabular}{p{5.2cm}p{9.3cm}}
+\toprule
+Item & Source \\
+\midrule
+Trade between places & CEPII BACI, HS17 270900 (crude oil), in tonnes \citep{gaulier2010} \\
+Production & U.S. EIA, crude oil including lease condensate \citep{eiaintl} \\
+Crude use & Worked out: production + imports $-$ exports \\
+Data-quality grades & JODI-Oil \citep{jodi} \\
+Spare capacity, switching speed, rationing, route limits (3$\times$ normal flow), repair time & \textbf{Assumed} \\
+Chokepoint tags of each route & Sea paths from \texttt{searoute} 1.6.2 \citep{searoute}. \textbf{Assumed}: the ports, the shortest-pair rule, the Danish Straits boxes, and that every route is a sea route \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Two versions of the trade quantities are used: \texttt{reported} (exactly as in BACI; missing quantities count as zero) and \texttt{corrected} (implausibly low, high or missing quantities replaced by value divided by a median price). Places whose data are unreliable in a year are kept in the network but left out of the outcome: \exclA{} in 2018; \exclB{} in 2020; \exclC{} in 2022.
+
+\section{Experiment design}
+
+\paragraph{Grid.} \nRuns{} runs: 2 pairs (Hormuz + Bab-el-Mandeb, main; Malacca + Suez, exploratory) \(\times\) 4 cases (no closure, A alone, B alone, A and B together) \(\times\) 2 data versions \(\times\) 3 years (2018, 2020, 2022) \(\times\) switching 0.2 or 0.8 \(\times\) closure severity 0.5 or 1 \(\times\) closure length 3, 6 or 12 months. Closures start in month 2 and reopen linearly over 4 months; both lanes close and reopen at the same steps; each run lasts 30 months. The runner requires a disrupted ``target'', so Saudi Arabia is the target with severity 0: it loses no output, and only the lanes close. Other fixed settings were copied from the model's main experiment plan: \texttt{sellerRule} \texttt{choice}, \texttt{sellerStrength} 30, spare output 3\% of world production (\texttt{spareWhere} \texttt{even}, \texttt{spareResidual} 0.1), \texttt{targetSpare} 0, \texttt{homePriority} 0.5, \texttt{returnRate} 0.3, no stocks.
+
+\paragraph{Pre-registered hypothesis (verbatim).} The plan was committed (commit \texttt{5897b53}) before it was run. Its hypothesis reads:
+
+\begin{quote}\small
+\input{tables/hypothesis.tex}
+\end{quote}
+
+\paragraph{Who wrote it.} The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. Pranav decided in advance that AI-drafted hypotheses may be used and that this plan may be approved and run overnight; he had not read this exact wording before the run. Before writing it, the AI had seen the model code, the model-change documentation (which gives the 2019 share of trade on each tag), a count of the route tags, and the results of the 8-run 2019 software check (smoke plan). In that check, with full closures for 6 months and default switching, the joint shortage was 1.02 times the sum of the singles for Hormuz + Bab-el-Mandeb and 1.14 times for Malacca + Suez. So the AI had seen that the main pair sat close to the 1.02 line in one 2019 setting. The year 2019 is not in the main plan, but full independence cannot be shown.
+
+\paragraph{Deviation: no \texttt{needs\_hypothesis} flag.} The lab rules say the runner refuses a plan marked \texttt{"needs\_hypothesis": true} with an empty hypothesis. This plan does not carry that flag, because the lab runner treats any plan with a \texttt{needs\_hypothesis} entry as an old (version 3) plan and refuses it. The version 4 runner instead requires a non-empty hypothesis and \texttt{"approved": true} for every research plan, which this plan has.
+
+\paragraph{Analysis rules (fixed before the runs, verbatim).}
+\begin{enumerate}\itemsep0pt\small
+\input{tables/analysis_rules.tex}
+\end{enumerate}
+
+\noindent In short: \(R = E(AB) / (E(A)+E(B))\), where \(E\) is the extra total shortage over the run compared with no closure, in million barrels, at all places except those with unreliable data. \(R>1.02\) is ``more than additive'', \(R<0.98\) ``less than additive''. A group whose singles sum to less than 1 million barrels is ``too small'' and not counted.
+
+\section{Results}
+
+\paragraph{Sanity check.} The shortage with no closure was \sanityMaxSnone{} in every group and the same for every severity and length, as it should be.
+
+\paragraph{Verdict.} By the pre-registered rules the hypothesis is \textbf{\mainVerdict} (Table~\ref{tab:verdict}). Only \mainMore{} of \mainCounted{} counted groups (\mainSharePct\%) were more than additive; \mainAbout{} were about additive and \mainLess{} less than additive. Only \mainCountedPct\% of groups were counted, because every half-closure group was ``too small''. The median \(R\) was \mainRmed{} (lowest \mainRmin{}, highest \mainRmax{}), and the median gap \(E(AB) - E(A) - E(B)\) was \mainGapMed{} million barrels: in most settings the joint closure caused slightly \emph{less} shortage than the sum.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pre-registered verdict checks, main pair Hormuz + Bab-el-Mandeb.}\label{tab:verdict}
+\begin{tabular}{p{8.2cm}ll}
+\toprule
+Check & Result & Met \\
+\midrule
+\input{tables/verdict_rows.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{Every counted group.} Table~\ref{tab:main} lists all \mainCounted{} counted groups of the main pair. All three ``more than additive'' groups are full closures lasting 12 months with easy switching (0.8). Easier switching and longer closures push \(R\) up (median \mainRmedSwLo{} with switching 0.2 against \mainRmedSwHi{} with 0.8), but \(R\) passes 1.02 only at the far end of this grid (Table~\ref{tab:levels}, Figure~\ref{fig:ratio}). The lowest \(R\) is 2018, switching 0.2, 6 months. The two data versions give nearly the same numbers.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Every counted group (all full closures), both pairs. Extra shortage in million barrels over the run, compared with no closure. Main pair: A = Hormuz, B = Bab-el-Mandeb. Exploratory pair (no verdict): A = Malacca, B = Suez. $R$ = both / (A + B); class by the pre-registered thresholds.}\label{tab:main}
+\begin{tabular}{llrrrrrrlrrrrl}
+\toprule
+& & & & \multicolumn{5}{c}{Hormuz + Bab-el-Mandeb (main)} & \multicolumn{5}{c}{Malacca + Suez (exploratory)} \\
+\cmidrule(lr){5-9}\cmidrule(lr){10-14}
+Data & Year & Sw. & Mo. & A & B & Both & $R$ & Class & A & B & Both & $R$ & Class \\
+\midrule
+\input{tables/pairs_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Counted groups, groups more than additive (``more''), and median $R$, by each setting. The second pair is exploratory (no verdict). No half-closure group was counted.}\label{tab:levels}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{Hormuz + Bab-el-Mandeb} & \multicolumn{3}{c}{Malacca + Suez} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Setting & Level & counted & more & median $R$ & counted & more & median $R$ \\
+\midrule
+\input{tables/levels_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/ratio_by_group.png}
+\caption{$R$ = joint extra shortage / (A alone + B alone) for every counted group (full closures only), by closure length and switching. Grey band: about additive (0.98 to 1.02). Left: main pair; right: exploratory pair. Unvalidated prototype model.}\label{fig:ratio}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/singles_vs_joint_2022.png}
+\caption{Extra shortage from the two single closures (stacked, left bar) and from the joint closure (right bar), 2022, reported data, switching 0.8, for both severities and all closure lengths. Left: main pair; right: exploratory pair. Unvalidated prototype model.}\label{fig:singles}
+\end{figure}
+
+\paragraph{Half closures (not counted by the rules).} In all \mainTooSmall{} half-closure groups of the main pair, Hormuz half closed alone and Bab-el-Mandeb half closed alone each caused exactly \halfMainSingleMax{} extra shortage, while both half closed together caused \halfMainJointMin{} to \halfMainJointMax{} million barrels (Table~\ref{tab:half}, Figure~\ref{fig:half}). For Malacca + Suez the singles were also \halfSecSingleMax{} and the joint closure caused \halfSecJointMin{} to \halfSecJointMax{} million barrels. By the pre-registered rule these groups are ``too small'' and do not count toward the verdict. They are reported because they point the other way.
+
+\emph{An explanation written after seeing the results, not a test.} A route can carry up to 3 times its normal flow, and a closure scales that capacity. A route through one half-closed lane can still carry \(0.5\times3 = 1.5\) times its normal flow, so nothing is cut. A route through both half-closed lanes keeps \(0.5\times0.5 = 25\%\) of its capacity, which is 0.75 times its normal flow, so it is cut. Only routes tagged with both lanes are affected. This ``more than additive'' effect therefore comes from the assumed route headroom and from the rule that closures multiply, not from buyers running out of places to switch to. With a different headroom (for example capacity equal to normal flow) the single half closures would cause shortage and these groups would be counted; we did not run that.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Half closures (severity 0.5): extra shortage from the joint closure, million barrels. In every one of these groups each single closure caused 0, so all are ``too small'' and excluded from the verdict.}\label{tab:half}
+\begin{tabular}{lllrrrrrr}
+\toprule
+& & & \multicolumn{3}{c}{Hormuz + Bab-el-Mandeb} & \multicolumn{3}{c}{Malacca + Suez} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Data & Year & Switch. & 3 mo & 6 mo & 12 mo & 3 mo & 6 mo & 12 mo \\
+\midrule
+\input{tables/half_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/half_closures_joint_only.png}
+\caption{Half closures: extra shortage from the joint closure. Each single half closure caused zero extra shortage. Unvalidated prototype model.}\label{fig:half}
+\end{figure}
+
+\paragraph{Exploratory pair: Malacca + Suez.} No hypothesis was written for this pair, so it gets no verdict. With the same rules, all \secCounted{} counted groups were more than additive (\secMore{} of \secCounted{}); \(R\) had a median of \secRmed{} (range \secRmin{} to \secRmax{}). \(R\) was higher with easy switching (median \secRmedSwHi{} at 0.8, \secRmedSwLo{} at 0.2), with longer closures (\secRmedDurA{}, \secRmedDurB{} and \secRmedDurC{} for 3, 6 and 12 months) and in earlier years (\secRmedYA{}, \secRmedYB{}, \secRmedYC{} for 2018, 2020, 2022). Table~\ref{tab:main} lists every counted group. Because Suez and Bab-el-Mandeb tag the same routes, this pair is effectively Malacca + the Red Sea.
+
+
+
+\paragraph{Why might the two pairs differ? (a reading of the pattern, not tested).} Routes tagged with both lanes are cut in each single closure but only once in the joint closure, which pushes \(R\) below 1. For Hormuz + Bab-el-Mandeb such routes carry \fsBothMainLo\% to \fsBothMainHi\% of normal trade; for Malacca + Suez only \fsBothSecLo\% to \fsBothSecHi\% (Table~\ref{tab:flow}). The year with the most overlap for the main pair (2018) also has its lowest median \(R\). This fits the double-counting force that the hypothesis itself named as the force against it. The model does not record why each barrel went short, so this is not a measured cause.
+
+\section{Limitations}
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Unvalidated prototype.} agentcountry has never been compared with a real event. All results describe the model, not real countries or straits. The planned test against the 2026 Hormuz closure overlapping a disrupted Red Sea \citep{usni2026} has not been written or run.
+\item \textbf{Closures cut capacity, not flow, and capacity is 3$\times$ normal flow.} A closure of severity \(s\) limits a route to \((1-s)\times3\) times its normal flow. A half closure of one lane therefore cuts nothing, and the half-closure result depends entirely on the assumed headroom (\texttt{ROUTE\_GROWTH = 3}, no source). Our explanation of that result was written after seeing it.
+\item \textbf{Assumed route tags.} The tags are sea paths between AI-picked ports. Pipelines are treated as sea routes; all Saudi and Middle East exports cross Hormuz (no Yanbu or other bypass); the shortest port pair is assumed; tanker size is ignored; the Danish Straits are drawn by hand. The share of trade through Hormuz (\fsHormuzLo\% to \fsHormuzHi\%) depends on these choices.
+\item \textbf{Suez and Bab-el-Mandeb tag identical routes}, so the second pair is not a test of Suez as distinct from Bab-el-Mandeb.
+\item \textbf{Assumed behaviour.} Switching speed, the seller-choice rule and strength, spare capacity and its location, home priority, return rate, route limits and repair time are all assumed, with no evidence for the values used. There are no stocks, no prices and no demand response; buyers do not anticipate how long a closure will last.
+\item \textbf{Data problems listed by the model's authors.} Some BACI quantities are impossible; they are replaced by a fixed price rule in the corrected data, and each replacement is listed. BACI gives yearly trade, so every month of a year looks the same. Trade by sanctioned exporters can be missing or recorded under another country. Crude use is graded good only for places making up 66\% to 78\% of world use, depending on the year; places graded poor in a year are left out of conclusions for that year, and Turkey and Taiwan always are (Section 2).
+\item \textbf{Small grid and judgement thresholds.} Two severities, three lengths, two switching levels, three years, one start month and one repair time. The thresholds 1.02, 0.98, 1 million barrels, 80\% and 75\% are judgement calls fixed before the runs.
+\item \textbf{Deterministic runs.} There is no randomness and the runs are not independent samples, so no uncertainty intervals or p-values are given.
+\item \textbf{Hypothesis independence.} The AI that wrote the hypothesis had seen the 2019 software check, in which the main pair's ratio was 1.02 (Section 3).
+\item \textbf{No real-event validation.} No comparison with observed 2024 or 2026 shipping or import data has been made.
+\end{itemize}
+
+\paragraph{Future work.} Re-run with other route headroom values and with Saudi exports split between Ras Tanura and Yanbu; tag pipelines separately; add other pairs (for example Hormuz + Malacca); add stocks; and write and run a pre-registered test against the 2026 events before any result is read as a finding.
+
+\section*{AI-use statement}
+This statement is taken from the project's AI-use logs (\nolinkurl{research/questions/06-double-squeeze/docs/ai-use-log.md} and the agentcountry project log). AI (Claude, Opus 5.5, in Claude Code) wrote much of the agentcountry model code at the student's request, including the chokepoint tags and closures (model change 2) during an unattended overnight run. For this question the AI created the question folder, wrote the scenario file, the software check and the main plan (the hypothesis, analysis rules and grid, all AI-drafted and labelled), committed the plan before the main run, ran the 576 runs, and wrote the analysis script, figures and results summary. In the same overnight run, the AI also wrote this paper, its table and figure script and its reference list, and checked references with web searches. Pranav Atreya set the project's direction, decided in advance that AI-drafted hypotheses may be used and that this plan could be approved and run overnight, and is the author who must review, correct and take responsibility for this draft. \textbf{This paper is an AI draft that Pranav Atreya has not yet read.}
+
+\section*{Data and code availability}
+Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private). The question folder is \nolinkurl{research/questions/06-double-squeeze/}; the plan is \texttt{main.json}, the scenario \texttt{scenario.js}, the output \texttt{output/main.csv} with \nolinkurl{output/main.manifest.json}, and the analysis \texttt{analysis/analyze.py}. The paper's tables are generated by \nolinkurl{papers/06-double-squeeze/make_figures.py} from those files. From the manifest: git commit \hash{\gitCommit} (no uncommitted changes), Node.js \nodeVersion{}, and sha256 fingerprints:
+{\footnotesize
+\begin{itemize}\itemsep0pt
+\item results CSV: \hash{\resultsSha}
+\item \texttt{model.js}: \hash{\shaModel}
+\item \texttt{metrics.js}: \hash{\shaMetrics}
+\item \texttt{experiment.js}: \hash{\shaExperiment}
+\item \texttt{oil-data-v4.js}: \hash{\shaOilData}
+\item \texttt{oil-network.js}: \hash{\shaNetwork}
+\item \texttt{route-tags.js}: \hash{\shaRouteTags}
+\item \texttt{scenario.js}: \hash{\shaScenario}
+\item \texttt{lab/adapters/agentcountry.js}: \hash{\shaAdapter}
+\end{itemize}}
+\noindent Raw BACI, EIA and JODI files are not included because of their size and terms; their sources are recorded in the repository.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
