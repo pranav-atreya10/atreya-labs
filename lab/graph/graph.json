@@ -653,6 +653,20 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/06-double-squeeze/main.json",
+        "research/questions/06-double-squeeze/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:06-double-main",
+      "type": "hypothesis",
+      "title": "Double squeeze: Hormuz + Bab-el-Mandeb closed together cause more than the sum",
+      "summary": "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run. Tested 2026-12-20: NOT SUPPORTED (3 of 36 counted groups more than additive, median ratio 0.98; 36 half-closure groups too small to count). Claim about the unvalidated model, not real countries.",
+      "project": "agentcountry",
+      "verdict": "not supported",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/07-bloc-split/main.json",
         "research/questions/07-bloc-split/RESULTS.md"
       ],
@@ -1602,6 +1616,19 @@
     {
       "status": "active",
       "paths": [
+        "research/questions/06-double-squeeze/main.json"
+      ],
+      "id": "plan:agentcountry:06-double-squeeze.main",
+      "type": "experiment_plan",
+      "title": "06-double-squeeze main plan",
+      "summary": "Main plan. When two chokepoints close at the same time, is the extra crude-oil shortage in the model the sum of the shortages from closing each one alone, or more? Main pair: Strait of Hormuz (A) + Bab-el-Mandeb (B). Second pair, exploratory: Malacca (A) + Suez (B). Swept over year, data version, supplier switching, closure severity and closure length.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
         "research/questions/06-double-squeeze/smoke.json"
       ],
       "id": "plan:agentcountry:06-double-squeeze.smoke",
@@ -1785,6 +1812,37 @@
     {
       "status": "not_validated",
       "paths": [
+        "research/questions/06-double-squeeze/output/main.csv",
+        "research/questions/06-double-squeeze/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:06-double-squeeze.main",
+      "type": "result",
+      "title": "Result: 06-double-squeeze/main (576 runs)",
+      "summary": "576 runs of research/questions/06-double-squeeze/main.json. Main plan. When two chokepoints close at the same time, is the extra crude-oil shortage in the model the sum of the shortages from closing each one alone, or more? Main pair: Strait of Hormuz (A) + Bab-el-Mandeb (B). Second pair, exploratory: Malacca (A) + Suez (B). Swept over year, data version, supplier switching, closure severity and closure length.",
+      "project": "agentcountry",
+      "runs": 576,
+      "manifest": "research/questions/06-double-squeeze/output/main.manifest.json",
+      "code_fingerprint": "d170c8004da085fd4038613447971516eed5392c9095b639f0cf3681e45720cf",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+        "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+        "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "research/questions/06-double-squeeze/scenario.js": "03417db1a65bfea54153fdc2bdb30fa1cb4ef8d0e034b43187d06d7a9f2cdc99"
+      },
+      "csv_sha256": "21a1e6707155a4a075a6640349da12d7e2a5e29af2ab098cab7984fb45b6df3b",
+      "finished": "2026-12-20T12:31:45.074Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
         "research/questions/06-double-squeeze/output/smoke.csv",
         "research/questions/06-double-squeeze/output/smoke.manifest.json"
       ],
@@ -1810,7 +1868,7 @@
         "research/questions/06-double-squeeze/scenario.js": "03417db1a65bfea54153fdc2bdb30fa1cb4ef8d0e034b43187d06d7a9f2cdc99"
       },
       "csv_sha256": "de68f6318e5516da7fac3598f32b802ddd804010773a7a44d54a7df8ae001c38",
-      "finished": "2026-12-20T12:30:31.182Z",
+      "finished": "2026-12-20T12:31:24.664Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -3314,6 +3372,11 @@
       "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
     },
     {
+      "from": "hypothesis:agentcountry:06-double-main",
+      "type": "answers",
+      "to": "rq:choke-q1"
+    },
+    {
       "from": "hypothesis:agentcountry:07-bloc-main",
       "type": "answers",
       "to": "rq:sanc-q8"
@@ -3378,6 +3441,31 @@
       "from": "plan:agentcountry:03-clock-runs-out.smoke",
       "type": "part_of",
       "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:06-double-squeeze.main",
+      "type": "about",
+      "to": "rq:choke-q1"
+    },
+    {
+      "from": "plan:agentcountry:06-double-squeeze.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:route-tags"
+    },
+    {
+      "from": "plan:agentcountry:06-double-squeeze.main",
+      "type": "depends_on",
+      "to": "component:agentcountry:route-closures"
+    },
+    {
+      "from": "plan:agentcountry:06-double-squeeze.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:06-double-squeeze.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:06-double-main"
     },
     {
       "from": "plan:agentcountry:06-double-squeeze.smoke",
@@ -3570,6 +3658,28 @@
       "from": "result:agentcountry:03-clock-runs-out.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:03-clock-runs-out.smoke"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "answers",
+      "to": "rq:choke-q1",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "contradicts",
+      "to": "hypothesis:agentcountry:06-double-main",
+      "note": "NOT SUPPORTED by the pre-registered rules; prototype result"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:06-double-squeeze.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:06-double-squeeze.main"
     },
     {
       "from": "result:agentcountry:06-double-squeeze.smoke",

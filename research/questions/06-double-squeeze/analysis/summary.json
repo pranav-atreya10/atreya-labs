@@ -1,0 +1,238 @@
+{
+  "rules": [
+    "Outcome per run: S = lost - lostByExcluded, the total shortage over the whole run (million barrels) at every place except the places whose data are unreliable that year. The dummy target (Saudi Arabia, severity 0, loses nothing) is included. Extra shortage E(case) = S(case) - S(none) in the same group.",
+    "A group = one pair, data version, year, switching, closeSeverity and closeDuration. In each group: ratio R = E(AB) / (E(A) + E(B)).",
+    "Classes: R > 1.02 = more than additive; R < 0.98 = less than additive; otherwise about additive. A group with E(A) + E(B) below 1 million barrels is 'too small' and is not counted (reported anyway).",
+    "Main test: the main pair hormuz+bab-el-mandeb, 72 groups. Supported if R > 1.02 in at least 80% of counted groups AND in more than half of the counted groups at every single level of data, year, switching, closeSeverity and closeDuration, AND at least 75% of the 72 groups are counted. Not supported if R > 1.02 in 50% or fewer of counted groups. Anything else is mixed.",
+    "The second pair malacca+suez (72 groups) is exploratory: no hypothesis. Its classes and ratios are reported with the same rules but get no verdict.",
+    "Also reported, not part of the verdict: the median, lowest and highest R; R by each setting; the gap E(AB) - E(A) - E(B) in million barrels; and the diagnostic flowShareBoth (share of normal trade on routes tagged with both lanes).",
+    "Sanity check, not part of the verdict: S(none) should be about 0 and the same in every severity and duration of the same data, year and switching. If not, report it.",
+    "1.02, 0.98, 1 million barrels, 80% and 75% are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values. Report every group, including those that disagree."
+  ],
+  "main_pair": "hormuz+bab-el-mandeb",
+  "main": {
+    "groups": 72,
+    "counted": 36,
+    "too_small": 36,
+    "classes": {
+      "more than additive": 3,
+      "about additive": 12,
+      "less than additive": 21,
+      "too small": 36
+    },
+    "share_more_than_additive": 0.08333333333333333,
+    "R_median": 0.9786,
+    "R_min": 0.9159,
+    "R_max": 1.033,
+    "gap_median_mbbl": -72.64099999999999,
+    "by_level": {
+      "data": {
+        "corrected": {
+          "counted": 18,
+          "more_than_additive": 2,
+          "share": 0.1111111111111111,
+          "R_median": 0.9767
+        },
+        "reported": {
+          "counted": 18,
+          "more_than_additive": 1,
+          "share": 0.05555555555555555,
+          "R_median": 0.9792000000000001
+        }
+      },
+      "year": {
+        "2018": {
+          "counted": 12,
+          "more_than_additive": 0,
+          "share": 0.0,
+          "R_median": 0.9478
+        },
+        "2020": {
+          "counted": 12,
+          "more_than_additive": 1,
+          "share": 0.08333333333333333,
+          "R_median": 0.98815
+        },
+        "2022": {
+          "counted": 12,
+          "more_than_additive": 2,
+          "share": 0.16666666666666666,
+          "R_median": 0.9793000000000001
+        }
+      },
+      "switching": {
+        "0.2": {
+          "counted": 18,
+          "more_than_additive": 0,
+          "share": 0.0,
+          "R_median": 0.9653499999999999
+        },
+        "0.8": {
+          "counted": 18,
+          "more_than_additive": 3,
+          "share": 0.16666666666666666,
+          "R_median": 1.00195
+        }
+      },
+      "closeSeverity": {
+        "0.5": {
+          "counted": 0,
+          "more_than_additive": 0,
+          "share": null,
+          "R_median": null
+        },
+        "1.0": {
+          "counted": 36,
+          "more_than_additive": 3,
+          "share": 0.08333333333333333,
+          "R_median": 0.9786
+        }
+      },
+      "closeDuration": {
+        "3": {
+          "counted": 12,
+          "more_than_additive": 0,
+          "share": 0.0,
+          "R_median": 0.96985
+        },
+        "6": {
+          "counted": 12,
+          "more_than_additive": 0,
+          "share": 0.0,
+          "R_median": 0.9726
+        },
+        "12": {
+          "counted": 12,
+          "more_than_additive": 3,
+          "share": 0.25,
+          "R_median": 0.99075
+        }
+      }
+    },
+    "verdict": "NOT SUPPORTED",
+    "verdict_checks": {
+      "share_at_least_80pct": false,
+      "more_than_half_at_every_level": false,
+      "at_least_75pct_counted": false,
+      "share_50pct_or_less": true
+    }
+  },
+  "second_pair_exploratory": "malacca+suez",
+  "second": {
+    "groups": 72,
+    "counted": 36,
+    "too_small": 36,
+    "classes": {
+      "more than additive": 36,
+      "about additive": 0,
+      "less than additive": 0,
+      "too small": 36
+    },
+    "share_more_than_additive": 1.0,
+    "R_median": 1.0890499999999999,
+    "R_min": 1.0537,
+    "R_max": 1.2566,
+    "gap_median_mbbl": 220.485,
+    "by_level": {
+      "data": {
+        "corrected": {
+          "counted": 18,
+          "more_than_additive": 18,
+          "share": 1.0,
+          "R_median": 1.08875
+        },
+        "reported": {
+          "counted": 18,
+          "more_than_additive": 18,
+          "share": 1.0,
+          "R_median": 1.09005
+        }
+      },
+      "year": {
+        "2018": {
+          "counted": 12,
+          "more_than_additive": 12,
+          "share": 1.0,
+          "R_median": 1.1511
+        },
+        "2020": {
+          "counted": 12,
+          "more_than_additive": 12,
+          "share": 1.0,
+          "R_median": 1.1079500000000002
+        },
+        "2022": {
+          "counted": 12,
+          "more_than_additive": 12,
+          "share": 1.0,
+          "R_median": 1.07415
+        }
+      },
+      "switching": {
+        "0.2": {
+          "counted": 18,
+          "more_than_additive": 18,
+          "share": 1.0,
+          "R_median": 1.0718
+        },
+        "0.8": {
+          "counted": 18,
+          "more_than_additive": 18,
+          "share": 1.0,
+          "R_median": 1.1311
+        }
+      },
+      "closeSeverity": {
+        "0.5": {
+          "counted": 0,
+          "more_than_additive": 0,
+          "share": null,
+          "R_median": null
+        },
+        "1.0": {
+          "counted": 36,
+          "more_than_additive": 36,
+          "share": 1.0,
+          "R_median": 1.0890499999999999
+        }
+      },
+      "closeDuration": {
+        "3": {
+          "counted": 12,
+          "more_than_additive": 12,
+          "share": 1.0,
+          "R_median": 1.0692499999999998
+        },
+        "6": {
+          "counted": 12,
+          "more_than_additive": 12,
+          "share": 1.0,
+          "R_median": 1.08025
+        },
+        "12": {
+          "counted": 12,
+          "more_than_additive": 12,
+          "share": 1.0,
+          "R_median": 1.11775
+        }
+      }
+    }
+  },
+  "sanity": {
+    "max_S_none": 0.0,
+    "same_across_severity_and_duration": true
+  },
+  "note": "Simulation output of an unvalidated prototype. A claim about the model, not about real countries.",
+  "half_closures_not_counted": {
+    "hormuz+bab-el-mandeb": {
+      "max_single_E": 0.0,
+      "joint_E_min": 8.902,
+      "joint_E_max": 55.047
+    },
+    "malacca+suez": {
+      "max_single_E": 0.0,
+      "joint_E_min": 1.515,
+      "joint_E_max": 7.984
+    }
+  }
+}

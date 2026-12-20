@@ -88,7 +88,7 @@
     "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
     "research/questions/06-double-squeeze/scenario.js": "03417db1a65bfea54153fdc2bdb30fa1cb4ef8d0e034b43187d06d7a9f2cdc99"
   },
-  "git_commit": "783aad75cb97d6291801b215a7c50652525a9191",
+  "git_commit": "5897b535453c04b7a636b8afb040d5c6f9607c74",
   "uncommitted_changes": false,
   "node_version": "v22.23.5",
   "results_sha256": "de68f6318e5516da7fac3598f32b802ddd804010773a7a44d54a7df8ae001c38",
