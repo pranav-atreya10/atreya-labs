@@ -22,25 +22,37 @@ test("(a) agentcountry smoke through lab/run.js is byte-identical to agentcountr
   const ref = fs.mkdtempSync(path.join(os.tmpdir(), "agentcountry-ref-"));
   fs.cpSync(path.join(REPO, "projects", "agentcountry"), ref, { recursive: true });
   fs.rmSync(path.join(ref, "experiments", "output"), { recursive: true, force: true });
-  const r1 = node(ref, "simulation/tools/experiment.js", "experiments/smoke.json");
+  const r1 = node(ref, "simulation/tools/experiment.js", "experiments/smoke_v4.json");
   assert.strictEqual(r1.status, 0, r1.stderr);
 
   const lab = copyLab();
   fs.rmSync(path.join(lab, "projects", "agentcountry", "experiments", "output"), { recursive: true, force: true });
-  const r2 = node(lab, "lab/run.js", "agentcountry/smoke", "--quiet");
+  const r2 = node(lab, "lab/run.js", "agentcountry/smoke_v4", "--quiet");
   assert.strictEqual(r2.status, 0, r2.stderr);
-  const a = fs.readFileSync(path.join(ref, "experiments/output/smoke.csv"));
-  const b = fs.readFileSync(path.join(lab, "projects/agentcountry/experiments/output/smoke.csv"));
+  const a = fs.readFileSync(path.join(ref, "experiments/output/smoke_v4.csv"));
+  const b = fs.readFileSync(path.join(lab, "projects/agentcountry/experiments/output/smoke_v4.csv"));
   assert.ok(a.equals(b), "CSV files differ");
-  assert.strictEqual(read(lab, "projects/agentcountry/experiments/output/smoke.manifest.json"), read(ref, "experiments/output/smoke.manifest.json"));
+  assert.strictEqual(read(lab, "projects/agentcountry/experiments/output/smoke_v4.manifest.json"), read(ref, "experiments/output/smoke_v4.manifest.json"));
+  // A plan with "vary" gives the same CSV both ways too (the "varied" column, the repeated grid).
+  const vary = { purpose: "Test only: vary.", software_check: true, fixed: { year: 2019, target: "SAU", stockDays: 0, switching: 0.4 }, grid: { severity: [0.2, 0.6] }, vary: { stockDays: [10], switching: [0, 0.8] }, output: "experiments/output/test_vary.csv" };
+  writeJson(path.join(ref, "experiments/test_vary.json"), vary);
+  writeJson(path.join(lab, "projects/agentcountry/experiments/test_vary.json"), vary);
+  assert.strictEqual(node(ref, "simulation/tools/experiment.js", "experiments/test_vary.json").status, 0);
+  const r3 = node(lab, "lab/run.js", "agentcountry/test_vary", "--quiet", "--no-graph");
+  assert.strictEqual(r3.status, 0, r3.stderr);
+  const va = read(ref, "experiments/output/test_vary.csv"), vb = read(lab, "projects/agentcountry/experiments/output/test_vary.csv");
+  assert.strictEqual(vb, va);
+  assert.strictEqual(va.trim().split("\n").length, 1 + 6);
+  assert.match(va.split("\n")[0], /varied/);
 });
 
 test("(b) 1 worker and 2 workers give identical results", () => {
   const lab = copyLab();
   const plan = {
     purpose: "Test only: worker determinism.",
-    fixed: { severity: 0.5, duration: 6, repair: 4, steps: 30 },
-    grid: { year: [2019, 2022], target: ["SAU", "RUS", "MEX"], switching: [0, 0.4, 0.8] },
+    software_check: true,
+    fixed: { year: 2019, severity: 0.5, duration: 6, repair: 4, steps: 30 },
+    grid: { stockDays: [0, 10], target: ["SAU", "RUS", "MEX"], switching: [0, 0.4, 0.8] },
     output: "experiments/output/test_workers.csv",
   };
   writeJson(path.join(lab, "projects/agentcountry/experiments/test_workers.json"), plan);
@@ -55,32 +67,39 @@ test("(b) 1 worker and 2 workers give identical results", () => {
   assert.strictEqual(out["1"][0].trim().split("\n").length, 1 + 18);
 });
 
-test("(c) the hypothesis gate refuses main.json while its hypothesis is empty", () => {
+test("(c) the lab refuses what agentcountry refuses: version 3 plans, no hypothesis, not approved, bad settings", () => {
   const lab = copyLab();
-  const plan = JSON.parse(read(lab, "projects/agentcountry/experiments/main.json"));
-  assert.strictEqual(plan.needs_hypothesis, true);
-  assert.strictEqual(plan.hypothesis.trim(), "");
-  const r = node(lab, "lab/run.js", "agentcountry/main", "--quiet");
+  // The version 3 plan is kept for the record and must never run.
+  let r = node(lab, "lab/run.js", "agentcountry/main", "--quiet");
   assert.notStrictEqual(r.status, 0);
-  assert.match(r.stderr, /Write your hypothesis in experiments\/main\.json first/);
+  assert.match(r.stderr, /this is a version 3 plan/);
   assert.ok(!fs.existsSync(path.join(lab, "projects/agentcountry/experiments/output/main.csv")));
-  const status = JSON.parse(read(lab, "lab/status.json"));
-  assert.strictEqual(status.plans[0].state, "failed");
-  // A whitespace-only hypothesis is refused too, exactly like agentcountry.
-  writeJson(path.join(lab, "projects/agentcountry/experiments/main.json"), { ...plan, hypothesis: "   " });
-  assert.notStrictEqual(node(lab, "lab/run.js", "agentcountry/main", "--quiet").status, 0);
+  assert.strictEqual(JSON.parse(read(lab, "lab/status.json")).plans[0].state, "failed");
+  const main = JSON.parse(read(lab, "projects/agentcountry/experiments/main_v4.json"));
+  const tryPlan = (plan) => { writeJson(path.join(lab, "projects/agentcountry/experiments/t.json"), { ...plan, output: "experiments/output/t.csv" }); return node(lab, "lab/run.js", "agentcountry/t", "--quiet", "--no-graph"); };
+  // A whitespace-only hypothesis is refused, exactly like agentcountry.
+  r = tryPlan({ ...main, hypothesis: "   ", approved: true });
+  assert.notStrictEqual(r.status, 0);
+  assert.match(r.stderr, /Write your hypothesis in experiments\/t\.json first/);
+  r = tryPlan({ ...main, approved: false });
+  assert.match(r.stderr, /This plan is not approved yet/);
+  r = tryPlan({ ...main, approved: true, fixed: { ...main.fixed, sellerRule: undefined } });
+  assert.match(r.stderr, /a research plan must state sellerRule/);
+  r = tryPlan({ ...main, approved: true, fixed: { ...main.fixed, stockDays: 9999 } });
+  assert.match(r.stderr, /stockDays = 9999 is not a number from 0 to 365/);
+  assert.ok(!fs.existsSync(path.join(lab, "projects/agentcountry/experiments/output/t.csv")));
 });
 
 test("(d) a failing plan does not stop another plan", () => {
   const lab = copyLab();
   writeJson(path.join(lab, "projects/_template/experiments/broken.json"), { purpose: "Test only: fails on purpose.", fixed: {}, grid: { seed: ["A", "NOPE"], threshold: [0.5] }, output: "experiments/output/broken.csv" });
   fs.rmSync(path.join(lab, "projects/agentcountry/experiments/output"), { recursive: true, force: true });
-  const r = node(lab, "lab/run.js", "_template/broken", "agentcountry/smoke", "--no-graph", "--quiet");
+  const r = node(lab, "lab/run.js", "_template/broken", "agentcountry/smoke_v4", "--no-graph", "--quiet");
   assert.strictEqual(r.status, 1);
   assert.match(r.stderr, /unknown seed node: NOPE/);
   const status = JSON.parse(read(lab, "lab/status.json"));
-  assert.deepStrictEqual(status.plans.map((p) => [p.project, p.plan, p.state]), [["_template", "broken", "failed"], ["agentcountry", "smoke", "done"]]);
-  assert.ok(fs.existsSync(path.join(lab, "projects/agentcountry/experiments/output/smoke.csv")));
+  assert.deepStrictEqual(status.plans.map((p) => [p.project, p.plan, p.state]), [["_template", "broken", "failed"], ["agentcountry", "smoke_v4", "done"]]);
+  assert.ok(fs.existsSync(path.join(lab, "projects/agentcountry/experiments/output/smoke_v4.csv")));
   assert.ok(!fs.existsSync(path.join(lab, "projects/_template/experiments/output/broken.csv")));
   assert.ok(fs.existsSync(path.join(lab, "lab/status.js")));
 });

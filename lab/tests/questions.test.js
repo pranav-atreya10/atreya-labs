@@ -31,7 +31,10 @@ function makeQuestion(lab, name, plans, extra = {}) {
   for (const [file, text] of Object.entries(extra)) { fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true }); fs.writeFileSync(path.join(dir, file), text); }
   return dir;
 }
-const smallPlan = (output, more = {}) => ({ purpose: "Software check only. Not a result.", project: "agentcountry", needs_hypothesis: false, fixed: { year: 2019, target: "MEX", steps: 20 }, grid: { switching: [0, 0.4] }, output, ...more });
+const smallPlan = (output, more = {}) => ({ purpose: "Software check only. Not a result.", project: "agentcountry", software_check: true, fixed: { year: 2019, target: "MEX", steps: 20 }, grid: { switching: [0, 0.4] }, output, ...more });
+/** A version 4 research plan: every choice stated. Only for tests in a temporary lab copy. */
+const researchPlan = (output, more = {}) => ({ purpose: "TEST ONLY.", project: "agentcountry", hypothesis: "TEST ONLY, not a real hypothesis.", approved: true,
+  fixed: { year: 2019, target: "MEX", steps: 20, data: "corrected", sellerRule: "cutoff", spareWhere: "even", spareShare: 0.03, targetSpare: 0, stockDays: 0 }, grid: { switching: [0, 0.4] }, output, ...more });
 
 test("a question plan runs, writes into its own folder and links its result to the question", () => {
   const lab = copyLab();
@@ -62,7 +65,7 @@ test("a question plan runs, writes into its own folder and links its result to t
 test("a question plan with a written hypothesis gets an 'answers' link", () => {
   const lab = copyLab();
   // A throwaway hypothesis in a temporary lab copy, only to test the link type. Never in the real repo.
-  makeQuestion(lab, "99-test-answers", { "main.json": smallPlan("output/main.csv", { needs_hypothesis: true, hypothesis: "TEST ONLY, not a real hypothesis.", question_node: "rq:choke-q4" }) });
+  makeQuestion(lab, "99-test-answers", { "main.json": researchPlan("output/main.csv", { question_node: "rq:choke-q4" }) });
   const r = node(lab, "lab/run.js", "research/questions/99-test-answers/main.json", "--quiet");
   assert.strictEqual(r.status, 0, r.stderr);
   const g = JSON.parse(read(lab, "lab/graph/graph.json"));
@@ -71,13 +74,14 @@ test("a question plan with a written hypothesis gets an 'answers' link", () => {
 
 test("--questions runs several questions at once and skips draft and locked plans without failing", () => {
   const lab = copyLab();
-  makeQuestion(lab, "97-test-a", { "smoke.json": smallPlan("output/smoke.csv"), "locked.json": smallPlan("output/locked.csv", { needs_hypothesis: true, hypothesis: "  " }) });
+  makeQuestion(lab, "97-test-a", { "smoke.json": smallPlan("output/smoke.csv"), "locked.json": researchPlan("output/locked.csv", { hypothesis: "  " }), "unapproved.json": researchPlan("output/unapproved.csv", { approved: false }) });
   makeQuestion(lab, "98-test-b", { "smoke.json": smallPlan("output/smoke.csv", { grid: { switching: [0.2, 0.6, 0.8] } }), "draft2.json": smallPlan("output/d.csv", { status: "DRAFT: waits for a model change" }) },
     { "data/not-a-plan.json": '{"just": "data"}' });
   clearOutputs(lab);
   const r = node(lab, "lab/run.js", "--questions", "--workers", "2", "--no-graph");
   assert.strictEqual(r.status, 0, r.stderr + r.stdout);
   assert.match(r.stdout, /locked: Write your hypothesis/);
+  assert.match(r.stdout, /locked: This plan is not approved yet/);
   for (const [q, n] of [["97-test-a", 2], ["98-test-b", 3], ["03-clock-runs-out", 6], ["07-bloc-split", 3]])
     assert.strictEqual(csvRows(read(lab, "research/questions", q, "output/smoke.csv")).length, n, q);
   assert.ok(!fs.existsSync(path.join(lab, "research/questions/97-test-a/output/locked.csv")));
@@ -86,6 +90,7 @@ test("--questions runs several questions at once and skips draft and locked plan
   const state = (q, plan) => (st.plans.find((p) => p.question === q && p.plan === plan) || {}).state;
   assert.strictEqual(state("97-test-a", "smoke"), "done");
   assert.strictEqual(state("97-test-a", "locked"), "locked");
+  assert.strictEqual(state("97-test-a", "unapproved"), "locked");
   assert.strictEqual(state("98-test-b", "draft2"), "draft");
   assert.strictEqual(state("98-test-b", "plan.draft"), "draft");
   assert.strictEqual(state("01-stockpile-shuffle", "plan.draft"), "draft");
@@ -121,7 +126,7 @@ test("without a scenario, a question plan's CSV is byte-identical to agentcountr
   const ref = fs.mkdtempSync(path.join(os.tmpdir(), "agentcountry-ref-"));
   fs.cpSync(path.join(REPO, "projects", "agentcountry"), ref, { recursive: true });
   const plan = JSON.parse(read(REPO, "research/questions/03-clock-runs-out/smoke.json"));
-  writeJson(path.join(ref, "experiments/q03.json"), { ...plan, output: "experiments/output/q03.csv" });
+  writeJson(path.join(ref, "experiments/q03.json"), { purpose: plan.purpose, software_check: true, fixed: plan.fixed, grid: plan.grid, output: "experiments/output/q03.csv" });
   const r2 = node(ref, "simulation/tools/experiment.js", "experiments/q03.json");
   assert.strictEqual(r2.status, 0, r2.stderr);
   const a = fs.readFileSync(path.join(ref, "experiments/output/q03.csv"));
@@ -148,7 +153,7 @@ test("a scenario hook changes the results, adds columns and is fingerprinted", (
   assert.notStrictEqual(rows[2].lost, rows[0].lost, "drop gave the same result as off");
   // "off" is exactly the plain model.
   const adapter = require(path.join(REPO, "lab/adapters/agentcountry.js"));
-  const plain = adapter.runOne({ year: 2023, target: "RUS" });
+  const plain = adapter.runOne({ year: 2019, target: "RUS" });
   assert.strictEqual(+rows[0].lost, +plain.lost.toFixed(6));
   const m = JSON.parse(read(out, "smoke.manifest.json"));
   assert.strictEqual(m.scenario, "research/questions/07-bloc-split/scenario.js");
@@ -168,7 +173,7 @@ test("a scenario hook changes the results, adds columns and is fingerprinted", (
 test("scenario plans give the same CSV with 1 and 2 workers", () => {
   const lab = copyLab();
   const plan = JSON.parse(read(lab, "research/questions/07-bloc-split/smoke.json"));
-  writeJson(path.join(lab, "research/questions/07-bloc-split/w.json"), { ...plan, grid: { blocs: ["off", "cap", "drop"], target: ["RUS", "SAU", "USA"] }, output: "output/w.csv" });
+  writeJson(path.join(lab, "research/questions/07-bloc-split/w.json"), { ...plan, fixed: { year: 2019 }, grid: { blocs: ["off", "cap", "drop"], target: ["RUS", "SAU", "USA"] }, output: "output/w.csv" });
   const out = {};
   for (const w of ["1", "2"]) {
     const r = node(lab, "lab/run.js", "research/questions/07-bloc-split/w.json", "--workers", w, "--no-graph", "--quiet");

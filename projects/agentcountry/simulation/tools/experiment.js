@@ -53,12 +53,18 @@ function problems(settings) {
   return bad;
 }
 
-function runOne(all) {
+/**
+ * One run. hooks (optional, used by the Atreya Labs adapter for research-question scenarios):
+ *   hooks.network(net) -> net   change the network after it is built and before spare is placed and the model runs.
+ * With no hooks the result is exactly the same as before hooks existed.
+ */
+function runOne(all, hooks = {}) {
   const bad = problems(all);
   if (bad.length) throw new Error(bad.join("; "));
   const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, ...settings } = all;
   const options = Object.fromEntries(Object.entries({ data, routeGrowth }).filter(([, v]) => v !== undefined));
-  const net = buildOilNetwork(year, options);
+  let net = buildOilNetwork(year, options);
+  if (hooks.network) net = hooks.network(net) || net;
   const full = { ...net.settings, ...settings };
   if (spareWhere) Object.assign(full, { spare: 0, spareAt: placeSpare(net, spareWhere, spareShare, spareResidual) });
   const run = simulate(net, full), still = simulate(net, { ...full, switching: 0 });

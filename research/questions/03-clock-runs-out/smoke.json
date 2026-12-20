@@ -1,9 +1,22 @@
 {
-  "purpose": "Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network.",
+  "purpose": "Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2019 oil network (version 4 runner; software checks may use 2019 only).",
   "project": "agentcountry",
   "question_node": "rq:choke-q4",
-  "needs_hypothesis": false,
-  "fixed": { "year": 2023, "target": "MEAST" },
-  "grid": { "duration": [1, 3, 6], "stockDays": [0, 30] },
+  "software_check": true,
+  "fixed": {
+    "year": 2019,
+    "target": "MEAST"
+  },
+  "grid": {
+    "duration": [
+      1,
+      3,
+      6
+    ],
+    "stockDays": [
+      0,
+      30
+    ]
+  },
   "output": "output/smoke.csv"
 }

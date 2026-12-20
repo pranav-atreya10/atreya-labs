@@ -225,12 +225,9 @@ function readPlan(p, opts) {
     if (typeof p.plan.status === "string" && /^DRAFT/i.test(p.plan.status.trim())) {
       p.state = "draft"; p.error = "draft, not runnable: " + p.plan.status; return p;
     }
-    if (p.plan.needs_hypothesis && !(p.plan.hypothesis || "").trim()) {
-      const where = posix(path.relative(p.question ? ROOT : p.project.dir, file));
-      const msg = "Write your hypothesis in " + where + " first. That way nobody can say it was chosen after seeing the results.";
-      if (p.question) { p.state = "locked"; p.error = "locked: " + msg; return p; }
-      throw new Error(msg);
-    }
+    const where = posix(path.relative(p.question ? ROOT : p.project.dir, file));
+    const gate = (msg) => { if (p.question) { p.state = "locked"; p.error = "locked: " + msg; return true; } throw new Error(msg); };
+    const writeFirst = "Write your hypothesis in " + where + " first. That way nobody can say it was chosen after seeing the results.";
     if (!p.plan.grid || typeof p.plan.grid !== "object") throw new Error('plan needs a "grid"');
     if (!p.plan.output || !/\.csv$/.test(p.plan.output)) throw new Error('plan needs an "output" path ending in .csv');
     // Where the CSV goes
@@ -271,7 +268,24 @@ function readPlan(p, opts) {
         p.code[posix(path.relative(ROOT, f))] = f;
       }
     }
-    p.combos = combine(p.plan.grid);
+    // A module with its own plan rules (agentcountry version 4: planProblems, runsOf) checks and expands the plan
+    // itself, exactly as its own runner does. The lab only adds the question-folder rules above.
+    p.checked = typeof mod.planProblems === "function" && typeof mod.runsOf === "function";
+    if (p.checked) {
+      const scen = p.scenario ? require(p.scenario) : null;
+      const bad = p.plan.needs_hypothesis !== undefined ? ["this is a version 3 plan. It is kept for the record and must not be run"] : mod.planProblems(p.plan, scen);
+      if (bad.length) throw new Error("This plan has problems, so nothing was run:\n  " + bad.join("\n  "));
+      if (p.plan.software_check !== true) {
+        if (!(p.plan.hypothesis || "").trim() && gate(writeFirst)) return p;
+        if (p.plan.approved !== true && gate('This plan is not approved yet. When you accept the revised model, set "approved": true in ' + where + ".")) return p;
+      }
+      p.combos = mod.runsOf(p.plan);
+      p.moduleManifest = typeof mod.manifest === "function" ? mod.manifest : null;
+    } else {
+      // Modules without their own plan rules (the template): the lab's version 3 hypothesis gate.
+      if (p.plan.needs_hypothesis && !(p.plan.hypothesis || "").trim() && gate(writeFirst)) return p;
+      p.combos = combine(p.plan.grid);
+    }
     if (!p.combos.length) throw new Error("the grid makes no runs (is one list empty?)");
     p.total = p.combos.length;
     p.results = new Array(p.total);
@@ -340,7 +354,7 @@ async function main(argv) {
   const longest = Math.max(0, ...live.map((p) => p.total));
   for (let i = 0; i < longest; i++)
     for (const [pi, p] of plans.entries()) if (p.state === "waiting" && i < p.total)
-      tasks.push({ id: tasks.length, plan: pi, run: i, module: p.modulePath, adapter: p.adapter, scenario: p.scenario || null, resultKey: p.adapter ? null : p.project.result_key || null, settings: { ...p.plan.fixed, ...p.combos[i] } });
+      { const { varied, ...c } = p.combos[i]; tasks.push({ id: tasks.length, plan: pi, run: i, module: p.modulePath, adapter: p.adapter, scenario: p.scenario || null, resultKey: p.adapter ? null : p.project.result_key || null, settings: { ...p.plan.fixed, ...c } }); }
 
   const t0 = Date.now();
   if (tasks.length) await runTasks(tasks, plans, Math.min(opts.workers, tasks.length), status, (p) => finishPlan(p, opts, log));
@@ -420,7 +434,9 @@ function finishPlan(p, opts, log) {
   const code = {};
   for (const [name, file] of Object.entries(p.code)) code[name] = sha256(fs.readFileSync(file));
   const manifestFile = out.replace(/\.csv$/, ".manifest.json");
-  const manifest = { plan: p.plan, runs: rows.length, code };
+  let manifest = { plan: p.plan, runs: rows.length, code };
+  if (p.moduleManifest && !p.question) manifest = p.moduleManifest(p.plan, out, rows.length);   // exactly the project's own manifest
+  else if (p.moduleManifest) manifest = { ...p.moduleManifest(p.plan, out, rows.length, p.scenario ? require(p.scenario) : null), plan: p.plan, code };
   if (p.question) Object.assign(manifest, { question: p.question.rel, question_node: p.question.node, project: p.project.key, scenario: p.scenario ? posix(path.relative(ROOT, p.scenario)) : null });
   fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
   p.state = "done"; p.finished = new Date().toISOString();

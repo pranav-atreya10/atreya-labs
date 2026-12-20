@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T03:30:26.819Z",
+ "generated": "2026-12-20T07:27:57.572Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -1447,23 +1447,25 @@ window.LAB_GRAPH = {
    "id": "result:agentcountry:03-clock-runs-out.smoke",
    "type": "result",
    "title": "Result: 03-clock-runs-out/smoke (6 runs)",
-   "summary": "6 runs of research/questions/03-clock-runs-out/smoke.json. Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2023 oil network.",
+   "summary": "6 runs of research/questions/03-clock-runs-out/smoke.json. Software check only. Not a result. Six runs to prove that a Middle East (MEAST) closure can be swept over closure length and stock days on the 2019 oil network (version 4 runner; software checks may use 2019 only).",
    "project": "agentcountry",
    "runs": 6,
    "manifest": "research/questions/03-clock-runs-out/output/smoke.manifest.json",
-   "code_fingerprint": "382a2ee6abd1543a196d5959468c890ed97bc8b54d8f859722a31891d49b062e",
+   "code_fingerprint": "1781dc36d5e62afca24047bd6640f0a1521b1623e22ac6ee46553508c1e5948f",
    "code_files": {
-    "lab/adapters/agentcountry.js": "d1b1d3be7156b83350c2ebcaf29c33d9fc74100b519ea9d6ed4c798ce26e1d05",
-    "projects/agentcountry/simulation/tools/experiment.js": "0003f80f7fe4fe2834078dfd8fe5efb3a9b531e531e667842e2c1ceb63982bf8",
-    "projects/agentcountry/simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
-    "projects/agentcountry/simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
-    "projects/agentcountry/simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+    "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
     "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
     "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1"
    },
-   "csv_sha256": "b8bc8444860c807eaedd4f68a5a02291c4545867c35758d45a00303f65a64428",
-   "finished": "2026-12-20T03:28:59.096Z",
-   "last_updated": "2026-12-19"
+   "csv_sha256": "a816c69dec445125fd54d8065d734bb9ebb3982035daea60d0d4e3d3dd6fff43",
+   "finished": "2026-12-20T07:26:39.648Z",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "not_validated",
@@ -1474,25 +1476,27 @@ window.LAB_GRAPH = {
    "id": "result:agentcountry:07-bloc-split.smoke",
    "type": "result",
    "title": "Result: 07-bloc-split/smoke (3 runs)",
-   "summary": "3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2023 network) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
+   "summary": "3 runs of research/questions/07-bloc-split/smoke.json. Software check only. Not a result. Three runs of the same Russia shock (2019 network; version 4 software checks may use 2019 only) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
    "project": "agentcountry",
    "runs": 3,
    "manifest": "research/questions/07-bloc-split/output/smoke.manifest.json",
-   "code_fingerprint": "20113b1fc3e7f011b96665599193a36f2a79e951bcb2ecb518771bb4505d9f59",
+   "code_fingerprint": "eeb7402707d2b4557b043cf919889044bf7fed3c2a1fde5a3adce92c9c8dd8cf",
    "code_files": {
-    "lab/adapters/agentcountry.js": "d1b1d3be7156b83350c2ebcaf29c33d9fc74100b519ea9d6ed4c798ce26e1d05",
-    "projects/agentcountry/simulation/tools/experiment.js": "0003f80f7fe4fe2834078dfd8fe5efb3a9b531e531e667842e2c1ceb63982bf8",
-    "projects/agentcountry/simulation/js/model.js": "cb2d7a4451ef5cbd7a6c5cf334a2071c4b6ca06c6775d8140d2c087699716b62",
-    "projects/agentcountry/simulation/js/metrics.js": "5bb396789a5c5ba8579c1a80dfea832a4359b436444d8d5f4f33876c44dda14d",
-    "projects/agentcountry/simulation/js/oil-network.js": "eb0d3394504674e1172d3792ad45f2dbc414c1385cccb4edf63b54cc8807ce4e",
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "5cc2dcece194918d3a56df9fc491da243b203c4a33fff46dee799c4e7df3c59d",
+    "projects/agentcountry/simulation/js/model.js": "f58f45aa06943870a5b6492207636f07688ae653c7bf0ef5eaeed4ba8c2bee56",
+    "projects/agentcountry/simulation/js/metrics.js": "990e174b91a658bd4e6af09fe3f4655cd659014d2d21ad175688dc52481c4e3c",
+    "projects/agentcountry/simulation/js/oil-network.js": "538c1eb05711d49dcb5f2e5c58513cc928c895bce378aff67321a8778cd6c261",
     "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
     "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
     "research/questions/07-bloc-split/data/blocs.assumed.json": "c264b63570695b1687edc8f35601dad92ecd1c87adf89ce77972e0d1374c9fe8",
     "research/questions/07-bloc-split/scenario.js": "55f9fb118b1a7ce7a5ee5209007da5add2dc171934017dbf657ff5d466b0388a"
    },
-   "csv_sha256": "fda3e1060ee8a1a03d200a04fec98f627d5b54dd4fb5c2ca387ae063f0e9fce1",
-   "finished": "2026-12-20T03:28:59.023Z",
-   "last_updated": "2026-12-19"
+   "csv_sha256": "41a386cc07f597889cde36bf03b82415d7eb1c519c05d823e87d94876f3265c3",
+   "finished": "2026-12-20T07:26:39.514Z",
+   "last_updated": "2026-12-20"
   },
   {
    "status": "not_validated",
@@ -2087,6 +2091,19 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-19"
   },
   {
+   "status": "accepted",
+   "paths": [
+    "lab/run.js",
+    "lab/adapters/agentcountry.js",
+    "projects/agentcountry/simulation/tools/experiment.js"
+   ],
+   "id": "decision:lab:runner-v4",
+   "type": "decision",
+   "title": "The lab runs agentcountry version 4 plans with agentcountry's own rules",
+   "summary": "lab/run.js and lab/adapters/agentcountry.js call experiment.js planProblems, runsOf, runOne and manifest, so the lab refuses exactly what agentcountry refuses (version 3 plans, no hypothesis, not approved, unstated choices) and writes the same CSV and manifest. Scenario network hooks go through a new optional hooks argument of runOne. Done overnight by Claude on 20 December 2026.",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "decision:lab:shared-graph",
    "type": "decision",
@@ -2649,6 +2666,11 @@ window.LAB_GRAPH = {
    "type": "decided_by",
    "to": "person:pranav",
    "note": "asked for the infrastructure to run the questions at the same time; the design was written by Claude"
+  },
+  {
+   "from": "decision:lab:runner-v4",
+   "type": "about",
+   "to": "decision:lab:shared-runner"
   },
   {
    "from": "decision:lab:shared-graph",

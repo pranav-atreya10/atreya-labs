@@ -10,6 +10,8 @@
     "simulation/js/metrics.js",
     "simulation/js/oil-network.js",
     "simulation/js/oil-data.js",
+    "simulation/js/oil-data-v4.js",
+    "simulation/js/data-issues.js",
     "simulation/js/geography.js"
   ],
   "lead": "Pranav",

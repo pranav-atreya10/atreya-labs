@@ -1,10 +1,19 @@
 {
-  "purpose": "Software check only. Not a result. Three runs of the same Russia shock (2023 network) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
+  "purpose": "Software check only. Not a result. Three runs of the same Russia shock (2019 network; version 4 software checks may use 2019 only) with the ASSUMED placeholder blocs off, capped and dropped, to prove scenario.js works.",
   "project": "agentcountry",
   "question_node": "rq:sanc-q8",
-  "needs_hypothesis": false,
+  "software_check": true,
   "scenario": "scenario.js",
-  "fixed": { "year": 2023, "target": "RUS" },
-  "grid": { "blocs": ["off", "cap", "drop"] },
+  "fixed": {
+    "year": 2019,
+    "target": "RUS"
+  },
+  "grid": {
+    "blocs": [
+      "off",
+      "cap",
+      "drop"
+    ]
+  },
   "output": "output/smoke.csv"
 }
