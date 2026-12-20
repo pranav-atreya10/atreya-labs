@@ -183,7 +183,7 @@ function git(...args) { try { return execFileSync("git", args, { cwd: ROOT, enco
 function manifest(plan, out, runs) {
   const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "js/route-tags.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
   return { plan, runs, model_defaults: DEFAULTS, network_defaults: { ...SETTINGS, spareResidual: RESIDUAL }, code: Object.fromEntries(used.map((f) => [path.relative(ROOT, f), hash(f)])),
-    git_commit: git("rev-parse", "HEAD"), uncommitted_changes: git("status", "--porcelain", "--", "simulation", "experiments/*.json") !== "",
+    git_commit: git("rev-parse", "HEAD"), uncommitted_changes: git("status", "--porcelain", "--", "simulation", ":(glob)experiments/*.json") !== "",
     node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
 }
 

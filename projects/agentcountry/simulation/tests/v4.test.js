@@ -224,11 +224,15 @@ test("D6 and D7: plans are checked before running, and every research plan waits
   for (const [name, runs] of [["main_v4", 864], ["sensitivity_v4", 416]]) {
     const plan = JSON.parse(fs.readFileSync(path.join(ROOT, "experiments", name + ".json"), "utf8")), list = runsOf(plan);
     assert.deepStrictEqual(planProblems(plan), []); assert.strictEqual(list.length, runs); assert.strictEqual(new Set(list.map((c) => JSON.stringify(c))).size, runs);
-    assert.strictEqual(plan.approved, false, "only the student approves"); assert.ok(plan.hypothesis.trim()); assert.match(plan.hypothesis_status[0], /Drafted by an AI/); assert.ok(!plan.software_check);
+    // Approved by Pranav in advance for the overnight run of 20 December 2026, with this label first.
+    assert.strictEqual(plan.approved, true); assert.ok(plan.hypothesis.trim()); assert.strictEqual(plan.hypothesis_status[0], "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run."); assert.ok(plan.hypothesis_status.some((x) => /Drafted by an AI/.test(x))); assert.ok(!plan.software_check);
     assert.ok(!plan.grid.switching.includes(0) && !plan.grid.year.includes(2019));
     assert.match(planProblems({ ...plan, grid: { ...plan.grid, target: ["TUR", "SAU"] } }).join(), /TUR cannot be the disrupted place/);
     const { targetSpare, ...rest } = plan.fixed, { vary, ...noVary } = plan; assert.match(planProblems({ ...noVary, fixed: rest }).join(), /must state targetSpare/);
-    const refused = spawnSync("node", [path.join(ROOT, "simulation/tools/experiment.js"), path.join(ROOT, "experiments", name + ".json")], { encoding: "utf8" }); assert.strictEqual(refused.status, 1); assert.match(refused.stderr, /not approved/); assert.ok(!fs.existsSync(path.join(ROOT, plan.output)));
+    // The same plan without approval is still refused, and writes nothing.
+    const tmp = path.join(require("os").tmpdir(), `unapproved-${name}-${process.pid}.json`), never = `experiments/output/never-written-${name}.csv`;
+    fs.writeFileSync(tmp, JSON.stringify({ ...plan, approved: false, output: never }));
+    const refused = spawnSync("node", [path.join(ROOT, "simulation/tools/experiment.js"), tmp], { encoding: "utf8" }); assert.strictEqual(refused.status, 1); assert.match(refused.stderr, /not approved/); assert.ok(!fs.existsSync(path.join(ROOT, never)));
   }
   const main = JSON.parse(fs.readFileSync(path.join(ROOT, "experiments/main_v4.json"), "utf8")), side = JSON.parse(fs.readFileSync(path.join(ROOT, "experiments/sensitivity_v4.json"), "utf8"));
   assert.match(planProblems({ ...main, grid: { ...main.grid, year: [2023] } }).join(), /reported 2023 is impossible \(AE/); assert.match(planProblems({ ...main, grid: { ...main.grid, year: [2023] } }).join(), /SAU cannot be the disrupted place in 2023/);
