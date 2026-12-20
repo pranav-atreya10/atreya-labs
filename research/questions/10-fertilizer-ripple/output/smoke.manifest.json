@@ -1,0 +1,111 @@
+{
+  "plan": {
+    "purpose": "Software check only. Not a result. One run on the 2019 urea network: full Hormuz closure for 3 months.",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q2",
+    "software_check": true,
+    "scenario": "scenario.js",
+    "fixed": {
+      "year": 2019,
+      "product": "310210",
+      "production": "trade",
+      "data": "corrected",
+      "target": "MEAST",
+      "alsoTargets": [
+        "SAU"
+      ],
+      "severity": 0,
+      "duration": 1,
+      "steps": 20,
+      "stockDays": 0
+    },
+    "grid": {
+      "closeMonths": [
+        3
+      ]
+    },
+    "output": "output/smoke.csv"
+  },
+  "runs": 1,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/10-fertilizer-ripple/scenario.js": "3669104369ec3f4ad56f283b98d245465bd8ca037eeeb6962f3ebbaf44941a86"
+  },
+  "git_commit": "a766aef0caf2d559db8cee9ba7dc766009419906",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "1a3f9314257044f9a535d3488a7403add1b66360cd542f70a61df8237034ce7c",
+  "excluded_from_place_conclusions": {
+    "310210|trade|2019": {}
+  },
+  "question": "research/questions/10-fertilizer-ripple",
+  "question_node": "rq:choke-q2",
+  "project": "agentcountry",
+  "scenario": "research/questions/10-fertilizer-ripple/scenario.js"
+}

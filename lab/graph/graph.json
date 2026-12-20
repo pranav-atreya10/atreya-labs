@@ -760,6 +760,19 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/10-fertilizer-ripple/main.json",
+        "research/questions/10-fertilizer-ripple/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:10-fertilizer-main",
+      "type": "hypothesis",
+      "title": "Fertilizer ripple (urea part): shortage reaches non-Gulf buyers; food exposure is a different list; longer closure reaches more",
+      "summary": "AI-drafted, approved by Pranav. MIXED: 15-16 low-Gulf-share places short under proRata (3-4 under history); food-exposure rank correlation 0.19-0.57 (fails in 2 of 8). Crop link not built.",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/also-considered/exposure-scorecard/main.json",
         "research/questions/also-considered/exposure-scorecard/RESULTS.md"
       ],
@@ -2028,6 +2041,32 @@
       "last_updated": "2026-12-20"
     },
     {
+      "status": "active",
+      "paths": [
+        "research/questions/10-fertilizer-ripple/main.json"
+      ],
+      "id": "plan:agentcountry:10-fertilizer-ripple.main",
+      "type": "experiment_plan",
+      "title": "10-fertilizer-ripple main plan",
+      "summary": "Main plan, FIRST PART of the question only. A full closure of the Strait of Hormuz on the urea network (model change 3, product 310210; change 2, closures): which places run short of urea, including places that buy little urea from the Gulf, and (as an analysis-side stand-in for the missing crop link) which places are exposed through the places they buy rice and wheat from. The crop-yield link itself is NOT in the model.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
+        "research/questions/10-fertilizer-ripple/smoke.json"
+      ],
+      "id": "plan:agentcountry:10-fertilizer-ripple.smoke",
+      "type": "experiment_plan",
+      "title": "10-fertilizer-ripple smoke plan",
+      "summary": "Software check only. Not a result. One run on the 2019 urea network: full Hormuz closure for 3 months.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
       "status": "done",
       "paths": [
         "research/questions/also-considered/exposure-scorecard/main.json",
@@ -2791,6 +2830,88 @@
       },
       "csv_sha256": "80d8a751d781b96424d363e55c6872fda52ab90754d08dd604826864911d1250",
       "finished": "2026-12-20T18:43:21.667Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/10-fertilizer-ripple/output/main.csv",
+        "research/questions/10-fertilizer-ripple/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:10-fertilizer-ripple.main",
+      "type": "result",
+      "title": "Result: 10-fertilizer-ripple/main (8 runs)",
+      "summary": "8 runs of research/questions/10-fertilizer-ripple/main.json. Main plan, FIRST PART of the question only. A full closure of the Strait of Hormuz on the urea network (model change 3, product 310210; change 2, closures): which places run short of urea, including places that buy little urea from the Gulf, and (as an analysis-side stand-in for the missing crop link) which places are exposed through the places they buy rice and wheat from. The crop-yield link itself is NOT in the model.",
+      "project": "agentcountry",
+      "runs": 8,
+      "manifest": "research/questions/10-fertilizer-ripple/output/main.manifest.json",
+      "code_fingerprint": "c75ea4325b967f4b92189d19c1484a6d0972a0a085ed3dc0c6aec2512457b702",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/10-fertilizer-ripple/scenario.js": "3669104369ec3f4ad56f283b98d245465bd8ca037eeeb6962f3ebbaf44941a86"
+      },
+      "csv_sha256": "ff5ef5bd5dafeec10ce7faacfe0bbd688c2d82e11df427a2e57524679b4cda7d",
+      "finished": "2026-12-20T18:43:33.620Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/10-fertilizer-ripple/output/smoke.csv",
+        "research/questions/10-fertilizer-ripple/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:10-fertilizer-ripple.smoke",
+      "type": "result",
+      "title": "Result: 10-fertilizer-ripple/smoke (1 runs)",
+      "summary": "1 runs of research/questions/10-fertilizer-ripple/smoke.json. Software check only. Not a result. One run on the 2019 urea network: full Hormuz closure for 3 months.",
+      "project": "agentcountry",
+      "runs": 1,
+      "manifest": "research/questions/10-fertilizer-ripple/output/smoke.manifest.json",
+      "code_fingerprint": "c75ea4325b967f4b92189d19c1484a6d0972a0a085ed3dc0c6aec2512457b702",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/10-fertilizer-ripple/scenario.js": "3669104369ec3f4ad56f283b98d245465bd8ca037eeeb6962f3ebbaf44941a86"
+      },
+      "csv_sha256": "1a3f9314257044f9a535d3488a7403add1b66360cd542f70a61df8237034ce7c",
+      "finished": "2026-12-20T18:43:21.932Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -4550,6 +4671,11 @@
       "to": "rq:energy-c3"
     },
     {
+      "from": "hypothesis:agentcountry:10-fertilizer-main",
+      "type": "answers",
+      "to": "rq:choke-q2"
+    },
+    {
       "from": "hypothesis:agentcountry:exposure-use-index",
       "type": "answers",
       "to": "rq:choke-q3"
@@ -4892,6 +5018,41 @@
     },
     {
       "from": "plan:agentcountry:08-nowhere-to-switch-test.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.main",
+      "type": "about",
+      "to": "rq:choke-q2"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:production-from-trade"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:route-tags"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:10-fertilizer-main"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.smoke",
+      "type": "about",
+      "to": "rq:choke-q2"
+    },
+    {
+      "from": "plan:agentcountry:10-fertilizer-ripple.smoke",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -5379,6 +5540,38 @@
       "from": "result:agentcountry:08-nowhere-to-switch-test.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:08-nowhere-to-switch-test.smoke"
+    },
+    {
+      "from": "result:agentcountry:10-fertilizer-ripple.main",
+      "type": "answers",
+      "to": "rq:choke-q2",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:10-fertilizer-ripple.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:10-fertilizer-ripple.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:10-fertilizer-ripple.main"
+    },
+    {
+      "from": "result:agentcountry:10-fertilizer-ripple.smoke",
+      "type": "about",
+      "to": "rq:choke-q2",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:10-fertilizer-ripple.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:10-fertilizer-ripple.smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:10-fertilizer-ripple.smoke"
     },
     {
       "from": "result:agentcountry:exposure-scorecard.main",

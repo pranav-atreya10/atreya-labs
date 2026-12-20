@@ -1,0 +1,153 @@
+{
+  "plan": {
+    "purpose": "Main plan, FIRST PART of the question only. A full closure of the Strait of Hormuz on the urea network (model change 3, product 310210; change 2, closures): which places run short of urea, including places that buy little urea from the Gulf, and (as an analysis-side stand-in for the missing crop link) which places are exposed through the places they buy rice and wheat from. The crop-yield link itself is NOT in the model.",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q2",
+    "scenario": "scenario.js",
+    "hypothesis": "(H1) The shortage ripples past the Gulf's own customers: in every run, at least 3 checked places that bought less than 10% of their urea from the Gulf (MEAST + SAU) that year are short by at least 2% of their normal urea imports on average while the strait is shut and reopening. (H2) Exposure through food suppliers is a different list from direct urea shortage: in every run, the Spearman rank correlation between the food-exposure index and the place's own urea shortage share is below 0.5 (over places importing at least 1,000 t a day of rice plus wheat). (H3) A longer closure reaches more places: the number of checked places short by at least 2% is at least as large with 6 months as with 3, in every (year, allocation) pair. Reason, from the model's rules only: closed Gulf routes strand about a third of traded urea, the Gulf's buyers move orders to Russia, North Africa, China and others, and those sellers' usual buyers are then cut too (the cascade agentcountry was built for); food suppliers are big grain exporters (Russia, the EU, the Americas, India, Southeast Asia) whose urea position has little to do with the importer's own. Against this: Gulf exporters can still sell on routes that do not cross Hormuz in the model only if such routes exist (the tags say all MEAST and SAU exports cross it), and route growth of 3x may let the other sellers cover most of the gap.",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+      "Drafted on 20 December 2026 (afternoon), before any run of this plan and before its smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+      "What the AI had seen: the model code; the urea data (top exporters 2021: MEAST 31%, NAFR 14%, RUS 12%, CHN 10%, SAU 8%); a change-3 test run of a 2-month Hormuz closure on the 2019 urea network whose only check was that routes carry tags (its numbers were not printed or read); news on the 2026 Hormuz disruption (ITC via Fertilizer Daily, below). No other run of urea with a shock.",
+      "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted yet) is an unvalidated prototype. Urea has no production source here (production = exports, ASSUMED), so 'short' means short of imported urea. About the model only."
+    ],
+    "approved": true,
+    "analysis": [
+      "Checked places: every node except MEAST, SAU and net.excluded for that year (none for urea), with normal urea use (imports) >= 0.001 x world urea use.",
+      "Gulf share of a place's urea imports, g_i: from projects/agentcountry/data/products/310210-trade/node_flows.csv, version 'corrected', that year: flow from MEAST and SAU into i / all flows into i.",
+      "Urea shortage share u_i = the run's shortWin_<ID>.",
+      "H1: in each run, count checked places with g_i < 0.10 and u_i >= 0.02. Holds if the count is >= 3 in all 8 runs.",
+      "Food-exposure index (analysis-side stand-in, NOT a model output): f_i = sum over suppliers j of w_ij x u_j, where w_ij = (rice + wheat tonnes from j to i) / (i's rice + wheat imports), from data/products/1006-usda_psd and 1001-usda_psd node_flows.csv, corrected, same year; for every supplier j (MEAST and SAU included) u_j is its own shortWin_<ID>. No lag and no yield response: it only says 'your food suppliers ran short of imported urea'.",
+      "H2: in each run, Spearman rho(f_i, u_i) over places with rice + wheat imports >= 1000 t a day (MEAST and SAU left out) < 0.5. Holds if true in all 8 runs.",
+      "H3: count checked places with u_i >= 0.02; in each (year, allocation) pair, count(6 months) >= count(3 months). Holds in all 4 pairs.",
+      "Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in more than half the runs (5 or more). Anything else is MIXED. Each part reported alone.",
+      "Also reported: the 10 places with the highest u_i and f_i in each year (6-month closure, proRata), with g_i.",
+      "No validation against a real event in this plan. For context only: the International Trade Centre reported that urea exports from Hormuz-dependent economies fell 83% by volume in April 2026 compared with April 2025 (Fertilizer Daily, 7 August 2026, https://www.fertilizerdaily.com/20260807-un-itc-hormuz-disruption-urea-exports-83-percent-drop/md/); importer-level data for 2026 are not in the repository.",
+      "Thresholds (10%, 2%, 3 places, 0.5, 1000 t a day) are judgement calls fixed before running. No randomness, so no p-values."
+    ],
+    "notes": [
+      "8 runs = 2 years (2021 before the 2022 fertilizer price spike, 2023 the latest full year in agentcountry's urea data besides 2024) x 2 closure lengths x 2 sharing rules.",
+      "Closure-only run: target MEAST with alsoTargets [SAU] at severity 0, as in question 01. Route tags (change 2, ASSUMED) send all MEAST and SAU exports through Hormuz.",
+      "Fixed settings copy main_v4.json where they apply."
+    ],
+    "fixed": {
+      "product": "310210",
+      "production": "trade",
+      "data": "corrected",
+      "target": "MEAST",
+      "alsoTargets": [
+        "SAU"
+      ],
+      "severity": 0,
+      "duration": 1,
+      "steps": 30,
+      "sellerRule": "choice",
+      "sellerStrength": 30,
+      "spareWhere": "even",
+      "spareShare": 0.03,
+      "targetSpare": 0,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "switching": 0.4,
+      "stockDays": 0
+    },
+    "grid": {
+      "year": [
+        2021,
+        2023
+      ],
+      "closeMonths": [
+        3,
+        6
+      ],
+      "allocation": [
+        "proRata",
+        "history"
+      ]
+    },
+    "output": "output/main.csv"
+  },
+  "runs": 8,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+    "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+    "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+    "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+    "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+    "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+    "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+    "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+    "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+    "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+    "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+    "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+    "research/questions/10-fertilizer-ripple/scenario.js": "3669104369ec3f4ad56f283b98d245465bd8ca037eeeb6962f3ebbaf44941a86"
+  },
+  "git_commit": "a766aef0caf2d559db8cee9ba7dc766009419906",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "ff5ef5bd5dafeec10ce7faacfe0bbd688c2d82e11df427a2e57524679b4cda7d",
+  "excluded_from_place_conclusions": {
+    "310210|trade|2021": {},
+    "310210|trade|2023": {}
+  },
+  "question": "research/questions/10-fertilizer-ripple",
+  "question_node": "rq:choke-q2",
+  "project": "agentcountry",
+  "scenario": "research/questions/10-fertilizer-ripple/scenario.js"
+}

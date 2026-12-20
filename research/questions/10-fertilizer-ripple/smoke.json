@@ -1,0 +1,10 @@
+{
+  "purpose": "Software check only. Not a result. One run on the 2019 urea network: full Hormuz closure for 3 months.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q2",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "product": "310210", "production": "trade", "data": "corrected", "target": "MEAST", "alsoTargets": ["SAU"], "severity": 0, "duration": 1, "steps": 20, "stockDays": 0 },
+  "grid": { "closeMonths": [3] },
+  "output": "output/smoke.csv"
+}
