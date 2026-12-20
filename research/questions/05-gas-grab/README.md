@@ -31,10 +31,10 @@ From `research/open-questions.md`. Links there point to the sources.
 
 ## What runs today
 
-Checked against the agentcountry snapshot in `projects/agentcountry/` on 2026-12-20. Question plans run on it through `lab/adapters/agentcountry.js` (see the lab README, "Research questions").
+Updated 20 December 2026 (afternoon), after model change 3 (new products) was built.
 
-- **Runs now:** nothing on gas. Today's model only has crude oil.
-- **Needs a change inside agentcountry:** LNG data (HS 271111, change 3), a demand jump for Europe (change 7: raising demand in a scenario only raises production, so it is not a shock), term contracts that cannot be switched (change 8), and a "rich buyer goes first" sharing rule (change 5). See `research/MODEL_CHANGES.md`.
+- **Runs now:** LNG (product 271111, production "trade" or "jodi_gas"), a demand jump for Europe (change 7), an assumed "Europe outbids" priority rule (change 5) and term-contract shares (change 8). The main plan ran (24 runs): **not supported**, and the model narrowly **failed** the 2022 check (see `RESULTS.md`). Hypothesis drafted by AI (Claude), approved by Pranav Atreya; the model is an unvalidated prototype.
+- **Still missing:** prices (the priority ranking stands in for them), contract defaults, real contract shares (GIIGNL, terms not read), and Russian pipeline gas itself (only approximated as a jump in Europe's LNG demand).
 
 ## Before claiming anything is new
 

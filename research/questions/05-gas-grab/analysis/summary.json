@@ -1,0 +1,50 @@
+{
+  "verdict": "NOT SUPPORTED",
+  "H1": true,
+  "H1_cells": {
+    "trade 0.3": true,
+    "trade 0.65": true,
+    "jodi_gas 0.3": true,
+    "jodi_gas 0.65": true
+  },
+  "H2": false,
+  "H2_series (holds, s(0.8)/s(0))": {
+    "trade 0.3 proRata": [
+      false,
+      0.948
+    ],
+    "trade 0.3 priority": [
+      false,
+      0.797
+    ],
+    "trade 0.65 proRata": [
+      false,
+      0.749
+    ],
+    "trade 0.65 priority": [
+      true,
+      0.487
+    ],
+    "jodi_gas 0.3 proRata": [
+      false,
+      0.962
+    ],
+    "jodi_gas 0.3 priority": [
+      false,
+      0.79
+    ],
+    "jodi_gas 0.65 proRata": [
+      false,
+      0.747
+    ],
+    "jodi_gas 0.65 priority": [
+      false,
+      0.507
+    ]
+  },
+  "H2_failing_series": 7,
+  "H3": true,
+  "validation": "FAILS",
+  "validation_runs_in_band": "6/12",
+  "europe_imports_rise_all": true
+}

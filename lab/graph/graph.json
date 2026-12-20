@@ -680,6 +680,19 @@
     {
       "status": "done",
       "paths": [
+        "research/questions/05-gas-grab/main.json",
+        "research/questions/05-gas-grab/RESULTS.md"
+      ],
+      "id": "hypothesis:agentcountry:05-gas-grab-main",
+      "type": "hypothesis",
+      "title": "Gas grab: a priority buyer hurts South Asia, term contracts protect a lot, 2022 direction reproduced",
+      "summary": "AI-drafted, approved by Pranav. NOT SUPPORTED: priority hurts South Asia (4/4) and the 2022 direction holds, but 80% term contracts cut South Asia shortage by only 4-51% (H2 fails in 7 of 8 series).",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "done",
+      "paths": [
         "research/questions/06-double-squeeze/main.json",
         "research/questions/06-double-squeeze/RESULTS.md"
       ],
@@ -1809,6 +1822,32 @@
     {
       "status": "active",
       "paths": [
+        "research/questions/05-gas-grab/main.json"
+      ],
+      "id": "plan:agentcountry:05-gas-grab.main",
+      "type": "experiment_plan",
+      "title": "05-gas-grab main plan",
+      "summary": "Main plan. When Europe's LNG demand jumps (a stand-in for lost Russian pipeline gas in 2022), does a rich buyer that is served first push shortage onto spot-dependent South Asian importers (SASIA: Pakistan, Bangladesh and others; IND), and how much do term contracts protect them? LNG network 2021 (model change 3, product 271111), demand jump (change 7), priority sharing (change 5, set by the scenario setting 'rule'), term-contract shares (change 8).",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
+        "research/questions/05-gas-grab/smoke.json"
+      ],
+      "id": "plan:agentcountry:05-gas-grab.smoke",
+      "type": "experiment_plan",
+      "title": "05-gas-grab smoke plan",
+      "summary": "Software check only. Not a result. Two runs on the 2019 LNG network (production 'trade'): Europe's demand jumps, proRata vs priority, no term contracts.",
+      "project": "agentcountry",
+      "needs_hypothesis": false,
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "active",
+      "paths": [
         "research/questions/06-double-squeeze/main.json"
       ],
       "id": "plan:agentcountry:06-double-squeeze.main",
@@ -2149,6 +2188,88 @@
       },
       "csv_sha256": "a816c69dec445125fd54d8065d734bb9ebb3982035daea60d0d4e3d3dd6fff43",
       "finished": "2026-12-20T07:26:39.648Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/05-gas-grab/output/main.csv",
+        "research/questions/05-gas-grab/output/main.manifest.json"
+      ],
+      "id": "result:agentcountry:05-gas-grab.main",
+      "type": "result",
+      "title": "Result: 05-gas-grab/main (24 runs)",
+      "summary": "24 runs of research/questions/05-gas-grab/main.json. Main plan. When Europe's LNG demand jumps (a stand-in for lost Russian pipeline gas in 2022), does a rich buyer that is served first push shortage onto spot-dependent South Asian importers (SASIA: Pakistan, Bangladesh and others; IND), and how much do term contracts protect them? LNG network 2021 (model change 3, product 271111), demand jump (change 7), priority sharing (change 5, set by the scenario setting 'rule'), term-contract shares (change 8).",
+      "project": "agentcountry",
+      "runs": 24,
+      "manifest": "research/questions/05-gas-grab/output/main.manifest.json",
+      "code_fingerprint": "789f2a149004ac47febc0e5dd5c4f3c6ea676d5d35a82e8f24eb447c55017ad1",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/05-gas-grab/scenario.js": "77901864a1facffde175e4b433a8f82751776e3bed5ab13944d1c2a261504a34"
+      },
+      "csv_sha256": "085121a2dc476b689511a0d0c24874b5a1ef315cba18c3c58a71112bf42ec30a",
+      "finished": "2026-12-20T18:43:31.989Z",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "not_validated",
+      "paths": [
+        "research/questions/05-gas-grab/output/smoke.csv",
+        "research/questions/05-gas-grab/output/smoke.manifest.json"
+      ],
+      "id": "result:agentcountry:05-gas-grab.smoke",
+      "type": "result",
+      "title": "Result: 05-gas-grab/smoke (2 runs)",
+      "summary": "2 runs of research/questions/05-gas-grab/smoke.json. Software check only. Not a result. Two runs on the 2019 LNG network (production 'trade'): Europe's demand jumps, proRata vs priority, no term contracts.",
+      "project": "agentcountry",
+      "runs": 2,
+      "manifest": "research/questions/05-gas-grab/output/smoke.manifest.json",
+      "code_fingerprint": "789f2a149004ac47febc0e5dd5c4f3c6ea676d5d35a82e8f24eb447c55017ad1",
+      "code_files": {
+        "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+        "projects/agentcountry/simulation/tools/experiment.js": "920b57f778170f10e06e326da8e1c0f8c666f46e12d8cfaec485da3a33261d19",
+        "projects/agentcountry/simulation/js/model.js": "1b5477da2ee56832c2444b8edfa1bcf34ad8b5e3728c0cb91670cd558decc9fd",
+        "projects/agentcountry/simulation/js/metrics.js": "fe0e335447ef3b488808dc9edc4a5b2ccd8e83d7eb4db4eb04e8562a8b05d475",
+        "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+        "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+        "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+        "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+        "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+        "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+        "projects/agentcountry/simulation/js/network.js": "b0da9bdb70ad4d04a5a706bf3cb866cc12e6ab713f3310a6539dbb8ce33d2adf",
+        "projects/agentcountry/simulation/js/data/1006-usda_psd.js": "9da687b1d8060074b8eefdb56bbed3602fa63e923068650bb16914d7b8872342",
+        "projects/agentcountry/simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1",
+        "projects/agentcountry/simulation/js/data/1001-usda_psd.js": "da8253c6537fee35eddefff55f401778df1f24d7460dff1124090fb3b21f3afa",
+        "projects/agentcountry/simulation/js/data/1001-faostat.js": "1a335ed034b053ed758a0aa62eb5828b5db34b2ff48a381d84cf51b0302dd471",
+        "projects/agentcountry/simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724",
+        "projects/agentcountry/simulation/js/data/271111-trade.js": "fde78f7f0c6249d64393de0d70d9c6ceb65eff3048860489aff4691d97335ccc",
+        "projects/agentcountry/simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda",
+        "projects/agentcountry/simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675",
+        "projects/agentcountry/simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d",
+        "research/questions/05-gas-grab/scenario.js": "77901864a1facffde175e4b433a8f82751776e3bed5ab13944d1c2a261504a34"
+      },
+      "csv_sha256": "d3a0b2b84f99576594ba6ef9167baa58ccf454c467acfa7aa9125625e3a6408c",
+      "finished": "2026-12-20T18:43:21.385Z",
       "last_updated": "2026-12-20"
     },
     {
@@ -2526,6 +2647,19 @@
         "projects/_template/validation/README.md",
         "projects/_template/validation/event.json"
       ]
+    },
+    {
+      "status": "failed",
+      "paths": [
+        "research/questions/05-gas-grab/validation/README.md",
+        "research/questions/05-gas-grab/RESULTS.md"
+      ],
+      "id": "validation:agentcountry:05-lng-2022",
+      "type": "validation_event",
+      "title": "LNG 2022: Europe +65%, India+Pakistan+Bangladesh -18% (EIA)",
+      "summary": "Check written before the run: South Asia imports must fall 9-36% in more than half the 65%-jump runs. Model FAILED narrowly (6 of 12).",
+      "project": "agentcountry",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -4010,6 +4144,11 @@
       "note": "AI-drafted, approved by Pranav for overnight run; prototype model, assumed route tags"
     },
     {
+      "from": "hypothesis:agentcountry:05-gas-grab-main",
+      "type": "answers",
+      "to": "rq:energy-c2"
+    },
+    {
       "from": "hypothesis:agentcountry:06-double-main",
       "type": "answers",
       "to": "rq:choke-q1"
@@ -4152,6 +4291,36 @@
     },
     {
       "from": "plan:agentcountry:03-clock-runs-out.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:05-gas-grab.main",
+      "type": "about",
+      "to": "rq:energy-c2"
+    },
+    {
+      "from": "plan:agentcountry:05-gas-grab.main",
+      "type": "assumes",
+      "to": "assumption:agentcountry:lng-production"
+    },
+    {
+      "from": "plan:agentcountry:05-gas-grab.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "plan:agentcountry:05-gas-grab.main",
+      "type": "tests",
+      "to": "hypothesis:agentcountry:05-gas-grab-main"
+    },
+    {
+      "from": "plan:agentcountry:05-gas-grab.smoke",
+      "type": "about",
+      "to": "rq:energy-c2"
+    },
+    {
+      "from": "plan:agentcountry:05-gas-grab.smoke",
       "type": "part_of",
       "to": "project:agentcountry"
     },
@@ -4372,6 +4541,11 @@
     {
       "from": "project:agentcountry",
       "type": "validated_by",
+      "to": "validation:agentcountry:05-lng-2022"
+    },
+    {
+      "from": "project:agentcountry",
+      "type": "validated_by",
       "to": "validation:agentcountry:event"
     },
     {
@@ -4480,6 +4654,43 @@
       "from": "result:agentcountry:03-clock-runs-out.smoke",
       "type": "produced_by",
       "to": "plan:agentcountry:03-clock-runs-out.smoke"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.main",
+      "type": "answers",
+      "to": "rq:energy-c2",
+      "note": "prototype result, not validated"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.main",
+      "type": "contradicts",
+      "to": "hypothesis:agentcountry:05-gas-grab-main"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.main",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.main",
+      "type": "produced_by",
+      "to": "plan:agentcountry:05-gas-grab.main"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.smoke",
+      "type": "about",
+      "to": "rq:energy-c2",
+      "note": "software check only, not an answer"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.smoke",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "result:agentcountry:05-gas-grab.smoke",
+      "type": "produced_by",
+      "to": "plan:agentcountry:05-gas-grab.smoke"
     },
     {
       "from": "result:agentcountry:06-double-squeeze.main",
