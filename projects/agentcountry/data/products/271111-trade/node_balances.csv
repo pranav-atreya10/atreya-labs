@@ -1,0 +1,641 @@
+year,version,node,production,production_source,imports,exports,use_derived,balance_gap,check,coverage,gap_vs_check,stock_days,grade
+2017,corrected,AUS,147456.3710,BACI exports (ASSUMED rule),648.6114,147456.3710,648.6114,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,corrected,BRA,459.5337,BACI exports (ASSUMED rule),3909.8888,459.5337,3909.8888,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,corrected,CAN,1.4841,BACI exports (ASSUMED rule),757.9312,1.4841,757.9312,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0456,,good
+2017,corrected,CHN,3.6038,BACI exports (ASSUMED rule),111340.3699,3.6038,111340.3699,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0793,,good
+2017,corrected,FRA,2466.8083,BACI exports (ASSUMED rule),19774.5961,2466.8083,19774.5961,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1178,,good
+2017,corrected,DEU,69.6590,BACI exports (ASSUMED rule),222.9349,69.6590,222.9349,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,corrected,IND,121.5984,BACI exports (ASSUMED rule),51581.6907,121.5984,51581.6907,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0867,,good
+2017,corrected,IDN,44856.9647,BACI exports (ASSUMED rule),34.6904,44856.9647,34.6904,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,corrected,JPN,0.0014,BACI exports (ASSUMED rule),229612.6791,0.0014,229612.6791,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0378,,good
+2017,corrected,MEX,0.0000,BACI exports (ASSUMED rule),5682.9103,0.0000,5682.9103,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,7.9954,,poor
+2017,corrected,RUS,30650.1984,BACI exports (ASSUMED rule),12.7954,30650.1984,12.7954,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,corrected,SAU,787.0134,BACI exports (ASSUMED rule),0.0000,787.0134,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,corrected,ZAF,156.2708,BACI exports (ASSUMED rule),1744.0449,156.2708,1744.0449,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,corrected,KOR,164.9182,BACI exports (ASSUMED rule),103151.6747,164.9182,103151.6747,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0706,,good
+2017,corrected,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,corrected,TWN,0.6434,BACI exports (ASSUMED rule),45556.6412,0.6434,45556.6412,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0076,,good
+2017,corrected,TUR,0.0012,BACI exports (ASSUMED rule),29129.2091,0.0012,29129.2091,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.3659,,poor
+2017,corrected,GBR,1248.1247,BACI exports (ASSUMED rule),13598.6134,1248.1247,13598.6134,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9755,-0.0406,,good
+2017,corrected,USA,29397.9783,BACI exports (ASSUMED rule),5097.8379,29397.9783,5097.8379,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1658,,fair
+2017,corrected,NORDIC,10055.2170,BACI exports (ASSUMED rule),286.1280,10055.2170,286.1280,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,69.7010,,poor
+2017,corrected,BALTIC,37.7701,BACI exports (ASSUMED rule),2312.3688,37.7701,2312.3688,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0087,,good
+2017,corrected,WEUR,1216.1267,BACI exports (ASSUMED rule),4555.7722,1216.1267,4555.7722,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3388,,poor
+2017,corrected,SEUR,359.2563,BACI exports (ASSUMED rule),50169.8467,359.2563,50169.8467,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9880,-0.1023,,good
+2017,corrected,EEUR,3.3449,BACI exports (ASSUMED rule),264.4929,3.3449,264.4929,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.9237,,poor
+2017,corrected,BALKAN,0.0049,BACI exports (ASSUMED rule),3105.7113,0.0049,3105.7113,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9976,0.0654,,good
+2017,corrected,CASIA,0.5463,BACI exports (ASSUMED rule),910.3247,0.5463,910.3247,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9964,inf,,poor
+2017,corrected,MEAST,230906.3320,BACI exports (ASSUMED rule),10759.7697,230906.3320,10759.7697,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8036,,,unchecked
+2017,corrected,SASIA,0.0000,BACI exports (ASSUMED rule),12708.1641,0.0000,12708.1641,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,corrected,SEASIA,96838.3486,BACI exports (ASSUMED rule),13119.1516,96838.3486,13119.1516,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8063,0.7485,,poor
+2017,corrected,EASIA,0.0000,BACI exports (ASSUMED rule),0.0003,0.0000,0.0003,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,corrected,OCEANIA,23332.3460,BACI exports (ASSUMED rule),1.5693,23332.3460,1.5693,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0279,,,no use
+2017,corrected,NAFR,34843.3985,BACI exports (ASSUMED rule),1059.9767,34843.3985,1059.9767,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9995,-0.8791,,poor
+2017,corrected,WAFR,37891.0780,BACI exports (ASSUMED rule),2.4514,37891.0780,2.4514,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9479,,,no use
+2017,corrected,CAFR,11950.0610,BACI exports (ASSUMED rule),0.2139,11950.0610,0.2139,0.0000,derived LNG use vs JODI-Gas LNG imports,0.4158,,,no use
+2017,corrected,EAFR,1774.4133,BACI exports (ASSUMED rule),21.5840,1774.4133,21.5840,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,corrected,SAFR,0.2444,BACI exports (ASSUMED rule),44.7829,0.2444,44.7829,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),0.0853,0.0000,0.0853,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,corrected,CARIB,17631.0575,BACI exports (ASSUMED rule),328.9094,17631.0575,328.9094,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9710,inf,,poor
+2017,corrected,ANDEAN,6558.3905,BACI exports (ASSUMED rule),107.1404,6558.3905,107.1404,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9839,,,unchecked
+2017,corrected,SCONE,0.0000,BACI exports (ASSUMED rule),9623.5457,0.0000,9623.5457,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8954,-0.0050,,good
+2017,reported,AUS,147456.3710,BACI exports (ASSUMED rule),648.6114,147456.3710,648.6114,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,reported,BRA,459.5337,BACI exports (ASSUMED rule),3909.8888,459.5337,3909.8888,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,reported,CAN,1.4841,BACI exports (ASSUMED rule),1432.9790,1.4841,1432.9790,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.8044,,poor
+2017,reported,CHN,3.1800,BACI exports (ASSUMED rule),111340.3148,3.1800,111340.3148,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0793,,good
+2017,reported,FRA,2466.7167,BACI exports (ASSUMED rule),19991.1872,2466.7167,19991.1872,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1300,,good
+2017,reported,DEU,68.7857,BACI exports (ASSUMED rule),222.1308,68.7857,222.1308,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,reported,IND,120.7916,BACI exports (ASSUMED rule),51581.6907,120.7916,51581.6907,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0867,,good
+2017,reported,IDN,45230.3827,BACI exports (ASSUMED rule),34.6904,45230.3827,34.6904,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,reported,JPN,0.0014,BACI exports (ASSUMED rule),229612.6791,0.0014,229612.6791,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0378,,good
+2017,reported,MEX,0.0000,BACI exports (ASSUMED rule),6907.7714,0.0000,6907.7714,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,9.9342,,poor
+2017,reported,RUS,30653.6504,BACI exports (ASSUMED rule),12.3423,30653.6504,12.3423,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,reported,SAU,787.0134,BACI exports (ASSUMED rule),0.0000,787.0134,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,reported,ZAF,145.2579,BACI exports (ASSUMED rule),8253.5183,145.2579,8253.5183,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2017,reported,KOR,162.2230,BACI exports (ASSUMED rule),103151.2509,162.2230,103151.2509,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0706,,good
+2017,reported,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,reported,TWN,0.0275,BACI exports (ASSUMED rule),45556.6412,0.0275,45556.6412,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0076,,good
+2017,reported,TUR,0.0012,BACI exports (ASSUMED rule),46979.0096,0.0012,46979.0096,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.2030,,poor
+2017,reported,GBR,1248.0365,BACI exports (ASSUMED rule),13597.2198,1248.0365,13597.2198,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9755,-0.0407,,good
+2017,reported,USA,29397.9730,BACI exports (ASSUMED rule),5097.9270,29397.9730,5097.9270,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1658,,fair
+2017,reported,NORDIC,10376.4986,BACI exports (ASSUMED rule),286.1213,10376.4986,286.1213,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,69.6948,,poor
+2017,reported,BALTIC,37.7701,BACI exports (ASSUMED rule),2312.3688,37.7701,2312.3688,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0088,,good
+2017,reported,WEUR,1216.2515,BACI exports (ASSUMED rule),8451.9174,1216.2515,8451.9174,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2265,,fair
+2017,reported,SEUR,359.2125,BACI exports (ASSUMED rule),54080.4929,359.2125,54080.4929,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9889,-0.0316,,good
+2017,reported,EEUR,4.2890,BACI exports (ASSUMED rule),357.6684,4.2890,357.6684,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.8968,,poor
+2017,reported,BALKAN,0.0003,BACI exports (ASSUMED rule),3105.7113,0.0003,3105.7113,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9976,0.0654,,good
+2017,reported,CASIA,0.2615,BACI exports (ASSUMED rule),2111.9187,0.2615,2111.9187,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9966,inf,,poor
+2017,reported,MEAST,249954.2548,BACI exports (ASSUMED rule),13626.9889,249954.2548,13626.9889,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8097,,,unchecked
+2017,reported,SASIA,0.0000,BACI exports (ASSUMED rule),12707.4754,0.0000,12707.4754,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,reported,SEASIA,96838.3461,BACI exports (ASSUMED rule),13118.1005,96838.3461,13118.1005,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8063,0.7485,,poor
+2017,reported,EASIA,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,reported,OCEANIA,23332.3460,BACI exports (ASSUMED rule),0.6807,23332.3460,0.6807,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0278,,,no use
+2017,reported,NAFR,34888.4510,BACI exports (ASSUMED rule),1059.9767,34888.4510,1059.9767,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9983,-0.8791,,poor
+2017,reported,WAFR,37891.0780,BACI exports (ASSUMED rule),2.4506,37891.0780,2.4506,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9479,,,no use
+2017,reported,CAFR,11950.0610,BACI exports (ASSUMED rule),0.1281,11950.0610,0.1281,0.0000,derived LNG use vs JODI-Gas LNG imports,0.4158,,,no use
+2017,reported,EAFR,15049.1611,BACI exports (ASSUMED rule),66.3382,15049.1611,66.3382,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,reported,SAFR,0.0988,BACI exports (ASSUMED rule),34.9242,0.0988,34.9242,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2017,reported,CAMER,0.0000,BACI exports (ASSUMED rule),0.0853,0.0000,0.0853,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2017,reported,CARIB,18175.6100,BACI exports (ASSUMED rule),328.9094,18175.6100,328.9094,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9717,inf,,poor
+2017,reported,ANDEAN,11437.6708,BACI exports (ASSUMED rule),107.1355,11437.6708,107.1355,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9907,,,unchecked
+2017,reported,SCONE,0.0000,BACI exports (ASSUMED rule),9623.5457,0.0000,9623.5457,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8954,-0.0050,,good
+2018,corrected,AUS,183686.4604,BACI exports (ASSUMED rule),2002.8449,183686.4604,2002.8449,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2018,corrected,BRA,139.3844,BACI exports (ASSUMED rule),5572.7862,139.3844,5572.7862,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,corrected,CAN,2.4873,BACI exports (ASSUMED rule),1214.0768,2.4873,1214.0768,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0251,,good
+2018,corrected,CHN,1.9765,BACI exports (ASSUMED rule),147717.9046,1.9765,147717.9046,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0134,,good
+2018,corrected,FRA,4855.3357,BACI exports (ASSUMED rule),21550.9381,4855.3357,21550.9381,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0478,,good
+2018,corrected,DEU,14.4600,BACI exports (ASSUMED rule),1.7769,14.4600,1.7769,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2018,corrected,IND,146.4539,BACI exports (ASSUMED rule),60721.9427,146.4539,60721.9427,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1936,,fair
+2018,corrected,IDN,42012.4701,BACI exports (ASSUMED rule),0.0000,42012.4701,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2018,corrected,JPN,170.3200,BACI exports (ASSUMED rule),228034.6165,170.3200,228034.6165,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0354,,good
+2018,corrected,MEX,0.0001,BACI exports (ASSUMED rule),4887.8543,0.0001,4887.8543,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,14.5224,,poor
+2018,corrected,RUS,38063.0059,BACI exports (ASSUMED rule),213.6492,38063.0059,213.6492,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2018,corrected,SAU,681.2144,BACI exports (ASSUMED rule),67.4664,681.2144,67.4664,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,corrected,ZAF,250.2195,BACI exports (ASSUMED rule),1621.9689,250.2195,1621.9689,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2018,corrected,KOR,11.9283,BACI exports (ASSUMED rule),120660.0991,11.9283,120660.0991,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0500,,good
+2018,corrected,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2018,corrected,TWN,0.4507,BACI exports (ASSUMED rule),46883.9037,0.4507,46883.9037,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0185,,good
+2018,corrected,TUR,0.0001,BACI exports (ASSUMED rule),5766.7687,0.0001,5766.7687,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7349,,poor
+2018,corrected,GBR,2570.7304,BACI exports (ASSUMED rule),7714.3254,2570.7304,7714.3254,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9456,-0.5436,,poor
+2018,corrected,USA,47379.6450,BACI exports (ASSUMED rule),6384.2568,47379.6450,6384.2568,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.5982,,poor
+2018,corrected,NORDIC,13979.3583,BACI exports (ASSUMED rule),423.6509,13979.3583,423.6509,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2263,,fair
+2018,corrected,BALTIC,16.1635,BACI exports (ASSUMED rule),1779.3996,16.1635,1779.3996,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1292,,good
+2018,corrected,WEUR,6433.1456,BACI exports (ASSUMED rule),12265.7042,6433.1456,12265.7042,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3240,,poor
+2018,corrected,SEUR,1364.9667,BACI exports (ASSUMED rule),53953.3170,1364.9667,53953.3170,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9863,-0.0020,,good
+2018,corrected,EEUR,257.2945,BACI exports (ASSUMED rule),1206.7963,257.2945,1206.7963,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7777,,poor
+2018,corrected,BALKAN,10.7142,BACI exports (ASSUMED rule),2064.4950,10.7142,2064.4950,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9942,0.0165,,good
+2018,corrected,CASIA,0.0000,BACI exports (ASSUMED rule),266.5864,0.0000,266.5864,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9544,inf,,poor
+2018,corrected,MEAST,233330.5047,BACI exports (ASSUMED rule),8338.4221,233330.5047,8338.4221,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7092,,,unchecked
+2018,corrected,SASIA,0.0000,BACI exports (ASSUMED rule),19514.9360,0.0000,19514.9360,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,corrected,SEASIA,83774.4209,BACI exports (ASSUMED rule),21915.6685,83774.4209,21915.6685,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8909,0.5189,,poor
+2018,corrected,EASIA,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2018,corrected,OCEANIA,20935.4710,BACI exports (ASSUMED rule),198.6324,20935.4710,198.6324,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9999,inf,,poor
+2018,corrected,NAFR,22066.8456,BACI exports (ASSUMED rule),1543.1404,22066.8456,1543.1404,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9998,-0.6047,,poor
+2018,corrected,WAFR,43661.2420,BACI exports (ASSUMED rule),8.0815,43661.2420,8.0815,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9877,,,no use
+2018,corrected,CAFR,19652.3908,BACI exports (ASSUMED rule),0.2035,19652.3908,0.2035,0.0000,derived LNG use vs JODI-Gas LNG imports,0.4084,,,no use
+2018,corrected,EAFR,1661.1246,BACI exports (ASSUMED rule),25.8858,1661.1246,25.8858,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,corrected,SAFR,0.2614,BACI exports (ASSUMED rule),48.4442,0.2614,48.4442,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),361.5894,0.0000,361.5894,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,corrected,CARIB,24599.4465,BACI exports (ASSUMED rule),551.8842,24599.4465,551.8842,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8815,,,unchecked
+2018,corrected,ANDEAN,10138.7021,BACI exports (ASSUMED rule),656.5171,10138.7021,656.5171,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9392,,,unchecked
+2018,corrected,SCONE,0.9277,BACI exports (ASSUMED rule),15728.9890,0.9277,15728.9890,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5394,0.0025,,unchecked
+2018,reported,AUS,183686.4604,BACI exports (ASSUMED rule),2002.7852,183686.4604,2002.7852,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2018,reported,BRA,139.3844,BACI exports (ASSUMED rule),5572.7862,139.3844,5572.7862,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,reported,CAN,5.2032,BACI exports (ASSUMED rule),2246.6113,5.2032,2246.6113,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.8970,,poor
+2018,reported,CHN,1.7855,BACI exports (ASSUMED rule),147720.6164,1.7855,147720.6164,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0133,,good
+2018,reported,FRA,4807.3274,BACI exports (ASSUMED rule),23271.8248,4807.3274,23271.8248,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1315,,good
+2018,reported,DEU,12.4609,BACI exports (ASSUMED rule),1.7764,12.4609,1.7764,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2018,reported,IND,146.4539,BACI exports (ASSUMED rule),60732.0221,146.4539,60732.0221,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1938,,fair
+2018,reported,IDN,42145.3341,BACI exports (ASSUMED rule),0.0000,42145.3341,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2018,reported,JPN,170.3200,BACI exports (ASSUMED rule),228034.6165,170.3200,228034.6165,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0354,,good
+2018,reported,MEX,0.0001,BACI exports (ASSUMED rule),5157.3098,0.0001,5157.3098,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,15.3781,,poor
+2018,reported,RUS,43075.4033,BACI exports (ASSUMED rule),213.6490,43075.4033,213.6490,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2018,reported,SAU,680.6776,BACI exports (ASSUMED rule),67.4664,680.6776,67.4664,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,reported,ZAF,245.2586,BACI exports (ASSUMED rule),8268.9396,245.2586,8268.9396,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2018,reported,KOR,9.7137,BACI exports (ASSUMED rule),120660.0991,9.7137,120660.0991,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0500,,good
+2018,reported,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2018,reported,TWN,0.4366,BACI exports (ASSUMED rule),46883.9037,0.4366,46883.9037,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0185,,good
+2018,reported,TUR,0.0001,BACI exports (ASSUMED rule),13848.7813,0.0001,13848.7813,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3633,,poor
+2018,reported,GBR,2570.6502,BACI exports (ASSUMED rule),11870.5707,2570.6502,11870.5707,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9613,-0.2976,,fair
+2018,reported,USA,47379.5060,BACI exports (ASSUMED rule),6277.1129,47379.5060,6277.1129,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.5714,,poor
+2018,reported,NORDIC,14170.2748,BACI exports (ASSUMED rule),423.6509,14170.2748,423.6509,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2263,,fair
+2018,reported,BALTIC,16.1635,BACI exports (ASSUMED rule),1779.3996,16.1635,1779.3996,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1292,,good
+2018,reported,WEUR,6433.0893,BACI exports (ASSUMED rule),13876.9764,6433.0893,13876.9764,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2354,,fair
+2018,reported,SEUR,1365.6583,BACI exports (ASSUMED rule),54508.4755,1365.6583,54508.4755,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9865,0.0084,,good
+2018,reported,EEUR,257.3317,BACI exports (ASSUMED rule),1206.7953,257.3317,1206.7953,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7777,,poor
+2018,reported,BALKAN,10.7142,BACI exports (ASSUMED rule),2065.1683,10.7142,2065.1683,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9939,0.0165,,good
+2018,reported,CASIA,0.0000,BACI exports (ASSUMED rule),735.9767,0.0000,735.9767,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9669,inf,,poor
+2018,reported,MEAST,244611.7954,BACI exports (ASSUMED rule),7367.4639,244611.7954,7367.4639,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6926,,,unchecked
+2018,reported,SASIA,0.0000,BACI exports (ASSUMED rule),19514.8441,0.0000,19514.8441,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,reported,SEASIA,83774.3386,BACI exports (ASSUMED rule),21915.6668,83774.3386,21915.6668,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8909,0.5189,,poor
+2018,reported,EASIA,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2018,reported,OCEANIA,20935.4710,BACI exports (ASSUMED rule),198.4164,20935.4710,198.4164,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9999,inf,,poor
+2018,reported,NAFR,22066.8456,BACI exports (ASSUMED rule),1542.9493,22066.8456,1542.9493,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9998,-0.6047,,poor
+2018,reported,WAFR,43661.2323,BACI exports (ASSUMED rule),7.8796,43661.2323,7.8796,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9877,,,no use
+2018,reported,CAFR,18210.6466,BACI exports (ASSUMED rule),0.0810,18210.6466,0.0810,0.0000,derived LNG use vs JODI-Gas LNG imports,0.4408,,,no use
+2018,reported,EAFR,8391.5844,BACI exports (ASSUMED rule),25.0494,8391.5844,25.0494,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,reported,SAFR,0.0434,BACI exports (ASSUMED rule),43.5845,0.0434,43.5845,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,reported,CAMER,0.0000,BACI exports (ASSUMED rule),360.7495,0.0000,360.7495,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2018,reported,CARIB,26083.6006,BACI exports (ASSUMED rule),551.8842,26083.6006,551.8842,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8871,,,unchecked
+2018,reported,ANDEAN,10275.2936,BACI exports (ASSUMED rule),656.5150,10275.2936,656.5150,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9399,,,unchecked
+2018,reported,SCONE,0.9277,BACI exports (ASSUMED rule),15728.9890,0.9277,15728.9890,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5394,0.0025,,unchecked
+2019,corrected,AUS,206318.2306,BACI exports (ASSUMED rule),250.0484,206318.2306,250.0484,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,corrected,BRA,0.1067,BACI exports (ASSUMED rule),5716.8379,0.1067,5716.8379,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,corrected,CAN,12.1974,BACI exports (ASSUMED rule),1328.2177,12.1974,1328.2177,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2897,,fair
+2019,corrected,CHN,205.5559,BACI exports (ASSUMED rule),165556.7429,205.5559,165556.7429,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0156,,good
+2019,corrected,FRA,2798.2433,BACI exports (ASSUMED rule),33545.9249,2798.2433,33545.9249,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1562,,fair
+2019,corrected,DEU,87.7272,BACI exports (ASSUMED rule),61.4985,87.7272,61.4985,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,corrected,IND,288.6723,BACI exports (ASSUMED rule),60062.8887,288.6723,60062.8887,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1582,,fair
+2019,corrected,IDN,33162.3242,BACI exports (ASSUMED rule),0.0000,33162.3242,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2019,corrected,JPN,0.1951,BACI exports (ASSUMED rule),211677.7401,0.1951,211677.7401,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0397,,good
+2019,corrected,MEX,0.0000,BACI exports (ASSUMED rule),5302.3116,0.0000,5302.3116,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,corrected,RUS,60568.7159,BACI exports (ASSUMED rule),3.4441,60568.7159,3.4441,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2019,corrected,SAU,837.8192,BACI exports (ASSUMED rule),0.0000,837.8192,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2019,corrected,ZAF,80.0787,BACI exports (ASSUMED rule),1830.9201,80.0787,1830.9201,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,corrected,KOR,0.3173,BACI exports (ASSUMED rule),111847.2796,0.3173,111847.2796,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0495,,good
+2019,corrected,PRK,0.0000,BACI exports (ASSUMED rule),595.2631,0.0000,595.2631,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,corrected,TWN,0.0109,BACI exports (ASSUMED rule),46307.2344,0.0109,46307.2344,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0197,,good
+2019,corrected,TUR,17.6252,BACI exports (ASSUMED rule),1395.9964,17.6252,1395.9964,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.9445,,poor
+2019,corrected,GBR,2926.1378,BACI exports (ASSUMED rule),19630.6388,2926.1378,19630.6388,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9924,-0.4706,,poor
+2019,corrected,USA,83232.0544,BACI exports (ASSUMED rule),7919.9348,83232.0544,7919.9348,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.6696,,poor
+2019,corrected,NORDIC,14279.3641,BACI exports (ASSUMED rule),10144.2659,14279.3641,10144.2659,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,8.5285,,poor
+2019,corrected,BALTIC,67.9576,BACI exports (ASSUMED rule),3274.8736,67.9576,3274.8736,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0595,,good
+2019,corrected,WEUR,3013.7060,BACI exports (ASSUMED rule),22098.0459,3013.7060,22098.0459,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.4141,,poor
+2019,corrected,SEUR,395.3243,BACI exports (ASSUMED rule),91125.2456,395.3243,91125.2456,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9916,0.1301,,good
+2019,corrected,EEUR,7.0498,BACI exports (ASSUMED rule),3765.2864,7.0498,3765.2864,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.4527,,poor
+2019,corrected,BALKAN,6.5528,BACI exports (ASSUMED rule),3916.7805,6.5528,3916.7805,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9403,-0.2861,,fair
+2019,corrected,CASIA,0.0000,BACI exports (ASSUMED rule),24.0594,0.0000,24.0594,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8379,inf,,poor
+2019,corrected,MEAST,211269.1306,BACI exports (ASSUMED rule),5534.2327,211269.1306,5534.2327,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7963,-0.9229,,unchecked
+2019,corrected,SASIA,0.0005,BACI exports (ASSUMED rule),21941.5523,0.0005,21941.5523,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,corrected,SEASIA,84540.5613,BACI exports (ASSUMED rule),24864.6740,84540.5613,24864.6740,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8796,0.5788,,poor
+2019,corrected,EASIA,0.4914,BACI exports (ASSUMED rule),0.0105,0.4914,0.0105,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2019,corrected,OCEANIA,23992.3249,BACI exports (ASSUMED rule),0.5804,23992.3249,0.5804,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0085,,,no use
+2019,corrected,NAFR,41152.2149,BACI exports (ASSUMED rule),101.0772,41152.2149,101.0772,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,corrected,WAFR,47157.8613,BACI exports (ASSUMED rule),14.8123,47157.8613,14.8123,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9884,inf,,poor
+2019,corrected,CAFR,18868.3926,BACI exports (ASSUMED rule),9.2806,18868.3926,9.2806,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3209,,,no use
+2019,corrected,EAFR,1858.5421,BACI exports (ASSUMED rule),4.4582,1858.5421,4.4582,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2019,corrected,SAFR,0.2623,BACI exports (ASSUMED rule),37.4823,0.2623,37.4823,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),917.6202,0.0000,917.6202,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,corrected,CARIB,27089.1603,BACI exports (ASSUMED rule),1640.0863,27089.1603,1640.0863,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9509,inf,,poor
+2019,corrected,ANDEAN,8562.6593,BACI exports (ASSUMED rule),334.7003,8562.6593,334.7003,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9624,,,unchecked
+2019,corrected,SCONE,13.4928,BACI exports (ASSUMED rule),10029.0141,13.4928,10029.0141,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6567,0.0152,,unchecked
+2019,reported,AUS,206318.2133,BACI exports (ASSUMED rule),250.3060,206318.2133,250.3060,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,reported,BRA,0.0829,BACI exports (ASSUMED rule),6296.7139,0.0829,6296.7139,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,reported,CAN,12.2014,BACI exports (ASSUMED rule),1328.2177,12.2014,1328.2177,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2897,,fair
+2019,reported,CHN,204.9434,BACI exports (ASSUMED rule),165556.7429,204.9434,165556.7429,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0156,,good
+2019,reported,FRA,2798.2127,BACI exports (ASSUMED rule),33545.9233,2798.2127,33545.9233,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1562,,fair
+2019,reported,DEU,93.7640,BACI exports (ASSUMED rule),63.4187,93.7640,63.4187,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,reported,IND,288.7369,BACI exports (ASSUMED rule),60062.8883,288.7369,60062.8883,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1582,,fair
+2019,reported,IDN,33590.6471,BACI exports (ASSUMED rule),0.0000,33590.6471,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2019,reported,JPN,0.1534,BACI exports (ASSUMED rule),211677.7401,0.1534,211677.7401,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0397,,good
+2019,reported,MEX,0.0000,BACI exports (ASSUMED rule),5730.6346,0.0000,5730.6346,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,reported,RUS,83002.2594,BACI exports (ASSUMED rule),3.4441,83002.2594,3.4441,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2019,reported,SAU,837.8192,BACI exports (ASSUMED rule),0.0000,837.8192,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2019,reported,ZAF,59.0649,BACI exports (ASSUMED rule),8025.2163,59.0649,8025.2163,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,reported,KOR,0.5699,BACI exports (ASSUMED rule),111847.2796,0.5699,111847.2796,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0495,,good
+2019,reported,PRK,0.0000,BACI exports (ASSUMED rule),1382.4658,0.0000,1382.4658,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,reported,TWN,0.0010,BACI exports (ASSUMED rule),46458.0320,0.0010,46458.0320,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0231,,good
+2019,reported,TUR,17.6249,BACI exports (ASSUMED rule),1395.9964,17.6249,1395.9964,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.9445,,poor
+2019,reported,GBR,3183.3617,BACI exports (ASSUMED rule),29326.8088,3183.3617,29326.8088,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9948,-0.2090,,fair
+2019,reported,USA,83168.6845,BACI exports (ASSUMED rule),8060.1338,83168.6845,8060.1338,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.7169,,poor
+2019,reported,NORDIC,15542.0595,BACI exports (ASSUMED rule),26666.3024,15542.0595,26666.3024,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,23.3466,,poor
+2019,reported,BALTIC,68.7155,BACI exports (ASSUMED rule),3597.4438,68.7155,3597.4438,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0697,,good
+2019,reported,WEUR,3061.1308,BACI exports (ASSUMED rule),29204.3788,3061.1308,29204.3788,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2259,,fair
+2019,reported,SEUR,395.3683,BACI exports (ASSUMED rule),95079.3830,395.3683,95079.3830,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9920,0.1794,,fair
+2019,reported,EEUR,22.0592,BACI exports (ASSUMED rule),4326.4911,22.0592,4326.4911,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3712,,poor
+2019,reported,BALKAN,12.7746,BACI exports (ASSUMED rule),3916.7755,12.7746,3916.7755,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9394,-0.2861,,fair
+2019,reported,CASIA,0.0000,BACI exports (ASSUMED rule),24.0594,0.0000,24.0594,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8379,inf,,poor
+2019,reported,MEAST,223961.2223,BACI exports (ASSUMED rule),5662.6498,223961.2223,5662.6498,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8071,-0.9229,,poor
+2019,reported,SASIA,0.0005,BACI exports (ASSUMED rule),21941.5652,0.0005,21941.5652,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,reported,SEASIA,84542.4244,BACI exports (ASSUMED rule),25188.3108,84542.4244,25188.3108,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8799,0.5896,,poor
+2019,reported,EASIA,0.4914,BACI exports (ASSUMED rule),0.0002,0.4914,0.0002,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2019,reported,OCEANIA,24913.4914,BACI exports (ASSUMED rule),0.4038,24913.4914,0.4038,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0082,,,no use
+2019,reported,NAFR,41153.6734,BACI exports (ASSUMED rule),100.8314,41153.6734,100.8314,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2019,reported,WAFR,47435.4510,BACI exports (ASSUMED rule),14.6864,47435.4510,14.6864,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9885,inf,,poor
+2019,reported,CAFR,19480.0726,BACI exports (ASSUMED rule),9.9240,19480.0726,9.9240,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3212,,,no use
+2019,reported,EAFR,8134.1997,BACI exports (ASSUMED rule),4.3370,8134.1997,4.3370,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2019,reported,SAFR,1.2329,BACI exports (ASSUMED rule),37.4790,1.2329,37.4790,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,reported,CAMER,0.0000,BACI exports (ASSUMED rule),1132.7827,0.0000,1132.7827,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2019,reported,CARIB,27688.0631,BACI exports (ASSUMED rule),1725.3107,27688.0631,1725.3107,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9519,inf,,poor
+2019,reported,ANDEAN,10038.9591,BACI exports (ASSUMED rule),382.5261,10038.9591,382.5261,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9633,,,unchecked
+2019,reported,SCONE,28.6422,BACI exports (ASSUMED rule),10028.7693,28.6422,10028.7693,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6557,0.0152,,unchecked
+2020,corrected,AUS,209451.1471,BACI exports (ASSUMED rule),168.8162,209451.1471,168.8162,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,corrected,BRA,161.6098,BACI exports (ASSUMED rule),2439.1359,161.6098,2439.1359,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,corrected,CAN,18.4476,BACI exports (ASSUMED rule),1548.1107,18.4476,1548.1107,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1011,,good
+2020,corrected,CHN,162.2261,BACI exports (ASSUMED rule),178377.1311,162.2261,178377.1311,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0427,,good
+2020,corrected,FRA,2232.2355,BACI exports (ASSUMED rule),26990.1908,2232.2355,26990.1908,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1867,,fair
+2020,corrected,DEU,1098.0486,BACI exports (ASSUMED rule),299.1262,1098.0486,299.1262,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,corrected,IND,13.0075,BACI exports (ASSUMED rule),71223.2839,13.0075,71223.2839,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1146,,good
+2020,corrected,IDN,32632.1648,BACI exports (ASSUMED rule),0.0413,32632.1648,0.0413,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,corrected,JPN,183.3649,BACI exports (ASSUMED rule),204341.6971,183.3649,204341.6971,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0356,,good
+2020,corrected,MEX,0.0000,BACI exports (ASSUMED rule),2509.8279,0.0000,2509.8279,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,corrected,RUS,64068.1352,BACI exports (ASSUMED rule),0.2084,64068.1352,0.2084,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,corrected,SAU,0.0000,BACI exports (ASSUMED rule),0.0032,0.0000,0.0032,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,corrected,ZAF,95.2660,BACI exports (ASSUMED rule),1762.1210,95.2660,1762.1210,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,corrected,KOR,156.8235,BACI exports (ASSUMED rule),109502.1397,156.8235,109502.1397,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0352,,good
+2020,corrected,PRK,0.0000,BACI exports (ASSUMED rule),915.1858,0.0000,915.1858,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,corrected,TWN,0.0100,BACI exports (ASSUMED rule),48696.6585,0.0100,48696.6585,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0044,,good
+2020,corrected,TUR,0.0524,BACI exports (ASSUMED rule),6937.5203,0.0524,6937.5203,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7672,,poor
+2020,corrected,GBR,1412.3605,BACI exports (ASSUMED rule),19708.6548,1412.3605,19708.6548,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.4589,,poor
+2020,corrected,USA,114335.7338,BACI exports (ASSUMED rule),6080.1509,114335.7338,6080.1509,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.2116,,poor
+2020,corrected,NORDIC,5065.6396,BACI exports (ASSUMED rule),3836.9673,5065.6396,3836.9673,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,2.7781,,poor
+2020,corrected,BALTIC,104.6517,BACI exports (ASSUMED rule),2420.0956,104.6517,2420.0956,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3617,,poor
+2020,corrected,WEUR,4040.9342,BACI exports (ASSUMED rule),24435.9434,4040.9342,24435.9434,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3709,,poor
+2020,corrected,SEUR,560.2200,BACI exports (ASSUMED rule),74705.5063,560.2200,74705.5063,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9975,-0.0162,,good
+2020,corrected,EEUR,8.2679,BACI exports (ASSUMED rule),2461.0815,8.2679,2461.0815,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6746,,poor
+2020,corrected,BALKAN,804.1892,BACI exports (ASSUMED rule),2131.4786,804.1892,2131.4786,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9979,-0.6425,,poor
+2020,corrected,CASIA,0.0000,BACI exports (ASSUMED rule),8.9369,0.0000,8.9369,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5333,,,no use
+2020,corrected,MEAST,201865.3545,BACI exports (ASSUMED rule),6834.3533,201865.3545,6834.3533,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7743,inf,,unchecked
+2020,corrected,SASIA,0.0000,BACI exports (ASSUMED rule),20178.0216,0.0000,20178.0216,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,corrected,SEASIA,76852.0408,BACI exports (ASSUMED rule),29485.2334,76852.0408,29485.2334,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9798,0.0117,,good
+2020,corrected,EASIA,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,corrected,OCEANIA,25593.2368,BACI exports (ASSUMED rule),0.7332,25593.2368,0.7332,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,corrected,NAFR,22951.0974,BACI exports (ASSUMED rule),0.1937,22951.0974,0.1937,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,corrected,WAFR,44550.9784,BACI exports (ASSUMED rule),0.2567,44550.9784,0.2567,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,corrected,CAFR,19014.8046,BACI exports (ASSUMED rule),0.5241,19014.8046,0.5241,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3100,,,no use
+2020,corrected,EAFR,1761.8723,BACI exports (ASSUMED rule),9.9179,1761.8723,9.9179,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,corrected,SAFR,0.0000,BACI exports (ASSUMED rule),71.1639,0.0000,71.1639,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),672.1282,0.0000,672.1282,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,corrected,CARIB,22177.0309,BACI exports (ASSUMED rule),2593.5357,22177.0309,2593.5357,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9386,inf,,poor
+2020,corrected,ANDEAN,9542.8145,BACI exports (ASSUMED rule),792.4099,9542.8145,792.4099,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9084,,,unchecked
+2020,corrected,SCONE,441.4038,BACI exports (ASSUMED rule),9216.6850,441.4038,9216.6850,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7522,0.0037,,unchecked
+2020,reported,AUS,209451.1361,BACI exports (ASSUMED rule),181.8828,209451.1361,181.8828,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,reported,BRA,161.6014,BACI exports (ASSUMED rule),2758.8565,161.6014,2758.8565,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,reported,CAN,18.4476,BACI exports (ASSUMED rule),1565.2794,18.4476,1565.2794,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0911,,good
+2020,reported,CHN,160.4013,BACI exports (ASSUMED rule),179159.4096,160.4013,179159.4096,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0385,,good
+2020,reported,FRA,2246.0749,BACI exports (ASSUMED rule),33282.0920,2246.0749,33282.0920,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0029,,good
+2020,reported,DEU,603.4985,BACI exports (ASSUMED rule),296.9696,603.4985,296.9696,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,reported,IND,12.8800,BACI exports (ASSUMED rule),71202.7516,12.8800,71202.7516,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1142,,good
+2020,reported,IDN,32632.0914,BACI exports (ASSUMED rule),0.0413,32632.0914,0.0413,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,reported,JPN,183.3649,BACI exports (ASSUMED rule),204341.6971,183.3649,204341.6971,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0356,,good
+2020,reported,MEX,0.0000,BACI exports (ASSUMED rule),2674.5711,0.0000,2674.5711,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,reported,RUS,80848.1760,BACI exports (ASSUMED rule),0.0000,80848.1760,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,reported,SAU,0.0000,BACI exports (ASSUMED rule),0.0032,0.0000,0.0032,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,reported,ZAF,57.2520,BACI exports (ASSUMED rule),7839.1007,57.2520,7839.1007,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2020,reported,KOR,156.4170,BACI exports (ASSUMED rule),109502.1397,156.4170,109502.1397,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0352,,good
+2020,reported,PRK,0.0000,BACI exports (ASSUMED rule),915.1858,0.0000,915.1858,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,reported,TWN,0.0100,BACI exports (ASSUMED rule),49305.6105,0.0100,49305.6105,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0170,,good
+2020,reported,TUR,0.0524,BACI exports (ASSUMED rule),7076.2180,0.0524,7076.2180,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7626,,poor
+2020,reported,GBR,2329.2854,BACI exports (ASSUMED rule),38118.9940,2329.2854,38118.9940,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0466,,good
+2020,reported,USA,115952.1231,BACI exports (ASSUMED rule),6173.8941,115952.1231,6173.8941,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.2457,,poor
+2020,reported,NORDIC,8102.0767,BACI exports (ASSUMED rule),2572.5607,8102.0767,2572.5607,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.8227,,poor
+2020,reported,BALTIC,104.9090,BACI exports (ASSUMED rule),4023.6076,104.9090,4023.6076,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0578,,good
+2020,reported,WEUR,3524.6004,BACI exports (ASSUMED rule),32259.0720,3524.6004,32259.0720,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1698,,fair
+2020,reported,SEUR,568.1159,BACI exports (ASSUMED rule),80822.1307,568.1159,80822.1307,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9977,0.0641,,good
+2020,reported,EEUR,21.6146,BACI exports (ASSUMED rule),3172.3966,21.6146,3172.3966,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.5806,,poor
+2020,reported,BALKAN,771.4933,BACI exports (ASSUMED rule),4320.0100,771.4933,4320.0100,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9988,-0.2772,,fair
+2020,reported,CASIA,0.0000,BACI exports (ASSUMED rule),13.3916,0.0000,13.3916,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6113,inf,,unchecked
+2020,reported,MEAST,220215.9302,BACI exports (ASSUMED rule),7472.8898,220215.9302,7472.8898,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7878,inf,,unchecked
+2020,reported,SASIA,0.0000,BACI exports (ASSUMED rule),20178.0208,0.0000,20178.0208,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,reported,SEASIA,76965.5108,BACI exports (ASSUMED rule),29962.0667,76965.5108,29962.0667,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9799,0.0289,,good
+2020,reported,EASIA,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,reported,OCEANIA,25593.2368,BACI exports (ASSUMED rule),0.6796,25593.2368,0.6796,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,reported,NAFR,23015.5861,BACI exports (ASSUMED rule),0.0008,23015.5861,0.0008,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,reported,WAFR,46107.9163,BACI exports (ASSUMED rule),0.0255,46107.9163,0.0255,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2020,reported,CAFR,21527.9661,BACI exports (ASSUMED rule),0.1187,21527.9661,0.1187,0.0000,derived LNG use vs JODI-Gas LNG imports,0.2786,,,no use
+2020,reported,EAFR,7838.9608,BACI exports (ASSUMED rule),9.4026,7838.9608,9.4026,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2020,reported,SAFR,0.0000,BACI exports (ASSUMED rule),47.9194,0.0000,47.9194,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,reported,CAMER,0.0000,BACI exports (ASSUMED rule),657.6500,0.0000,657.6500,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2020,reported,CARIB,24079.9631,BACI exports (ASSUMED rule),2684.6053,24079.9631,2684.6053,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9300,inf,,poor
+2020,reported,ANDEAN,10429.9158,BACI exports (ASSUMED rule),810.8672,10429.9158,810.8672,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9141,,,unchecked
+2020,reported,SCONE,593.2030,BACI exports (ASSUMED rule),10871.6984,593.2030,10871.6984,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6337,0.0037,,unchecked
+2021,corrected,AUS,215911.0696,BACI exports (ASSUMED rule),17.8677,215911.0696,17.8677,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,BRA,173.3607,BACI exports (ASSUMED rule),17099.4021,173.3607,17099.4021,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,corrected,CAN,2.9458,BACI exports (ASSUMED rule),941.0662,2.9458,941.0662,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3269,,poor
+2021,corrected,CHN,72.3488,BACI exports (ASSUMED rule),217024.2132,72.3488,217024.2132,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0295,,good
+2021,corrected,FRA,2647.0149,BACI exports (ASSUMED rule),38577.4061,2647.0149,38577.4061,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2369,,fair
+2021,corrected,DEU,324.5660,BACI exports (ASSUMED rule),1367.1626,324.5660,1367.1626,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,IND,2.2470,BACI exports (ASSUMED rule),66992.1532,2.2470,66992.1532,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0817,,good
+2021,corrected,IDN,29724.1987,BACI exports (ASSUMED rule),305.1254,29724.1987,305.1254,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,JPN,103.5489,BACI exports (ASSUMED rule),203215.7047,103.5489,203215.7047,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0388,,good
+2021,corrected,MEX,0.1141,BACI exports (ASSUMED rule),854.8269,0.1141,854.8269,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,RUS,78181.8330,BACI exports (ASSUMED rule),132.4855,78181.8330,132.4855,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,SAU,0.0000,BACI exports (ASSUMED rule),2.8101,0.0000,2.8101,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2021,corrected,ZAF,47.6115,BACI exports (ASSUMED rule),1312.4294,47.6115,1312.4294,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,KOR,717.8595,BACI exports (ASSUMED rule),127082.8878,717.8595,127082.8878,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0558,,good
+2021,corrected,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2021,corrected,TWN,0.0621,BACI exports (ASSUMED rule),51724.4496,0.0621,51724.4496,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0285,,good
+2021,corrected,TUR,254.0539,BACI exports (ASSUMED rule),20221.6302,254.0539,20221.6302,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2766,,fair
+2021,corrected,GBR,2863.2709,BACI exports (ASSUMED rule),29466.5605,2863.2709,29466.5605,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0305,,good
+2021,corrected,USA,172062.1897,BACI exports (ASSUMED rule),7151.5356,172062.1897,7151.5356,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,4.9005,,poor
+2021,corrected,NORDIC,89.0634,BACI exports (ASSUMED rule),1777.6129,89.0634,1777.6129,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.3009,,poor
+2021,corrected,BALTIC,181.9535,BACI exports (ASSUMED rule),3461.5358,181.9535,3461.5358,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1863,,fair
+2021,corrected,WEUR,4196.5656,BACI exports (ASSUMED rule),23708.1357,4196.5656,23708.1357,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3632,,poor
+2021,corrected,SEUR,3241.5054,BACI exports (ASSUMED rule),76109.2316,3241.5054,76109.2316,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9927,0.0768,,good
+2021,corrected,EEUR,19.0735,BACI exports (ASSUMED rule),2747.2500,19.0735,2747.2500,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6574,,poor
+2021,corrected,BALKAN,14.0024,BACI exports (ASSUMED rule),8598.6095,14.0024,8598.6095,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9987,0.1229,,good
+2021,corrected,CASIA,0.6899,BACI exports (ASSUMED rule),206.6686,0.6899,206.6686,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9772,inf,,poor
+2021,corrected,MEAST,242328.4178,BACI exports (ASSUMED rule),4220.6709,242328.4178,4220.6709,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6899,-0.8381,,unchecked
+2021,corrected,SASIA,0.0003,BACI exports (ASSUMED rule),25478.4972,0.0003,25478.4972,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,corrected,SEASIA,79863.2737,BACI exports (ASSUMED rule),30967.6871,79863.2737,30967.6871,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9910,0.1607,,fair
+2021,corrected,EASIA,0.0238,BACI exports (ASSUMED rule),355.2311,0.0238,355.2311,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,corrected,OCEANIA,23864.7820,BACI exports (ASSUMED rule),1.5249,23864.7820,1.5249,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0001,,,no use
+2021,corrected,NAFR,37530.2800,BACI exports (ASSUMED rule),0.1900,37530.2800,0.1900,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2021,corrected,WAFR,37399.4719,BACI exports (ASSUMED rule),11.9400,37399.4719,11.9400,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9959,,,unchecked
+2021,corrected,CAFR,23539.8376,BACI exports (ASSUMED rule),3.8459,23539.8376,3.8459,0.0000,derived LNG use vs JODI-Gas LNG imports,0.2926,,,no use
+2021,corrected,EAFR,1324.8181,BACI exports (ASSUMED rule),9.7236,1324.8181,9.7236,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2021,corrected,SAFR,0.0000,BACI exports (ASSUMED rule),44.3736,0.0000,44.3736,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),436.0997,0.0000,436.0997,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,corrected,CARIB,16513.5335,BACI exports (ASSUMED rule),3142.8338,16513.5335,3142.8338,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9291,inf,,poor
+2021,corrected,ANDEAN,7503.7711,BACI exports (ASSUMED rule),122.3584,7503.7711,122.3584,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9840,,,unchecked
+2021,corrected,SCONE,0.9441,BACI exports (ASSUMED rule),15806.5656,0.9441,15806.5656,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5572,0.1593,,unchecked
+2021,reported,AUS,212544.1721,BACI exports (ASSUMED rule),17.4630,212544.1721,17.4630,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,BRA,166.6360,BACI exports (ASSUMED rule),17099.4021,166.6360,17099.4021,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,reported,CAN,4.6867,BACI exports (ASSUMED rule),2026.2284,4.6867,2026.2284,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.4492,,poor
+2021,reported,CHN,71.5002,BACI exports (ASSUMED rule),216517.9091,71.5002,216517.9091,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0271,,good
+2021,reported,FRA,2645.9299,BACI exports (ASSUMED rule),38577.4061,2645.9299,38577.4061,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2369,,fair
+2021,reported,DEU,324.3480,BACI exports (ASSUMED rule),1276.5352,324.3480,1276.5352,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,IND,2.2205,BACI exports (ASSUMED rule),66658.1457,2.2205,66658.1457,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0763,,good
+2021,reported,IDN,30156.6671,BACI exports (ASSUMED rule),305.1745,30156.6671,305.1745,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,JPN,103.5489,BACI exports (ASSUMED rule),202696.0446,103.5489,202696.0446,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0361,,good
+2021,reported,MEX,0.1141,BACI exports (ASSUMED rule),1326.6339,0.1141,1326.6339,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,RUS,83565.3128,BACI exports (ASSUMED rule),41.5628,83565.3128,41.5628,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,SAU,0.0000,BACI exports (ASSUMED rule),2.1741,0.0000,2.1741,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2021,reported,ZAF,45.5237,BACI exports (ASSUMED rule),7860.5483,45.5237,7860.5483,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,KOR,328.1332,BACI exports (ASSUMED rule),125482.7570,328.1332,125482.7570,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0425,,good
+2021,reported,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2021,reported,TWN,0.0101,BACI exports (ASSUMED rule),52681.8346,0.0101,52681.8346,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0106,,good
+2021,reported,TUR,253.2027,BACI exports (ASSUMED rule),40236.6192,253.2027,40236.6192,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.4395,,poor
+2021,reported,GBR,2835.8124,BACI exports (ASSUMED rule),29776.9312,2835.8124,29776.9312,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0414,,good
+2021,reported,USA,172049.3130,BACI exports (ASSUMED rule),7106.8874,172049.3130,7106.8874,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,4.8636,,poor
+2021,reported,NORDIC,84.7820,BACI exports (ASSUMED rule),1764.8470,84.7820,1764.8470,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2935,,fair
+2021,reported,BALTIC,180.8257,BACI exports (ASSUMED rule),3233.2331,180.8257,3233.2331,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0890,,good
+2021,reported,WEUR,3605.8807,BACI exports (ASSUMED rule),25393.0450,3605.8807,25393.0450,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3182,,poor
+2021,reported,SEUR,3151.5183,BACI exports (ASSUMED rule),74441.5051,3151.5183,74441.5051,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9925,0.0531,,good
+2021,reported,EEUR,21.3145,BACI exports (ASSUMED rule),2726.9969,21.3145,2726.9969,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6599,,poor
+2021,reported,BALKAN,14.6239,BACI exports (ASSUMED rule),7830.0424,14.6239,7830.0424,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9987,0.0225,,good
+2021,reported,CASIA,0.0000,BACI exports (ASSUMED rule),693.1980,0.0000,693.1980,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9873,inf,,poor
+2021,reported,MEAST,262146.5168,BACI exports (ASSUMED rule),4273.7579,262146.5168,4273.7579,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5735,-0.8381,,unchecked
+2021,reported,SASIA,0.0000,BACI exports (ASSUMED rule),25783.7914,0.0000,25783.7914,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,reported,SEASIA,78487.7146,BACI exports (ASSUMED rule),27092.1550,78487.7146,27092.1550,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9874,0.0251,,good
+2021,reported,EASIA,0.0001,BACI exports (ASSUMED rule),921.3945,0.0001,921.3945,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2021,reported,OCEANIA,23540.9910,BACI exports (ASSUMED rule),3.1282,23540.9910,3.1282,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0001,,,no use
+2021,reported,NAFR,35849.3259,BACI exports (ASSUMED rule),0.0023,35849.3259,0.0023,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2021,reported,WAFR,37704.7728,BACI exports (ASSUMED rule),11.8377,37704.7728,11.8377,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9960,,,unchecked
+2021,reported,CAFR,20426.3939,BACI exports (ASSUMED rule),3.6033,20426.3939,3.6033,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3276,,,no use
+2021,reported,EAFR,7924.7263,BACI exports (ASSUMED rule),7.5015,7924.7263,7.5015,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2021,reported,SAFR,0.0000,BACI exports (ASSUMED rule),44.3615,0.0000,44.3615,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,reported,CAMER,0.0000,BACI exports (ASSUMED rule),436.0997,0.0000,436.0997,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2021,reported,CARIB,17437.1540,BACI exports (ASSUMED rule),3142.8312,17437.1540,3142.8312,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9324,inf,,poor
+2021,reported,ANDEAN,7747.8753,BACI exports (ASSUMED rule),122.3365,7747.8753,122.3365,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9845,,,unchecked
+2021,reported,SCONE,0.9441,BACI exports (ASSUMED rule),15806.5656,0.9441,15806.5656,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5572,0.1593,,unchecked
+2022,corrected,AUS,220602.4311,BACI exports (ASSUMED rule),6.7423,220602.4311,6.7423,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,,,no use
+2022,corrected,BRA,8.7444,BACI exports (ASSUMED rule),7472.8326,8.7444,7472.8326,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,corrected,CAN,0.3342,BACI exports (ASSUMED rule),1023.8709,0.3342,1023.8709,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.3463,,poor
+2022,corrected,CHN,2412.9841,BACI exports (ASSUMED rule),173475.9163,2412.9841,173475.9163,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0218,,good
+2022,corrected,FRA,1806.7043,BACI exports (ASSUMED rule),70966.2258,1806.7043,70966.2258,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1226,,good
+2022,corrected,DEU,251.3626,BACI exports (ASSUMED rule),2149.1086,251.3626,2149.1086,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,corrected,IND,4.8735,BACI exports (ASSUMED rule),53743.5576,4.8735,53743.5576,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0734,,good
+2022,corrected,IDN,30176.6003,BACI exports (ASSUMED rule),850.2042,30176.6003,850.2042,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,corrected,JPN,0.0509,BACI exports (ASSUMED rule),191217.1975,0.0509,191217.1975,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0089,,good
+2022,corrected,MEX,0.0000,BACI exports (ASSUMED rule),539.6106,0.0000,539.6106,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,corrected,RUS,82898.9639,BACI exports (ASSUMED rule),623.8192,82898.9639,623.8192,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,corrected,SAU,91.6145,BACI exports (ASSUMED rule),0.1786,91.6145,0.1786,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2022,corrected,ZAF,31.1691,BACI exports (ASSUMED rule),1109.4951,31.1691,1109.4951,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,corrected,KOR,123.5815,BACI exports (ASSUMED rule),130287.3287,123.5815,130287.3287,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0793,,good
+2022,corrected,PRK,0.0000,BACI exports (ASSUMED rule),137.2545,0.0000,137.2545,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,corrected,TWN,0.0006,BACI exports (ASSUMED rule),54529.6294,0.0006,54529.6294,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0025,,good
+2022,corrected,TUR,188.9359,BACI exports (ASSUMED rule),11438.5214,188.9359,11438.5214,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6193,,poor
+2022,corrected,GBR,2647.2424,BACI exports (ASSUMED rule),52779.2531,2647.2424,52779.2531,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0402,,good
+2022,corrected,USA,190849.0576,BACI exports (ASSUMED rule),4136.8187,190849.0576,4136.8187,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.9174,,poor
+2022,corrected,NORDIC,8374.0978,BACI exports (ASSUMED rule),1300.7675,8374.0978,1300.7675,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.8263,,poor
+2022,corrected,BALTIC,96.1012,BACI exports (ASSUMED rule),8046.0254,96.1012,8046.0254,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.3379,,poor
+2022,corrected,WEUR,2408.1666,BACI exports (ASSUMED rule),56598.5810,2408.1666,56598.5810,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1973,,fair
+2022,corrected,SEUR,3978.0838,BACI exports (ASSUMED rule),92024.6321,3978.0838,92024.6321,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9976,-0.0411,,good
+2022,corrected,EEUR,258.5593,BACI exports (ASSUMED rule),4513.2629,258.5593,4513.2629,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6305,,poor
+2022,corrected,BALKAN,90.6738,BACI exports (ASSUMED rule),19202.7285,90.6738,19202.7285,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9996,0.4556,,poor
+2022,corrected,CASIA,0.0000,BACI exports (ASSUMED rule),14.7101,0.0000,14.7101,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8309,inf,,poor
+2022,corrected,MEAST,237281.6969,BACI exports (ASSUMED rule),3325.2102,237281.6969,3325.2102,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7542,-0.8732,,unchecked
+2022,corrected,SASIA,0.0000,BACI exports (ASSUMED rule),11322.9987,0.0000,11322.9987,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,corrected,SEASIA,81504.8453,BACI exports (ASSUMED rule),33872.8989,81504.8453,33872.8989,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9936,0.0910,,good
+2022,corrected,EASIA,0.0000,BACI exports (ASSUMED rule),98.4520,0.0000,98.4520,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,corrected,OCEANIA,22830.4619,BACI exports (ASSUMED rule),0.9011,22830.4619,0.9011,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2022,corrected,NAFR,35394.9212,BACI exports (ASSUMED rule),4514.6560,35394.9212,4514.6560,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,corrected,WAFR,27566.2865,BACI exports (ASSUMED rule),0.0694,27566.2865,0.0694,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9955,,,no use
+2022,corrected,CAFR,26658.2246,BACI exports (ASSUMED rule),0.0980,26658.2246,0.0980,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3321,,,no use
+2022,corrected,EAFR,1537.9726,BACI exports (ASSUMED rule),5.1193,1537.9726,5.1193,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2022,corrected,SAFR,0.0018,BACI exports (ASSUMED rule),28.2096,0.0018,28.2096,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,corrected,CAMER,528.2338,BACI exports (ASSUMED rule),804.2652,528.2338,804.2652,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,corrected,CARIB,17844.5551,BACI exports (ASSUMED rule),4335.4974,17844.5551,4335.4974,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7429,,,unchecked
+2022,corrected,ANDEAN,9241.7722,BACI exports (ASSUMED rule),284.2896,9241.7722,284.2896,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9702,,,unchecked
+2022,corrected,SCONE,479.4632,BACI exports (ASSUMED rule),11387.8305,479.4632,11387.8305,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5880,-0.0136,,unchecked
+2022,reported,AUS,194295.4854,BACI exports (ASSUMED rule),20.1314,194295.4854,20.1314,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,BRA,8.7352,BACI exports (ASSUMED rule),8417.7729,8.7352,8417.7729,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,reported,CAN,1.4209,BACI exports (ASSUMED rule),2110.0589,1.4209,2110.0589,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.7746,,poor
+2022,reported,CHN,1538.2888,BACI exports (ASSUMED rule),172943.4026,1538.2888,172943.4026,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0187,,good
+2022,reported,FRA,1418.4514,BACI exports (ASSUMED rule),71046.4467,1418.4514,71046.4467,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1239,,good
+2022,reported,DEU,251.2686,BACI exports (ASSUMED rule),2149.1086,251.2686,2149.1086,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,IND,4.8735,BACI exports (ASSUMED rule),55701.6462,4.8735,55701.6462,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0397,,good
+2022,reported,IDN,30788.0592,BACI exports (ASSUMED rule),850.1794,30788.0592,850.1794,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,JPN,0.0412,BACI exports (ASSUMED rule),197084.6270,0.0412,197084.6270,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0399,,good
+2022,reported,MEX,0.0000,BACI exports (ASSUMED rule),1362.5533,0.0000,1362.5533,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,RUS,82918.8085,BACI exports (ASSUMED rule),623.8192,82918.8085,623.8192,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,reported,SAU,91.6145,BACI exports (ASSUMED rule),0.0060,91.6145,0.0060,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2022,reported,ZAF,50.8641,BACI exports (ASSUMED rule),7672.9346,50.8641,7672.9346,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,KOR,56.4792,BACI exports (ASSUMED rule),127082.5029,56.4792,127082.5029,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0528,,good
+2022,reported,PRK,0.0000,BACI exports (ASSUMED rule),137.2545,0.0000,137.2545,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,reported,TWN,0.0000,BACI exports (ASSUMED rule),17688.1390,0.0000,17688.1390,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6764,,poor
+2022,reported,TUR,188.9534,BACI exports (ASSUMED rule),20516.5760,188.9534,20516.5760,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.3171,,poor
+2022,reported,GBR,2825.4178,BACI exports (ASSUMED rule),52531.2527,2825.4178,52531.2527,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0353,,good
+2022,reported,USA,192783.5994,BACI exports (ASSUMED rule),3555.4066,192783.5994,3555.4066,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.5073,,poor
+2022,reported,NORDIC,6892.0828,BACI exports (ASSUMED rule),1247.1578,6892.0828,1247.1578,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.5430,,poor
+2022,reported,BALTIC,58.9674,BACI exports (ASSUMED rule),5977.3348,58.9674,5977.3348,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0051,,good
+2022,reported,WEUR,2209.5247,BACI exports (ASSUMED rule),56916.7951,2209.5247,56916.7951,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1928,,fair
+2022,reported,SEUR,3319.6309,BACI exports (ASSUMED rule),101494.6450,3319.6309,101494.6450,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9982,0.0576,,good
+2022,reported,EEUR,258.5656,BACI exports (ASSUMED rule),4373.6054,258.5656,4373.6054,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6424,,poor
+2022,reported,BALKAN,89.1071,BACI exports (ASSUMED rule),11193.4335,89.1071,11193.4335,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9996,-0.1515,,fair
+2022,reported,CASIA,0.0000,BACI exports (ASSUMED rule),39.9282,0.0000,39.9282,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9380,inf,,poor
+2022,reported,MEAST,238869.2864,BACI exports (ASSUMED rule),1874.1899,238869.2864,1874.1899,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6964,-0.9740,,unchecked
+2022,reported,SASIA,0.0000,BACI exports (ASSUMED rule),11835.0719,0.0000,11835.0719,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,reported,SEASIA,80613.1655,BACI exports (ASSUMED rule),34357.0416,80613.1655,34357.0416,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9936,0.1038,,good
+2022,reported,EASIA,0.0000,BACI exports (ASSUMED rule),476.3918,0.0000,476.3918,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,OCEANIA,26955.9683,BACI exports (ASSUMED rule),5.8921,26955.9683,5.8921,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2022,reported,NAFR,35108.1510,BACI exports (ASSUMED rule),4514.6271,35108.1510,4514.6271,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2022,reported,WAFR,30151.4684,BACI exports (ASSUMED rule),0.1133,30151.4684,0.1133,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9982,,,no use
+2022,reported,CAFR,24840.4874,BACI exports (ASSUMED rule),0.0887,24840.4874,0.0887,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3225,,,no use
+2022,reported,EAFR,8080.7417,BACI exports (ASSUMED rule),7.0609,8080.7417,7.0609,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2022,reported,SAFR,0.0014,BACI exports (ASSUMED rule),47.9122,0.0014,47.9122,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,reported,CAMER,528.2338,BACI exports (ASSUMED rule),1416.1225,528.2338,1416.1225,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2022,reported,CARIB,18151.8454,BACI exports (ASSUMED rule),4475.2344,18151.8454,4475.2344,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7134,,,unchecked
+2022,reported,ANDEAN,9363.9178,BACI exports (ASSUMED rule),191.1986,9363.9178,191.1986,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9800,,,unchecked
+2022,reported,SCONE,311.0967,BACI exports (ASSUMED rule),11086.9403,311.0967,11086.9403,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5974,-0.0136,,unchecked
+2023,corrected,AUS,212021.1104,BACI exports (ASSUMED rule),15.9616,212021.1104,15.9616,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,corrected,BRA,204.2062,BACI exports (ASSUMED rule),1651.5519,204.2062,1651.5519,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,corrected,CAN,6.4759,BACI exports (ASSUMED rule),321.2389,6.4759,321.2389,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.7631,,poor
+2023,corrected,CHN,4064.9392,BACI exports (ASSUMED rule),194443.0745,4064.9392,194443.0745,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0053,,good
+2023,corrected,FRA,79.1233,BACI exports (ASSUMED rule),64160.5940,79.1233,64160.5940,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1969,,fair
+2023,corrected,DEU,232.5720,BACI exports (ASSUMED rule),9946.7062,232.5720,9946.7062,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2338,,fair
+2023,corrected,IND,9.3803,BACI exports (ASSUMED rule),59870.4087,9.3803,59870.4087,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1133,,good
+2023,corrected,IDN,32209.1833,BACI exports (ASSUMED rule),121.9771,32209.1833,121.9771,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,corrected,JPN,20.1577,BACI exports (ASSUMED rule),181052.1667,20.1577,181052.1667,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0397,,good
+2023,corrected,MEX,0.0431,BACI exports (ASSUMED rule),1352.7987,0.0431,1352.7987,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,corrected,RUS,80141.4866,BACI exports (ASSUMED rule),0.0000,80141.4866,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2023,corrected,SAU,453.1017,BACI exports (ASSUMED rule),0.3854,453.1017,0.3854,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2023,corrected,ZAF,40.1293,BACI exports (ASSUMED rule),1704.2831,40.1293,1704.2831,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,corrected,KOR,27.1501,BACI exports (ASSUMED rule),122934.9487,27.1501,122934.9487,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0223,,good
+2023,corrected,PRK,0.0000,BACI exports (ASSUMED rule),1254.4575,0.0000,1254.4575,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,corrected,TWN,0.0475,BACI exports (ASSUMED rule),46897.2577,0.0475,46897.2577,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1403,,good
+2023,corrected,TUR,381.2597,BACI exports (ASSUMED rule),8852.3573,381.2597,8852.3573,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6457,,poor
+2023,corrected,GBR,4197.8258,BACI exports (ASSUMED rule),39888.6240,4197.8258,39888.6240,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0386,,good
+2023,corrected,USA,202618.9175,BACI exports (ASSUMED rule),6793.8396,202618.9175,6793.8396,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,6.9409,,poor
+2023,corrected,NORDIC,11247.9707,BACI exports (ASSUMED rule),3750.2452,11247.9707,3750.2452,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9998,0.0981,,good
+2023,corrected,BALTIC,169.0279,BACI exports (ASSUMED rule),6381.0503,169.0279,6381.0503,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0761,,good
+2023,corrected,WEUR,2199.3466,BACI exports (ASSUMED rule),65399.2451,2199.3466,65399.2451,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2016,,fair
+2023,corrected,SEUR,2712.8933,BACI exports (ASSUMED rule),89999.6333,2712.8933,89999.6333,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9825,-0.0143,,good
+2023,corrected,EEUR,243.7765,BACI exports (ASSUMED rule),3957.2046,243.7765,3957.2046,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6442,,poor
+2023,corrected,BALKAN,50.1868,BACI exports (ASSUMED rule),13025.5677,50.1868,13025.5677,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9991,0.1712,,fair
+2023,corrected,CASIA,0.0000,BACI exports (ASSUMED rule),13.1939,0.0000,13.1939,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0023,,,unchecked
+2023,corrected,MEAST,233468.6242,BACI exports (ASSUMED rule),4586.7160,233468.6242,4586.7160,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7655,-0.8156,,unchecked
+2023,corrected,SASIA,0.0000,BACI exports (ASSUMED rule),18169.2681,0.0000,18169.2681,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,corrected,SEASIA,78737.1488,BACI exports (ASSUMED rule),46513.2332,78737.1488,46513.2332,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9868,0.0381,,good
+2023,corrected,EASIA,0.0000,BACI exports (ASSUMED rule),1002.7647,0.0000,1002.7647,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0548,,good
+2023,corrected,OCEANIA,24928.5465,BACI exports (ASSUMED rule),0.5250,24928.5465,0.5250,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0001,,,no use
+2023,corrected,NAFR,41848.1877,BACI exports (ASSUMED rule),9928.2192,41848.1877,9928.2192,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,corrected,WAFR,33043.4708,BACI exports (ASSUMED rule),12.0905,33043.4708,12.0905,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9785,,,unchecked
+2023,corrected,CAFR,22409.6314,BACI exports (ASSUMED rule),16.9905,22409.6314,16.9905,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3250,,,unchecked
+2023,corrected,EAFR,9512.5224,BACI exports (ASSUMED rule),7.6063,9512.5224,7.6063,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2023,corrected,SAFR,0.4746,BACI exports (ASSUMED rule),38.2834,0.4746,38.2834,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),1637.4297,0.0000,1637.4297,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,corrected,CARIB,17627.2077,BACI exports (ASSUMED rule),5642.0371,17627.2077,5642.0371,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8322,inf,,poor
+2023,corrected,ANDEAN,9792.1772,BACI exports (ASSUMED rule),1710.4097,9792.1772,1710.4097,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8513,,,unchecked
+2023,corrected,SCONE,78.5836,BACI exports (ASSUMED rule),11722.5409,78.5836,11722.5409,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5602,1.2288,,unchecked
+2023,reported,AUS,212021.0804,BACI exports (ASSUMED rule),15.8984,212021.0804,15.8984,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,reported,BRA,204.1988,BACI exports (ASSUMED rule),1651.5512,204.1988,1651.5512,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,reported,CAN,7.7377,BACI exports (ASSUMED rule),750.7043,7.7377,750.7043,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,3.1202,,poor
+2023,reported,CHN,2708.6085,BACI exports (ASSUMED rule),194443.0745,2708.6085,194443.0745,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0053,,good
+2023,reported,FRA,79.0720,BACI exports (ASSUMED rule),64148.9076,79.0720,64148.9076,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1967,,fair
+2023,reported,DEU,232.0468,BACI exports (ASSUMED rule),9697.9334,232.0468,9697.9334,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2530,,fair
+2023,reported,IND,2.2420,BACI exports (ASSUMED rule),59870.4087,2.2420,59870.4087,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1133,,good
+2023,reported,IDN,32840.8551,BACI exports (ASSUMED rule),121.9743,32840.8551,121.9743,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,reported,JPN,20.1577,BACI exports (ASSUMED rule),181052.1667,20.1577,181052.1667,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0397,,good
+2023,reported,MEX,0.0002,BACI exports (ASSUMED rule),2327.1120,0.0002,2327.1120,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,reported,RUS,80153.8822,BACI exports (ASSUMED rule),0.0000,80153.8822,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2023,reported,SAU,453.1017,BACI exports (ASSUMED rule),0.3854,453.1017,0.3854,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2023,reported,ZAF,40.1053,BACI exports (ASSUMED rule),8085.6432,40.1053,8085.6432,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,reported,KOR,27.0747,BACI exports (ASSUMED rule),121003.8130,27.0747,121003.8130,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0062,,good
+2023,reported,PRK,0.0000,BACI exports (ASSUMED rule),1254.4575,0.0000,1254.4575,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,reported,TWN,0.0475,BACI exports (ASSUMED rule),46897.2577,0.0475,46897.2577,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1403,,good
+2023,reported,TUR,381.2588,BACI exports (ASSUMED rule),8151.4598,381.2588,8151.4598,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6737,,poor
+2023,reported,GBR,4197.8393,BACI exports (ASSUMED rule),39540.8645,4197.8393,39540.8645,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0296,,good
+2023,reported,USA,202603.2973,BACI exports (ASSUMED rule),6793.8254,202603.2973,6793.8254,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,6.9409,,poor
+2023,reported,NORDIC,11247.8200,BACI exports (ASSUMED rule),3742.3620,11247.8200,3742.3620,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9999,0.0964,,good
+2023,reported,BALTIC,168.9750,BACI exports (ASSUMED rule),6380.8630,168.9750,6380.8630,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0760,,good
+2023,reported,WEUR,2248.8033,BACI exports (ASSUMED rule),64268.4020,2248.8033,64268.4020,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2155,,fair
+2023,reported,SEUR,2384.4553,BACI exports (ASSUMED rule),89867.6690,2384.4553,89867.6690,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9825,-0.0157,,good
+2023,reported,EEUR,243.7750,BACI exports (ASSUMED rule),3952.5061,243.7750,3952.5061,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6446,,poor
+2023,reported,BALKAN,50.3850,BACI exports (ASSUMED rule),10086.8321,50.3850,10086.8321,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9990,-0.0930,,good
+2023,reported,CASIA,0.0001,BACI exports (ASSUMED rule),25.5811,0.0001,25.5811,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0009,,,unchecked
+2023,reported,MEAST,231755.3412,BACI exports (ASSUMED rule),3482.2918,231755.3412,3482.2918,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7700,-0.8836,,unchecked
+2023,reported,SASIA,0.0000,BACI exports (ASSUMED rule),17979.9158,0.0000,17979.9158,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,reported,SEASIA,78730.1927,BACI exports (ASSUMED rule),45864.1899,78730.1927,45864.1899,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9868,0.0256,,good
+2023,reported,EASIA,0.0000,BACI exports (ASSUMED rule),980.5171,0.0000,980.5171,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0314,,good
+2023,reported,OCEANIA,24928.5466,BACI exports (ASSUMED rule),0.2167,24928.5466,0.2167,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0001,,,no use
+2023,reported,NAFR,39760.6780,BACI exports (ASSUMED rule),9927.3142,39760.6780,9927.3142,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2023,reported,WAFR,30865.0372,BACI exports (ASSUMED rule),12.0806,30865.0372,12.0806,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9812,,,unchecked
+2023,reported,CAFR,22409.6230,BACI exports (ASSUMED rule),16.5395,22409.6230,16.5395,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3250,,,unchecked
+2023,reported,EAFR,14206.8242,BACI exports (ASSUMED rule),7.5735,14206.8242,7.5735,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2023,reported,SAFR,0.1933,BACI exports (ASSUMED rule),38.1438,0.1933,38.1438,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,reported,CAMER,0.0000,BACI exports (ASSUMED rule),1637.4237,0.0000,1637.4237,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2023,reported,CARIB,17795.4758,BACI exports (ASSUMED rule),5642.0371,17795.4758,5642.0371,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8346,inf,,poor
+2023,reported,ANDEAN,10396.0096,BACI exports (ASSUMED rule),1710.3758,10396.0096,1710.3758,0.0000,derived LNG use vs JODI-Gas LNG imports,0.8587,,,unchecked
+2023,reported,SCONE,78.5836,BACI exports (ASSUMED rule),11813.0527,78.5836,11813.0527,0.0000,derived LNG use vs JODI-Gas LNG imports,0.5636,1.2597,,unchecked
+2024,corrected,AUS,215034.1279,BACI exports (ASSUMED rule),19.1528,215034.1279,19.1528,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,corrected,BRA,0.0246,BACI exports (ASSUMED rule),9108.9359,0.0246,9108.9359,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,corrected,CAN,1.5219,BACI exports (ASSUMED rule),1680.8638,1.5219,1680.8638,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.1223,,poor
+2024,corrected,CHN,2364.5521,BACI exports (ASSUMED rule),209241.7141,2364.5521,209241.7141,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0121,,good
+2024,corrected,FRA,426.8598,BACI exports (ASSUMED rule),55855.4787,426.8598,55855.4787,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2080,,fair
+2024,corrected,DEU,418.4781,BACI exports (ASSUMED rule),10164.8748,418.4781,10164.8748,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.1983,,fair
+2024,corrected,IND,18.6705,BACI exports (ASSUMED rule),74385.0696,18.6705,74385.0696,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1427,,good
+2024,corrected,IDN,32350.8305,BACI exports (ASSUMED rule),273.9372,32350.8305,273.9372,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,corrected,JPN,0.3568,BACI exports (ASSUMED rule),180171.5722,0.3568,180171.5722,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0399,,good
+2024,corrected,MEX,153.7692,BACI exports (ASSUMED rule),291.9723,153.7692,291.9723,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,corrected,RUS,85293.2427,BACI exports (ASSUMED rule),0.0000,85293.2427,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,corrected,SAU,0.0000,BACI exports (ASSUMED rule),0.9801,0.0000,0.9801,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,corrected,ZAF,70.5473,BACI exports (ASSUMED rule),1893.5563,70.5473,1893.5563,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,corrected,KOR,44.1259,BACI exports (ASSUMED rule),126632.0862,44.1259,126632.0862,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0140,,good
+2024,corrected,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,corrected,TWN,0.0000,BACI exports (ASSUMED rule),53417.2394,0.0000,53417.2394,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0746,,good
+2024,corrected,TUR,0.4165,BACI exports (ASSUMED rule),7176.5539,0.4165,7176.5539,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7006,,poor
+2024,corrected,GBR,2655.6472,BACI exports (ASSUMED rule),14414.5707,2655.6472,14414.5707,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2905,,fair
+2024,corrected,USA,200372.3469,BACI exports (ASSUMED rule),5645.0935,200372.3469,5645.0935,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,5.1335,,poor
+2024,corrected,NORDIC,9758.2576,BACI exports (ASSUMED rule),2307.2728,9758.2576,2307.2728,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9995,0.0430,,good
+2024,corrected,BALTIC,427.0457,BACI exports (ASSUMED rule),4958.5795,427.0457,4958.5795,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0679,,good
+2024,corrected,WEUR,1499.7937,BACI exports (ASSUMED rule),50432.4360,1499.7937,50432.4360,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2380,,fair
+2024,corrected,SEUR,1966.0542,BACI exports (ASSUMED rule),71397.1495,1966.0542,71397.1495,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9984,-0.0400,,good
+2024,corrected,EEUR,165.0745,BACI exports (ASSUMED rule),4546.7725,165.0745,4546.7725,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6429,,poor
+2024,corrected,BALKAN,38.1765,BACI exports (ASSUMED rule),9088.5835,38.1765,9088.5835,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9980,-0.0585,,good
+2024,corrected,CASIA,0.0000,BACI exports (ASSUMED rule),1.9604,0.0000,1.9604,0.0000,derived LNG use vs JODI-Gas LNG imports,0.3104,,,no use
+2024,corrected,MEAST,239188.4779,BACI exports (ASSUMED rule),5018.1451,239188.4779,5018.1451,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7375,-0.8167,,unchecked
+2024,corrected,SASIA,0.0000,BACI exports (ASSUMED rule),21997.5782,0.0000,21997.5782,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,corrected,SEASIA,82149.6163,BACI exports (ASSUMED rule),56166.9407,82149.6163,56166.9407,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9815,0.0281,,good
+2024,corrected,EASIA,0.0000,BACI exports (ASSUMED rule),2039.9899,0.0000,2039.9899,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0728,,good
+2024,corrected,OCEANIA,22532.0953,BACI exports (ASSUMED rule),3.2236,22532.0953,3.2236,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0002,,,no use
+2024,corrected,NAFR,28486.4572,BACI exports (ASSUMED rule),22844.1972,28486.4572,22844.1972,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.6010,,poor
+2024,corrected,WAFR,34330.9775,BACI exports (ASSUMED rule),259.2185,34330.9775,259.2185,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9787,,,unchecked
+2024,corrected,CAFR,21858.3780,BACI exports (ASSUMED rule),8.6494,21858.3780,8.6494,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,corrected,EAFR,11220.8071,BACI exports (ASSUMED rule),12.4275,11220.8071,12.4275,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,corrected,SAFR,0.4062,BACI exports (ASSUMED rule),62.6295,0.4062,62.6295,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,corrected,CAMER,0.0000,BACI exports (ASSUMED rule),1338.8343,0.0000,1338.8343,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,corrected,CARIB,17330.3232,BACI exports (ASSUMED rule),4044.3520,17330.3232,4044.3520,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9589,inf,,poor
+2024,corrected,ANDEAN,9702.8503,BACI exports (ASSUMED rule),4432.6969,9702.8503,4432.6969,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6864,,,unchecked
+2024,corrected,SCONE,103.8907,BACI exports (ASSUMED rule),8628.9110,103.8907,8628.9110,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6435,0.2495,,unchecked
+2024,reported,AUS,215034.0158,BACI exports (ASSUMED rule),19.1528,215034.0158,19.1528,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,reported,BRA,0.0016,BACI exports (ASSUMED rule),8960.1459,0.0016,8960.1459,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,reported,CAN,1.4069,BACI exports (ASSUMED rule),1680.8531,1.4069,1680.8531,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.1223,,poor
+2024,reported,CHN,2363.7051,BACI exports (ASSUMED rule),209241.7141,2363.7051,209241.7141,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0121,,good
+2024,reported,FRA,426.5146,BACI exports (ASSUMED rule),55856.5470,426.5146,55856.5470,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.2080,,fair
+2024,reported,DEU,449.8437,BACI exports (ASSUMED rule),9999.6877,449.8437,9999.6877,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2114,,fair
+2024,reported,IND,12.7597,BACI exports (ASSUMED rule),74385.0696,12.7597,74385.0696,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.1427,,good
+2024,reported,IDN,32765.2599,BACI exports (ASSUMED rule),270.7197,32765.2599,270.7197,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,reported,JPN,0.0414,BACI exports (ASSUMED rule),180171.4572,0.0414,180171.4572,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0399,,good
+2024,reported,MEX,153.7692,BACI exports (ASSUMED rule),3635.7814,153.7692,3635.7814,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,reported,RUS,85294.6817,BACI exports (ASSUMED rule),0.0000,85294.6817,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,reported,SAU,0.0000,BACI exports (ASSUMED rule),0.3567,0.0000,0.3567,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,reported,ZAF,35.5834,BACI exports (ASSUMED rule),8026.4318,35.5834,8026.4318,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,inf,,poor
+2024,reported,KOR,43.1249,BACI exports (ASSUMED rule),126631.7815,43.1249,126631.7815,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0140,,good
+2024,reported,PRK,0.0000,BACI exports (ASSUMED rule),0.0000,0.0000,0.0000,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,reported,TWN,0.0000,BACI exports (ASSUMED rule),53907.7276,0.0000,53907.7276,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.0661,,good
+2024,reported,TUR,0.4065,BACI exports (ASSUMED rule),7032.3902,0.4065,7032.3902,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.7067,,poor
+2024,reported,GBR,2655.6391,BACI exports (ASSUMED rule),15374.8169,2655.6391,15374.8169,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2433,,fair
+2024,reported,USA,203108.6178,BACI exports (ASSUMED rule),5437.4960,203108.6178,5437.4960,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,4.9080,,poor
+2024,reported,NORDIC,9757.6950,BACI exports (ASSUMED rule),2308.4866,9757.6950,2308.4866,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9995,0.0436,,good
+2024,reported,BALTIC,427.0457,BACI exports (ASSUMED rule),4959.2822,427.0457,4959.2822,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0680,,good
+2024,reported,WEUR,1560.9890,BACI exports (ASSUMED rule),50464.1601,1560.9890,50464.1601,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.2375,,fair
+2024,reported,SEUR,1980.8744,BACI exports (ASSUMED rule),71397.2866,1980.8744,71397.2866,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9984,-0.0399,,good
+2024,reported,EEUR,165.1019,BACI exports (ASSUMED rule),4549.0129,165.1019,4549.0129,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,-0.6427,,poor
+2024,reported,BALKAN,38.1368,BACI exports (ASSUMED rule),9094.4598,38.1368,9094.4598,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9980,-0.0579,,good
+2024,reported,CASIA,0.0000,BACI exports (ASSUMED rule),3.3909,0.0000,3.3909,0.0000,derived LNG use vs JODI-Gas LNG imports,0.1770,,,no use
+2024,reported,MEAST,240109.7871,BACI exports (ASSUMED rule),3069.5782,240109.7871,3069.5782,0.0000,derived LNG use vs JODI-Gas LNG imports,0.7365,-0.9305,,unchecked
+2024,reported,SASIA,0.0000,BACI exports (ASSUMED rule),21297.1406,0.0000,21297.1406,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,reported,SEASIA,82149.2917,BACI exports (ASSUMED rule),56247.8269,82149.2917,56247.8269,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9815,0.0294,,good
+2024,reported,EASIA,0.0000,BACI exports (ASSUMED rule),2039.9899,0.0000,2039.9899,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,0.0728,,good
+2024,reported,OCEANIA,22532.0953,BACI exports (ASSUMED rule),2.8551,22532.0953,2.8551,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0001,,,no use
+2024,reported,NAFR,28486.4572,BACI exports (ASSUMED rule),22838.4454,28486.4572,22838.4454,0.0000,derived LNG use vs JODI-Gas LNG imports,1.0000,1.6003,,poor
+2024,reported,WAFR,32109.4870,BACI exports (ASSUMED rule),258.7491,32109.4870,258.7491,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9823,,,unchecked
+2024,reported,CAFR,20440.6821,BACI exports (ASSUMED rule),8.3058,20440.6821,8.3058,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,no use
+2024,reported,EAFR,17353.6694,BACI exports (ASSUMED rule),12.4132,17353.6694,12.4132,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,reported,SAFR,0.1074,BACI exports (ASSUMED rule),27.7385,0.1074,27.7385,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,reported,CAMER,0.0000,BACI exports (ASSUMED rule),1145.7255,0.0000,1145.7255,0.0000,derived LNG use vs JODI-Gas LNG imports,0.0000,,,unchecked
+2024,reported,CARIB,17330.3239,BACI exports (ASSUMED rule),3747.6868,17330.3239,3747.6868,0.0000,derived LNG use vs JODI-Gas LNG imports,0.9701,inf,,poor
+2024,reported,ANDEAN,10275.2035,BACI exports (ASSUMED rule),4432.6776,10275.2035,4432.6776,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6986,,,unchecked
+2024,reported,SCONE,103.8907,BACI exports (ASSUMED rule),8628.8688,103.8907,8628.8688,0.0000,derived LNG use vs JODI-Gas LNG imports,0.6435,0.2495,,unchecked

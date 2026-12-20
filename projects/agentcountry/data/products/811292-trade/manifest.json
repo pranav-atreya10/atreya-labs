@@ -1,0 +1,53 @@
+{
+  "schema": "product-network-v1",
+  "product": "811292",
+  "production": "trade",
+  "name": "gallium, germanium, hafnium, indium, niobium, rhenium and vanadium, unwrought, waste, scrap, powders",
+  "hs17": [
+    "811292"
+  ],
+  "unit": "kilograms a day",
+  "volumeUnit": "tonnes",
+  "volumeDivisor": 1000,
+  "target": "CHN",
+  "minRoute": 1.0,
+  "assumed": [
+    "WARNING: HS17 811292 BUNDLES SEVEN METALS (gallium, germanium, hafnium, indium, niobium, rhenium, vanadium). It is NOT gallium. Any use of it as 'gallium' is an ASSUMPTION that the bundle moves like gallium.",
+    "ASSUMED (no production source in this repository): production of a place = its BACI exports to other places, so its use = its imports. Goods made and used at home are left out, so every place looks more dependent on trade than it is."
+  ],
+  "lngM3PerKt": null,
+  "stocks": null,
+  "price_screen": [
+    0.5,
+    2.0
+  ],
+  "grades": {
+    "good": 0.15,
+    "fair": 0.3,
+    "min_coverage": 0.8
+  },
+  "derived": "Use = production + BACI imports - BACI exports. Not measured.",
+  "geography_sha256": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+  "sources": [
+    {
+      "file": "data/raw/baci/BACI_HS17_filtered.csv.gz",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "7387170e7dd8700daf0bed51ac0fccd71ea5eb0bb657545c251a30b0e20bdb3b",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/raw/baci/country_codes_V202601.csv",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820",
+      "retrieved_at": "2026-12-20"
+    }
+  ],
+  "builder_sha256": "263ac0b21261871ae9c403ef155a953dfc7a48e7f69e00ecf61b9954755cdd76",
+  "outputs": {
+    "data/products/811292-trade/node_flows.csv": "8cbc4b27b7377ef22aa86707f6ec1c804f4712a5f401e371b613e65ff7b3a59d",
+    "data/products/811292-trade/node_balances.csv": "c7c7f91dc22e7e64496c26c8c6f7539b47d29ee852689c6e4658410f7673c8f8",
+    "data/products/811292-trade/replaced_quantities.csv": "77512ee3c81cbbbcd578c70ad6f21e12891c0ed5dcb726fe93400f2e0bbc3acb",
+    "data/products/811292-trade/yearly_summary.csv": "f1a2fb003a7bfcd052cdd7ea18612c531021090fb1af0f7cd276b33c1a618e40",
+    "simulation/js/data/811292-trade.js": "76cb67e3bde7540d6242ec75205e855ab6e063465fda96090b2c8727a561696d"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "retrieved_at": "2026-12-20",
+  "retrieved_by": "Pranav Atreya (uploaded to the Claude session on 2026-12-20; copied unchanged into this folder)",
+  "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+  "what": "BACI country code list (country_codes_V202601.csv from the BACI HS17 202601 zip).",
+  "licence": "Etalab Open Licence 2.0 (as stated by CEPII for BACI)",
+  "committed": "yes",
+  "bytes": 5346,
+  "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820"
+}

@@ -19,3 +19,10 @@ data/raw/comtrade/
 data/validation/
 data/phase1b/*.csv
 archive/phase1_original/validation/
+
+# Raw files that are small enough and allowed to be shared (checked 2026-12-20, see each .source.json)
+!data/raw/baci/BACI_HS17_filtered.csv.gz
+!data/raw/baci/BACI_HS17_filtered.csv.gz.verification.json
+!data/raw/baci/country_codes_V202601.csv
+!data/raw/baci/product_codes_HS17_V202601.csv
+!data/raw/usda_psd/psd_grains_pulses_csv.zip

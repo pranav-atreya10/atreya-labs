@@ -2,6 +2,17 @@
 
 Newest first. "Passed on" means extra shortage at places that do worse because other buyers switch suppliers.
 
+## Model change 3, new commodities (20 December 2026, afternoon)
+Drafted by an AI (Claude) after Pranav uploaded BACI (filtered), FAOSTAT, USDA PSD and JODI-Gas files. **Not accepted.** Explained in `docs/model-changes-overnight.md`, "Change 3".
+
+- New settings `product` (default `"270900"`, crude oil: byte-identical results) and `production` (where output comes from; required for other products): rice `1006` and wheat `1001` (`usda_psd` or `faostat`), LNG `271111` (`jodi_gas` or `trade`), urea `310210`, potash `310420` and HS `811292` (`trade` only, an **assumed** rule; 811292 bundles seven metals and is not gallium).
+- `simulation/js/network.js` (`buildNetwork`), `simulation/js/data/*.js`, `src/build_product_network.py`, `data/products/`.
+- Amounts use each product's unit (`volumeDivisor`) instead of the fixed `/ 1000` (oil unchanged).
+- `stocks: "usda_psd"` for rice and wheat (PSD ending stocks).
+- Grades per product (rice, wheat: USDA PSD consumption; LNG: JODI-Gas LNG imports); places graded poor are left out of place conclusions.
+- `src/verify_baci_filtered.py`: Pranav's filtered BACI file rebuilds the committed crude network exactly, all 8 years.
+- Tests: `simulation/tests/products.test.js` (9), `tests/test_product_network.py` (6).
+
 ## Model changes, overnight draft (20 December 2026, branch `overnight/model-changes`)
 Drafted by an AI from `research/MODEL_CHANGES.md`. **Not accepted.** Every new setting is off by default, and with it off every result is byte-identical (`simulation/tests/defaults-identical.test.js`). Explained in `docs/model-changes-overnight.md`. No research run uses them.
 

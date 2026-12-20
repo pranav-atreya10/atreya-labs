@@ -1,0 +1,11 @@
+{
+  "retrieved_at": "2026-12-20",
+  "retrieved_by": "Pranav Atreya (uploaded to the Claude session on 2026-12-20; copied unchanged into this folder)",
+  "url": "https://www.fao.org/faostat/en/#data/QCL (bulk download 'All Data', wide format; file dated 2025-12-23 inside the zip)",
+  "what": "FAOSTAT Crops and livestock products (QCL), bulk file in WIDE format (one column per year Y1961-Y2024), not the 'Normalized' file. Contains Production_Crops_Livestock_E_All_Data.csv, ..._NOFLAG.csv and the area, element, flag and item code lists. Used: item 27 Rice (paddy) and 15 Wheat, element 5510 Production (t).",
+  "years": "1961-2024 (used 2017-2024)",
+  "licence": "CC BY 4.0. FAO Statistical Database Terms of Use (https://www.fao.org/contact-us/terms/db-terms-of-use, checked 2026-12-20): FAOSTAT is listed in Annex 1; datasets are licensed under Creative Commons Attribution 4.0 International unless stated otherwise. Cite: FAO. 2025. FAOSTAT: Crops and livestock products. Accessed on 20 December 2026. https://www.fao.org/faostat/en/#data/QCL Licence: CC-BY-4.0.",
+  "committed": "NO: 25.1 MB, above the ~25 MB limit for raw files. The licence would allow it. A derived extract (rice and wheat production by country, 2015-2024) is committed as data/products/faostat_extract.csv, built by src/build_product_network.py --extract.",
+  "bytes": 25138572,
+  "sha256": "51cf90575962763cda0b28acbe9a69bad7129f282aa1e5ae7e924e16da0c3fc8"
+}

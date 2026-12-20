@@ -1,0 +1,78 @@
+{
+  "schema": "product-network-v1",
+  "product": "1006",
+  "production": "faostat",
+  "name": "rice (milled equivalent)",
+  "hs17": [
+    "100610",
+    "100620",
+    "100630",
+    "100640"
+  ],
+  "unit": "tonnes a day (milled equivalent)",
+  "volumeUnit": "thousand tonnes",
+  "volumeDivisor": 1000,
+  "target": "IND",
+  "minRoute": 10.0,
+  "assumed": [
+    "Husked (brown) rice 100620 and broken rice 100640 are counted tonne for tonne as milled rice (ASSUMED; brown rice loses some weight when milled). Paddy 100610 is turned into milled rice with the USDA PSD world milling rate of that year.",
+    "FAOSTAT rice is paddy. It is turned into milled rice with each country's USDA PSD milling rate for that market year, or the PSD world rate (milled / rough production) where PSD has none."
+  ],
+  "lngM3PerKt": null,
+  "stocks": "usda_psd",
+  "price_screen": [
+    0.5,
+    2.0
+  ],
+  "grades": {
+    "good": 0.15,
+    "fair": 0.3,
+    "min_coverage": 0.8
+  },
+  "derived": "Use = production + BACI imports - BACI exports. Not measured.",
+  "geography_sha256": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+  "sources": [
+    {
+      "file": "data/raw/baci/BACI_HS17_filtered.csv.gz",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "7387170e7dd8700daf0bed51ac0fccd71ea5eb0bb657545c251a30b0e20bdb3b",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/raw/baci/country_codes_V202601.csv",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/raw/usda_psd/psd_grains_pulses_csv.zip",
+      "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads (file psd_grains_pulses_csv.zip; csv inside dated 2026-12-10)",
+      "sha256": "cf7d44ea59f618f3175456e4be22c4255c682095cd65ef380055b667a7dab500",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/products/faostat_extract.csv",
+      "sha256": "628be7739de73dc1c1b9f6c5aa3f0621fb0af48cb5725be6be78fc2fe69859c1",
+      "extracted_from": {
+        "Production_Crops_Livestock_E_All_Data.zip": "51cf90575962763cda0b28acbe9a69bad7129f282aa1e5ae7e924e16da0c3fc8",
+        "GAS_world_NewFormat.zip": "24cb871e1380953b5246ec0df9d2870f26b13f1e91fd9850083b2639ff7c62d9"
+      }
+    },
+    {
+      "file": "data/products/jodi_gas_lng_extract.csv",
+      "sha256": "12b32f33ff9f5e9010642ab3a36c43d234a45d43cb576f601bb58a48821dce7a",
+      "extracted_from": {
+        "Production_Crops_Livestock_E_All_Data.zip": "51cf90575962763cda0b28acbe9a69bad7129f282aa1e5ae7e924e16da0c3fc8",
+        "GAS_world_NewFormat.zip": "24cb871e1380953b5246ec0df9d2870f26b13f1e91fd9850083b2639ff7c62d9"
+      }
+    }
+  ],
+  "builder_sha256": "263ac0b21261871ae9c403ef155a953dfc7a48e7f69e00ecf61b9954755cdd76",
+  "outputs": {
+    "data/products/1006-faostat/node_flows.csv": "91807e3170e0d5467cac55eee24b6086583a5f5c7c812adf7b4a170c2c90dc35",
+    "data/products/1006-faostat/node_balances.csv": "04883bb6fc9b987c412f112e7117ffce72d958722f075ef61901b10148d17934",
+    "data/products/1006-faostat/replaced_quantities.csv": "f6e6158c62f61d7e18ed73cc4f92e1833a9bf19c716f612bcaa69bd184451a15",
+    "data/products/1006-faostat/yearly_summary.csv": "e37c9dbfac06657844e127ee25a1bfce69388444f3bbf605b6e0afe80468617c",
+    "simulation/js/data/1006-faostat.js": "156bd2cc9fb8ffcfa2279e12dcd4c7825fe767910e3e2978ef783757e8ced5c1"
+  }
+}

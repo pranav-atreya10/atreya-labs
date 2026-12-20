@@ -1,0 +1,52 @@
+{
+  "schema": "product-network-v1",
+  "product": "310210",
+  "production": "trade",
+  "name": "urea",
+  "hs17": [
+    "310210"
+  ],
+  "unit": "tonnes a day",
+  "volumeUnit": "thousand tonnes",
+  "volumeDivisor": 1000,
+  "target": "RUS",
+  "minRoute": 10.0,
+  "assumed": [
+    "ASSUMED (no production source in this repository): production of a place = its BACI exports to other places, so its use = its imports. Goods made and used at home are left out, so every place looks more dependent on trade than it is."
+  ],
+  "lngM3PerKt": null,
+  "stocks": null,
+  "price_screen": [
+    0.5,
+    2.0
+  ],
+  "grades": {
+    "good": 0.15,
+    "fair": 0.3,
+    "min_coverage": 0.8
+  },
+  "derived": "Use = production + BACI imports - BACI exports. Not measured.",
+  "geography_sha256": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+  "sources": [
+    {
+      "file": "data/raw/baci/BACI_HS17_filtered.csv.gz",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "7387170e7dd8700daf0bed51ac0fccd71ea5eb0bb657545c251a30b0e20bdb3b",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/raw/baci/country_codes_V202601.csv",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820",
+      "retrieved_at": "2026-12-20"
+    }
+  ],
+  "builder_sha256": "263ac0b21261871ae9c403ef155a953dfc7a48e7f69e00ecf61b9954755cdd76",
+  "outputs": {
+    "data/products/310210-trade/node_flows.csv": "ec58ec4fd91314ea9e6b15551d16ee08df21d3bd1b14e6190855ec913507c897",
+    "data/products/310210-trade/node_balances.csv": "01abba467a0ef8e054ea9f247386c8d0efc7844629d770575f038244b1f1ed2b",
+    "data/products/310210-trade/replaced_quantities.csv": "4107b7e6606d2b6ab8385d738066b621031145bc6b621d886f08dad5bc41a66e",
+    "data/products/310210-trade/yearly_summary.csv": "f978f53169d908fe4ef36063ca1c29db8b164f291bc73fc3e214a788a6d65f82",
+    "simulation/js/data/310210-trade.js": "583f9c3b15961ae498f744f74769423fdf33614a04dcb677a071919bb628efda"
+  }
+}

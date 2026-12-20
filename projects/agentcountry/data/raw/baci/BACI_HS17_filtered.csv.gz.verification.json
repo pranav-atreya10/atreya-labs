@@ -1,0 +1,177 @@
+{
+  "file": "BACI_HS17_filtered.csv.gz",
+  "product": "270900",
+  "rules": "src/build_oil_network.py (same functions, imported)",
+  "years": {
+    "2017": {
+      "source_rows": 1356,
+      "node_flows_old": 562,
+      "node_flows_new": 562,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.995911551475274e-05,
+        "tonnes": 4.934309981763363e-05,
+        "value_thousand_usd": 3.725290298461914e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.891463919470384e-05,
+      "replaced_quantities_old": 289,
+      "replaced_quantities_new": 289,
+      "replaced_match": true,
+      "simulator_routes_old": 341,
+      "simulator_routes_new": 341,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.0,
+      "match": true
+    },
+    "2018": {
+      "source_rows": 1452,
+      "node_flows_old": 585,
+      "node_flows_new": 585,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.99406301379679e-05,
+        "tonnes": 4.9800146371126175e-05,
+        "value_thousand_usd": 1.4901161193847656e-08,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.737604603533008e-05,
+      "replaced_quantities_old": 335,
+      "replaced_quantities_new": 335,
+      "replaced_match": true,
+      "simulator_routes_old": 338,
+      "simulator_routes_new": 338,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.0,
+      "match": true
+    },
+    "2019": {
+      "source_rows": 1479,
+      "node_flows_old": 569,
+      "node_flows_new": 569,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.972081988100899e-05,
+        "tonnes": 4.943254153155774e-05,
+        "value_thousand_usd": 7.450580596923828e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.943254153155774e-05,
+      "replaced_quantities_old": 457,
+      "replaced_quantities_new": 457,
+      "replaced_match": true,
+      "simulator_routes_old": 309,
+      "simulator_routes_new": 309,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.0,
+      "match": true
+    },
+    "2020": {
+      "source_rows": 1399,
+      "node_flows_old": 557,
+      "node_flows_new": 557,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.9963766301843495e-05,
+        "tonnes": 4.985657869838178e-05,
+        "value_thousand_usd": 7.450580596923828e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.901316260849664e-05,
+      "replaced_quantities_old": 418,
+      "replaced_quantities_new": 418,
+      "replaced_match": true,
+      "simulator_routes_old": 345,
+      "simulator_routes_new": 345,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.0,
+      "match": true
+    },
+    "2021": {
+      "source_rows": 1515,
+      "node_flows_old": 592,
+      "node_flows_new": 592,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.971835616629505e-05,
+        "tonnes": 4.998259828425944e-05,
+        "value_thousand_usd": 3.725290298461914e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.982531633929144e-05,
+      "replaced_quantities_old": 403,
+      "replaced_quantities_new": 403,
+      "replaced_match": true,
+      "simulator_routes_old": 339,
+      "simulator_routes_new": 339,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.010000000000218279,
+      "match": true
+    },
+    "2022": {
+      "source_rows": 1521,
+      "node_flows_old": 593,
+      "node_flows_new": 593,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.9925946498774465e-05,
+        "tonnes": 4.9720052629709244e-05,
+        "value_thousand_usd": 7.450580596923828e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.956498777430873e-05,
+      "replaced_quantities_old": 416,
+      "replaced_quantities_new": 416,
+      "replaced_match": true,
+      "simulator_routes_old": 328,
+      "simulator_routes_new": 328,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.0,
+      "match": true
+    },
+    "2023": {
+      "source_rows": 1435,
+      "node_flows_old": 565,
+      "node_flows_new": 565,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.986772602322276e-05,
+        "tonnes": 4.9931928515434265e-05,
+        "value_thousand_usd": 7.450580596923828e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.880960946945789e-05,
+      "replaced_quantities_old": 372,
+      "replaced_quantities_new": 372,
+      "replaced_match": true,
+      "simulator_routes_old": 321,
+      "simulator_routes_new": 321,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.0,
+      "match": true
+    },
+    "2024": {
+      "source_rows": 1260,
+      "node_flows_old": 536,
+      "node_flows_new": 536,
+      "flows_only_on_one_side": 0,
+      "max_abs_diff": {
+        "kbd": 4.969680327349124e-05,
+        "tonnes": 4.9854049841258075e-05,
+        "value_thousand_usd": 7.450580596923828e-09,
+        "country_pairs": 0.0
+      },
+      "max_rel_diff_tonnes": 4.920227538707245e-05,
+      "replaced_quantities_old": 335,
+      "replaced_quantities_new": 335,
+      "replaced_match": true,
+      "simulator_routes_old": 311,
+      "simulator_routes_new": 311,
+      "max_route_diff_kbd": 0.0,
+      "max_demand_diff_kbd": 0.009999999999990905,
+      "match": true
+    }
+  },
+  "all_years_match": true,
+  "note": "Rounding: committed CSVs keep 4 decimals and oil-data.js 2, so differences up to those roundings count as a match. Grades and JODI stock days were not rebuilt (the JODI-Oil and EIA raw files are not in this workspace); production was taken from the committed node_balances.csv."
+}

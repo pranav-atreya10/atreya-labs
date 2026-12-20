@@ -1,5 +1,6 @@
 /*
- * OUTCOME MEASURES. Definitions only, no drawing. Amounts are million barrels for the oil network.
+ * OUTCOME MEASURES. Definitions only, no drawing. Amounts are million barrels for the oil network, and the network's
+ * volumeUnit for other products (change 3: rate x stepDays / volumeDivisor, for example thousand tonnes for rice).
  *
  * The key one is passedOn. The same disruption is run twice, with and without supplier switching.
  * A place that loses MORE when everyone may switch has had a shortage passed on to it.
@@ -19,7 +20,7 @@
    */
   function measure(run, still, exclude) {
     const s = run.settings, loss = lossByNode(run), base = lossByNode(still), demand = run.net.demand;
-    const volume = s.stepDays / 1000;                                // thousand barrels a day x steps -> million barrels
+    const volume = s.stepDays / (run.net.volumeDivisor || 1000);     // thousand barrels a day x steps -> million barrels (change 3: per product)
     const hitSet = new Set(run.targets || [run.target]);                // change 1: every node the shock hits is left out of "others"
     const others = run.net.ids.map((_, i) => i).filter((i) => !hitSet.has(i));
     const total = sum(loss), active = run.frames.filter((f) => f.shock > 1e-9).length;

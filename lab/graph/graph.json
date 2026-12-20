@@ -773,11 +773,11 @@
       ]
     },
     {
-      "last_updated": "2026-12-19",
+      "last_updated": "2026-12-20",
       "id": "dataset:baci",
       "type": "dataset",
-      "title": "CEPII BACI trade database (HS17; agentcountry uses 270900 crude oil)",
-      "summary": "Bilateral trade between places in tonnes; release 202601. Some impossible quantities are replaced by a price rule.",
+      "title": "CEPII BACI trade database (HS17; crude 270900, and since change 3 rice, wheat, LNG, urea, potash, HS 811292)",
+      "summary": "Bilateral trade in tonnes; release 202601. Pranav filtered the official zip to 13 product codes (data/raw/baci/BACI_HS17_filtered.csv.gz, committed); its crude rows rebuild the committed crude network exactly (all 8 years). Some impossible quantities are replaced by a price rule.",
       "status": "active",
       "project": "agentcountry",
       "source_url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
@@ -785,6 +785,8 @@
       "years": "2017-2024",
       "paths": [
         "projects/agentcountry/data/raw/baci/BACI_HS17_V202601.zip.source.json",
+        "projects/agentcountry/data/raw/baci/BACI_HS17_filtered.csv.gz.source.json",
+        "projects/agentcountry/data/raw/baci/BACI_HS17_filtered.csv.gz.verification.json",
         "projects/agentcountry/data/oil/replaced_quantities.csv"
       ]
     },
@@ -819,19 +821,20 @@
       ]
     },
     {
-      "status": "proposed",
+      "status": "active",
       "paths": [
-        "research/questions.json",
-        "research/open-questions.md"
+        "projects/agentcountry/data/raw/faostat/Production_Crops_Livestock_E_All_Data.zip.source.json",
+        "projects/agentcountry/data/products/faostat_extract.csv"
       ],
       "id": "dataset:faostat",
       "type": "dataset",
-      "title": "FAOSTAT",
-      "summary": "FAO food and agriculture production and trade data.",
-      "source_url": "not checked yet (see research/open-questions.md)",
-      "licence": "not checked yet (see research/open-questions.md)",
-      "years": "not checked yet (see research/open-questions.md)",
-      "last_updated": "2026-12-19"
+      "title": "FAOSTAT Crops and livestock products (QCL)",
+      "summary": "Rice (paddy) and wheat production by country (element 5510). Bulk wide file uploaded by Pranav 2026-12-20; raw zip (25.1 MB) not committed, a 2015-2024 rice and wheat extract is.",
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "licence": "CC BY 4.0 (FAO Statistical Database Terms of Use, Annex 1; checked 2026-12-20)",
+      "years": "1961-2024 (used 2017-2024)",
+      "last_updated": "2026-12-20",
+      "project": "agentcountry"
     },
     {
       "status": "proposed",
@@ -939,19 +942,20 @@
       "last_updated": "2026-12-19"
     },
     {
-      "status": "proposed",
+      "status": "active",
       "paths": [
-        "research/questions.json",
-        "research/open-questions.md"
+        "projects/agentcountry/data/raw/jodi_gas/GAS_world_NewFormat.zip.source.json",
+        "projects/agentcountry/data/products/jodi_gas_lng_extract.csv"
       ],
       "id": "dataset:jodi-gas",
       "type": "dataset",
       "title": "JODI-Gas World Database",
-      "summary": "Monthly natural gas and LNG statistics reported by countries.",
-      "source_url": "not checked yet (see research/open-questions.md)",
-      "licence": "not checked yet (see research/open-questions.md)",
-      "years": "not checked yet (see research/open-questions.md)",
-      "last_updated": "2026-12-19"
+      "summary": "Monthly natural gas balances; agentcountry uses LNG exports and imports (m3 and kt). Uploaded by Pranav 2026-12-20; raw file NOT committed (no redistribution terms stated), only a yearly LNG extract.",
+      "source_url": "https://www.jodidata.org/gas/",
+      "licence": "No licence named: freely available, cite IEF JODI (JODI-Gas user guide, checked 2026-12-20); redistribution terms not stated",
+      "years": "2009-2026 (used 2017-2024)",
+      "last_updated": "2026-12-20",
+      "project": "agentcountry"
     },
     {
       "last_updated": "2026-12-19",
@@ -1086,19 +1090,20 @@
       ]
     },
     {
-      "status": "proposed",
+      "status": "active",
       "paths": [
-        "research/questions.json",
-        "research/open-questions.md"
+        "projects/agentcountry/data/raw/usda_psd/psd_grains_pulses_csv.zip.source.json",
+        "projects/agentcountry/data/raw/usda_psd/psd_grains_pulses_csv.zip"
       ],
       "id": "dataset:usda-psd",
       "type": "dataset",
       "title": "USDA Production, Supply and Distribution (PSD)",
-      "summary": "Crop production, use, trade and stocks by country.",
-      "source_url": "not checked yet (see research/open-questions.md)",
-      "licence": "not checked yet (see research/open-questions.md)",
-      "years": "not checked yet (see research/open-questions.md)",
-      "last_updated": "2026-12-19"
+      "summary": "Rice (milled) and wheat production, domestic consumption, ending stocks and milling rates by country and marketing year. psd_grains_pulses_csv.zip uploaded by Pranav 2026-12-20, committed.",
+      "source_url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads",
+      "licence": "CC BY 4.0 (catalog.data.gov, access level public; checked 2026-12-20)",
+      "years": "1960-2026 marketing years (used 2017-2024)",
+      "last_updated": "2026-12-20",
+      "project": "agentcountry"
     },
     {
       "status": "proposed",
@@ -1252,6 +1257,59 @@
       ]
     },
     {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/data/products/811292-trade/manifest.json"
+      ],
+      "id": "assumption:agentcountry:hs811292-is-gallium",
+      "type": "assumption",
+      "title": "HS 811292 stands in for gallium (BUNDLES SEVEN METALS)",
+      "summary": "HS17 811292 = gallium, germanium, hafnium, indium, niobium, rhenium and vanadium, unwrought, waste, scrap, powders. Using it for gallium assumes the bundle moves like gallium. ASSUMED, flagged in every output.",
+      "project": "agentcountry",
+      "setting": "product: 811292",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/src/build_product_network.py"
+      ],
+      "id": "assumption:agentcountry:lng-production",
+      "type": "assumption",
+      "title": "LNG production = LNG exports (JODI-Gas, else BACI)",
+      "summary": "With production jodi_gas, a place makes its JODI LNG exports (m3 -> tonnes with a factor from JODI rows reporting both, about 1.38 million m3 per kt), or its BACI exports where JODI lacks 12 months. Where JODI and BACI exports differ, the difference shows up as LNG use at the exporter; the grade (use vs JODI LNG imports) flags it. ASSUMED.",
+      "project": "agentcountry",
+      "setting": "production: jodi_gas",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/src/build_product_network.py",
+        "projects/agentcountry/docs/model-changes-overnight.md"
+      ],
+      "id": "assumption:agentcountry:production-from-trade",
+      "type": "assumption",
+      "title": "Production = exports (urea, potash, HS 811292, LNG trade variant)",
+      "summary": "No production source here for urea, potash or HS 811292: each place produces what it exports in BACI, so its use equals its imports and home-made, home-used goods are left out. ASSUMED.",
+      "project": "agentcountry",
+      "setting": "production: trade",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/src/build_product_network.py"
+      ],
+      "id": "assumption:agentcountry:psd-eu-split",
+      "type": "assumption",
+      "title": "USDA PSD EU total shared by FAOSTAT production shares; market year = calendar year",
+      "summary": "PSD reports the EU as one row. With production usda_psd, EU production is split between members by FAOSTAT shares; EU members are left unchecked. Market year Y is treated as calendar year Y. ASSUMED.",
+      "project": "agentcountry",
+      "setting": "production: usda_psd",
+      "last_updated": "2026-12-20"
+    },
+    {
       "last_updated": "2026-12-19",
       "id": "assumption:agentcountry:rationing",
       "type": "assumption",
@@ -1293,6 +1351,19 @@
         "projects/agentcountry/simulation/js/oil-network.js",
         "projects/agentcountry/README.md"
       ]
+    },
+    {
+      "status": "assumed",
+      "paths": [
+        "projects/agentcountry/src/build_product_network.py"
+      ],
+      "id": "assumption:agentcountry:rice-milled-equivalent",
+      "type": "assumption",
+      "title": "Rice in milled equivalent",
+      "summary": "FAOSTAT paddy x USDA PSD milling rate (country, or PSD world rate) (data); BACI paddy x PSD world milling rate (data); brown and broken rice counted tonne for tonne as milled (ASSUMED).",
+      "project": "agentcountry",
+      "setting": "product: 1006",
+      "last_updated": "2026-12-20"
     },
     {
       "last_updated": "2026-12-19",
@@ -1521,6 +1592,20 @@
       "summary": "Optional list of extra nodes hit by the same shock as target. Off by default (empty list); draft, not accepted.",
       "project": "agentcountry",
       "setting": "alsoTargets",
+      "last_updated": "2026-12-20"
+    },
+    {
+      "status": "prototype",
+      "paths": [
+        "projects/agentcountry/simulation/js/network.js",
+        "projects/agentcountry/src/build_product_network.py",
+        "projects/agentcountry/simulation/tests/products.test.js"
+      ],
+      "id": "component:agentcountry:network-builder",
+      "type": "model_component",
+      "title": "General network builder (buildNetwork, product data files)",
+      "summary": "Model change 3. buildNetwork(year, {product, production, data}) loads simulation/js/data/<product>-<production>.js; crude oil (270900, the default) is passed to buildOilNetwork unchanged. Builder src/build_product_network.py.",
+      "project": "agentcountry",
       "last_updated": "2026-12-20"
     },
     {
@@ -2882,15 +2967,16 @@
       "last_updated": "2026-12-20"
     },
     {
-      "status": "open",
+      "status": "done",
       "paths": [
         "research/MODEL_CHANGES.md",
-        "projects/agentcountry/docs/model-changes-overnight.md"
+        "projects/agentcountry/docs/model-changes-overnight.md",
+        "projects/agentcountry/simulation/js/network.js"
       ],
       "id": "decision:agentcountry:mc3-commodities",
       "type": "decision",
       "title": "Model change 3: new commodities",
-      "summary": "A product-code setting and non-EIA production data, so rice, wheat, LNG, fertilizer and minerals can run on the same model. To do in the agentcountry repo after migration. Skipped overnight 20 Dec 2026 (no data in the repo, none could be downloaded); the files to download are listed in projects/agentcountry/docs/model-changes-overnight.md.",
+      "summary": "Built 20 Dec 2026 (afternoon) by Claude after Pranav uploaded the data: product and production settings (default 270900, byte-identical for every existing plan), buildNetwork, src/build_product_network.py for rice, wheat (FAOSTAT or USDA PSD), LNG (JODI-Gas or trade), urea, potash and HS 811292 (trade rule, ASSUMED), per-product units and grades, tests. Pranav still to accept or reject, like changes 1-8.",
       "project": "agentcountry",
       "order": 3,
       "last_updated": "2026-12-20"
@@ -3330,6 +3416,56 @@
       "to": "project:agentcountry"
     },
     {
+      "from": "component:agentcountry:network-builder",
+      "type": "assumes",
+      "to": "assumption:agentcountry:hs811292-is-gallium"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "assumes",
+      "to": "assumption:agentcountry:lng-production"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "assumes",
+      "to": "assumption:agentcountry:production-from-trade"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "assumes",
+      "to": "assumption:agentcountry:psd-eu-split"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "assumes",
+      "to": "assumption:agentcountry:rice-milled-equivalent"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "part_of",
+      "to": "project:agentcountry"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "uses_data",
+      "to": "dataset:baci"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "uses_data",
+      "to": "dataset:faostat"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "uses_data",
+      "to": "dataset:jodi-gas"
+    },
+    {
+      "from": "component:agentcountry:network-builder",
+      "type": "uses_data",
+      "to": "dataset:usda-psd"
+    },
+    {
       "from": "component:agentcountry:oil-data",
       "type": "part_of",
       "to": "project:agentcountry"
@@ -3719,6 +3855,11 @@
       "from": "decision:agentcountry:mc3-commodities",
       "type": "about",
       "to": "component:agentcountry:model"
+    },
+    {
+      "from": "decision:agentcountry:mc3-commodities",
+      "type": "about",
+      "to": "component:agentcountry:network-builder"
     },
     {
       "from": "decision:agentcountry:mc4-stocks-release",

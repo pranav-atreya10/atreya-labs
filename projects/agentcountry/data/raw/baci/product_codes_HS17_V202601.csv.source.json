@@ -1,0 +1,10 @@
+{
+  "retrieved_at": "2026-12-20",
+  "retrieved_by": "Pranav Atreya (uploaded to the Claude session on 2026-12-20; copied unchanged into this folder)",
+  "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+  "what": "BACI HS17 product code list (product_codes_HS17_V202601.csv from the BACI HS17 202601 zip).",
+  "licence": "Etalab Open Licence 2.0 (as stated by CEPII for BACI)",
+  "committed": "yes",
+  "bytes": 598831,
+  "sha256": "4abb74d330c3a1969ccfc4652e6ef849963980d55e45ad768eb54a32747efd5e"
+}

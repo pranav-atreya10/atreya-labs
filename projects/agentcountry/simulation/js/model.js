@@ -97,7 +97,9 @@
       if (p < -EPS) throw new Error(id + " imports more than it uses and sells");
       return Math.max(0, p);
     });
-    return { ids, index, routes, demand, exportsOf, importsOf, production, directShare: network.directShare || 0 };
+    const prepared = { ids, index, routes, demand, exportsOf, importsOf, production, directShare: network.directShare || 0 };
+    if (network.volumeDivisor !== undefined) prepared.volumeDivisor = network.volumeDivisor;   // change 3: unit of amounts, only kept when given
+    return prepared;
   }
 
   /** How much of the disruption is active at this step (0 to severity). */

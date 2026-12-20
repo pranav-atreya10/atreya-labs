@@ -1,0 +1,1287 @@
+year,k,exporter,importer,value_thousand_usd,reported_tonnes,used_tonnes,implied_usd_per_tonne,median_usd_per_tonne,reason
+2017,271111,Andorra,Spain,0.374,0.017,0.949,22000.000,394.295,implied price too high
+2017,271111,Belgium,Italy,1.506,76.680,3.819,19.640,394.295,implied price too low
+2017,271111,Belgium,Poland,0.157,19.170,0.398,8.190,394.295,implied price too low
+2017,271111,Botswana,Namibia,4.063,1.666,10.304,2438.776,394.295,implied price too high
+2017,271111,China,Rep. of Korea,61.935,2.400,157.078,25806.250,394.295,implied price too high
+2017,271111,Croatia,Bosnia Herzegovina,0.083,0.005,0.211,16600.000,394.295,implied price too high
+2017,271111,Czechia,Germany,0.003,0.001,0.008,3000.000,394.295,implied price too high
+2017,271111,Dominican Rep.,Guyana,4.495,25.800,11.400,174.225,394.295,implied price too low
+2017,271111,Dominican Rep.,Trinidad and Tobago,1.887,13.198,4.786,142.976,394.295,implied price too low
+2017,271111,Estonia,Lithuania,33.034,36.000,83.780,917.611,394.295,implied price too high
+2017,271111,Fiji,Tuvalu,35.745,24.388,90.655,1465.680,394.295,implied price too high
+2017,271111,Finland,Germany,180.314,199.920,457.307,901.931,394.295,implied price too high
+2017,271111,France,Spain,21.276,20.500,53.960,1037.854,394.295,implied price too high
+2017,271111,Germany,Belarus,0.600,0.613,1.522,978.793,394.295,implied price too high
+2017,271111,Germany,Iran,14.832,0.719,37.616,20628.651,394.295,implied price too high
+2017,271111,Germany,Ireland,5.917,,15.007,,394.295,quantity missing
+2017,271111,Germany,New Zealand,2.023,0.005,5.131,404600.000,394.295,implied price too high
+2017,271111,Germany,Switzerland,106.061,8.144,268.989,13023.207,394.295,implied price too high
+2017,271111,Ghana,Burkina Faso,2.676,3.000,6.787,892.000,394.295,implied price too high
+2017,271111,Greece,Iceland,0.707,0.096,1.793,7364.583,394.295,implied price too high
+2017,271111,Indonesia,Mexico,24065.692,197333.200,61034.687,121.955,394.295,implied price too low
+2017,271111,Indonesia,Papua New Guinea,0.450,0.200,1.141,2250.000,394.295,implied price too high
+2017,271111,Iran,Azerbaijan,45819.766,269528.000,116206.719,170.000,394.295,implied price too low
+2017,271111,Iran,Armenia,84870.752,499240.000,215246.660,170.000,394.295,implied price too low
+2017,271111,Iran,TÃ¼rkiye,2349299.405,12473400.000,5958222.809,188.345,394.295,implied price too low
+2017,271111,Iraq,Oman,33326.195,39341.500,84520.898,847.100,394.295,implied price too high
+2017,271111,Ireland,United Kingdom,0.376,0.230,0.954,1634.783,394.295,implied price too high
+2017,271111,Italy,Fiji,0.094,,0.238,,394.295,quantity missing
+2017,271111,Italy,Mauritius,0.139,0.023,0.353,6043.478,394.295,implied price too high
+2017,271111,Italy,Spain,18.081,,45.856,,394.295,quantity missing
+2017,271111,Italy,Switzerland,6.209,1.069,15.747,5808.232,394.295,implied price too high
+2017,271111,Italy,United Rep. of Tanzania,0.334,0.107,0.847,3121.495,394.295,implied price too high
+2017,271111,Kazakhstan,Kyrgyzstan,30.258,206.080,76.739,146.826,394.295,implied price too low
+2017,271111,Kazakhstan,Russian Federation,78.621,95.464,199.396,823.567,394.295,implied price too high
+2017,271111,Rep. of Korea,China,10.806,7.318,27.406,1476.633,394.295,implied price too high
+2017,271111,Rep. of Korea,New Zealand,153.030,70.056,388.110,2184.395,394.295,implied price too high
+2017,271111,Rep. of Korea,Russian Federation,24.117,,61.165,,394.295,quantity missing
+2017,271111,Rep. of Korea,Switzerland,0.009,0.001,0.023,9000.000,394.295,implied price too high
+2017,271111,Rep. of Korea,Thailand,31.328,0.500,79.453,62656.000,394.295,implied price too high
+2017,271111,Rep. of Korea,United Kingdom,296.506,246.508,751.990,1202.825,394.295,implied price too high
+2017,271111,Lesotho,South Africa,31.204,33.738,79.139,924.892,394.295,implied price too high
+2017,271111,Malaysia,Brunei Darussalam,0.037,0.010,0.094,3700.000,394.295,implied price too high
+2017,271111,"Taiwan (BACI: Other Asia, nes)",Iran,90.371,4.381,229.196,20627.939,394.295,implied price too high
+2017,271111,Mozambique,South Africa,250967.130,3012500.000,636495.321,83.309,394.295,implied price too low
+2017,271111,Mozambique,Switzerland,2426.816,1428560.000,6154.818,1.699,394.295,implied price too low
+2017,271111,Mozambique,United Arab Emirates,1963.672,1051820.000,4980.206,1.867,394.295,implied price too low
+2017,271111,Mozambique,USA,0.060,33.430,0.152,1.795,394.295,implied price too low
+2017,271111,Namibia,Angola,2.544,0.189,6.452,13460.317,394.295,implied price too high
+2017,271111,Namibia,South Africa,0.642,0.154,1.628,4168.831,394.295,implied price too high
+2017,271111,Netherlands,Ecuador,0.004,0.001,0.010,4000.000,394.295,implied price too high
+2017,271111,Netherlands,Thailand,3.812,1.069,9.668,3565.949,394.295,implied price too high
+2017,271111,New Zealand,American Samoa,14.414,11.200,36.556,1286.964,394.295,implied price too high
+2017,271111,New Zealand,Cook Isds,18.686,11.200,47.391,1668.393,394.295,implied price too high
+2017,271111,New Zealand,Kiribati,53.726,44.800,136.258,1199.241,394.295,implied price too high
+2017,271111,New Zealand,Vanuatu,25.445,11.200,64.533,2271.875,394.295,implied price too high
+2017,271111,Norway,Canada,13460.056,81767.747,34136.991,164.613,394.295,implied price too low
+2017,271111,Norway,Denmark,18.717,21.380,47.469,875.444,394.295,implied price too high
+2017,271111,Norway,Poland,11504.042,63174.600,29176.207,182.099,394.295,implied price too low
+2017,271111,Norway,Portugal,10842.365,63394.100,27498.081,171.031,394.295,implied price too low
+2017,271111,Peru,France,21405.434,133343.552,54287.821,160.528,394.295,implied price too low
+2017,271111,Peru,Mexico,45705.230,426692.000,115916.236,107.115,394.295,implied price too low
+2017,271111,Peru,Spain,526224.625,2725700.958,1334595.138,193.060,394.295,implied price too low
+2017,271111,Poland,Italy,22.855,402.570,57.964,56.773,394.295,implied price too low
+2017,271111,Russian Federation,Belarus,4.819,5.003,12.222,963.222,394.295,implied price too high
+2017,271111,Russian Federation,Kazakhstan,321.409,2082.328,815.148,154.351,394.295,implied price too low
+2017,271111,India,Bahrain,19.500,6.380,49.455,3056.426,394.295,implied price too high
+2017,271111,India,Bhutan,158.991,151.842,403.228,1047.082,394.295,implied price too high
+2017,271111,South Africa,Angola,0.449,0.136,1.139,3301.471,394.295,implied price too high
+2017,271111,South Africa,Dem. Rep. of the Congo,11.334,4.711,28.745,2405.859,394.295,implied price too high
+2017,271111,South Africa,Ghana,0.114,0.011,0.289,10363.636,394.295,implied price too high
+2017,271111,South Africa,Kenya,33.044,36.500,83.805,905.315,394.295,implied price too high
+2017,271111,South Africa,Lesotho,2308.490,2256.286,5854.723,1023.137,394.295,implied price too high
+2017,271111,South Africa,Mozambique,15.478,0.010,39.255,1547800.000,394.295,implied price too high
+2017,271111,South Africa,Philippines,195.987,200.970,497.056,975.205,394.295,implied price too high
+2017,271111,South Africa,Seychelles,4.054,0.778,10.282,5210.797,394.295,implied price too high
+2017,271111,South Africa,Singapore,0.008,0.003,0.020,2666.667,394.295,implied price too high
+2017,271111,South Africa,United Kingdom,0.910,,2.308,,394.295,quantity missing
+2017,271111,South Africa,United Rep. of Tanzania,0.589,0.013,1.494,45307.692,394.295,implied price too high
+2017,271111,Spain,Gibraltar,2.517,1.470,6.384,1712.245,394.295,implied price too high
+2017,271111,Sudan,Ethiopia,2948.907,23923.100,7478.930,123.266,394.295,implied price too low
+2017,271111,Switzerland,Denmark,0.305,0.042,0.774,7261.905,394.295,implied price too high
+2017,271111,Switzerland,Germany,27.674,34.172,70.186,809.844,394.295,implied price too high
+2017,271111,Thailand,Myanmar,3.205,0.090,8.128,35611.111,394.295,implied price too high
+2017,271111,Thailand,Germany,0.031,0.001,0.079,31000.000,394.295,implied price too high
+2017,271111,Thailand,"China, Hong Kong SAR",0.036,0.002,0.091,18000.000,394.295,implied price too high
+2017,271111,Thailand,USA,0.314,0.068,0.796,4617.647,394.295,implied price too high
+2017,271111,Trinidad and Tobago,Canada,34631.598,286593.300,87831.622,120.839,394.295,implied price too low
+2017,271111,United Kingdom,Ireland,8.810,0.700,22.344,12585.714,394.295,implied price too high
+2017,271111,United Kingdom,Mozambique,4.091,0.080,10.375,51137.500,394.295,implied price too high
+2017,271111,United Kingdom,Russian Federation,0.104,0.002,0.264,52000.000,394.295,implied price too high
+2017,271111,USA,Bermuda,0.066,0.010,0.167,6600.000,394.295,implied price too high
+2017,271111,USA,Ecuador,0.836,0.339,2.120,2466.077,394.295,implied price too high
+2018,271111,Angola,Kuwait,124729.260,,246301.515,,506.409,quantity missing
+2018,271111,Angola,Netherlands,75913.797,,149906.150,,506.409,quantity missing
+2018,271111,Angola,United Arab Emirates,45889.250,,90617.003,,506.409,quantity missing
+2018,271111,Angola,USA,19958.573,,39411.977,,506.409,quantity missing
+2018,271111,Belgium,Ghana,0.097,0.090,0.192,1077.778,506.409,implied price too high
+2018,271111,Botswana,Australia,0.060,0.001,0.118,60000.000,506.409,implied price too high
+2018,271111,Botswana,South Africa,6.672,1.060,13.175,6294.340,506.409,implied price too high
+2018,271111,Botswana,Zimbabwe,5.482,0.500,10.825,10964.000,506.409,implied price too high
+2018,271111,Botswana,Zambia,3.062,0.381,6.046,8036.745,506.409,implied price too high
+2018,271111,Canada,China,459.130,1896.441,906.639,242.101,506.409,implied price too low
+2018,271111,Canada,Gabon,0.629,2.735,1.242,229.982,506.409,implied price too low
+2018,271111,China,Brunei Darussalam,0.041,0.002,0.081,20500.000,506.409,implied price too high
+2018,271111,China,Ghana,40.554,10.614,80.082,3820.803,506.409,implied price too high
+2018,271111,China,Rwanda,0.135,0.112,0.267,1205.357,506.409,implied price too high
+2018,271111,Denmark,Greenland,1.961,0.132,3.872,14856.061,506.409,implied price too high
+2018,271111,Dominican Rep.,Guyana,7.630,45.956,15.067,166.028,506.409,implied price too low
+2018,271111,France,Madagascar,0.068,0.010,0.134,6800.000,506.409,implied price too high
+2018,271111,France,United Arab Emirates,15741.918,13579.850,31085.394,1159.211,506.409,implied price too high
+2018,271111,France,Tunisia,7.570,0.100,14.948,75700.000,506.409,implied price too high
+2018,271111,France,Burkina Faso,2.239,1.897,4.421,1180.285,506.409,implied price too high
+2018,271111,Germany,Ghana,0.221,0.200,0.436,1105.000,506.409,implied price too high
+2018,271111,Germany,Italy,451.141,402.570,890.863,1120.652,506.409,implied price too high
+2018,271111,Germany,India,0.814,0.040,1.607,20350.000,506.409,implied price too high
+2018,271111,Germany,Switzerland,138.421,33.744,273.338,4102.092,506.409,implied price too high
+2018,271111,Indonesia,Mexico,12011.214,72213.770,23718.414,166.329,506.409,implied price too low
+2018,271111,Iran,Azerbaijan,38240.258,213588.000,75512.622,179.037,506.409,implied price too low
+2018,271111,Iran,Armenia,9527.929,47639.600,18814.698,200.000,506.409,implied price too low
+2018,271111,Iran,TÃ¼rkiye,829328.209,4587600.000,1637665.404,180.776,506.409,implied price too low
+2018,271111,Iraq,United Arab Emirates,1.602,0.047,3.163,34085.106,506.409,implied price too high
+2018,271111,Ireland,Pakistan,2.696,,5.324,,506.409,quantity missing
+2018,271111,Italy,Bulgaria,1.751,249.210,3.458,7.026,506.409,implied price too low
+2018,271111,Italy,France,17.017,71.367,33.603,238.444,506.409,implied price too low
+2018,271111,Italy,Ghana,0.160,0.080,0.316,2000.000,506.409,implied price too high
+2018,271111,Italy,Malta,2.774,19.170,5.478,144.705,506.409,implied price too low
+2018,271111,Italy,Mauritius,0.211,0.028,0.417,7535.714,506.409,implied price too high
+2018,271111,Italy,Switzerland,13.361,1.736,26.384,7696.429,506.409,implied price too high
+2018,271111,Jordan,United Arab Emirates,0.086,0.040,0.170,2150.000,506.409,implied price too high
+2018,271111,Rep. of Korea,New Zealand,53.009,25.848,104.676,2050.797,506.409,implied price too high
+2018,271111,Rep. of Korea,Panama,270.657,227.976,534.463,1187.217,506.409,implied price too high
+2018,271111,Rep. of Korea,Seychelles,18.185,2.928,35.910,6210.724,506.409,implied price too high
+2018,271111,Rep. of Korea,United Kingdom,586.764,462.624,1158.676,1268.339,506.409,implied price too high
+2018,271111,Rep. of Korea,USA,50.737,406.236,100.190,124.895,506.409,implied price too low
+2018,271111,Kuwait,United Arab Emirates,4.820,2.667,9.518,1807.274,506.409,implied price too high
+2018,271111,Lesotho,South Africa,15.901,13.887,31.400,1145.028,506.409,implied price too high
+2018,271111,Malaysia,Brunei Darussalam,0.574,0.257,1.133,2233.463,506.409,implied price too high
+2018,271111,Mali,France,1.805,0.045,3.564,40111.111,506.409,implied price too high
+2018,271111,"Taiwan (BACI: Other Asia, nes)",South Africa,3.069,0.936,6.060,3278.846,506.409,implied price too high
+2018,271111,Mozambique,Botswana,0.152,10.000,0.300,15.200,506.409,implied price too low
+2018,271111,Mozambique,India,1173.317,5997.480,2316.936,195.635,506.409,implied price too low
+2018,271111,Mozambique,South Africa,299776.928,3018147.054,591966.243,99.325,506.409,implied price too low
+2018,271111,Mozambique,Switzerland,6050.009,38693.660,11946.887,156.357,506.409,implied price too low
+2018,271111,Namibia,Angola,16.252,,32.093,,506.409,quantity missing
+2018,271111,Namibia,Botswana,42.049,32.196,83.034,1306.032,506.409,implied price too high
+2018,271111,Namibia,South Africa,0.897,0.010,1.771,89700.000,506.409,implied price too high
+2018,271111,Netherlands,Azerbaijan,0.050,0.001,0.099,50000.000,506.409,implied price too high
+2018,271111,Netherlands,Ecuador,0.384,,0.758,,506.409,quantity missing
+2018,271111,Netherlands,CÃ´te d'Ivoire,0.010,0.001,0.020,10000.000,506.409,implied price too high
+2018,271111,Netherlands,Spain,6.972,0.061,13.768,114295.082,506.409,implied price too high
+2018,271111,Netherlands,Thailand,0.032,0.001,0.063,32000.000,506.409,implied price too high
+2018,271111,New Zealand,Niue,0.071,0.016,0.140,4437.500,506.409,implied price too high
+2018,271111,New Zealand,Tuvalu,0.469,0.100,0.926,4690.000,506.409,implied price too high
+2018,271111,Nigeria,Niger,0.054,0.040,0.107,1350.000,506.409,implied price too high
+2018,271111,Norway,Canada,17427.222,104097.873,34413.346,167.412,506.409,implied price too low
+2018,271111,Peru,Colombia,0.896,0.014,1.769,64000.000,506.409,implied price too high
+2018,271111,Peru,Mexico,5510.795,60738.000,10882.107,90.731,506.409,implied price too low
+2018,271111,Poland,Italy,2.821,19.170,5.571,147.157,506.409,implied price too low
+2018,271111,Portugal,Angola,3.166,0.431,6.252,7345.708,506.409,implied price too high
+2018,271111,Qatar,United Kingdom,488830.870,1966139.500,965289.008,248.625,506.409,implied price too low
+2018,271111,Russian Federation,Belgium,59042.013,255479.544,116589.622,231.103,506.409,implied price too low
+2018,271111,Russian Federation,Belarus,0.200,0.039,0.395,5128.205,506.409,implied price too high
+2018,271111,Russian Federation,France,258206.874,1137967.708,509878.309,226.902,506.409,implied price too low
+2018,271111,Russian Federation,Kazakhstan,1057.320,6515.165,2087.878,162.286,506.409,implied price too low
+2018,271111,Russian Federation,Netherlands,238591.945,1043793.000,471144.922,228.582,506.409,implied price too low
+2018,271111,Russian Federation,Spain,70540.049,342415.940,139294.668,206.007,506.409,implied price too low
+2018,271111,Russian Federation,United Kingdom,113280.782,506043.760,223694.329,223.856,506.409,implied price too low
+2018,271111,Saudi Arabia,Bahrain,3.987,40.000,7.873,99.675,506.409,implied price too low
+2018,271111,Saudi Arabia,Rwanda,201.737,170.340,398.368,1184.320,506.409,implied price too high
+2018,271111,Singapore,Malaysia,5.042,3.182,9.956,1584.538,506.409,implied price too high
+2018,271111,Singapore,Pakistan,14.375,0.150,28.386,95833.333,506.409,implied price too high
+2018,271111,Singapore,Thailand,0.337,0.046,0.665,7326.087,506.409,implied price too high
+2018,271111,South Africa,Lesotho,1481.109,1141.260,2924.730,1297.784,506.409,implied price too high
+2018,271111,South Africa,Malawi,0.024,0.002,0.047,12000.000,506.409,implied price too high
+2018,271111,South Africa,Mozambique,3.580,1.113,7.069,3216.532,506.409,implied price too high
+2018,271111,South Africa,Sao Tome and Principe,0.416,0.024,0.821,17333.333,506.409,implied price too high
+2018,271111,South Africa,Zambia,12.301,3.821,24.291,3219.314,506.409,implied price too high
+2018,271111,Switzerland,Thailand,0.241,,0.476,,506.409,quantity missing
+2018,271111,Thailand,Myanmar,0.238,,0.470,,506.409,quantity missing
+2018,271111,Thailand,Germany,0.109,0.012,0.215,9083.333,506.409,implied price too high
+2018,271111,Thailand,USA,0.846,0.063,1.671,13428.571,506.409,implied price too high
+2018,271111,Trinidad and Tobago,Canada,132711.943,569255.400,262064.832,233.133,506.409,implied price too low
+2018,271111,Trinidad and Tobago,United Kingdom,118453.798,468435.100,233909.428,252.871,506.409,implied price too low
+2018,271111,United Arab Emirates,Angola,5.221,2.815,10.310,1854.707,506.409,implied price too high
+2018,271111,United Arab Emirates,Australia,2.916,0.230,5.758,12678.261,506.409,implied price too high
+2018,271111,United Arab Emirates,Comoros,0.400,0.100,0.790,4000.000,506.409,implied price too high
+2018,271111,United Arab Emirates,Ghana,0.047,0.005,0.093,9400.000,506.409,implied price too high
+2018,271111,United Arab Emirates,Iran,99.261,4.378,196.010,22672.682,506.409,implied price too high
+2018,271111,United Arab Emirates,Iraq,0.960,0.630,1.896,1523.810,506.409,implied price too high
+2018,271111,United Arab Emirates,Kenya,0.225,0.007,0.444,32142.857,506.409,implied price too high
+2018,271111,United Arab Emirates,Kuwait,2.573,0.123,5.081,20918.699,506.409,implied price too high
+2018,271111,United Arab Emirates,Yemen,7.201,3.900,14.220,1846.410,506.409,implied price too high
+2018,271111,Egypt,Sudan,0.800,0.050,1.580,16000.000,506.409,implied price too high
+2018,271111,United Kingdom,Ghana,0.315,0.240,0.622,1312.500,506.409,implied price too high
+2018,271111,United Kingdom,Russian Federation,0.037,,0.073,,506.409,quantity missing
+2018,271111,United Kingdom,United Arab Emirates,1.578,0.266,3.116,5932.331,506.409,implied price too high
+2018,271111,United Kingdom,Tunisia,13.282,0.238,26.228,55806.723,506.409,implied price too high
+2018,271111,United Rep. of Tanzania,Comoros,0.714,6.855,1.410,104.158,506.409,implied price too low
+2018,271111,USA,Australia,8.182,,16.157,,506.409,quantity missing
+2018,271111,USA,Belize,0.031,,0.061,,506.409,quantity missing
+2018,271111,USA,Ghana,0.500,0.337,0.987,1483.680,506.409,implied price too high
+2018,271111,USA,Oman,2.515,,4.966,,506.409,quantity missing
+2018,271111,USA,Tunisia,14.637,,28.904,,506.409,quantity missing
+2019,271111,Algeria,Singapore,155.178,864.490,329.957,179.502,470.298,implied price too low
+2019,271111,Angola,Belgium,14824.023,66657.228,31520.522,222.392,470.298,implied price too low
+2019,271111,Angola,Singapore,15192.040,69888.334,32303.041,217.376,470.298,implied price too low
+2019,271111,Angola,United Arab Emirates,14198.787,70064.000,30191.074,202.655,470.298,implied price too low
+2019,271111,Angola,United Kingdom,14162.013,66614.673,30112.881,212.596,470.298,implied price too low
+2019,271111,Argentina,Brazil,2316.154,10454.400,4924.870,221.548,470.298,implied price too low
+2019,271111,Australia,New Zealand,2.543,1.000,5.407,2543.000,470.298,implied price too high
+2019,271111,Australia,United Arab Emirates,0.928,0.054,1.973,17185.185,470.298,implied price too high
+2019,271111,Bahrain,United Arab Emirates,1.910,0.070,4.061,27285.714,470.298,implied price too high
+2019,271111,Belgium,Austria,42.809,401.614,91.025,106.592,470.298,implied price too low
+2019,271111,Belgium,Germany,51.228,809.872,108.927,63.254,470.298,implied price too low
+2019,271111,Belgium,Italy,21512.134,109795.021,45741.543,195.930,470.298,implied price too low
+2019,271111,Belgium,Netherlands,79.191,755.362,168.385,104.838,470.298,implied price too low
+2019,271111,Belgium,Spain,2.214,0.600,4.708,3690.000,470.298,implied price too high
+2019,271111,Botswana,Namibia,11.236,5.722,23.891,1963.649,470.298,implied price too high
+2019,271111,Botswana,South Africa,0.017,0.015,0.036,1133.333,470.298,implied price too high
+2019,271111,Brazil,"China, Hong Kong SAR",1.802,0.087,3.832,20712.644,470.298,implied price too high
+2019,271111,Brazil,Liberia,0.784,0.100,1.667,7840.000,470.298,implied price too high
+2019,271111,Brazil,Marshall Isds,1.697,0.250,3.608,6788.000,470.298,implied price too high
+2019,271111,Bulgaria,Italy,45.989,460.080,97.787,99.959,470.298,implied price too low
+2019,271111,Cameroon,Congo,26.181,19.760,55.669,1324.949,470.298,implied price too high
+2019,271111,Canada,Chile,0.025,0.110,0.053,227.273,470.298,implied price too low
+2019,271111,Canada,Djibouti,0.630,2.751,1.340,229.008,470.298,implied price too low
+2019,271111,China,Iceland,4.182,0.240,8.892,17425.000,470.298,implied price too high
+2019,271111,China,CÃ´te d'Ivoire,0.228,0.074,0.485,3081.081,470.298,implied price too high
+2019,271111,China,Kenya,0.335,0.034,0.712,9852.941,470.298,implied price too high
+2019,271111,China,Lao People's Dem. Rep.,73.710,35.000,156.731,2106.000,470.298,implied price too high
+2019,271111,China,Mauritius,0.072,0.005,0.153,14400.000,470.298,implied price too high
+2019,271111,China,Namibia,0.539,0.033,1.146,16333.333,470.298,implied price too high
+2019,271111,China,Nepal,0.795,0.390,1.690,2038.462,470.298,implied price too high
+2019,271111,China,Paraguay,49.389,15.640,105.017,3157.864,470.298,implied price too high
+2019,271111,China,India,0.117,0.120,0.249,975.000,470.298,implied price too high
+2019,271111,Colombia,Australia,0.100,0.001,0.213,100000.000,470.298,implied price too high
+2019,271111,Cyprus,Italy,2.335,230.040,4.965,10.150,470.298,implied price too low
+2019,271111,Czechia,Austria,232.842,1277.571,495.095,182.254,470.298,implied price too low
+2019,271111,Czechia,Italy,133.395,1054.350,283.640,126.519,470.298,implied price too low
+2019,271111,Czechia,Slovakia,62.434,2.234,132.754,27947.180,470.298,implied price too high
+2019,271111,Denmark,Sri Lanka,1.110,0.015,2.360,74000.000,470.298,implied price too high
+2019,271111,Denmark,Namibia,0.055,0.006,0.117,9166.667,470.298,implied price too high
+2019,271111,Denmark,Slovakia,5.166,31.698,10.985,162.976,470.298,implied price too low
+2019,271111,Dominican Rep.,Panama,2785.145,510.100,5922.092,5459.998,470.298,implied price too high
+2019,271111,Dominican Rep.,Turks and Caicos Isds,0.049,0.023,0.104,2130.435,470.298,implied price too high
+2019,271111,Dominican Rep.,USA,4624.147,21341.970,9832.387,216.669,470.298,implied price too low
+2019,271111,Equatorial Guinea,Brazil,29284.938,136414.000,62268.962,214.677,470.298,implied price too low
+2019,271111,France,Andorra,0.142,0.019,0.302,7473.684,470.298,implied price too high
+2019,271111,France,French Polynesia,1.561,0.128,3.319,12195.312,470.298,implied price too high
+2019,271111,France,Ghana,0.980,,2.084,,470.298,quantity missing
+2019,271111,France,Iceland,0.042,0.006,0.089,7000.000,470.298,implied price too high
+2019,271111,France,Tunisia,2.592,,5.511,,470.298,quantity missing
+2019,271111,Gabon,Italy,6.048,34.300,12.860,176.327,470.298,implied price too low
+2019,271111,Georgia,Azerbaijan,0.193,0.040,0.410,4825.000,470.298,implied price too high
+2019,271111,Germany,Denmark,34.283,153.360,72.896,223.546,470.298,implied price too low
+2019,271111,Germany,Greece,1.097,0.500,2.333,2194.000,470.298,implied price too high
+2019,271111,Germany,New Zealand,0.095,0.037,0.202,2567.568,470.298,implied price too high
+2019,271111,Germany,Spain,5.844,,12.426,,470.298,quantity missing
+2019,271111,Germany,Switzerland,12.143,3.764,25.820,3226.089,470.298,implied price too high
+2019,271111,Germany,Thailand,7.634,,16.232,,470.298,quantity missing
+2019,271111,Germany,United Kingdom,162.373,2520.951,345.256,64.409,470.298,implied price too low
+2019,271111,Ghana,Italy,0.024,0.002,0.051,12000.000,470.298,implied price too high
+2019,271111,Greece,Italy,162.786,801.712,346.134,203.048,470.298,implied price too low
+2019,271111,Guyana,Trinidad and Tobago,0.680,0.151,1.446,4503.311,470.298,implied price too high
+2019,271111,Hungary,Italy,27.315,690.120,58.080,39.580,470.298,implied price too low
+2019,271111,Indonesia,Mexico,19186.223,197133.800,40795.927,97.326,470.298,implied price too low
+2019,271111,Iraq,United Arab Emirates,3.291,0.364,6.998,9041.209,470.298,implied price too high
+2019,271111,Ireland,Tunisia,13.872,,29.496,,470.298,quantity missing
+2019,271111,Ireland,United Kingdom,22264.269,,47340.818,,470.298,quantity missing
+2019,271111,Italy,Congo,1.602,1.643,3.406,975.046,470.298,implied price too high
+2019,271111,Italy,Kuwait,8.669,7.599,18.433,1140.808,470.298,implied price too high
+2019,271111,Italy,Poland,0.090,38.340,0.191,2.347,470.298,implied price too low
+2019,271111,Italy,Spain,0.118,0.005,0.251,23600.000,470.298,implied price too high
+2019,271111,Italy,Switzerland,3.864,1.194,8.216,3236.181,470.298,implied price too high
+2019,271111,Italy,Tunisia,1.042,0.018,2.216,57888.889,470.298,implied price too high
+2019,271111,Japan,Sri Lanka,8.301,2.426,17.651,3421.682,470.298,implied price too high
+2019,271111,Kenya,South Sudan,0.667,0.200,1.418,3335.000,470.298,implied price too high
+2019,271111,Rep. of Korea,Iceland,4.920,1.345,10.461,3657.993,470.298,implied price too high
+2019,271111,Rep. of Korea,USA,26.588,157.836,56.534,168.453,470.298,implied price too low
+2019,271111,Kuwait,United Arab Emirates,1.292,0.183,2.747,7060.109,470.298,implied price too high
+2019,271111,Latvia,Estonia,10881.092,50897.800,23136.614,213.783,470.298,implied price too low
+2019,271111,Latvia,Italy,0.345,57.510,0.734,5.999,470.298,implied price too low
+2019,271111,Lithuania,Italy,4.789,230.040,10.183,20.818,470.298,implied price too low
+2019,271111,Lithuania,Latvia,11797.175,51497.754,25084.494,229.081,470.298,implied price too low
+2019,271111,Luxembourg,Italy,12.095,95.850,25.718,126.187,470.298,implied price too low
+2019,271111,Madagascar,Comoros,0.043,0.775,0.091,55.484,470.298,implied price too low
+2019,271111,Malaysia,Papua New Guinea,20.362,0.309,43.296,65896.440,470.298,implied price too high
+2019,271111,"Taiwan (BACI: Other Asia, nes)",Czechia,1.785,0.184,3.795,9701.087,470.298,implied price too high
+2019,271111,Morocco,Norway,0.001,,0.002,,470.298,quantity missing
+2019,271111,Morocco,United Arab Emirates,1.037,0.013,2.205,79769.231,470.298,implied price too high
+2019,271111,Mozambique,South Africa,314215.067,2929057.000,668119.771,107.275,470.298,implied price too low
+2019,271111,Mozambique,United Arab Emirates,4788.607,39859.900,10182.080,120.136,470.298,implied price too low
+2019,271111,Namibia,Angola,45.009,450.001,95.703,100.020,470.298,implied price too low
+2019,271111,Netherlands,Angola,8.261,0.268,17.565,30824.627,470.298,implied price too high
+2019,271111,Netherlands,Brunei Darussalam,0.030,0.014,0.064,2142.857,470.298,implied price too high
+2019,271111,Netherlands,Iran,22.708,,48.284,,470.298,quantity missing
+2019,271111,Netherlands,United Arab Emirates,20.246,,43.049,,470.298,quantity missing
+2019,271111,Nigeria,Benin,0.147,1.500,0.313,98.000,470.298,implied price too low
+2019,271111,Nigeria,Dominican Rep.,13964.078,60798.900,29692.009,229.676,470.298,implied price too low
+2019,271111,Nigeria,Italy,11920.373,64253.800,25346.451,185.520,470.298,implied price too low
+2019,271111,Nigeria,Malaysia,14444.176,62018.900,30712.848,232.900,470.298,implied price too low
+2019,271111,Norway,Brazil,45641.135,229027.518,97047.366,199.282,470.298,implied price too low
+2019,271111,Norway,Panama,18021.474,122266.000,38319.305,147.396,470.298,implied price too low
+2019,271111,Norway,Poland,50978.516,313180.800,108396.312,162.777,470.298,implied price too low
+2019,271111,Norway,Switzerland,31.976,8.245,67.991,3878.229,470.298,implied price too high
+2019,271111,Norway,USA,10838.131,62607.700,23045.265,173.112,470.298,implied price too low
+2019,271111,Panama,Costa Rica,3.898,0.612,8.288,6369.281,470.298,implied price too high
+2019,271111,Papua New Guinea,Australia,0.108,0.765,0.230,141.176,470.298,implied price too low
+2019,271111,Papua New Guinea,France,0.326,0.080,0.693,4075.000,470.298,implied price too high
+2019,271111,Papua New Guinea,Dem. People's Rep. of Korea,102182.031,504600.000,217271.042,202.501,470.298,implied price too low
+2019,271111,Papua New Guinea,Singapore,16179.571,83299.741,34402.842,194.233,470.298,implied price too low
+2019,271111,Peru,"Taiwan (BACI: Other Asia, nes)",16357.140,89821.553,34780.409,182.107,470.298,implied price too low
+2019,271111,Peru,Netherlands,42494.591,237393.700,90356.827,179.005,470.298,implied price too low
+2019,271111,Peru,Spain,40910.361,351912.881,86988.257,116.251,470.298,implied price too low
+2019,271111,Peru,United Kingdom,16959.521,107908.262,36061.260,157.166,470.298,implied price too low
+2019,271111,Poland,Italy,168.641,3182.220,358.584,52.995,470.298,implied price too low
+2019,271111,Portugal,Cabo Verde,0.142,0.032,0.302,4437.500,470.298,implied price too high
+2019,271111,Portugal,Italy,48.398,690.120,102.909,70.130,470.298,implied price too low
+2019,271111,Portugal,Spain,114.848,20.387,244.203,5633.394,470.298,implied price too high
+2019,271111,Qatar,Belgium,560650.235,2543773.000,1192118.220,220.401,470.298,implied price too low
+2019,271111,Qatar,United Kingdom,1388287.379,6232807.200,2951934.337,222.739,470.298,implied price too low
+2019,271111,Romania,Italy,43.245,1361.070,91.952,31.773,470.298,implied price too low
+2019,271111,Russian Federation,Lithuania,21738.233,163960.436,46222.301,132.582,470.298,implied price too low
+2019,271111,Russian Federation,Netherlands,315026.026,1729144.790,669844.124,182.186,470.298,implied price too low
+2019,271111,Russian Federation,Norway,1597646.930,9435180.000,3397098.398,169.329,470.298,implied price too low
+2019,271111,Russian Federation,Spain,248217.771,1500911.803,527788.823,165.378,470.298,implied price too low
+2019,271111,India,Bhutan,1.320,26.390,2.807,50.019,470.298,implied price too low
+2019,271111,Singapore,Papua New Guinea,3.293,0.762,7.002,4321.522,470.298,implied price too high
+2019,271111,Singapore,United Arab Emirates,336.205,1444.490,714.877,232.750,470.298,implied price too low
+2019,271111,Slovakia,Italy,103.719,690.120,220.539,150.291,470.298,implied price too low
+2019,271111,Viet Nam,Brunei Darussalam,2444.487,,5197.746,,470.298,quantity missing
+2019,271111,Slovenia,Bosnia Herzegovina,0.684,0.052,1.454,13153.846,470.298,implied price too high
+2019,271111,Slovenia,Italy,1.620,210.870,3.445,7.682,470.298,implied price too low
+2019,271111,Slovenia,Spain,12.203,2.500,25.947,4881.200,470.298,implied price too high
+2019,271111,Slovenia,North Macedonia,4.418,19.000,9.394,232.526,470.298,implied price too low
+2019,271111,South Africa,Malawi,21.930,21.900,46.630,1001.370,470.298,implied price too high
+2019,271111,South Africa,Mozambique,11.825,5.145,25.144,2298.348,470.298,implied price too high
+2019,271111,South Africa,Philippines,43.660,37.300,92.835,1170.509,470.298,implied price too high
+2019,271111,South Africa,Sweden,7114.561,7558.000,15127.788,941.329,470.298,implied price too high
+2019,271111,South Africa,USA,0.014,0.064,0.030,218.750,470.298,implied price too low
+2019,271111,Sweden,Italy,6.578,670.950,13.987,9.804,470.298,implied price too low
+2019,271111,Sweden,Spain,2.562,,5.448,,470.298,quantity missing
+2019,271111,Switzerland,Ghana,0.144,0.005,0.306,28800.000,470.298,implied price too high
+2019,271111,Switzerland,Norway,18.203,7.600,38.705,2395.132,470.298,implied price too high
+2019,271111,Thailand,Germany,0.035,0.005,0.074,7000.000,470.298,implied price too high
+2019,271111,Thailand,USA,0.133,0.020,0.283,6650.000,470.298,implied price too high
+2019,271111,Trinidad and Tobago,Colombia,7832.934,34111.700,16655.274,229.626,470.298,implied price too low
+2019,271111,Trinidad and Tobago,Guyana,334.682,286.271,711.639,1169.109,470.298,implied price too high
+2019,271111,Trinidad and Tobago,United Kingdom,61384.530,325568.270,130522.761,188.546,470.298,implied price too low
+2019,271111,United Arab Emirates,Angola,64.063,35.084,136.218,1825.989,470.298,implied price too high
+2019,271111,United Arab Emirates,Australia,1.011,,2.150,,470.298,quantity missing
+2019,271111,United Arab Emirates,Cameroon,0.341,1.492,0.725,228.552,470.298,implied price too low
+2019,271111,United Arab Emirates,Oman,52.143,5.864,110.872,8892.053,470.298,implied price too high
+2019,271111,United Arab Emirates,Papua New Guinea,1.172,5.000,2.492,234.400,470.298,implied price too low
+2019,271111,United Arab Emirates,Senegal,21.184,6.256,45.044,3386.189,470.298,implied price too high
+2019,271111,United Arab Emirates,USA,0.350,0.290,0.744,1206.897,470.298,implied price too high
+2019,271111,TÃ¼rkiye,Ethiopia,0.048,0.001,0.102,48000.000,470.298,implied price too high
+2019,271111,United Kingdom,Ireland,5.325,0.135,11.323,39444.444,470.298,implied price too high
+2019,271111,United Kingdom,Liberia,1.218,0.037,2.590,32918.919,470.298,implied price too high
+2019,271111,United Kingdom,Papua New Guinea,3.116,,6.626,,470.298,quantity missing
+2019,271111,United Kingdom,South Africa,9.860,1.900,20.965,5189.474,470.298,implied price too high
+2019,271111,United Kingdom,Spain,26123.227,149603.000,55546.173,174.617,470.298,implied price too low
+2019,271111,United Kingdom,United Arab Emirates,37.945,2.503,80.683,15159.808,470.298,implied price too high
+2019,271111,United Kingdom,Tunisia,24.841,0.335,52.820,74152.239,470.298,implied price too high
+2019,271111,USA,Australia,2.906,102.041,6.179,28.479,470.298,implied price too low
+2019,271111,USA,Belize,0.190,,0.404,,470.298,quantity missing
+2019,271111,USA,Brunei Darussalam,0.853,,1.814,,470.298,quantity missing
+2019,271111,USA,United Arab Emirates,18393.814,15887.371,39111.017,1157.763,470.298,implied price too high
+2020,271111,Algeria,Argentina,6056.616,40593.100,16990.023,149.203,356.481,implied price too low
+2020,271111,Angola,Belgium,2951.189,25566.048,8278.677,115.434,356.481,implied price too low
+2020,271111,Angola,China,78709.872,456144.656,220796.981,172.555,356.481,implied price too low
+2020,271111,Angola,Italy,4531.294,57583.000,12711.189,78.692,356.481,implied price too low
+2020,271111,Angola,Kuwait,46840.801,274139.500,131397.843,170.865,356.481,implied price too low
+2020,271111,Angola,Netherlands,18791.615,201620.600,52714.250,93.203,356.481,implied price too low
+2020,271111,Angola,Portugal,5276.995,65085.074,14803.030,81.078,356.481,implied price too low
+2020,271111,Angola,Spain,26906.486,203916.096,75478.091,131.949,356.481,implied price too low
+2020,271111,Angola,United Arab Emirates,24056.888,139173.900,67484.397,172.855,356.481,implied price too low
+2020,271111,Argentina,Brazil,16070.076,100638.300,45079.787,159.682,356.481,implied price too low
+2020,271111,Australia,United Kingdom,1.450,0.037,4.068,39189.189,356.481,implied price too high
+2020,271111,Austria,Denmark,437.962,3495.436,1228.571,125.295,356.481,implied price too low
+2020,271111,Austria,Sweden,1216.572,8348.000,3412.729,145.732,356.481,implied price too low
+2020,271111,Bahrain,Oman,4.637,,13.008,,356.481,quantity missing
+2020,271111,Bahrain,United Arab Emirates,2.208,0.025,6.194,88320.000,356.481,implied price too high
+2020,271111,Belgium,China,8070.923,73606.800,22640.558,109.649,356.481,implied price too low
+2020,271111,Belgium,Italy,92.729,1340.328,260.123,69.184,356.481,implied price too low
+2020,271111,Botswana,Namibia,8.971,1.957,25.165,4584.057,356.481,implied price too high
+2020,271111,Brazil,Liberia,0.470,0.044,1.318,10681.818,356.481,implied price too high
+2020,271111,Brazil,Marshall Isds,0.651,0.044,1.826,14795.455,356.481,implied price too high
+2020,271111,Brazil,United Kingdom,0.007,0.007,0.020,1000.000,356.481,implied price too high
+2020,271111,Brunei Darussalam,India,10820.373,67118.579,30353.317,161.213,356.481,implied price too low
+2020,271111,Brunei Darussalam,Singapore,11763.773,69867.437,32999.743,168.373,356.481,implied price too low
+2020,271111,Bulgaria,Slovakia,11.513,,32.296,,356.481,quantity missing
+2020,271111,Cameroon,Congo,4.511,4.131,12.654,1091.987,356.481,implied price too high
+2020,271111,Cameroon,Thailand,5941.163,59495.300,16666.154,99.859,356.481,implied price too low
+2020,271111,China,Benin,0.001,0.014,0.003,71.429,356.481,implied price too low
+2020,271111,China,Ethiopia,0.027,0.300,0.076,90.000,356.481,implied price too low
+2020,271111,China,Kenya,0.835,0.620,2.342,1346.774,356.481,implied price too high
+2020,271111,China,Mongolia,275.043,357.084,771.551,770.247,356.481,implied price too high
+2020,271111,China,Namibia,0.367,0.169,1.030,2171.598,356.481,implied price too high
+2020,271111,China,Nepal,0.128,0.064,0.359,2000.000,356.481,implied price too high
+2020,271111,China,Thailand,16.619,0.487,46.620,34125.257,356.481,implied price too high
+2020,271111,China,United Arab Emirates,83.915,30.771,235.398,2727.081,356.481,implied price too high
+2020,271111,Croatia,Denmark,8210.521,9181.967,23032.158,894.201,356.481,implied price too high
+2020,271111,Croatia,Italy,54.165,1092.690,151.944,49.570,356.481,implied price too low
+2020,271111,Czechia,Italy,120.128,1207.710,336.983,99.468,356.481,implied price too low
+2020,271111,Denmark,Italy,369.280,3009.690,1035.904,122.697,356.481,implied price too low
+2020,271111,Dominican Rep.,Panama,1886.844,,5292.976,,356.481,quantity missing
+2020,271111,Equatorial Guinea,Portugal,6695.797,56206.600,18783.054,119.128,356.481,implied price too low
+2020,271111,Ethiopia,United Arab Emirates,1.045,0.054,2.931,19351.852,356.481,implied price too high
+2020,271111,Finland,Germany,357.973,191.700,1004.186,1867.360,356.481,implied price too high
+2020,271111,Finland,Italy,143.068,1361.070,401.334,105.114,356.481,implied price too low
+2020,271111,France,Angola,2.292,2.864,6.430,800.279,356.481,implied price too high
+2020,271111,France,Argentina,13008.769,84088.100,36492.207,154.704,356.481,implied price too low
+2020,271111,France,Congo,10.418,12.000,29.225,868.167,356.481,implied price too high
+2020,271111,France,Denmark,24990.422,27947.200,70103.147,894.201,356.481,implied price too high
+2020,271111,France,CÃ´te d'Ivoire,0.272,0.026,0.763,10461.538,356.481,implied price too high
+2020,271111,France,Spain,8.440,5.081,23.676,1661.090,356.481,implied price too high
+2020,271111,France,Switzerland,120.979,19.428,339.370,6227.043,356.481,implied price too high
+2020,271111,France,Tunisia,5.240,0.050,14.699,104800.000,356.481,implied price too high
+2020,271111,Germany,Denmark,107127.954,119870.320,300515.401,893.699,356.481,implied price too high
+2020,271111,Germany,New Zealand,1.147,0.080,3.218,14337.500,356.481,implied price too high
+2020,271111,Germany,Spain,0.103,1.000,0.289,103.000,356.481,implied price too low
+2020,271111,Germany,United Arab Emirates,1.680,0.120,4.713,14000.000,356.481,implied price too high
+2020,271111,Germany,United Kingdom,141.513,43.727,396.972,3236.284,356.481,implied price too high
+2020,271111,Greece,Iceland,0.068,0.008,0.191,8500.000,356.481,implied price too high
+2020,271111,Greece,Italy,41.879,1092.690,117.479,38.327,356.481,implied price too low
+2020,271111,Guyana,USA,5.200,1.256,14.587,4140.127,356.481,implied price too high
+2020,271111,Indonesia,Timor-Leste,17.640,22.600,49.484,780.531,356.481,implied price too high
+2020,271111,Iraq,United Arab Emirates,5.262,0.250,14.761,21048.000,356.481,implied price too high
+2020,271111,Ireland,Italy,1.011,153.360,2.836,6.592,356.481,implied price too low
+2020,271111,Italy,Belgium,115.671,977.670,324.480,118.313,356.481,implied price too low
+2020,271111,Italy,Bulgaria,2.307,230.040,6.472,10.029,356.481,implied price too low
+2020,271111,Italy,Croatia,2.179,230.040,6.113,9.472,356.481,implied price too low
+2020,271111,Italy,Czechia,17.927,208.102,50.289,86.145,356.481,implied price too low
+2020,271111,Italy,France,112.964,673.002,316.887,167.851,356.481,implied price too low
+2020,271111,Italy,Gabon,1.959,0.445,5.495,4402.247,356.481,implied price too high
+2020,271111,Italy,Iceland,0.068,0.005,0.191,13600.000,356.481,implied price too high
+2020,271111,Italy,Malta,37.226,709.290,104.426,52.483,356.481,implied price too low
+2020,271111,Italy,Mauritius,0.066,0.016,0.185,4125.000,356.481,implied price too high
+2020,271111,Italy,Poland,14.797,230.040,41.509,64.324,356.481,implied price too low
+2020,271111,Italy,Romania,14.769,690.120,41.430,21.401,356.481,implied price too low
+2020,271111,Italy,Slovakia,4.146,230.040,11.630,18.023,356.481,implied price too low
+2020,271111,Italy,Slovenia,1.677,230.040,4.704,7.290,356.481,implied price too low
+2020,271111,Italy,Switzerland,0.107,0.021,0.300,5095.238,356.481,implied price too high
+2020,271111,Rep. of Korea,Philippines,30.112,11.985,84.470,2512.474,356.481,implied price too high
+2020,271111,Rep. of Korea,Russian Federation,27.184,,76.257,,356.481,quantity missing
+2020,271111,Rep. of Korea,Serbia,0.011,0.001,0.031,11000.000,356.481,implied price too high
+2020,271111,Lithuania,Italy,0.596,95.850,1.672,6.218,356.481,implied price too low
+2020,271111,Luxembourg,Italy,9.838,460.080,27.598,21.383,356.481,implied price too low
+2020,271111,Malaysia,Brunei Darussalam,12.665,1.358,35.528,9326.215,356.481,implied price too high
+2020,271111,Malaysia,Gabon,1.664,0.235,4.668,7080.851,356.481,implied price too high
+2020,271111,Malaysia,Singapore,1416.000,9656.030,3972.164,146.644,356.481,implied price too low
+2020,271111,Malta,Italy,10.163,230.040,28.509,44.179,356.481,implied price too low
+2020,271111,Morocco,United Kingdom,0.075,0.002,0.210,37500.000,356.481,implied price too high
+2020,271111,Mozambique,South Africa,229873.870,2869059.604,644842.319,80.122,356.481,implied price too low
+2020,271111,Oman,Singapore,17546.985,133213.100,49222.813,131.721,356.481,implied price too low
+2020,271111,Namibia,Botswana,62.625,74.841,175.676,836.774,356.481,implied price too high
+2020,271111,Netherlands,Brunei Darussalam,1.066,,2.990,,356.481,quantity missing
+2020,271111,Netherlands,Denmark,128254.931,171540.840,359780.810,747.664,356.481,implied price too high
+2020,271111,Netherlands,Ecuador,0.504,,1.414,,356.481,quantity missing
+2020,271111,Netherlands,Germany,5.315,38.340,14.910,138.628,356.481,implied price too low
+2020,271111,Netherlands,Hungary,6.435,5981.040,18.051,1.076,356.481,implied price too low
+2020,271111,Netherlands,Italy,962.509,7383.066,2700.031,130.367,356.481,implied price too low
+2020,271111,Netherlands,India,41556.707,38509.290,116574.900,1079.135,356.481,implied price too high
+2020,271111,Netherlands,Spain,14.538,115.020,40.782,126.395,356.481,implied price too low
+2020,271111,New Zealand,Solomon Isds,29.271,6.600,82.111,4435.000,356.481,implied price too high
+2020,271111,Nigeria,Greece,9896.553,115803.000,27761.816,85.460,356.481,implied price too low
+2020,271111,Nigeria,Italy,19796.748,136188.000,55533.849,145.363,356.481,implied price too low
+2020,271111,Nigeria,"Taiwan (BACI: Other Asia, nes)",59980.939,391135.000,168258.566,153.351,356.481,implied price too low
+2020,271111,Nigeria,United Kingdom,49450.118,316985.000,138717.501,156.001,356.481,implied price too low
+2020,271111,Norway,Belgium,2607.598,20356.259,7314.835,128.098,356.481,implied price too low
+2020,271111,Norway,Denmark,10461.450,63199.300,29346.466,165.531,356.481,implied price too low
+2020,271111,Norway,Dominican Rep.,6890.849,52661.700,19330.214,130.851,356.481,implied price too low
+2020,271111,Norway,Greece,5882.721,61464.657,16502.213,95.709,356.481,implied price too low
+2020,271111,Norway,Kuwait,8926.443,68519.100,25040.463,130.277,356.481,implied price too low
+2020,271111,Norway,Lithuania,112911.009,746451.320,316738.031,151.264,356.481,implied price too low
+2020,271111,Norway,Poland,22232.141,316211.500,62365.615,70.308,356.481,implied price too low
+2020,271111,Norway,Portugal,3542.312,29867.000,9936.896,118.603,356.481,implied price too low
+2020,271111,Norway,United Arab Emirates,3.726,0.105,10.452,35485.714,356.481,implied price too high
+2020,271111,Norway,TÃ¼rkiye,4361.477,62998.200,12234.818,69.232,356.481,implied price too low
+2020,271111,Norway,United Kingdom,63291.058,362658.880,177544.114,174.520,356.481,implied price too low
+2020,271111,Norway,USA,11951.049,67853.239,33525.090,176.131,356.481,implied price too low
+2020,271111,Peru,France,8481.612,65051.839,23792.623,130.382,356.481,implied price too low
+2020,271111,Peru,Mexico,2924.318,68499.300,8203.299,42.691,356.481,implied price too low
+2020,271111,Peru,Netherlands,25637.661,200641.000,71918.782,127.779,356.481,implied price too low
+2020,271111,Peru,Spain,12612.050,129780.984,35379.330,97.179,356.481,implied price too low
+2020,271111,Peru,USA,0.002,0.001,0.006,2000.000,356.481,implied price too high
+2020,271111,Poland,Italy,52.933,3105.540,148.488,17.045,356.481,implied price too low
+2020,271111,Portugal,Italy,3.729,364.230,10.461,10.238,356.481,implied price too low
+2020,271111,Portugal,Spain,1275.083,589.489,3576.864,2163.031,356.481,implied price too high
+2020,271111,Qatar,Argentina,95826.300,619943.000,268811.995,154.573,356.481,implied price too low
+2020,271111,Qatar,Belgium,178778.890,1708730.000,501510.651,104.627,356.481,implied price too low
+2020,271111,Qatar,Greece,34810.648,338355.700,97650.851,102.882,356.481,implied price too low
+2020,271111,Qatar,Oman,0.380,0.012,1.066,31666.667,356.481,implied price too high
+2020,271111,Qatar,United Kingdom,719062.488,6727660.000,2017114.527,106.882,356.481,implied price too low
+2020,271111,Russian Federation,France,664827.959,4126196.299,1864975.793,161.124,356.481,implied price too low
+2020,271111,Russian Federation,Kazakhstan,726.810,4127.106,2038.848,176.106,356.481,implied price too low
+2020,271111,Russian Federation,Lithuania,21587.132,217728.359,60556.236,99.147,356.481,implied price too low
+2020,271111,Russian Federation,Netherlands,276078.763,1999581.600,774456.313,138.068,356.481,implied price too low
+2020,271111,Russian Federation,India,11650.248,66466.800,32681.283,175.279,356.481,implied price too low
+2020,271111,Russian Federation,Singapore,6214.053,65281.700,17431.665,95.188,356.481,implied price too low
+2020,271111,Russian Federation,Spain,263585.359,2082269.745,739409.809,126.586,356.481,implied price too low
+2020,271111,Russian Federation,United Kingdom,354574.067,2066044.658,994651.388,171.620,356.481,implied price too low
+2020,271111,India,Azerbaijan,15.625,0.454,43.831,34416.300,356.481,implied price too high
+2020,271111,India,United Arab Emirates,1.178,0.039,3.305,30205.128,356.481,implied price too high
+2020,271111,Singapore,Australia,146.647,5198.290,411.374,28.211,356.481,implied price too low
+2020,271111,Singapore,Brunei Darussalam,18.290,1.791,51.307,10212.172,356.481,implied price too high
+2020,271111,Singapore,New Zealand,7.746,7.020,21.729,1103.419,356.481,implied price too high
+2020,271111,Singapore,Philippines,11.683,12.480,32.773,936.138,356.481,implied price too high
+2020,271111,Singapore,USA,0.008,0.010,0.022,800.000,356.481,implied price too high
+2020,271111,Slovakia,Italy,19.519,1111.860,54.755,17.555,356.481,implied price too low
+2020,271111,Viet Nam,Lao People's Dem. Rep.,0.240,0.085,0.673,2823.529,356.481,implied price too high
+2020,271111,South Africa,Angola,0.055,0.035,0.154,1571.429,356.481,implied price too high
+2020,271111,South Africa,Dem. Rep. of the Congo,0.958,0.028,2.687,34214.286,356.481,implied price too high
+2020,271111,South Africa,Lesotho,5056.311,5677.348,14183.967,890.611,356.481,implied price too high
+2020,271111,South Africa,Malawi,99.655,118.480,279.552,841.112,356.481,implied price too high
+2020,271111,South Africa,Mozambique,4.643,1.713,13.025,2710.450,356.481,implied price too high
+2020,271111,South Africa,Seychelles,2.262,0.200,6.345,11310.000,356.481,implied price too high
+2020,271111,South Africa,Sweden,2965.156,3097.000,8317.857,957.428,356.481,implied price too high
+2020,271111,South Africa,Zambia,3.012,4.097,8.449,735.172,356.481,implied price too high
+2020,271111,Sweden,Italy,60.784,1552.770,170.511,39.146,356.481,implied price too low
+2020,271111,Sweden,Netherlands,85.339,56.000,239.393,1523.911,356.481,implied price too high
+2020,271111,Sweden,United Kingdom,273.824,285.000,768.131,960.786,356.481,implied price too high
+2020,271111,Switzerland,Colombia,1553.475,11114.600,4357.809,139.769,356.481,implied price too low
+2020,271111,Switzerland,Germany,0.094,0.011,0.264,8545.455,356.481,implied price too high
+2020,271111,Thailand,USA,1.123,0.142,3.150,7908.451,356.481,implied price too high
+2020,271111,Trinidad and Tobago,Brazil,19768.028,116912.500,55453.284,169.084,356.481,implied price too low
+2020,271111,Trinidad and Tobago,Guyana,1224.422,170799.340,3434.749,7.169,356.481,implied price too low
+2020,271111,Trinidad and Tobago,Italy,3908.043,57579.000,10962.845,67.873,356.481,implied price too low
+2020,271111,Trinidad and Tobago,United Kingdom,143467.770,996160.000,402455.875,144.021,356.481,implied price too low
+2020,271111,United Arab Emirates,Angola,43.979,27.645,123.370,1590.848,356.481,implied price too high
+2020,271111,United Arab Emirates,Belgium,21820.806,184033.000,61211.738,118.570,356.481,implied price too low
+2020,271111,United Arab Emirates,Burundi,0.334,0.136,0.937,2455.882,356.481,implied price too high
+2020,271111,United Arab Emirates,Comoros,1.376,0.605,3.860,2274.380,356.481,implied price too high
+2020,271111,United Arab Emirates,USA,0.658,0.093,1.846,7075.269,356.481,implied price too high
+2020,271111,United Arab Emirates,Yemen,9.241,1.110,25.923,8325.225,356.481,implied price too high
+2020,271111,United Kingdom,Denmark,23628.540,26431.594,66282.795,893.951,356.481,implied price too high
+2020,271111,United Kingdom,Gabon,0.931,0.050,2.612,18620.000,356.481,implied price too high
+2020,271111,United Kingdom,Iceland,4.410,1.045,12.371,4220.096,356.481,implied price too high
+2020,271111,United Kingdom,Ireland,2.795,0.077,7.841,36298.701,356.481,implied price too high
+2020,271111,United Kingdom,Italy,80875.885,469957.000,226873.082,172.092,356.481,implied price too low
+2020,271111,United Kingdom,South Africa,15.877,1.800,44.538,8820.556,356.481,implied price too high
+2020,271111,United Kingdom,Spain,44471.042,257260.000,124750.194,172.864,356.481,implied price too low
+2020,271111,United Kingdom,United Arab Emirates,18.994,1.154,53.282,16459.272,356.481,implied price too high
+2020,271111,United Kingdom,Tunisia,11.313,0.249,31.735,45433.735,356.481,implied price too high
+2020,271111,United Rep. of Tanzania,Comoros,1.410,1.000,3.955,1410.000,356.481,implied price too high
+2020,271111,United Rep. of Tanzania,Zambia,49.874,31.762,139.907,1570.241,356.481,implied price too high
+2020,271111,USA,Argentina,52207.799,329858.261,146453.349,158.273,356.481,implied price too low
+2020,271111,USA,Australia,1.627,,4.564,,356.481,quantity missing
+2020,271111,USA,Bermuda,0.141,0.009,0.396,15666.667,356.481,implied price too high
+2020,271111,USA,Belize,2.157,0.041,6.051,52609.756,356.481,implied price too high
+2020,271111,USA,Canada,1577.187,10708.044,4424.326,147.290,356.481,implied price too low
+2020,271111,USA,Benin,32.749,9.234,91.868,3546.567,356.481,implied price too high
+2020,271111,USA,Gabon,6.093,0.082,17.092,74304.878,356.481,implied price too high
+2020,271111,USA,Greece,132493.846,797644.315,371671.817,166.106,356.481,implied price too low
+2020,271111,USA,United Arab Emirates,14261.418,16078.551,40006.138,886.984,356.481,implied price too high
+2020,271111,USA,Tunisia,8.717,,24.453,,356.481,quantity missing
+2021,271111,Algeria,Belgium,95919.387,64149.600,183014.146,1495.245,524.109,implied price too high
+2021,271111,Algeria,India,117781.492,70937.900,224727.032,1660.346,524.109,implied price too high
+2021,271111,Angola,Greece,69332.411,62018.311,132286.208,1117.935,524.109,implied price too high
+2021,271111,Angola,Netherlands,228751.554,183532.244,436457.859,1246.383,524.109,implied price too high
+2021,271111,Angola,Singapore,257170.219,211849.589,490680.659,1213.928,524.109,implied price too high
+2021,271111,Angola,Spain,388165.214,277766.109,740619.048,1397.453,524.109,implied price too high
+2021,271111,Australia,New Zealand,1.123,0.504,2.143,2228.175,524.109,implied price too high
+2021,271111,Australia,Papua New Guinea,154.809,1060.180,295.376,146.021,524.109,implied price too low
+2021,271111,Australia,Spain,79110.869,47080.300,150943.501,1680.339,524.109,implied price too high
+2021,271111,Australia,Thailand,995606.404,773799.000,1899616.558,1286.647,524.109,implied price too high
+2021,271111,Austria,Bosnia Herzegovina,0.108,0.012,0.206,9000.000,524.109,implied price too high
+2021,271111,Austria,Italy,17556.611,15458.500,33498.006,1135.725,524.109,implied price too high
+2021,271111,Belgium,Italy,29.467,465.205,56.223,63.342,524.109,implied price too low
+2021,271111,Belgium,Rep. of Korea,99872.443,64940.700,190556.575,1537.902,524.109,implied price too high
+2021,271111,Belgium,United Kingdom,8.576,1.644,16.363,5216.545,524.109,implied price too high
+2021,271111,Bolivia (Plurinational State of),Colombia,4.054,1.815,7.735,2233.609,524.109,implied price too high
+2021,271111,Brazil,USA,2064.806,1485.127,3939.649,1390.323,524.109,implied price too high
+2021,271111,Belarus,Georgia,30.056,20.000,57.347,1502.800,524.109,implied price too high
+2021,271111,Cameroon,Congo,0.875,0.780,1.669,1121.795,524.109,implied price too high
+2021,271111,Canada,Colombia,4.455,0.517,8.500,8617.021,524.109,implied price too high
+2021,271111,Canada,United Arab Emirates,278.160,1174.150,530.729,236.903,524.109,implied price too low
+2021,271111,China,Australia,68.975,14.962,131.604,4610.012,524.109,implied price too high
+2021,271111,China,Comoros,1.809,0.500,3.452,3618.000,524.109,implied price too high
+2021,271111,China,Gambia,20.192,7.850,38.526,2572.229,524.109,implied price too high
+2021,271111,China,Malawi,1.696,0.361,3.236,4698.061,524.109,implied price too high
+2021,271111,China,Mauritius,1.148,0.147,2.190,7809.524,524.109,implied price too high
+2021,271111,China,Montenegro,0.187,0.003,0.357,62333.333,524.109,implied price too high
+2021,271111,China,Namibia,1.451,0.198,2.769,7328.283,524.109,implied price too high
+2021,271111,China,Saudi Arabia,88.072,19.925,168.041,4420.176,524.109,implied price too high
+2021,271111,China,South Africa,2.006,0.500,3.827,4012.000,524.109,implied price too high
+2021,271111,China,Eswatini,0.002,0.001,0.004,2000.000,524.109,implied price too high
+2021,271111,China,Zambia,0.100,0.011,0.191,9090.909,524.109,implied price too high
+2021,271111,Croatia,Germany,7.754,5.808,14.795,1335.055,524.109,implied price too high
+2021,271111,Croatia,Hungary,137.880,107.092,263.075,1287.491,524.109,implied price too high
+2021,271111,Croatia,Slovakia,27.792,22.679,53.027,1225.451,524.109,implied price too high
+2021,271111,Denmark,Norway,3.201,2.290,6.108,1397.817,524.109,implied price too high
+2021,271111,Equatorial Guinea,Canada,2320.013,16455.000,4426.584,140.991,524.109,implied price too low
+2021,271111,Equatorial Guinea,Lithuania,77794.855,64874.700,148432.547,1199.156,524.109,implied price too high
+2021,271111,Estonia,Russian Federation,435.224,286.230,830.407,1520.539,524.109,implied price too high
+2021,271111,France,Angola,0.421,0.202,0.803,2084.158,524.109,implied price too high
+2021,271111,France,CÃ´te d'Ivoire,1.289,,2.459,,524.109,quantity missing
+2021,271111,France,Switzerland,361.610,307.156,689.952,1177.285,524.109,implied price too high
+2021,271111,France,Tunisia,5.326,,10.162,,524.109,quantity missing
+2021,271111,Germany,Ireland,29.226,,55.763,,524.109,quantity missing
+2021,271111,Germany,Rep. of Korea,3.476,0.038,6.632,91473.684,524.109,implied price too high
+2021,271111,Germany,Switzerland,15.359,12.087,29.305,1270.704,524.109,implied price too high
+2021,271111,Greece,Italy,11.869,230.040,22.646,51.595,524.109,implied price too low
+2021,271111,"China, Hong Kong SAR",Brunei Darussalam,4.554,0.045,8.689,101200.000,524.109,implied price too high
+2021,271111,Indonesia,Mexico,42458.427,253220.200,81010.659,167.674,524.109,implied price too low
+2021,271111,Indonesia,Spain,12426.837,9351.810,23710.399,1328.816,524.109,implied price too high
+2021,271111,Iran,Armenia,36722.622,240353.000,70066.746,152.786,524.109,implied price too low
+2021,271111,Iran,Iraq,2430297.269,10966000.000,4637006.063,221.621,524.109,implied price too low
+2021,271111,Iran,TÃ¼rkiye,2347074.593,11825000.000,4478217.236,198.484,524.109,implied price too low
+2021,271111,Ireland,Tunisia,14.482,,27.632,,524.109,quantity missing
+2021,271111,Italy,Austria,2.271,230.040,4.333,9.872,524.109,implied price too low
+2021,271111,Italy,Belgium,1612.943,7207.920,3077.494,223.774,524.109,implied price too low
+2021,271111,Italy,Bulgaria,12.337,460.080,23.539,26.815,524.109,implied price too low
+2021,271111,Italy,Croatia,1.863,230.040,3.555,8.099,524.109,implied price too low
+2021,271111,Italy,Cuba,0.494,,0.943,,524.109,quantity missing
+2021,271111,Italy,Czechia,11.108,460.080,21.194,24.144,524.109,implied price too low
+2021,271111,Italy,Hungary,13.154,230.040,25.098,57.181,524.109,implied price too low
+2021,271111,Italy,Lithuania,1.406,230.040,2.683,6.112,524.109,implied price too low
+2021,271111,Italy,Malta,10.949,460.080,20.891,23.798,524.109,implied price too low
+2021,271111,Italy,Morocco,0.192,0.014,0.366,13714.286,524.109,implied price too high
+2021,271111,Italy,Poland,8.263,920.160,15.766,8.980,524.109,implied price too low
+2021,271111,Italy,Portugal,7.287,460.080,13.904,15.839,524.109,implied price too low
+2021,271111,Italy,Romania,27.060,920.160,51.630,29.408,524.109,implied price too low
+2021,271111,Italy,Slovenia,17.760,920.160,33.886,19.301,524.109,implied price too low
+2021,271111,Italy,Spain,15.721,920.160,29.996,17.085,524.109,implied price too low
+2021,271111,Italy,Switzerland,1.136,0.785,2.167,1447.134,524.109,implied price too high
+2021,271111,Kazakhstan,Kyrgyzstan,396.384,2259.872,756.300,175.401,524.109,implied price too low
+2021,271111,Kazakhstan,Russian Federation,131.984,,251.825,,524.109,quantity missing
+2021,271111,Rep. of Korea,Algeria,0.936,0.200,1.786,4680.000,524.109,implied price too high
+2021,271111,Rep. of Korea,"Taiwan (BACI: Other Asia, nes)",109969.256,67731.900,209821.290,1623.596,524.109,implied price too high
+2021,271111,Rep. of Korea,New Zealand,63.498,28.512,121.154,2227.062,524.109,implied price too high
+2021,271111,Rep. of Korea,Thailand,3.322,,6.338,,524.109,quantity missing
+2021,271111,Rep. of Korea,United Arab Emirates,31.521,,60.142,,524.109,quantity missing
+2021,271111,Latvia,Estonia,212.192,915.469,404.862,231.785,524.109,implied price too low
+2021,271111,Latvia,Lithuania,9951.709,6568.800,18987.856,1514.996,524.109,implied price too high
+2021,271111,Lithuania,Italy,0.867,134.190,1.654,6.461,524.109,implied price too low
+2021,271111,Lithuania,Latvia,9686.181,6550.400,18481.229,1478.716,524.109,implied price too high
+2021,271111,Malaysia,Brunei Darussalam,1.112,0.102,2.122,10901.961,524.109,implied price too high
+2021,271111,Malaysia,India,15268.002,61007.736,29131.341,250.263,524.109,implied price too low
+2021,271111,"Taiwan (BACI: Other Asia, nes)",Australia,11.881,3.700,22.669,3211.081,524.109,implied price too high
+2021,271111,Mozambique,Saudi Arabia,1.347,0.050,2.570,26940.000,524.109,implied price too high
+2021,271111,Mozambique,South Africa,250822.360,2868688.313,478568.947,87.435,524.109,implied price too low
+2021,271111,Mozambique,United Arab Emirates,2427.863,23482.000,4632.361,103.393,524.109,implied price too low
+2021,271111,Oman,Netherlands,7.759,76.680,14.804,101.187,524.109,implied price too low
+2021,271111,Netherlands,Czechia,149.886,115.020,285.982,1303.130,524.109,implied price too high
+2021,271111,Netherlands,Ecuador,0.005,0.003,0.010,1666.667,524.109,implied price too high
+2021,271111,Netherlands,Germany,30235.399,25975.400,57689.127,1164.001,524.109,implied price too high
+2021,271111,Netherlands,Hungary,7.249,,13.831,,524.109,quantity missing
+2021,271111,Netherlands,Indonesia,0.471,19.170,0.899,24.570,524.109,implied price too low
+2021,271111,Netherlands,Iran,0.311,6.800,0.593,45.735,524.109,implied price too low
+2021,271111,Netherlands,Italy,82.349,781.928,157.122,105.315,524.109,implied price too low
+2021,271111,Netherlands,Mauritius,0.102,0.018,0.195,5666.667,524.109,implied price too high
+2021,271111,Netherlands,Poland,8716.596,8070.570,16631.261,1080.047,524.109,implied price too high
+2021,271111,Netherlands,Russian Federation,24777.254,14884.200,47274.989,1664.668,524.109,implied price too high
+2021,271111,Netherlands,South Africa,45.682,34.542,87.161,1322.506,524.109,implied price too high
+2021,271111,Netherlands,Spain,30.192,19.170,57.606,1574.961,524.109,implied price too high
+2021,271111,Netherlands,Switzerland,487.861,390.235,930.839,1250.172,524.109,implied price too high
+2021,271111,Nigeria,Ghana,1.052,0.500,2.007,2104.000,524.109,implied price too high
+2021,271111,Nigeria,Pakistan,57644.242,221420.000,109985.187,260.339,524.109,implied price too low
+2021,271111,Norway,Germany,1015.281,600.000,1937.156,1692.135,524.109,implied price too high
+2021,271111,Norway,United Arab Emirates,2.752,0.168,5.251,16380.952,524.109,implied price too high
+2021,271111,Pakistan,United Arab Emirates,0.061,0.018,0.116,3388.889,524.109,implied price too high
+2021,271111,Papua New Guinea,Australia,0.007,9.000,0.013,0.778,524.109,implied price too low
+2021,271111,Papua New Guinea,"China, Hong Kong SAR",67955.645,336309.000,129659.339,202.063,524.109,implied price too low
+2021,271111,Papua New Guinea,Rep. of Korea,267050.663,184690.200,509532.541,1445.938,524.109,implied price too high
+2021,271111,Peru,Canada,33002.166,152066.165,62968.117,217.025,524.109,implied price too low
+2021,271111,Poland,Italy,33.285,920.160,63.508,36.173,524.109,implied price too low
+2021,271111,Timor-Leste,Indonesia,0.230,0.080,0.439,2875.000,524.109,implied price too high
+2021,271111,Qatar,Oman,18.926,,36.111,,524.109,quantity missing
+2021,271111,Qatar,Netherlands,122313.171,83964.600,233373.474,1456.723,524.109,implied price too high
+2021,271111,Qatar,Switzerland,82.283,70.000,156.996,1175.471,524.109,implied price too high
+2021,271111,Romania,Italy,7.811,230.040,14.903,33.955,524.109,implied price too low
+2021,271111,Romania,TÃ¼rkiye,0.200,0.001,0.382,200000.000,524.109,implied price too high
+2021,271111,Russian Federation,Armenia,0.165,,0.315,,524.109,quantity missing
+2021,271111,Russian Federation,Belgium,387115.166,1871007.761,738615.557,206.902,524.109,implied price too low
+2021,271111,Russian Federation,Kazakhstan,2247.381,11643.585,4288.002,193.015,524.109,implied price too low
+2021,271111,Russian Federation,"Taiwan (BACI: Other Asia, nes)",393299.626,1575638.188,750415.504,249.613,524.109,implied price too low
+2021,271111,Senegal,Gambia,2.115,30.200,4.035,70.033,524.109,implied price too low
+2021,271111,Serbia,Montenegro,196.399,116.620,374.729,1684.094,524.109,implied price too high
+2021,271111,India,United Arab Emirates,5.096,0.480,9.723,10616.667,524.109,implied price too high
+2021,271111,India,Zambia,0.222,0.010,0.424,22200.000,524.109,implied price too high
+2021,271111,Singapore,Australia,16.104,12.640,30.726,1274.051,524.109,implied price too high
+2021,271111,Singapore,Sri Lanka,1.277,0.010,2.437,127700.000,524.109,implied price too high
+2021,271111,Singapore,China,179609.123,157893.126,342694.123,1137.536,524.109,implied price too high
+2021,271111,Singapore,Japan,138855.662,75260.611,264936.539,1844.998,524.109,implied price too high
+2021,271111,Singapore,Rep. of Korea,101756.264,60568.000,194150.905,1680.033,524.109,implied price too high
+2021,271111,Singapore,New Zealand,42.507,28.750,81.103,1478.504,524.109,implied price too high
+2021,271111,Singapore,Papua New Guinea,18.870,3.040,36.004,6207.237,524.109,implied price too high
+2021,271111,Singapore,Spain,8485.283,4242.520,16189.916,2000.057,524.109,implied price too high
+2021,271111,Singapore,Thailand,77861.546,59291.500,148559.794,1313.199,524.109,implied price too high
+2021,271111,Singapore,USA,10148.708,5521.820,19363.730,1837.928,524.109,implied price too high
+2021,271111,Slovakia,Czechia,16.793,13.112,32.041,1280.735,524.109,implied price too high
+2021,271111,Viet Nam,Cambodia,19111.060,103586.119,36463.894,184.494,524.109,implied price too low
+2021,271111,South Africa,Dem. Rep. of the Congo,0.023,0.002,0.044,11500.000,524.109,implied price too high
+2021,271111,South Africa,Malawi,104.776,79.275,199.913,1321.678,524.109,implied price too high
+2021,271111,South Africa,Mozambique,460.624,241.455,878.870,1907.701,524.109,implied price too high
+2021,271111,South Africa,United Kingdom,0.034,0.023,0.065,1478.261,524.109,implied price too high
+2021,271111,South Africa,Zambia,2.358,0.597,4.499,3949.749,524.109,implied price too high
+2021,271111,Spain,Gambia,0.029,0.525,0.055,55.238,524.109,implied price too low
+2021,271111,Spain,Slovenia,72.653,57.412,138.622,1265.467,524.109,implied price too high
+2021,271111,Spain,TÃ¼rkiye,33718.516,23023.500,64334.913,1464.526,524.109,implied price too high
+2021,271111,Sweden,Belgium,60.630,52.000,115.682,1165.962,524.109,implied price too high
+2021,271111,Sweden,United Kingdom,120.444,73.000,229.807,1649.918,524.109,implied price too high
+2021,271111,Switzerland,Germany,19.671,18.415,37.532,1068.205,524.109,implied price too high
+2021,271111,Thailand,Lao People's Dem. Rep.,0.545,0.400,1.040,1362.500,524.109,implied price too high
+2021,271111,Thailand,USA,0.080,0.006,0.153,13333.333,524.109,implied price too high
+2021,271111,Trinidad and Tobago,Canada,140606.614,563235.100,268277.354,249.641,524.109,implied price too low
+2021,271111,Trinidad and Tobago,Croatia,67480.130,57458.800,128752.057,1174.409,524.109,implied price too high
+2021,271111,Trinidad and Tobago,Guyana,1172.057,976.638,2236.284,1200.094,524.109,implied price too high
+2021,271111,Trinidad and Tobago,United Kingdom,35681.621,181537.500,68080.516,196.552,524.109,implied price too low
+2021,271111,United Arab Emirates,Angola,71.448,48.421,136.323,1475.558,524.109,implied price too high
+2021,271111,United Arab Emirates,Bahrain,4.298,0.775,8.201,5545.806,524.109,implied price too high
+2021,271111,United Arab Emirates,Belgium,6.719,1.360,12.820,4940.441,524.109,implied price too high
+2021,271111,United Arab Emirates,Denmark,1.563,19.170,2.982,81.534,524.109,implied price too low
+2021,271111,United Arab Emirates,Iraq,1.041,0.006,1.986,173500.000,524.109,implied price too high
+2021,271111,United Arab Emirates,Malawi,2.025,0.010,3.864,202500.000,524.109,implied price too high
+2021,271111,United Arab Emirates,"Taiwan (BACI: Other Asia, nes)",101102.924,59044.000,192904.332,1712.332,524.109,implied price too high
+2021,271111,United Arab Emirates,Oman,1.800,1.050,3.434,1714.286,524.109,implied price too high
+2021,271111,United Arab Emirates,Saudi Arabia,43.676,1.800,83.334,24264.444,524.109,implied price too high
+2021,271111,TÃ¼rkiye,Mauritania,2.360,0.304,4.503,7763.158,524.109,implied price too high
+2021,271111,TÃ¼rkiye,Norway,55.413,34.000,105.728,1629.794,524.109,implied price too high
+2021,271111,TÃ¼rkiye,Romania,195.667,138.560,373.333,1412.146,524.109,implied price too high
+2021,271111,Ukraine,Burkina Faso,0.693,0.006,1.322,115500.000,524.109,implied price too high
+2021,271111,Egypt,Croatia,109311.042,67498.300,208565.417,1619.464,524.109,implied price too high
+2021,271111,Egypt,"Taiwan (BACI: Other Asia, nes)",198888.131,179651.000,379478.462,1107.081,524.109,implied price too high
+2021,271111,United Kingdom,Bahrain,0.162,0.001,0.309,162000.000,524.109,implied price too high
+2021,271111,United Kingdom,Gambia,0.028,0.950,0.053,29.474,524.109,implied price too low
+2021,271111,United Kingdom,Italy,34.385,,65.607,,524.109,quantity missing
+2021,271111,United Kingdom,Singapore,7482.833,4394.620,14277.242,1702.726,524.109,implied price too high
+2021,271111,United Kingdom,Slovakia,4.601,,8.779,,524.109,quantity missing
+2021,271111,United Kingdom,United Arab Emirates,20.586,2.121,39.278,9705.799,524.109,implied price too high
+2021,271111,United Kingdom,Tunisia,15.404,0.624,29.391,24685.897,524.109,implied price too high
+2021,271111,USA,Azerbaijan,11.002,0.076,20.992,144763.158,524.109,implied price too high
+2021,271111,USA,Australia,1.559,,2.975,,524.109,quantity missing
+2021,271111,USA,Bermuda,0.068,0.007,0.130,9714.286,524.109,implied price too high
+2021,271111,USA,Botswana,0.969,0.017,1.849,57000.000,524.109,implied price too high
+2021,271111,USA,Brunei Darussalam,15.034,5.711,28.685,2632.464,524.109,implied price too high
+2021,271111,USA,Gambia,0.035,0.011,0.067,3181.818,524.109,implied price too high
+2021,271111,USA,Malawi,30.897,22.980,58.951,1344.517,524.109,implied price too high
+2021,271111,USA,Mauritius,0.344,0.027,0.656,12740.741,524.109,implied price too high
+2021,271111,USA,Sweden,3777.269,2603.000,7207.028,1451.121,524.109,implied price too high
+2021,271111,USA,United Arab Emirates,5.494,,10.483,,524.109,quantity missing
+2022,271111,Angola,Spain,400194.871,145861.791,408394.105,2743.658,979.923,implied price too high
+2022,271111,Argentina,Brazil,90.505,253.280,92.359,357.332,979.923,implied price too low
+2022,271111,Australia,"Taiwan (BACI: Other Asia, nes)",9396889.286,,9589413.728,,979.923,quantity missing
+2022,271111,Australia,Spain,16781.167,4503.530,17124.981,3726.225,979.923,implied price too high
+2022,271111,Belgium,China,151396.630,70057.000,154498.460,2161.049,979.923,implied price too high
+2022,271111,Belgium,Denmark,24.787,12.460,25.295,1989.326,979.923,implied price too high
+2022,271111,Belgium,Gibraltar,30710.198,14627.800,31339.392,2099.441,979.923,implied price too high
+2022,271111,Belgium,Ireland,1093.484,434.480,1115.887,2516.765,979.923,implied price too high
+2022,271111,Belgium,Luxembourg,1.741,7.706,1.777,225.928,979.923,implied price too low
+2022,271111,Belgium,Montenegro,1191.526,521.717,1215.938,2283.855,979.923,implied price too high
+2022,271111,Bosnia Herzegovina,Serbia,11.341,5.568,11.573,2036.818,979.923,implied price too high
+2022,271111,Botswana,South Africa,0.299,0.151,0.305,1980.132,979.923,implied price too high
+2022,271111,Brazil,Cyprus,2.420,0.078,2.470,31025.641,979.923,implied price too high
+2022,271111,Brazil,Liberia,1.000,0.033,1.020,30303.030,979.923,implied price too high
+2022,271111,Cameroon,Rep. of Korea,163472.226,73375.300,166821.462,2227.892,979.923,implied price too high
+2022,271111,Canada,China,119.540,518.628,121.989,230.493,979.923,implied price too low
+2022,271111,Chile,United Kingdom,111264.117,51929.000,113543.708,2142.620,979.923,implied price too high
+2022,271111,China,Australia,31.315,8.316,31.957,3765.633,979.923,implied price too high
+2022,271111,China,Canada,0.039,0.126,0.040,309.524,979.923,implied price too low
+2022,271111,China,France,35206.425,15720.380,35927.738,2239.540,979.923,implied price too high
+2022,271111,China,Gabon,0.141,0.004,0.144,35250.000,979.923,implied price too high
+2022,271111,China,Rep. of Korea,553407.129,265774.672,564745.392,2082.242,979.923,implied price too high
+2022,271111,China,Montenegro,0.341,0.005,0.348,68200.000,979.923,implied price too high
+2022,271111,China,Saudi Arabia,62.400,2.125,63.678,29364.706,979.923,implied price too high
+2022,271111,China,Eswatini,0.046,0.010,0.047,4600.000,979.923,implied price too high
+2022,271111,China,Switzerland,0.045,0.002,0.046,22500.000,979.923,implied price too high
+2022,271111,Croatia,Bulgaria,397.167,198.970,405.304,1996.115,979.923,implied price too high
+2022,271111,Croatia,Hungary,688.077,345.918,702.174,1989.133,979.923,implied price too high
+2022,271111,Croatia,Slovakia,417.764,195.013,426.323,2142.237,979.923,implied price too high
+2022,271111,Czechia,Slovakia,0.065,0.001,0.066,65000.000,979.923,implied price too high
+2022,271111,Dominican Rep.,Canada,34578.572,261063.000,35287.021,132.453,979.923,implied price too low
+2022,271111,Dominican Rep.,France,5403.457,20653.660,5514.164,261.622,979.923,implied price too low
+2022,271111,Dominican Rep.,Turks and Caicos Isds,0.113,0.020,0.115,5650.000,979.923,implied price too high
+2022,271111,Dominican Rep.,USA,17.040,1.805,17.389,9440.443,979.923,implied price too high
+2022,271111,Equatorial Guinea,"Taiwan (BACI: Other Asia, nes)",155051.406,,158228.115,,979.923,quantity missing
+2022,271111,Equatorial Guinea,Portugal,215052.068,70190.600,219458.077,3063.830,979.923,implied price too high
+2022,271111,Finland,France,6636.921,1763.640,6772.899,3763.195,979.923,implied price too high
+2022,271111,Finland,Norway,4831.368,774.759,4930.354,6235.962,979.923,implied price too high
+2022,271111,France,Belgium,218.878,110.584,223.362,1979.292,979.923,implied price too high
+2022,271111,France,China,265062.664,130199.000,270493.295,2035.827,979.923,implied price too high
+2022,271111,France,Czechia,117.715,52.857,120.127,2227.047,979.923,implied price too high
+2022,271111,France,Luxembourg,0.013,0.031,0.013,419.355,979.923,implied price too low
+2022,271111,France,Slovenia,476.126,229.832,485.881,2071.626,979.923,implied price too high
+2022,271111,France,Switzerland,1528.959,578.378,1560.284,2643.529,979.923,implied price too high
+2022,271111,Germany,Angola,0.842,0.048,0.859,17541.667,979.923,implied price too high
+2022,271111,Germany,Denmark,0.317,19.170,0.323,16.536,979.923,implied price too low
+2022,271111,Germany,Finland,49.608,,50.624,,979.923,quantity missing
+2022,271111,Germany,Hungary,0.192,,0.196,,979.923,quantity missing
+2022,271111,Germany,Iceland,0.134,0.018,0.137,7444.444,979.923,implied price too high
+2022,271111,Germany,Luxembourg,0.774,1.884,0.790,410.828,979.923,implied price too low
+2022,271111,Germany,Malta,0.315,0.005,0.321,63000.000,979.923,implied price too high
+2022,271111,Germany,Switzerland,2.317,0.195,2.364,11882.051,979.923,implied price too high
+2022,271111,Hungary,Bosnia Herzegovina,0.307,0.017,0.313,18058.824,979.923,implied price too high
+2022,271111,Indonesia,Mexico,109931.738,309848.000,112184.031,354.792,979.923,implied price too low
+2022,271111,Indonesia,Spain,44408.520,11737.100,45318.366,3783.602,979.923,implied price too high
+2022,271111,Indonesia,Thailand,42328.369,102295.393,43195.597,413.786,979.923,implied price too low
+2022,271111,Iran,Afghanistan,47217.355,145132.000,48184.749,325.341,979.923,implied price too low
+2022,271111,Iran,Bangladesh,3875.172,10620.800,3954.567,364.866,979.923,implied price too low
+2022,271111,Iran,Armenia,1225.347,3215.740,1250.452,381.047,979.923,implied price too low
+2022,271111,Iran,Iraq,794400.755,2621980.000,810676.520,302.977,979.923,implied price too low
+2022,271111,Iran,Pakistan,64150.713,197893.000,65465.039,324.169,979.923,implied price too low
+2022,271111,Iran,Syria,7.135,22.160,7.281,321.977,979.923,implied price too low
+2022,271111,Iran,TÃ¼rkiye,1332350.851,4892230.000,1359648.193,272.340,979.923,implied price too low
+2022,271111,Ireland,Belgium,12.158,2.964,12.407,4101.889,979.923,implied price too high
+2022,271111,Ireland,France,772.207,179.200,788.028,4309.191,979.923,implied price too high
+2022,271111,Ireland,Lithuania,0.673,0.164,0.687,4103.659,979.923,implied price too high
+2022,271111,Ireland,Sweden,2.914,0.710,2.974,4104.225,979.923,implied price too high
+2022,271111,Ireland,Tunisia,0.379,0.002,0.387,189500.000,979.923,implied price too high
+2022,271111,Ireland,United Kingdom,5.016,1.332,5.119,3765.766,979.923,implied price too high
+2022,271111,Israel,United Kingdom,1.173,0.296,1.197,3962.838,979.923,implied price too high
+2022,271111,Italy,Austria,212.770,550.080,217.129,386.798,979.923,implied price too low
+2022,271111,Italy,Belgium,1.436,230.040,1.465,6.242,979.923,implied price too low
+2022,271111,Italy,Croatia,26.388,1150.200,26.929,22.942,979.923,implied price too low
+2022,271111,Italy,Czechia,31.230,199.779,31.870,156.323,979.923,implied price too low
+2022,271111,Italy,Greece,5.577,690.120,5.691,8.081,979.923,implied price too low
+2022,271111,Italy,Hungary,9.401,460.080,9.594,20.433,979.923,implied price too low
+2022,271111,Italy,Ireland,8.755,230.040,8.934,38.059,979.923,implied price too low
+2022,271111,Italy,Lithuania,15.864,460.080,16.189,34.481,979.923,implied price too low
+2022,271111,Italy,Luxembourg,1236.537,485.311,1261.871,2547.927,979.923,implied price too high
+2022,271111,Italy,Malta,17.958,690.120,18.326,26.022,979.923,implied price too low
+2022,271111,Italy,Morocco,0.188,0.010,0.192,18800.000,979.923,implied price too high
+2022,271111,Italy,Netherlands,7.843,460.080,8.004,17.047,979.923,implied price too low
+2022,271111,Italy,Poland,13.267,920.160,13.539,14.418,979.923,implied price too low
+2022,271111,Italy,Portugal,7.200,690.120,7.348,10.433,979.923,implied price too low
+2022,271111,Italy,Romania,123.610,2300.400,126.143,53.734,979.923,implied price too low
+2022,271111,Italy,Slovenia,36.661,1380.240,37.412,26.561,979.923,implied price too low
+2022,271111,Italy,Spain,23.458,410.252,23.939,57.179,979.923,implied price too low
+2022,271111,Italy,Sweden,6.508,230.040,6.641,28.291,979.923,implied price too low
+2022,271111,Italy,Tunisia,0.072,0.020,0.073,3600.000,979.923,implied price too high
+2022,271111,Italy,Egypt,1.070,0.003,1.092,356666.667,979.923,implied price too high
+2022,271111,CÃ´te d'Ivoire,Burkina Faso,1.610,3.420,1.643,470.760,979.923,implied price too low
+2022,271111,Japan,Australia,3.512,0.050,3.584,70240.000,979.923,implied price too high
+2022,271111,Kenya,United Kingdom,0.020,0.006,0.020,3333.333,979.923,implied price too high
+2022,271111,Rep. of Korea,Australia,76.610,159.025,78.180,481.748,979.923,implied price too low
+2022,271111,Rep. of Korea,Iceland,0.193,0.006,0.197,32166.667,979.923,implied price too high
+2022,271111,Rep. of Korea,New Zealand,84.168,24.827,85.892,3390.180,979.923,implied price too high
+2022,271111,Rep. of Korea,Spain,35033.285,10963.500,35751.051,3195.447,979.923,implied price too high
+2022,271111,Rep. of Korea,USA,193.205,472.813,197.163,408.629,979.923,implied price too low
+2022,271111,Lebanon,Gabon,2.348,0.305,2.396,7698.361,979.923,implied price too high
+2022,271111,Lithuania,Latvia,82.572,236.016,84.264,349.858,979.923,implied price too low
+2022,271111,Lithuania,Poland,24520.711,11469.241,25023.094,2137.954,979.923,implied price too high
+2022,271111,Malaysia,Australia,2232.245,7174.240,2277.979,311.147,979.923,implied price too low
+2022,271111,Malaysia,Brunei Darussalam,1.695,0.195,1.730,8692.308,979.923,implied price too high
+2022,271111,Malaysia,Lithuania,36.421,13.908,37.167,2618.709,979.923,implied price too high
+2022,271111,Malaysia,"Taiwan (BACI: Other Asia, nes)",749570.310,373573.000,764927.584,2006.490,979.923,implied price too high
+2022,271111,Malaysia,Papua New Guinea,21.851,1966.500,22.299,11.112,979.923,implied price too low
+2022,271111,Malaysia,India,36814.221,100369.351,37568.475,366.787,979.923,implied price too low
+2022,271111,"Taiwan (BACI: Other Asia, nes)",Netherlands,0.227,0.001,0.232,227000.000,979.923,implied price too high
+2022,271111,Mozambique,South Africa,396788.051,2800573.076,404917.486,141.681,979.923,implied price too low
+2022,271111,Mozambique,Switzerland,2024.159,7881.990,2065.630,256.808,979.923,implied price too low
+2022,271111,Mozambique,United Arab Emirates,4171.904,19795.300,4257.378,210.752,979.923,implied price too low
+2022,271111,Mozambique,United Kingdom,40707.687,12642.100,41541.710,3220.010,979.923,implied price too high
+2022,271111,Oman,Italy,216686.431,69788.000,221125.925,3104.924,979.923,implied price too high
+2022,271111,Oman,"Taiwan (BACI: Other Asia, nes)",509960.797,,520408.927,,979.923,quantity missing
+2022,271111,Oman,United Arab Emirates,0.402,0.052,0.410,7730.769,979.923,implied price too high
+2022,271111,Namibia,Botswana,16.828,36.509,17.173,460.927,979.923,implied price too low
+2022,271111,Netherlands,China,27549.557,58085.600,28113.995,474.292,979.923,implied price too low
+2022,271111,Netherlands,Ecuador,0.006,0.001,0.006,6000.000,979.923,implied price too high
+2022,271111,Netherlands,Ireland,7.208,18.658,7.356,386.322,979.923,implied price too low
+2022,271111,Netherlands,Switzerland,1340.691,635.980,1368.159,2108.071,979.923,implied price too high
+2022,271111,Nigeria,Argentina,27604.565,3272.690,28170.130,8434.824,979.923,implied price too high
+2022,271111,Nigeria,Bangladesh,94572.168,10943.840,96509.772,8641.589,979.923,implied price too high
+2022,271111,Nigeria,Belgium,60312.354,90.457,61548.040,666751.650,979.923,implied price too high
+2022,271111,Nigeria,Brazil,35495.819,15769.039,36223.061,2250.982,979.923,implied price too high
+2022,271111,Nigeria,Colombia,74169.840,9664.240,75689.439,7674.669,979.923,implied price too high
+2022,271111,Nigeria,Greece,70236.062,158128.279,71675.066,444.171,979.923,implied price too low
+2022,271111,Nigeria,Italy,20942.917,67718.312,21371.998,309.265,979.923,implied price too low
+2022,271111,Nigeria,Kuwait,477209.878,55447.340,486987.003,8606.542,979.923,implied price too high
+2022,271111,Nigeria,Lithuania,22766.465,3624.690,23232.907,6280.941,979.923,implied price too high
+2022,271111,Nigeria,"Taiwan (BACI: Other Asia, nes)",240785.528,15946.790,245718.767,15099.310,979.923,implied price too high
+2022,271111,Nigeria,Poland,44803.564,7430.390,45721.504,6029.773,979.923,implied price too high
+2022,271111,Nigeria,Portugal,846307.320,2219240.000,863646.552,381.350,979.923,implied price too low
+2022,271111,Nigeria,India,442560.317,1103529.003,451627.539,401.041,979.923,implied price too low
+2022,271111,Nigeria,Togo,44998.820,20000.000,45920.760,2249.941,979.923,implied price too high
+2022,271111,Nigeria,TÃ¼rkiye,244085.829,29994.780,249086.685,8137.610,979.923,implied price too high
+2022,271111,Norway,Estonia,140.328,70.820,143.203,1981.474,979.923,implied price too high
+2022,271111,Norway,Finland,15089.983,5898.536,15399.148,2558.259,979.923,implied price too high
+2022,271111,Norway,Lithuania,1347904.389,639708.827,1375520.394,2107.059,979.923,implied price too high
+2022,271111,Norway,Netherlands,152432.114,360129.434,155555.159,423.270,979.923,implied price too low
+2022,271111,Norway,Sweden,109558.402,53745.165,111803.046,2038.479,979.923,implied price too high
+2022,271111,Papua New Guinea,Australia,56.914,2.400,58.080,23714.167,979.923,implied price too high
+2022,271111,Papua New Guinea,"China, Hong Kong SAR",35213.513,173883.000,35934.971,202.513,979.923,implied price too low
+2022,271111,Papua New Guinea,Japan,1621651.113,3796487.437,1654875.669,427.145,979.923,implied price too low
+2022,271111,Papua New Guinea,Rep. of Korea,1343910.868,597750.800,1371445.053,2248.279,979.923,implied price too high
+2022,271111,Peru,France,23944.806,69018.537,24435.390,346.933,979.923,implied price too low
+2022,271111,Philippines,Rep. of Korea,0.459,0.215,0.468,2134.884,979.923,implied price too high
+2022,271111,Poland,Canada,1.033,3.336,1.054,309.652,979.923,implied price too low
+2022,271111,Poland,Czechia,4658.266,2316.610,4753.705,2010.811,979.923,implied price too high
+2022,271111,Poland,Luxembourg,0.203,0.493,0.207,411.765,979.923,implied price too low
+2022,271111,Qatar,Brazil,202355.077,432041.400,206500.949,468.370,979.923,implied price too low
+2022,271111,Qatar,Croatia,224555.493,63829.300,229156.209,3518.063,979.923,implied price too high
+2022,271111,Qatar,"Taiwan (BACI: Other Asia, nes)",2699482.233,581952.327,2754789.505,4638.666,979.923,implied price too high
+2022,271111,Qatar,Portugal,21010.550,64649.300,21441.016,324.993,979.923,implied price too low
+2022,271111,Qatar,Switzerland,2343.811,1008.920,2391.831,2323.089,979.923,implied price too high
+2022,271111,Qatar,North Macedonia,86.145,36.880,87.910,2335.819,979.923,implied price too high
+2022,271111,Russian Federation,Kazakhstan,3127.196,10434.542,3191.266,299.697,979.923,implied price too low
+2022,271111,Serbia,Montenegro,58.150,18.000,59.341,3230.556,979.923,implied price too high
+2022,271111,Singapore,Brunei Darussalam,1.897,0.010,1.936,189700.000,979.923,implied price too high
+2022,271111,Singapore,Indonesia,8.909,0.030,9.092,296966.667,979.923,implied price too high
+2022,271111,Singapore,Rep. of Korea,6187.134,2663.880,6313.897,2322.602,979.923,implied price too high
+2022,271111,Singapore,"Taiwan (BACI: Other Asia, nes)",6.244,0.530,6.372,11781.132,979.923,implied price too high
+2022,271111,Singapore,New Zealand,83.203,23.480,84.908,3543.569,979.923,implied price too high
+2022,271111,Singapore,Philippines,1.128,0.060,1.151,18800.000,979.923,implied price too high
+2022,271111,Singapore,Thailand,1.092,0.010,1.114,109200.000,979.923,implied price too high
+2022,271111,Slovenia,Italy,3.383,19.170,3.452,176.474,979.923,implied price too low
+2022,271111,South Africa,Lesotho,3331.640,7268.009,3399.899,458.398,979.923,implied price too low
+2022,271111,South Africa,Mauritius,0.517,0.037,0.528,13972.973,979.923,implied price too high
+2022,271111,South Africa,Mozambique,2.207,1.006,2.252,2193.837,979.923,implied price too high
+2022,271111,South Africa,Eswatini,2274.902,5644.899,2321.510,403.001,979.923,implied price too low
+2022,271111,South Africa,USA,0.282,0.008,0.288,35250.000,979.923,implied price too high
+2022,271111,South Africa,Zambia,0.821,0.020,0.838,41050.000,979.923,implied price too high
+2022,271111,Spain,Belgium,8262.311,69554.300,8431.590,118.789,979.923,implied price too low
+2022,271111,Spain,Bulgaria,319.556,118.120,326.103,2705.350,979.923,implied price too high
+2022,271111,Spain,Croatia,25757.724,10911.100,26285.451,2360.690,979.923,implied price too high
+2022,271111,Spain,Netherlands,132988.043,64195.130,135712.716,2071.622,979.923,implied price too high
+2022,271111,Spain,Singapore,17495.798,8700.000,17854.254,2011.011,979.923,implied price too high
+2022,271111,Spain,Slovenia,122.758,52.910,125.273,2320.129,979.923,implied price too high
+2022,271111,Spain,Switzerland,1079.394,471.000,1101.509,2291.707,979.923,implied price too high
+2022,271111,Spain,USA,375412.384,170629.000,383103.872,2200.168,979.923,implied price too high
+2022,271111,Sweden,Finland,5190.102,2353.000,5296.437,2205.738,979.923,implied price too high
+2022,271111,Sweden,France,6175.049,1685.000,6301.564,3664.718,979.923,implied price too high
+2022,271111,Sweden,Norway,9833.172,4523.415,10034.635,2173.838,979.923,implied price too high
+2022,271111,Thailand,Lao People's Dem. Rep.,0.081,0.300,0.083,270.000,979.923,implied price too low
+2022,271111,Thailand,USA,0.030,0.003,0.031,10000.000,979.923,implied price too high
+2022,271111,Trinidad and Tobago,Brazil,36463.425,111820.800,37210.491,326.088,979.923,implied price too low
+2022,271111,Trinidad and Tobago,Canada,46734.322,140946.000,47691.820,331.576,979.923,implied price too low
+2022,271111,Trinidad and Tobago,Croatia,26156.363,8492.940,26692.257,3079.777,979.923,implied price too high
+2022,271111,Trinidad and Tobago,Dominican Rep.,21965.566,64661.700,22415.599,339.700,979.923,implied price too low
+2022,271111,Trinidad and Tobago,Italy,491392.387,223056.000,501460.085,2203.000,979.923,implied price too high
+2022,271111,United Arab Emirates,Belgium,26896.326,7708.380,27447.381,3489.232,979.923,implied price too high
+2022,271111,United Arab Emirates,Canada,32102.399,123781.000,32760.116,259.348,979.923,implied price too low
+2022,271111,United Arab Emirates,Gambia,11.792,29.045,12.034,405.991,979.923,implied price too low
+2022,271111,United Arab Emirates,"Taiwan (BACI: Other Asia, nes)",377391.616,,385123.655,,979.923,quantity missing
+2022,271111,United Arab Emirates,Saudi Arabia,1.476,0.050,1.506,29520.000,979.923,implied price too high
+2022,271111,United Arab Emirates,Singapore,26.489,10.480,27.032,2527.576,979.923,implied price too high
+2022,271111,United Arab Emirates,Somalia,647.541,1372.220,660.808,471.893,979.923,implied price too low
+2022,271111,United Arab Emirates,Thailand,259112.730,129035.000,264421.458,2008.081,979.923,implied price too high
+2022,271111,United Arab Emirates,United Kingdom,1.110,0.006,1.133,185000.000,979.923,implied price too high
+2022,271111,United Arab Emirates,USA,0.302,0.011,0.308,27454.545,979.923,implied price too high
+2022,271111,United Arab Emirates,Yemen,0.294,0.002,0.300,147000.000,979.923,implied price too high
+2022,271111,TÃ¼rkiye,Bulgaria,7.664,18.340,7.821,417.884,979.923,implied price too low
+2022,271111,TÃ¼rkiye,Ethiopia,0.028,0.010,0.029,2800.000,979.923,implied price too high
+2022,271111,TÃ¼rkiye,Kyrgyzstan,4.079,0.226,4.163,18048.673,979.923,implied price too high
+2022,271111,TÃ¼rkiye,Seychelles,0.180,0.020,0.184,9000.000,979.923,implied price too high
+2022,271111,Egypt,Argentina,165353.673,83813.972,168741.456,1972.865,979.923,implied price too high
+2022,271111,Egypt,Finland,34968.672,15941.500,35685.114,2193.562,979.923,implied price too high
+2022,271111,United Kingdom,Bahrain,0.188,0.013,0.192,14461.538,979.923,implied price too high
+2022,271111,United Kingdom,Brazil,57891.953,124123.600,59078.049,466.406,979.923,implied price too low
+2022,271111,United Kingdom,Spain,0.139,0.003,0.142,46333.333,979.923,implied price too high
+2022,271111,United Kingdom,United Arab Emirates,2.715,0.391,2.771,6943.734,979.923,implied price too high
+2022,271111,United Kingdom,Tunisia,8.846,0.189,9.027,46804.233,979.923,implied price too high
+2022,271111,United Rep. of Tanzania,Dem. Rep. of the Congo,0.100,0.573,0.102,174.520,979.923,implied price too low
+2022,271111,USA,Australia,7.107,0.045,7.253,157933.333,979.923,implied price too high
+2022,271111,USA,Barbados,6357.793,57492.059,6488.052,110.586,979.923,implied price too low
+2022,271111,USA,Canada,22445.486,9310.564,22905.351,2410.755,979.923,implied price too high
+2022,271111,USA,Colombia,27391.713,59999.910,27952.917,456.529,979.923,implied price too low
+2022,271111,USA,Croatia,3082952.421,1482571.900,3146116.270,2079.462,979.923,implied price too high
+2022,271111,USA,Denmark,0.132,,0.135,,979.923,quantity missing
+2022,271111,USA,Gabon,0.826,0.004,0.843,206500.000,979.923,implied price too high
+2022,271111,USA,Greece,2210988.572,1104833.563,2256287.535,2001.196,979.923,implied price too high
+2022,271111,USA,Italy,1272781.405,3377361.675,1298858.282,376.857,979.923,implied price too low
+2022,271111,USA,Kuwait,117508.148,6304.673,119915.667,18638.262,979.923,implied price too high
+2022,271111,USA,Mexico,75420.490,179675.832,76965.713,419.759,979.923,implied price too low
+2022,271111,USA,Pakistan,29217.534,66247.335,29816.146,441.037,979.923,implied price too low
+2022,271111,USA,Panama,130160.363,356155.000,132827.102,365.460,979.923,implied price too low
+2022,271111,USA,Portugal,644543.319,1519880.436,657748.789,424.075,979.923,implied price too low
+2022,271111,USA,Singapore,158071.283,423479.416,161309.864,373.268,979.923,implied price too low
+2022,271111,USA,United Arab Emirates,4.734,0.101,4.831,46871.287,979.923,implied price too high
+2023,271111,Algeria,Greece,347636.002,264054.100,530853.357,1316.533,654.863,implied price too high
+2023,271111,Australia,New Zealand,7.429,0.402,11.344,18480.100,654.863,implied price too high
+2023,271111,Austria,Tunisia,1.151,0.035,1.758,32885.714,654.863,implied price too high
+2023,271111,Belgium,Croatia,133.957,81.765,204.557,1638.317,654.863,implied price too high
+2023,271111,Belgium,Germany,9754.809,39368.615,14895.963,247.781,654.863,implied price too low
+2023,271111,Belgium,Montenegro,960.807,711.409,1467.189,1350.569,654.863,implied price too high
+2023,271111,Belgium,Netherlands,4135.688,2412.721,6315.352,1714.118,654.863,implied price too high
+2023,271111,Belgium,Tunisia,11.282,0.122,17.228,92475.410,654.863,implied price too high
+2023,271111,Botswana,Malawi,1.011,0.279,1.544,3623.656,654.863,implied price too high
+2023,271111,Botswana,Namibia,12.768,7.950,19.497,1606.038,654.863,implied price too high
+2023,271111,Botswana,South Africa,0.011,0.048,0.017,229.167,654.863,implied price too low
+2023,271111,Brazil,Marshall Isds,0.341,0.022,0.521,15500.000,654.863,implied price too high
+2023,271111,Brazil,Panama,1.474,0.057,2.251,25859.649,654.863,implied price too high
+2023,271111,Canada,Germany,146.154,646.496,223.183,226.071,654.863,implied price too low
+2023,271111,Canada,Rep. of Korea,12.531,56.388,19.135,222.228,654.863,implied price too low
+2023,271111,China,Australia,14.442,1.639,22.053,8811.470,654.863,implied price too high
+2023,271111,China,Botswana,0.172,0.050,0.263,3440.000,654.863,implied price too high
+2023,271111,China,Iceland,0.075,0.005,0.115,15000.000,654.863,implied price too high
+2023,271111,China,Rep. of Korea,370640.813,222755.791,565982.576,1663.889,654.863,implied price too high
+2023,271111,China,Namibia,1.661,0.757,2.536,2194.188,654.863,implied price too high
+2023,271111,China,Eswatini,33.719,2.862,51.490,11781.621,654.863,implied price too high
+2023,271111,China,Thailand,197055.199,149156.774,300910.761,1321.128,654.863,implied price too high
+2023,271111,China,United Arab Emirates,6.807,2.250,10.395,3025.333,654.863,implied price too high
+2023,271111,China,Zambia,0.797,0.557,1.217,1430.880,654.863,implied price too high
+2023,271111,Croatia,Bosnia Herzegovina,0.458,0.025,0.699,18320.000,654.863,implied price too high
+2023,271111,Czechia,Slovakia,0.062,0.002,0.095,31000.000,654.863,implied price too high
+2023,271111,Benin,Niger,0.079,0.050,0.121,1580.000,654.863,implied price too high
+2023,271111,Denmark,Iceland,0.201,0.010,0.307,20100.000,654.863,implied price too high
+2023,271111,Dominica,Barbados,524.670,301.690,801.191,1739.103,654.863,implied price too high
+2023,271111,Dominican Rep.,Barbados,170.737,105.803,260.722,1613.726,654.863,implied price too high
+2023,271111,Dominican Rep.,Br. Virgin Isds,1.000,0.070,1.527,14285.714,654.863,implied price too high
+2023,271111,Dominican Rep.,USA,1.382,0.059,2.110,23423.729,654.863,implied price too high
+2023,271111,Finland,Italy,2.469,19.170,3.770,128.795,654.863,implied price too low
+2023,271111,France,Andorra,0.016,0.010,0.024,1600.000,654.863,implied price too high
+2023,271111,France,Azerbaijan,0.815,0.026,1.245,31346.154,654.863,implied price too high
+2023,271111,France,Iceland,0.077,0.003,0.118,25666.667,654.863,implied price too high
+2023,271111,France,Mozambique,2.373,1.212,3.624,1957.921,654.863,implied price too high
+2023,271111,France,New Zealand,9.946,0.224,15.188,44401.786,654.863,implied price too high
+2023,271111,Gabon,USA,2.054,0.071,3.137,28929.577,654.863,implied price too high
+2023,271111,Germany,Finland,90.499,,138.195,,654.863,quantity missing
+2023,271111,Germany,Iceland,0.067,0.005,0.102,13400.000,654.863,implied price too high
+2023,271111,Germany,Rep. of Korea,2.689,,4.106,,654.863,quantity missing
+2023,271111,Germany,Lithuania,32.375,18.577,49.438,1742.746,654.863,implied price too high
+2023,271111,Germany,Namibia,0.229,0.003,0.350,76333.333,654.863,implied price too high
+2023,271111,Germany,Singapore,4.494,0.030,6.863,149800.000,654.863,implied price too high
+2023,271111,Germany,Spain,4.328,,6.609,,654.863,quantity missing
+2023,271111,Germany,United Arab Emirates,0.201,0.009,0.307,22333.333,654.863,implied price too high
+2023,271111,Germany,United Kingdom,4.206,2.080,6.423,2022.115,654.863,implied price too high
+2023,271111,Gibraltar,Sweden,2846.139,1751.000,4346.162,1625.436,654.863,implied price too high
+2023,271111,Hungary,Bosnia Herzegovina,0.311,0.017,0.475,18294.118,654.863,implied price too high
+2023,271111,Indonesia,Mexico,56879.392,317417.200,86856.988,179.194,654.863,implied price too low
+2023,271111,Iran,Armenia,0.126,0.042,0.192,3000.000,654.863,implied price too high
+2023,271111,Iraq,United Arab Emirates,2.839,0.409,4.335,6941.320,654.863,implied price too high
+2023,271111,Ireland,Belgium,3.640,1.020,5.558,3568.627,654.863,implied price too high
+2023,271111,Ireland,Bulgaria,0.390,0.105,0.596,3714.286,654.863,implied price too high
+2023,271111,Ireland,Cyprus,1.474,0.285,2.251,5171.930,654.863,implied price too high
+2023,271111,Ireland,Czechia,2.103,0.564,3.211,3728.723,654.863,implied price too high
+2023,271111,Ireland,Denmark,97.017,20.021,148.149,4845.762,654.863,implied price too high
+2023,271111,Ireland,Estonia,0.538,0.145,0.822,3710.345,654.863,implied price too high
+2023,271111,Ireland,France,3313.817,794.784,5060.324,4169.456,654.863,implied price too high
+2023,271111,Ireland,Germany,7.721,2.072,11.790,3726.351,654.863,implied price too high
+2023,271111,Ireland,Greece,0.466,0.125,0.712,3728.000,654.863,implied price too high
+2023,271111,Ireland,Italy,1.069,37.240,1.632,28.706,654.863,implied price too low
+2023,271111,Ireland,Lithuania,2.567,0.550,3.920,4667.273,654.863,implied price too high
+2023,271111,Ireland,Luxembourg,10.607,2.846,16.197,3726.985,654.863,implied price too high
+2023,271111,Ireland,Malta,1.355,0.363,2.069,3732.782,654.863,implied price too high
+2023,271111,Ireland,Netherlands,1.245,0.296,1.901,4206.081,654.863,implied price too high
+2023,271111,Ireland,Poland,9.133,2.451,13.946,3726.234,654.863,implied price too high
+2023,271111,Ireland,Portugal,0.324,0.087,0.495,3724.138,654.863,implied price too high
+2023,271111,Ireland,Slovenia,1.582,0.425,2.416,3722.353,654.863,implied price too high
+2023,271111,Ireland,Spain,6.939,1.862,10.596,3726.638,654.863,implied price too high
+2023,271111,Ireland,Sweden,26.659,6.428,40.709,4147.324,654.863,implied price too high
+2023,271111,Ireland,Tunisia,4.591,,7.011,,654.863,quantity missing
+2023,271111,Ireland,United Kingdom,145.996,33.761,222.941,4324.398,654.863,implied price too high
+2023,271111,Italy,Brunei Darussalam,0.147,0.020,0.224,7350.000,654.863,implied price too high
+2023,271111,Italy,Cameroon,13.067,0.622,19.954,21008.039,654.863,implied price too high
+2023,271111,Italy,Czechia,0.242,19.170,0.370,12.624,654.863,implied price too low
+2023,271111,Italy,Iceland,0.195,0.008,0.298,24375.000,654.863,implied price too high
+2023,271111,Italy,Malta,0.653,54.840,0.997,11.907,654.863,implied price too low
+2023,271111,Italy,Poland,3.028,18.000,4.624,168.222,654.863,implied price too low
+2023,271111,Italy,Slovenia,0.040,0.010,0.061,4000.000,654.863,implied price too high
+2023,271111,Italy,Spain,11.999,7.135,18.323,1681.710,654.863,implied price too high
+2023,271111,Italy,Switzerland,473.943,216.153,723.729,2192.627,654.863,implied price too high
+2023,271111,Italy,Tunisia,3.225,0.025,4.925,129000.000,654.863,implied price too high
+2023,271111,CÃ´te d'Ivoire,Netherlands,1.045,0.485,1.596,2154.639,654.863,implied price too high
+2023,271111,Jamaica,Mexico,1415.095,6950.000,2160.904,203.611,654.863,implied price too low
+2023,271111,Kenya,United Kingdom,0.063,0.016,0.096,3937.500,654.863,implied price too high
+2023,271111,Rep. of Korea,Brunei Darussalam,22.340,9.634,34.114,2318.871,654.863,implied price too high
+2023,271111,Rep. of Korea,Thailand,1.998,0.032,3.051,62437.500,654.863,implied price too high
+2023,271111,Latvia,Ireland,20.477,11.953,31.269,1713.126,654.863,implied price too high
+2023,271111,Madagascar,Comoros,0.109,0.072,0.166,1513.889,654.863,implied price too high
+2023,271111,Mauritania,United Kingdom,6.124,2.061,9.352,2971.373,654.863,implied price too high
+2023,271111,Mexico,United Arab Emirates,10.293,0.065,15.718,158353.846,654.863,implied price too high
+2023,271111,Morocco,United Kingdom,0.039,0.001,0.060,39000.000,654.863,implied price too high
+2023,271111,Mozambique,Croatia,203786.483,131807.434,311189.687,1546.092,654.863,implied price too high
+2023,271111,Mozambique,Kuwait,60975.000,514.038,93111.137,118619.635,654.863,implied price too high
+2023,271111,Mozambique,Netherlands,62356.000,333.256,95219.977,187111.410,654.863,implied price too high
+2023,271111,Mozambique,South Africa,407365.987,2951259.723,622063.310,138.031,654.863,implied price too low
+2023,271111,Mozambique,Spain,31721.000,169.188,48439.170,187489.656,654.863,implied price too high
+2023,271111,Mozambique,TÃ¼rkiye,51924.000,5344.000,79289.917,9716.317,654.863,implied price too high
+2023,271111,Mozambique,United Kingdom,88828.000,8949.528,135643.724,9925.440,654.863,implied price too high
+2023,271111,Oman,Croatia,558680.253,227820.100,853125.932,2452.287,654.863,implied price too high
+2023,271111,Oman,Netherlands,0.002,0.001,0.003,2000.000,654.863,implied price too high
+2023,271111,Namibia,Angola,95.232,44.000,145.423,2164.364,654.863,implied price too high
+2023,271111,Namibia,Botswana,1.922,1.213,2.935,1584.501,654.863,implied price too high
+2023,271111,Netherlands,Czechia,797.396,326.418,1217.654,2442.868,654.863,implied price too high
+2023,271111,Netherlands,Ecuador,0.006,,0.009,,654.863,quantity missing
+2023,271111,Nigeria,Bangladesh,48885.651,6910.540,74650.243,7074.071,654.863,implied price too high
+2023,271111,Nigeria,Belgium,116680.560,13952.400,178175.640,8362.759,654.863,implied price too high
+2023,271111,Nigeria,Kuwait,231887.185,43710.100,354100.525,5305.117,654.863,implied price too high
+2023,271111,Nigeria,Niger,87.069,65.268,132.958,1334.023,654.863,implied price too high
+2023,271111,Nigeria,Philippines,49037.859,3997.880,74882.670,12265.966,654.863,implied price too high
+2023,271111,Nigeria,Togo,47849.115,24000.000,73067.413,1993.713,654.863,implied price too high
+2023,271111,Nigeria,TÃ¼rkiye,132256.353,20078.778,201960.466,6586.873,654.863,implied price too high
+2023,271111,Norway,Estonia,33.029,17.000,50.437,1942.882,654.863,implied price too high
+2023,271111,Norway,Iceland,92.408,46.220,141.111,1999.308,654.863,implied price too high
+2023,271111,Papua New Guinea,Australia,0.005,0.040,0.008,125.000,654.863,implied price too low
+2023,271111,Peru,Brazil,0.170,0.006,0.260,28333.333,654.863,implied price too high
+2023,271111,Peru,Canada,14803.353,122729.313,22605.281,120.618,654.863,implied price too low
+2023,271111,Peru,Mexico,9499.592,134781.300,14506.237,70.482,654.863,implied price too low
+2023,271111,Philippines,Papua New Guinea,2.746,0.288,4.193,9534.722,654.863,implied price too high
+2023,271111,Poland,Iceland,0.075,0.007,0.115,10714.286,654.863,implied price too high
+2023,271111,Portugal,Cabo Verde,0.196,0.038,0.299,5157.895,654.863,implied price too high
+2023,271111,Portugal,Spain,0.247,0.005,0.377,49400.000,654.863,implied price too high
+2023,271111,Russian Federation,Kazakhstan,2498.451,8339.630,3815.229,299.588,654.863,implied price too low
+2023,271111,India,Bhutan,59.028,30.532,90.138,1933.316,654.863,implied price too high
+2023,271111,India,Malaysia,974.279,650.000,1487.761,1498.891,654.863,implied price too high
+2023,271111,India,Nepal,860.688,,1314.303,,654.863,quantity missing
+2023,271111,India,Netherlands,2.134,1.352,3.259,1578.402,654.863,implied price too high
+2023,271111,India,United Arab Emirates,65.205,,99.571,,654.863,quantity missing
+2023,271111,India,Egypt,280.797,136.436,428.788,2058.086,654.863,implied price too high
+2023,271111,Singapore,Czechia,9.048,,13.817,,654.863,quantity missing
+2023,271111,Singapore,Gabon,1.456,0.328,2.223,4439.024,654.863,implied price too high
+2023,271111,Singapore,"China, Hong Kong SAR",2444.608,1297.000,3733.009,1884.817,654.863,implied price too high
+2023,271111,Singapore,Indonesia,0.745,0.110,1.138,6772.727,654.863,implied price too high
+2023,271111,Singapore,New Zealand,84.490,46.770,129.019,1806.500,654.863,implied price too high
+2023,271111,Singapore,Philippines,17.462,12.480,26.665,1399.199,654.863,implied price too high
+2023,271111,Slovenia,Hungary,0.004,,0.006,,654.863,quantity missing
+2023,271111,Slovenia,Italy,17.295,98.780,26.410,175.086,654.863,implied price too low
+2023,271111,South Africa,Germany,0.623,0.004,0.951,155750.000,654.863,implied price too high
+2023,271111,South Africa,Guinea,1.190,0.059,1.817,20169.492,654.863,implied price too high
+2023,271111,South Africa,Kenya,3.144,0.010,4.801,314400.000,654.863,implied price too high
+2023,271111,South Africa,Madagascar,0.058,0.003,0.089,19333.333,654.863,implied price too high
+2023,271111,South Africa,Mauritius,0.069,0.010,0.105,6900.000,654.863,implied price too high
+2023,271111,South Africa,Mozambique,0.367,0.177,0.560,2073.446,654.863,implied price too high
+2023,271111,South Africa,Zambia,0.629,0.232,0.961,2711.207,654.863,implied price too high
+2023,271111,Spain,Czechia,866.920,495.873,1323.820,1748.270,654.863,implied price too high
+2023,271111,Spain,Germany,125768.626,76366.115,192053.461,1646.917,654.863,implied price too high
+2023,271111,Spain,Slovenia,338.568,248.014,517.006,1365.116,654.863,implied price too high
+2023,271111,Sweden,Iceland,0.266,0.020,0.406,13300.000,654.863,implied price too high
+2023,271111,Sweden,United Kingdom,29.711,8.425,45.370,3526.528,654.863,implied price too high
+2023,271111,Switzerland,Netherlands,7.295,4.947,11.140,1474.631,654.863,implied price too high
+2023,271111,Thailand,Lao People's Dem. Rep.,0.049,0.013,0.075,3769.231,654.863,implied price too high
+2023,271111,Thailand,USA,0.062,0.005,0.095,12400.000,654.863,implied price too high
+2023,271111,Trinidad and Tobago,Canada,11518.102,74219.420,17588.579,155.190,654.863,implied price too low
+2023,271111,Trinidad and Tobago,Jamaica,15506.368,339.880,23678.812,45623.067,654.863,implied price too high
+2023,271111,United Arab Emirates,Angola,43.455,26.438,66.357,1643.657,654.863,implied price too high
+2023,271111,United Arab Emirates,Ethiopia,1.040,0.020,1.588,52000.000,654.863,implied price too high
+2023,271111,United Arab Emirates,Iraq,1.021,0.150,1.559,6806.667,654.863,implied price too high
+2023,271111,United Arab Emirates,Norway,0.002,0.016,0.003,125.000,654.863,implied price too low
+2023,271111,United Arab Emirates,Senegal,0.654,0.180,0.999,3633.333,654.863,implied price too high
+2023,271111,TÃ¼rkiye,Georgia,0.220,0.007,0.336,31428.571,654.863,implied price too high
+2023,271111,Turkmenistan,United Arab Emirates,0.010,0.054,0.015,185.185,654.863,implied price too low
+2023,271111,Egypt,Chile,20569.560,64447.300,31410.498,319.169,654.863,implied price too low
+2023,271111,Egypt,Rep. of Korea,418610.761,277563.594,639234.506,1508.162,654.863,implied price too high
+2023,271111,Egypt,Netherlands,158867.596,89478.966,242596.843,1775.474,654.863,implied price too high
+2023,271111,Egypt,Singapore,12371.911,5502.637,18892.377,2248.360,654.863,implied price too high
+2023,271111,United Kingdom,Australia,1.802,0.060,2.752,30033.333,654.863,implied price too high
+2023,271111,United Kingdom,Colombia,0.869,,1.327,,654.863,quantity missing
+2023,271111,United Kingdom,Denmark,0.052,19.170,0.079,2.713,654.863,implied price too low
+2023,271111,United Kingdom,Spain,1.917,0.050,2.927,38340.000,654.863,implied price too high
+2023,271111,United Kingdom,Tunisia,4.743,,7.243,,654.863,quantity missing
+2023,271111,USA,Azerbaijan,0.904,0.012,1.380,75333.333,654.863,implied price too high
+2023,271111,USA,Bermuda,0.088,0.007,0.134,12571.429,654.863,implied price too high
+2023,271111,USA,Gabon,1.339,,2.045,,654.863,quantity missing
+2023,271111,USA,"China, Hong Kong SAR",5704.085,3026.000,8710.354,1885.025,654.863,implied price too high
+2023,271111,USA,CÃ´te d'Ivoire,0.498,0.006,0.760,83000.000,654.863,implied price too high
+2023,271111,USA,Peru,7.214,,11.016,,654.863,quantity missing
+2023,271111,USA,United Arab Emirates,1.151,0.035,1.758,32885.714,654.863,implied price too high
+2023,271111,Burkina Faso,Niger,0.546,0.130,0.834,4200.000,654.863,implied price too high
+2024,271111,Albania,United Kingdom,4.818,0.092,8.338,52369.565,577.809,implied price too high
+2024,271111,Angola,Bangladesh,30463.499,,52722.455,,577.809,quantity missing
+2024,271111,Angola,Germany,48363.468,,83701.507,,577.809,quantity missing
+2024,271111,Angola,Kuwait,153930.827,,266404.430,,577.809,quantity missing
+2024,271111,Angola,USA,43896.778,,75971.112,,577.809,quantity missing
+2024,271111,Australia,Georgia,1.800,,3.115,,577.809,quantity missing
+2024,271111,Australia,New Zealand,22.596,1.208,39.106,18705.298,577.809,implied price too high
+2024,271111,Belgium,Czechia,43.044,36.461,74.495,1180.549,577.809,implied price too high
+2024,271111,Belgium,Germany,3055.379,28530.900,5287.872,107.090,577.809,implied price too low
+2024,271111,Botswana,Namibia,5.367,2.428,9.289,2210.461,577.809,implied price too high
+2024,271111,Brazil,France,0.085,0.348,0.147,244.253,577.809,implied price too low
+2024,271111,Brazil,Liberia,3.304,0.177,5.718,18666.667,577.809,implied price too high
+2024,271111,Brazil,Malta,0.110,0.013,0.190,8461.538,577.809,implied price too high
+2024,271111,Brazil,Marshall Isds,0.471,0.023,0.815,20478.261,577.809,implied price too high
+2024,271111,Brazil,Panama,0.141,0.011,0.244,12818.182,577.809,implied price too high
+2024,271111,Brazil,USA,1.100,0.009,1.904,122222.222,577.809,implied price too high
+2024,271111,Brunei Darussalam,CuraÃ§ao,13.047,,22.580,,577.809,quantity missing
+2024,271111,Cameroon,Central African Rep.,11.343,2.000,19.631,5671.500,577.809,implied price too high
+2024,271111,Canada,Japan,45.136,36.000,78.116,1253.778,577.809,implied price too high
+2024,271111,China,Gambia,64.324,15.610,111.324,4120.692,577.809,implied price too high
+2024,271111,China,Namibia,0.308,0.007,0.533,44000.000,577.809,implied price too high
+2024,271111,China,Saudi Arabia,185.291,123.073,320.679,1505.537,577.809,implied price too high
+2024,271111,China,Uruguay,9.102,0.450,15.753,20226.667,577.809,implied price too high
+2024,271111,China,Zambia,0.675,0.320,1.168,2109.375,577.809,implied price too high
+2024,271111,Colombia,Paraguay,0.025,,0.043,,577.809,quantity missing
+2024,271111,Croatia,Bosnia Herzegovina,1.850,0.101,3.202,18316.832,577.809,implied price too high
+2024,271111,Croatia,Bulgaria,21.942,18.727,37.974,1171.677,577.809,implied price too high
+2024,271111,Czechia,Italy,2.846,19.170,4.926,148.461,577.809,implied price too low
+2024,271111,Dominican Rep.,USA,0.030,0.011,0.052,2727.273,577.809,implied price too high
+2024,271111,Equatorial Guinea,Brazil,39739.079,28698.300,68775.481,1384.719,577.809,implied price too high
+2024,271111,France,Slovakia,121.949,84.709,211.054,1439.623,577.809,implied price too high
+2024,271111,Germany,Belgium,2200.240,15070.500,3807.903,145.996,577.809,implied price too low
+2024,271111,Germany,Estonia,99.368,394.033,171.974,252.182,577.809,implied price too low
+2024,271111,Germany,Gambia,0.302,0.151,0.523,2000.000,577.809,implied price too high
+2024,271111,Germany,Iceland,0.504,0.045,0.872,11200.000,577.809,implied price too high
+2024,271111,Germany,Malta,0.971,,1.680,,577.809,quantity missing
+2024,271111,Germany,Slovakia,1.136,,1.966,,577.809,quantity missing
+2024,271111,Ghana,Burkina Faso,0.163,0.100,0.282,1630.000,577.809,implied price too high
+2024,271111,Greece,Chile,0.064,0.019,0.111,3368.421,577.809,implied price too high
+2024,271111,Greece,Switzerland,3.729,0.256,6.454,14566.406,577.809,implied price too high
+2024,271111,Guyana,USA,0.095,0.488,0.164,194.672,577.809,implied price too low
+2024,271111,Hungary,Bosnia Herzegovina,2.520,0.134,4.361,18805.970,577.809,implied price too high
+2024,271111,Indonesia,Mexico,22934.301,191373.000,39691.851,119.841,577.809,implied price too low
+2024,271111,Ireland,Belgium,2.762,0.932,4.780,2963.519,577.809,implied price too high
+2024,271111,Ireland,France,160.698,54.250,278.116,2962.175,577.809,implied price too high
+2024,271111,Ireland,Italy,0.322,38.340,0.557,8.399,577.809,implied price too low
+2024,271111,Ireland,Sweden,2.282,0.820,3.949,2782.927,577.809,implied price too high
+2024,271111,Ireland,United Kingdom,12.116,4.431,20.969,2734.371,577.809,implied price too high
+2024,271111,Israel,Czechia,0.045,0.001,0.078,45000.000,577.809,implied price too high
+2024,271111,Italy,Belgium,2.538,460.080,4.392,5.516,577.809,implied price too low
+2024,271111,Italy,Croatia,26.346,288.380,45.596,91.359,577.809,implied price too low
+2024,271111,Italy,Cyprus,7.890,230.040,13.655,34.298,577.809,implied price too low
+2024,271111,Italy,Czechia,9.693,208.110,16.775,46.576,577.809,implied price too low
+2024,271111,Italy,Denmark,3.222,230.040,5.576,14.006,577.809,implied price too low
+2024,271111,Italy,France,18.851,647.271,32.625,29.124,577.809,implied price too low
+2024,271111,Italy,Greece,68.140,690.120,117.928,98.736,577.809,implied price too low
+2024,271111,Italy,Hungary,5.285,460.080,9.147,11.487,577.809,implied price too low
+2024,271111,Italy,Lithuania,2.206,38.940,3.818,56.651,577.809,implied price too low
+2024,271111,Italy,Malta,2.421,517.590,4.190,4.677,577.809,implied price too low
+2024,271111,Italy,Morocco,0.068,0.002,0.118,34000.000,577.809,implied price too high
+2024,271111,Italy,Netherlands,12.825,475.550,22.196,26.969,577.809,implied price too low
+2024,271111,Italy,Poland,9.342,728.460,16.168,12.824,577.809,implied price too low
+2024,271111,Italy,Portugal,7.350,460.080,12.720,15.975,577.809,implied price too low
+2024,271111,Italy,Romania,23.266,1380.240,40.266,16.856,577.809,implied price too low
+2024,271111,Italy,Slovakia,2.071,230.040,3.584,9.003,577.809,implied price too low
+2024,271111,Italy,Spain,15.180,920.160,26.272,16.497,577.809,implied price too low
+2024,271111,Italy,Sweden,3.646,230.040,6.310,15.849,577.809,implied price too low
+2024,271111,Italy,Switzerland,427.553,196.925,739.956,2171.146,577.809,implied price too high
+2024,271111,Japan,Canada,2.264,0.011,3.918,205818.182,577.809,implied price too high
+2024,271111,Japan,Rep. of Korea,73.181,15.130,126.653,4836.814,577.809,implied price too high
+2024,271111,Rep. of Korea,Canada,0.029,0.020,0.050,1450.000,577.809,implied price too high
+2024,271111,Rep. of Korea,Ireland,0.350,0.110,0.606,3181.818,577.809,implied price too high
+2024,271111,Rep. of Korea,Singapore,408.020,348.270,706.151,1171.562,577.809,implied price too high
+2024,271111,Rep. of Korea,Switzerland,4.857,0.456,8.406,10651.316,577.809,implied price too high
+2024,271111,Lithuania,Latvia,32.442,23.745,56.147,1366.267,577.809,implied price too high
+2024,271111,Mozambique,South Africa,400445.509,2937674.032,693041.542,136.314,577.809,implied price too low
+2024,271111,Namibia,Angola,77.762,39.001,134.581,1993.846,577.809,implied price too high
+2024,271111,Namibia,South Africa,0.036,0.005,0.062,7200.000,577.809,implied price too high
+2024,271111,Namibia,United Kingdom,8.106,0.300,14.029,27020.000,577.809,implied price too high
+2024,271111,Netherlands,Czechia,508.020,284.627,879.218,1784.862,577.809,implied price too high
+2024,271111,Netherlands,Ecuador,0.007,0.001,0.012,7000.000,577.809,implied price too high
+2024,271111,Netherlands,Peru,4.078,,7.058,,577.809,quantity missing
+2024,271111,Netherlands,Switzerland,295.122,221.962,510.761,1329.606,577.809,implied price too high
+2024,271111,Netherlands,Thailand,0.062,0.001,0.107,62000.000,577.809,implied price too high
+2024,271111,New Zealand,Samoa,831.545,601.680,1439.135,1382.039,577.809,implied price too high
+2024,271111,Niger,Nigeria,14.370,50.000,24.870,287.400,577.809,implied price too low
+2024,271111,Nigeria,Bangladesh,127336.042,16797.840,220377.467,7580.501,577.809,implied price too high
+2024,271111,Nigeria,Indonesia,735.185,94.781,1272.367,7756.671,577.809,implied price too high
+2024,271111,Nigeria,Jamaica,79477.913,28993.640,137550.538,2741.219,577.809,implied price too high
+2024,271111,Nigeria,Kuwait,290129.630,55133.010,502120.467,5262.358,577.809,implied price too high
+2024,271111,Nigeria,Togo,51435.578,26000.000,89018.335,1978.291,577.809,implied price too high
+2024,271111,Nigeria,TÃ¼rkiye,32554.149,3576.760,56340.693,9101.575,577.809,implied price too high
+2024,271111,Norway,Denmark,5.921,709.290,10.247,8.348,577.809,implied price too low
+2024,271111,Norway,Iceland,24.442,15.879,42.301,1539.266,577.809,implied price too high
+2024,271111,Peru,"Taiwan (BACI: Other Asia, nes)",61419.304,285815.608,106296.932,214.891,577.809,implied price too low
+2024,271111,Peru,Thailand,16024.701,57696.239,27733.570,277.743,577.809,implied price too low
+2024,271111,Qatar,United Kingdom,132496.327,581003.000,229308.250,228.048,577.809,implied price too low
+2024,271111,Russian Federation,Kazakhstan,285.878,1021.440,494.762,279.877,577.809,implied price too low
+2024,271111,Senegal,Gambia,2.739,0.600,4.740,4565.000,577.809,implied price too high
+2024,271111,India,Bhutan,47.433,24.033,82.091,1973.661,577.809,implied price too high
+2024,271111,India,Singapore,0.170,0.070,0.294,2428.571,577.809,implied price too high
+2024,271111,India,Egypt,1909.679,1200.000,3305.036,1591.399,577.809,implied price too high
+2024,271111,Singapore,New Zealand,84.703,50.400,146.593,1680.615,577.809,implied price too high
+2024,271111,Slovakia,Hungary,0.080,,0.138,,577.809,quantity missing
+2024,271111,South Africa,Botswana,16.292,3.284,28.196,4961.023,577.809,implied price too high
+2024,271111,South Africa,Dem. Rep. of the Congo,1.582,0.095,2.738,16652.632,577.809,implied price too high
+2024,271111,South Africa,Guinea,0.623,0.017,1.078,36647.059,577.809,implied price too high
+2024,271111,South Africa,Kenya,0.168,0.060,0.291,2800.000,577.809,implied price too high
+2024,271111,South Africa,Lesotho,9018.533,4592.585,15608.161,1963.716,577.809,implied price too high
+2024,271111,South Africa,Malawi,0.076,0.011,0.132,6909.091,577.809,implied price too high
+2024,271111,South Africa,Mozambique,8.817,0.865,15.259,10193.064,577.809,implied price too high
+2024,271111,South Africa,Namibia,1820.174,1421.043,3150.132,1280.872,577.809,implied price too high
+2024,271111,South Africa,Saint Helena,0.507,0.060,0.877,8450.000,577.809,implied price too high
+2024,271111,South Africa,USA,4.576,,7.920,,577.809,quantity missing
+2024,271111,Spain,Singapore,0.069,0.010,0.119,6900.000,577.809,implied price too high
+2024,271111,Spain,United Rep. of Tanzania,0.109,8.289,0.189,13.150,577.809,implied price too low
+2024,271111,Sweden,Iceland,0.354,0.154,0.613,2298.701,577.809,implied price too high
+2024,271111,Sweden,United Kingdom,166.357,82.000,287.910,2028.744,577.809,implied price too high
+2024,271111,Switzerland,Netherlands,13.498,10.279,23.361,1313.163,577.809,implied price too high
+2024,271111,Thailand,USA,0.029,0.013,0.050,2230.769,577.809,implied price too high
+2024,271111,United Arab Emirates,Angola,20.904,13.550,36.178,1542.731,577.809,implied price too high
+2024,271111,United Arab Emirates,Brazil,13967.098,9792.550,24172.525,1426.298,577.809,implied price too high
+2024,271111,United Arab Emirates,Gambia,68.017,53.125,117.715,1280.320,577.809,implied price too high
+2024,271111,United Arab Emirates,Saudi Arabia,21.979,7.470,38.039,2942.303,577.809,implied price too high
+2024,271111,United Arab Emirates,Uganda,0.036,0.024,0.062,1500.000,577.809,implied price too high
+2024,271111,United Arab Emirates,United Rep. of Tanzania,1.111,4.207,1.923,264.084,577.809,implied price too low
+2024,271111,TÃ¼rkiye,Mauritania,2.202,0.125,3.811,17616.000,577.809,implied price too high
+2024,271111,United Kingdom,Senegal,0.014,0.007,0.024,2000.000,577.809,implied price too high
+2024,271111,United Kingdom,Switzerland,1.749,0.093,3.027,18806.452,577.809,implied price too high
+2024,271111,United Rep. of Tanzania,Burundi,658.337,560.960,1139.368,1173.590,577.809,implied price too high
+2024,271111,USA,Bermuda,0.149,0.019,0.258,7842.105,577.809,implied price too high
+2024,271111,USA,Mexico,36815.047,1135867.899,63714.928,32.411,577.809,implied price too low
+2024,271111,USA,Panama,61502.106,35762.676,106440.236,1719.729,577.809,implied price too high
+2024,271111,Zambia,Dem. Rep. of the Congo,3.563,1.285,6.166,2772.763,577.809,implied price too high
+2024,271111,Zambia,Zimbabwe,43.879,28.080,75.940,1562.642,577.809,implied price too high

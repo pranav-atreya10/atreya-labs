@@ -1,0 +1,52 @@
+{
+  "schema": "product-network-v1",
+  "product": "310420",
+  "production": "trade",
+  "name": "potassium chloride (potash)",
+  "hs17": [
+    "310420"
+  ],
+  "unit": "tonnes a day",
+  "volumeUnit": "thousand tonnes",
+  "volumeDivisor": 1000,
+  "target": "CAN",
+  "minRoute": 10.0,
+  "assumed": [
+    "ASSUMED (no production source in this repository): production of a place = its BACI exports to other places, so its use = its imports. Goods made and used at home are left out, so every place looks more dependent on trade than it is."
+  ],
+  "lngM3PerKt": null,
+  "stocks": null,
+  "price_screen": [
+    0.5,
+    2.0
+  ],
+  "grades": {
+    "good": 0.15,
+    "fair": 0.3,
+    "min_coverage": 0.8
+  },
+  "derived": "Use = production + BACI imports - BACI exports. Not measured.",
+  "geography_sha256": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+  "sources": [
+    {
+      "file": "data/raw/baci/BACI_HS17_filtered.csv.gz",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "7387170e7dd8700daf0bed51ac0fccd71ea5eb0bb657545c251a30b0e20bdb3b",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/raw/baci/country_codes_V202601.csv",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820",
+      "retrieved_at": "2026-12-20"
+    }
+  ],
+  "builder_sha256": "263ac0b21261871ae9c403ef155a953dfc7a48e7f69e00ecf61b9954755cdd76",
+  "outputs": {
+    "data/products/310420-trade/node_flows.csv": "652d0827a39fdf1cdbb3675caf73a0b07b05f6cdcc090582cd1c4d267a03d739",
+    "data/products/310420-trade/node_balances.csv": "5a9358a2da3b730b14d8bf2226ed465e94b781cd7a50b3311f39af0a4c06415d",
+    "data/products/310420-trade/replaced_quantities.csv": "98bb9a17aba5ac5189c42088c90fd54db7d319435ca62739b2caf33eceebdaf0",
+    "data/products/310420-trade/yearly_summary.csv": "d7110814db8cbad9077e24c0a0bad94abacfcad6ae4323b0bd71e514528a0b61",
+    "simulation/js/data/310420-trade.js": "4a099ab7becbc96dba1aa5531b2a003756b699b483b25a993174b0328a72a675"
+  }
+}

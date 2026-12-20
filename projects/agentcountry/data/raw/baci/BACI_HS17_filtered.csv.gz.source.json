@@ -1,0 +1,15 @@
+{
+  "retrieved_at": "2026-12-20",
+  "retrieved_by": "Pranav Atreya (uploaded to the Claude session on 2026-12-20; copied unchanged into this folder)",
+  "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+  "what": "CEPII BACI HS17 release 202601, FILTERED by Pranav on his Mac with a script that read the official BACI_HS17_V202601.zip and kept only products 270900, 100610, 100620, 100630, 100640, 100111, 100119, 100191, 100199, 271111, 310210, 310420, 811292. Columns t (year), i (exporter BACI code), j (importer), k (HS17 product), v (value, thousand USD), q (quantity, tonnes). Years 2017-2024. 154,792 rows.",
+  "years": "2017-2024",
+  "licence": "Etalab Open Licence 2.0 (as stated by CEPII for BACI). Cite: Gaulier, G. and Zignago, S. (2010), CEPII Working Paper 2010-23.",
+  "committed": "yes (1.6 MB, licence allows reuse with attribution)",
+  "made_by": "a filtering script on Pranav's Mac (not in this repository)",
+  "original_zip_sha256_from_pranav": null,
+  "original_zip_sha256_expected": "16aaa22d3b000cc87744c2c28ac97ce44394c3adf315ec259451d5bb4fcae609 (from BACI_HS17_V202601.zip.source.json, downloaded 2026-12-12). When Pranav sends the sha256 of the zip he filtered, put it in original_zip_sha256_from_pranav and compare.",
+  "verification": "Its 270900 rows rebuild the committed crude network exactly (every node flow, replaced quantity, simulator route and node demand, all 8 years, to the rounding of the committed files): see BACI_HS17_filtered.csv.gz.verification.json and src/verify_baci_filtered.py.",
+  "bytes": 1613572,
+  "sha256": "7387170e7dd8700daf0bed51ac0fccd71ea5eb0bb657545c251a30b0e20bdb3b"
+}

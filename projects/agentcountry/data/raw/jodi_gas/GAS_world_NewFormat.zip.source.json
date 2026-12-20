@@ -1,0 +1,11 @@
+{
+  "retrieved_at": "2026-12-20",
+  "retrieved_by": "Pranav Atreya (uploaded to the Claude session on 2026-12-20; copied unchanged into this folder)",
+  "url": "https://www.jodidata.org/gas/ (JODI-Gas World Database, 'world' file in the new format; csv inside STAGING_world_NewFormat.csv dated 2026-12-07)",
+  "what": "JODI-Gas World Database: monthly natural gas balances by country (production, LNG and pipeline imports and exports, demand, stocks) in million m3 (M3), terajoules (TJ) and, for some LNG flows, thousand tonnes (KTONS). 2009-01 to 2026-10.",
+  "years": "2009-2026 (used 2017-2024)",
+  "licence": "No licence named. The JODI-Gas user guide (https://www.jodidata.org/gas/support/user-guide.aspx, checked 2026-12-20) says the database 'is freely available' and asks users to cite 'International Energy Forum (IEF). Joint Organizations Data Initiative (JODI) Database' in any publication or derivative work. It states no redistribution terms; the page footer says Copyright JODI.",
+  "committed": "NO: the terms do not clearly allow republishing the raw file (same choice as the JODI-Oil files already in this repository). A small derived extract (yearly LNG imports and exports by country, 2017-2024) is committed as data/products/jodi_gas_lng_extract.csv, with JODI cited.",
+  "bytes": 1715618,
+  "sha256": "24cb871e1380953b5246ec0df9d2870f26b13f1e91fd9850083b2639ff7c62d9"
+}

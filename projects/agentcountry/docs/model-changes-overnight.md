@@ -10,7 +10,7 @@ No research experiment was run with any of these settings, and nothing here is a
 |---|---|---|---|
 | 1. Several targets in one shock | `alsoTargets` | `[]` | done |
 | 2. Chokepoint tags and route closures | `closures` | `[]` | done |
-| 3. New commodities | (`product`) | | **skipped: needs data, see the end of this file** |
+| 3. New commodities | `product`, `production` | `"270900"`, per product | done (afternoon, after Pranav uploaded the data) |
 | 4. Stocks by place, and a stock release | `stockDaysByNode`, `stocks`, `release` | `null`, absent, `null` | done |
 | 5. Shortage-sharing rule | `allocation`, `priorityOf` | `"proRata"`, `null` | done |
 | 6. Export-only shocks and an export-ban rule | `shockKind`, `banRule` | `"output"`, `null` | done |
@@ -183,20 +183,53 @@ Share of 2019 crude trade (by volume) on routes with each tag: Hormuz 39%, Malac
 
 ---
 
-## Change 3. New commodities: skipped, waiting for data
+## Change 3. New commodities: `product`, `production` (built 20 December 2026, afternoon)
 
-**Not built.** Change 3 needs trade and production files for each new product, and none is in the repository: `data/raw/` holds only `.source.json` records (the raw files are not committed because of size and terms), and nothing for rice, wheat, LNG or fertilizer. This session could not download anything (its network reaches only package registries and GitHub), so the files must be downloaded by Pranav. Nothing below was downloaded or checked by this session.
+**Built after Pranav uploaded the data** (20 December 2026). Until then this section said "skipped, waiting for data" and listed the files to download (see git history before this commit). Like changes 1-8, it is a draft by an AI (Claude) that Pranav has not accepted.
 
-**Where the URLs come from.** The repository records a URL only for BACI (`data/raw/baci/BACI_HS17_V202601.zip.source.json` and the graph node `dataset:baci`). The graph nodes `dataset:faostat`, `dataset:usda-psd`, `dataset:jodi-gas` and `dataset:giignl-report` say "not checked yet", and `research/open-questions.md` gives no URL for them. The other URLs below are **the usual public pages, written from the AI's general knowledge, not from the repository: open each one and check it before downloading.**
+**In plain words.** The model never cared what the goods are; only the data did. Now a plan can pick the product:
 
-| # | What | Dataset and URL | Product codes / items | Years | Put it in |
+```json
+"fixed": { "year": 2022, "product": "1006", "production": "usda_psd", "data": "corrected", "target": "IND", "shockKind": "export", "severity": 0.4 }
+```
+
+| `product` | What | `production` (where output comes from) | Unit (rate / amounts in results) | Grade checked against | Stocks |
 |---|---|---|---|---|---|
-| 1 | Trade for every product | CEPII BACI HS17, release 202601: `https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip` (from `dataset:baci`; the **same file** as crude, so one download covers every product below) | rice HS 1006 (100610, 100620, 100630, 100640); wheat HS 1001 (100111, 100119, 100191, 100199); LNG 271111; urea 310210 | 2017-2024 (rice: at least 2022-2024 for the 2023 ban) | `data/raw/baci/` (same name; check the sha256 in its `.source.json`) |
-| 2 | Rice and wheat production | FAOSTAT "Crops and livestock products" (domain QCL), bulk file "All Data (Normalized)": `https://www.fao.org/faostat/en/#data/QCL` (check) | items Rice (paddy; convert to milled with a stated factor) and Wheat; element Production | 2017-2024 | `data/raw/faostat/` |
-| 3 | Rice and wheat production and stocks (alternative, and the only stock source) | USDA FAS PSD Online, downloads page, file `psd_grains_pulses_csv.zip`: `https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads` (check) | commodities Rice, Milled and Wheat; attributes Production, Ending Stocks, Domestic Consumption | marketing years 2017/18-2024/25 | `data/raw/usda_psd/` |
-| 4 | LNG and gas production | JODI-Gas World Database: `https://www.jodidata.org/gas/` (check; the oil files came from `jodidata.org`, see `dataset:jodi-oil`) | natural gas production, LNG imports and exports, closing stocks | 2017-2024 | `data/raw/jodi_gas/` |
-| 5 | LNG contracts (for change 8) | GIIGNL Annual Report: `https://giignl.org/` (check; **its terms must be read first**, `research/MODEL_CHANGES.md` says so) | contract volumes by importer | latest | `data/raw/giignl/` |
+| `"270900"` (default) | crude oil | `"eia"` (only) | thousand barrels a day / million barrels | JODI-Oil use | `stocks: "jodi"` |
+| `"1006"` | rice, milled equivalent (HS 100610-100640) | `"usda_psd"` (PSD milled production) or `"faostat"` (FAOSTAT paddy x PSD milling rate) | tonnes a day / thousand tonnes | USDA PSD domestic consumption | `stocks: "usda_psd"` (PSD ending stocks) |
+| `"1001"` | wheat and meslin (HS 100111-100199) | `"usda_psd"` or `"faostat"` | tonnes a day / thousand tonnes | USDA PSD domestic consumption | `stocks: "usda_psd"` |
+| `"271111"` | LNG | `"jodi_gas"` (JODI LNG exports, else BACI exports) or `"trade"` | tonnes of LNG a day / thousand tonnes | JODI-Gas LNG imports | none |
+| `"310210"` | urea | `"trade"` only: **ASSUMED** rule | tonnes a day / thousand tonnes | nothing to check against | none |
+| `"310420"` | potassium chloride (potash) | `"trade"` only: **ASSUMED** rule | tonnes a day / thousand tonnes | nothing to check against | none |
+| `"811292"` | **HS 811292 = gallium, germanium, hafnium, indium, niobium, rhenium and vanadium (bundled)** | `"trade"` only: **ASSUMED** rule | kilograms a day / tonnes | nothing to check against | none |
 
-For every file: write `<file>.source.json` next to it (url, date retrieved, bytes, sha256, licence, years), like the existing ones. Licences: FAOSTAT and USDA PSD are public (check the exact wording); BACI is Etalab 2.0 (recorded); JODI and GIIGNL terms are not recorded.
+- `product` defaults to `"270900"`. Left out, or written out as `"270900"`, every result is byte-identical to before (tested: `simulation/tests/products.test.js` and `defaults-identical.test.js`).
+- A research plan for any other product must state `production` (the runner refuses it otherwise), and `data` must be `"corrected"` (price rule, like crude's baseline) or `"reported"` (BACI quantities as reported, missing ones left out). The oil-only versions (`baseline`, `low_only`, `low_and_missing`) and the oil-only spare placements (`saudi`, `middle_east`) are refused for other products; `spareWhere: "even"` works.
+- **Units.** Each data file records its unit and `volumeDivisor`. `metrics.js` now multiplies rates by `stepDays / volumeDivisor` instead of the fixed `/ 1000` (oil's divisor is still 1000, so oil numbers do not change). All result columns (`lost`, `passedOn`, ...) are in the product's `volumeUnit`.
+- **Places left out of conclusions** (`net.excluded`): for crude, as before (Turkey, Taiwan and places graded poor). For other products: places graded poor that year in either quantity version. An unreliable place cannot be the disrupted place.
+- **Network settings** (spare 3%, route growth 3x, switching speeds, ...) are crude oil's for every product. **ASSUMED**: no source says grain or gas buyers switch like oil buyers.
 
-**Then** the design in `research/MODEL_CHANGES.md` (section 3) applies: a general `buildNetwork(year, { product })`, a builder that takes `--product` and `--production <source>` (`src/aggregate_baci_network.py` already takes `--product`), a `volumePerStep` per product in place of the fixed `/ 1000` in `metrics.js`, and a plan setting `product` (default `"270900"`).
+**Code.**
+- `simulation/js/network.js`: `buildNetwork(year, { product, production, data, routeGrowth, routeTags })`. For crude it calls `buildOilNetwork` unchanged. `oil-network.js` is not changed.
+- `simulation/js/data/<product>-<production>.js`: one generated file per product and source, with both quantity versions for 2017-2024.
+- `src/build_product_network.py --product <code> --production <source>` (or `--all`) builds them and writes `data/products/<product>-<production>/` (node flows, node balances with grades, replaced quantities, yearly summary, manifest with sha256 of every input and output). It is deterministic (same files every time). `--product 270900` runs `src/build_oil_network.py`.
+- `simulation/tools/experiment.js`: settings `product`, `production`; `stocks: "usda_psd"`; product-aware plan checks and manifest.
+- `src/verify_baci_filtered.py`: the crude check below.
+
+**Data used (all uploaded by Pranav on 20 December 2026, records in `data/raw/<source>/*.source.json`).**
+- BACI: `data/raw/baci/BACI_HS17_filtered.csv.gz` (Pranav's filter of the official zip, 13 product codes, committed). **Check:** its 270900 rows, run through the unchanged crude rules, rebuild every node flow, every replaced quantity, every simulator route and every node's use in the committed crude data for all 8 years, to the rounding of the committed files (`BACI_HS17_filtered.csv.gz.verification.json`). The sha256 of the zip Pranav filtered is not known yet: there is a field for it.
+- FAOSTAT QCL (CC BY 4.0): raw zip is 25.1 MB, so only a rice and wheat extract is committed (`data/products/faostat_extract.csv`).
+- USDA PSD grains (CC BY 4.0): raw zip committed.
+- JODI-Gas (freely available, must be cited; no redistribution terms stated): raw file **not** committed; a yearly LNG extract is (`data/products/jodi_gas_lng_extract.csv`). The builder works from the committed extracts, and checks them against the raw files when those are present.
+
+**Data quality (grade = derived use vs the check, the same 15% / 30% limits as crude; share of world use graded good, corrected quantities, 2017-2024).** Rice (PSD) 96-98%, rice (FAOSTAT) 83-99%, wheat 58-74% (Australia, Canada, North Korea and some years Russia, Turkey and Saudi Arabia graded poor), LNG (jodi_gas) 60-78%, LNG (trade) 72-88% (the USA, Turkey and several European nodes graded poor). EU members are "unchecked" for rice and wheat, because PSD reports the EU as one. Urea, potash and HS 811292 have nothing to check against: every place is "nothing to check against". See each `data/products/*/node_balances.csv`.
+
+**ASSUMED (to be checked by Pranav):**
+- **Urea, potash, HS 811292 and LNG `"trade"`: production = exports.** No production source is in this repository (USGS or IFA would be one). Each place makes what it exports, so its use equals its imports: goods made and used at home are missing. Shortage shares are therefore shares of *imported* use.
+- **HS 811292 is not gallium.** It bundles seven metals. A question about gallium that uses it assumes the bundle behaves like gallium. Flagged in the data file and the graph (`assumption:agentcountry:hs811292-is-gallium`).
+- Rice: brown (100620) and broken (100640) rice counted tonne for tonne as milled; BACI paddy (100610) x the PSD world milling rate. FAOSTAT paddy x each country's PSD milling rate (or the world rate).
+- USDA PSD: the EU row is shared between members by FAOSTAT production shares; a marketing year is treated as the calendar year it starts in.
+- LNG `"jodi_gas"`: LNG production = LNG exports (JODI where all 12 months are reported, else BACI). Million m3 to tonnes uses 1.38 million m3 per thousand tonnes, worked out from JODI rows that report both units. Where JODI and BACI disagree on exports, the gap becomes LNG "use" at the exporter (for example about 30,000 t a day in the USA in 2022); the grade marks it poor.
+- The price rule is applied per 6-digit code and year (rice has very different prices for paddy, milled and broken rice). Rice has many replaced rows (5-15% of value a year).
+
+**Not built:** the map page does not offer products yet; no USGS or IFA production data; no feedstock or two-product link (needed for 10 Fertilizer Ripple and refinery-bottleneck).

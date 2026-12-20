@@ -1,0 +1,68 @@
+{
+  "schema": "product-network-v1",
+  "product": "271111",
+  "production": "jodi_gas",
+  "name": "liquefied natural gas (LNG)",
+  "hs17": [
+    "271111"
+  ],
+  "unit": "tonnes of LNG a day",
+  "volumeUnit": "thousand tonnes of LNG",
+  "volumeDivisor": 1000,
+  "target": "USA",
+  "minRoute": 10.0,
+  "assumed": [
+    "LNG production of a place = its LNG exports (liquefaction for home use is ignored), from JODI-Gas where all 12 months are reported, otherwise its BACI exports (ASSUMED)."
+  ],
+  "lngM3PerKt": 1.3833924216471254,
+  "stocks": null,
+  "price_screen": [
+    0.5,
+    2.0
+  ],
+  "grades": {
+    "good": 0.15,
+    "fair": 0.3,
+    "min_coverage": 0.8
+  },
+  "derived": "Use = production + BACI imports - BACI exports. Not measured.",
+  "geography_sha256": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+  "sources": [
+    {
+      "file": "data/raw/baci/BACI_HS17_filtered.csv.gz",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "7387170e7dd8700daf0bed51ac0fccd71ea5eb0bb657545c251a30b0e20bdb3b",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/raw/baci/country_codes_V202601.csv",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS17_V202601.zip",
+      "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820",
+      "retrieved_at": "2026-12-20"
+    },
+    {
+      "file": "data/products/faostat_extract.csv",
+      "sha256": "628be7739de73dc1c1b9f6c5aa3f0621fb0af48cb5725be6be78fc2fe69859c1",
+      "extracted_from": {
+        "Production_Crops_Livestock_E_All_Data.zip": "51cf90575962763cda0b28acbe9a69bad7129f282aa1e5ae7e924e16da0c3fc8",
+        "GAS_world_NewFormat.zip": "24cb871e1380953b5246ec0df9d2870f26b13f1e91fd9850083b2639ff7c62d9"
+      }
+    },
+    {
+      "file": "data/products/jodi_gas_lng_extract.csv",
+      "sha256": "12b32f33ff9f5e9010642ab3a36c43d234a45d43cb576f601bb58a48821dce7a",
+      "extracted_from": {
+        "Production_Crops_Livestock_E_All_Data.zip": "51cf90575962763cda0b28acbe9a69bad7129f282aa1e5ae7e924e16da0c3fc8",
+        "GAS_world_NewFormat.zip": "24cb871e1380953b5246ec0df9d2870f26b13f1e91fd9850083b2639ff7c62d9"
+      }
+    }
+  ],
+  "builder_sha256": "263ac0b21261871ae9c403ef155a953dfc7a48e7f69e00ecf61b9954755cdd76",
+  "outputs": {
+    "data/products/271111-jodi_gas/node_flows.csv": "e18067a57303012a3f554c776a4214b3d69689978ed36f0cd67d3cbbf65ff58a",
+    "data/products/271111-jodi_gas/node_balances.csv": "a7a124eb379b578660e1b5022a33c610e37b23eaca67316e4e3dc1c52feca45b",
+    "data/products/271111-jodi_gas/replaced_quantities.csv": "cb2f9f67e8d9f0a9a596424433a9a46df45dff000479a3c312c7fa686e2b3af5",
+    "data/products/271111-jodi_gas/yearly_summary.csv": "abb63ef3bdbdab73f3224711d14e005004160669aef7832d832a649beef5a456",
+    "simulation/js/data/271111-jodi_gas.js": "6f2b5766e2d9eb7b226ff215bf29b7a6af0348980ec842702d9b7992173e0724"
+  }
+}

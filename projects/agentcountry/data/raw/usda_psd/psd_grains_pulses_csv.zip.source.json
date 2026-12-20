@@ -1,0 +1,11 @@
+{
+  "retrieved_at": "2026-12-20",
+  "retrieved_by": "Pranav Atreya (uploaded to the Claude session on 2026-12-20; copied unchanged into this folder)",
+  "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads (file psd_grains_pulses_csv.zip; csv inside dated 2026-12-10)",
+  "what": "USDA Foreign Agricultural Service, Production, Supply and Distribution (PSD) Online, grains and pulses, all countries and years. Used: Rice, Milled (Production, Ending Stocks, Domestic Consumption, Milling Rate) and Wheat (Production, Ending Stocks, Domestic Consumption), 1000 MT, by marketing year.",
+  "years": "1960-2026 marketing years (used 2017-2024)",
+  "licence": "CC BY 4.0 (catalog.data.gov entry 'Production, Supply and Distribution Database', access level public, licence https://creativecommons.org/licenses/by/4.0, checked 2026-12-20). US federal government data.",
+  "committed": "yes (2.9 MB)",
+  "bytes": 2874109,
+  "sha256": "cf7d44ea59f618f3175456e4be22c4255c682095cd65ef380055b667a7dab500"
+}

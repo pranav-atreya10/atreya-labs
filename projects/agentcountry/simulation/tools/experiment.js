@@ -11,6 +11,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto"), { 
 const { simulate, DEFAULTS } = require("../js/model.js");
 const { buildOilNetwork, placeSpare, jodiStockDays, unreliableIn, RESIDUAL, YEARS, DATA_VERSIONS, SPARE_PLACEMENTS, SETTINGS } = require("../js/oil-network.js");
 const { measure } = require("../js/metrics.js");
+const { buildNetwork, unreliableIn: unreliableFor, dataFileOf, isOil, PRODUCTS } = require("../js/network.js");   // change 3
 const geography = require("../js/geography.js");
 const ROOT = path.join(__dirname, "..", "..");
 
@@ -24,7 +25,9 @@ const between = (low, high) => [(v) => typeof v === "number" && v >= low && v <=
 const whole = (low, high) => [(v) => Number.isInteger(v) && v >= low && v <= high, `a whole number from ${low} to ${high}`];
 /** Every setting a plan may use, and its allowed values. */
 const ALLOWED = {
-  year: oneOf(YEARS), data: oneOf(DATA_VERSIONS), target: oneOf(geography.nodes.map((n) => n.id)), routeGrowth: between(1, 100),
+  year: oneOf(YEARS), data: oneOf(DATA_VERSIONS),
+  // Change 3: the product (HS code; default "270900" crude oil) and, for other products, where production comes from
+  product: oneOf(Object.keys(PRODUCTS)), production: oneOf([...new Set(Object.values(PRODUCTS).flatMap((p) => p.productions))]), target: oneOf(geography.nodes.map((n) => n.id)), routeGrowth: between(1, 100),
   spareWhere: oneOf(SPARE_PLACEMENTS), spareShare: between(0, 1), spareResidual: between(0, 0.3),
   sellerRule: oneOf(["cutoff", "gradual", "choice"]), sellerStrength: between(0.1, 1000), targetSpare: oneOf([0, 1]),
   severity: between(0, 1), switching: between(0, 1), homePriority: between(0, 1), returnRate: between(0, 1), exportHit: between(0, 1),
@@ -34,7 +37,7 @@ const ALLOWED = {
   // Model changes drafted overnight (docs/model-changes-overnight.md). All off by default.
   closures: [(v) => Array.isArray(v) && v.every(closureOk), "a list of { tag, severity, startStep, duration, repair }, tag one of " + TAG_NAMES.join(", ") + ", severity from 0 to 1, the steps whole numbers from 0 to 1000"],
   stockDaysByNode: [(v) => v === null || isMap(v) && Object.entries(v).every(([id, d]) => NODE_IDS.includes(id) && typeof d === "number" && d >= 0 && d <= 365), "null (off) or { ID: days } with node ids and days from 0 to 365"],
-  stocks: oneOf(["jodi"]),
+  stocks: oneOf(["jodi", "usda_psd"]),
   release: [(v) => v === null || isMap(v) && Object.keys(v).sort().join() === "holders,perStep,startStep,steps" && Array.isArray(v.holders) && v.holders.length > 0 && v.holders.every((id) => NODE_IDS.includes(id)) &&
     new Set(v.holders).size === v.holders.length && Number.isInteger(v.startStep) && v.startStep >= 0 && v.startStep <= 1000 && Number.isInteger(v.steps) && v.steps >= 1 && v.steps <= 1000 &&
     typeof v.perStep === "number" && v.perStep > 0 && v.perStep <= 1, "null (off) or { holders: [different node ids], startStep: 0 to 1000, steps: 1 to 1000, perStep: above 0, at most 1 }"],
@@ -54,7 +57,11 @@ const ALLOWED = {
 };
 
 const cache = new Map();
-function networkAt(year, data) { const key = data + year; if (!cache.has(key)) cache.set(key, buildOilNetwork(year, { data })); return cache.get(key); }
+function networkAt(year, data, product, production) {
+  const key = [data, year, product, production].join("|");
+  if (!cache.has(key)) cache.set(key, isOil(product) ? buildOilNetwork(year, { data }) : buildNetwork(year, { data, product, production }));
+  return cache.get(key);
+}
 
 /** Problems with one set of settings. An empty list means it is fine. */
 function problems(settings) {
@@ -69,6 +76,12 @@ function problems(settings) {
   if (has("spareResidual") && !has("spareWhere")) bad.push("spareResidual only works with spareWhere");
   if (has("spareWhere") && has("spare")) bad.push("use spare (version 3 rule) or spareWhere with spareShare, not both");
   if (!has("target")) bad.push("target is missing");
+  // Change 3: settings that only make sense for some products
+  const spec = PRODUCTS[settings.product === undefined ? "270900" : settings.product];
+  if (spec && has("production") && !spec.productions.includes(settings.production)) bad.push(`production "${settings.production}" is not available for product ${settings.product || "270900"} (one of ${spec.productions.join(", ")})`);
+  if (spec && has("data") && !spec.dataVersions.includes(settings.data)) bad.push(`data "${settings.data}" is not available for product ${settings.product || "270900"} (one of ${spec.dataVersions.join(", ")})`);
+  if (spec && has("stocks") && spec.stocks !== settings.stocks) bad.push(`stocks "${settings.stocks}" is not available for product ${settings.product || "270900"}` + (spec.stocks ? ` (use "${spec.stocks}")` : " (it has no stock data)"));
+  if (!isOil(settings.product) && has("spareWhere") && settings.spareWhere !== "even") bad.push('spareWhere "saudi" and "middle_east" are crude-oil placements; other products allow "even" only');
   const strong = ["gradual", "choice"].includes(settings.sellerRule);
   if (strong && !has("sellerStrength")) bad.push(`sellerRule "${settings.sellerRule}" needs a sellerStrength`);
   if (has("shockPath")) for (const key of ["severity", "startStep", "duration", "repair"]) if (has(key)) bad.push(`${key} is ignored when shockPath is given, so leave it out`);
@@ -100,13 +113,13 @@ function problems(settings) {
 function runOne(all, hooks = {}) {
   const bad = problems(all);
   if (bad.length) throw new Error(bad.join("; "));
-  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, stocks, ...settings } = all;
+  const { year, data, routeGrowth, spareWhere, spareShare, spareResidual, stocks, product, production, ...settings } = all;
   const options = Object.fromEntries(Object.entries({ data, routeGrowth }).filter(([, v]) => v !== undefined));
   if (Array.isArray(settings.closures) && settings.closures.length) options.routeTags = true;   // change 2: closures need the route tags
-  let net = buildOilNetwork(year, options);
+  let net = isOil(product) ? buildOilNetwork(year, options) : buildNetwork(year, { ...options, product, production });   // change 3
   if (hooks.network) net = hooks.network(net) || net;
   const full = { ...net.settings, ...settings };
-  if (stocks === "jodi") full.stockDaysByNode = jodiStockDays(net);   // change 4: reported stock days where JODI has them, stockDays elsewhere
+  if (stocks === "jodi" || stocks === "usda_psd") full.stockDaysByNode = jodiStockDays(net);   // change 4: reported stock days (JODI for oil, USDA PSD for rice and wheat), stockDays elsewhere
   if (spareWhere) Object.assign(full, { spare: 0, spareAt: placeSpare(net, spareWhere, spareShare, spareResidual) });
   const run = simulate(net, full), still = simulate(net, { ...full, switching: 0 });
   const grade = (id) => (id ? net.countries.find((c) => c.id === id).quality.grade : "");
@@ -167,8 +180,10 @@ function planProblems(plan) {
     problems(all).forEach((p) => found.add(p));
     if (check) { if (all.year !== 2019) found.add("a software check may use 2019 only"); continue; }
     for (const key of MUST_STATE) if (all[key] === undefined) found.add(`a research plan must state ${key}`);
-    if (YEARS.includes(all.year) && Object.hasOwn(unreliableIn(all.year), all.target)) found.add(`${all.target} cannot be the disrupted place in ${all.year}: its data are unreliable`);
-    const broken = DATA_VERSIONS.includes(all.data) && YEARS.includes(all.year) ? networkAt(all.year, all.data).impossible : [];
+    if (!isOil(all.product) && all.production === undefined) found.add("a research plan must state production for a product other than crude oil");
+    const known = PRODUCTS[all.product === undefined ? "270900" : all.product], fits = known && (all.production === undefined || known.productions.includes(all.production)) && known.dataVersions.includes(all.data);
+    if (YEARS.includes(all.year) && fits && Object.hasOwn(unreliableFor(all.year, all.product, all.production), all.target)) found.add(`${all.target} cannot be the disrupted place in ${all.year}: its data are unreliable`);
+    const broken = fits && YEARS.includes(all.year) ? networkAt(all.year, all.data, all.product, all.production).impossible : [];
     if (broken.length) found.add(`${all.data} ${all.year} is impossible (${broken.map((x) => `${x.country} exports ${x.unexplained_kbd} too much`).join(", ")}): add it to "skip"`);
   }
   if (!runs.length) found.add("no runs are left");
@@ -181,10 +196,14 @@ function git(...args) { try { return execFileSync("git", args, { cwd: ROOT, enco
 
 /** What is needed to repeat a run: the plan, every file it used, the code version, and a fingerprint of the results. */
 function manifest(plan, out, runs) {
-  const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "js/route-tags.js", "tools/experiment.js"].map((f) => path.join(__dirname, "..", f));
+  const products = [...new Set(runsOf(plan).map((c) => { const all = { ...plan.fixed, ...c }; return dataFileOf(all.product, all.production); }).filter(Boolean))];
+  const used = ["js/model.js", "js/metrics.js", "js/oil-network.js", "js/oil-data.js", "js/oil-data-v4.js", "js/data-issues.js", "js/geography.js", "js/route-tags.js", "tools/experiment.js",
+    ...(products.length ? ["js/network.js", ...products.map((f) => "js/" + f)] : [])].map((f) => path.join(__dirname, "..", f));
   return { plan, runs, model_defaults: DEFAULTS, network_defaults: { ...SETTINGS, spareResidual: RESIDUAL }, code: Object.fromEntries(used.map((f) => [path.relative(ROOT, f), hash(f)])),
     git_commit: git("rev-parse", "HEAD"), uncommitted_changes: git("status", "--porcelain", "--", "simulation", ":(glob)experiments/*.json") !== "",
-    node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
+    node_version: process.version, results_sha256: hash(out), excluded_from_place_conclusions: products.length
+      ? Object.fromEntries([...new Set(runsOf(plan).map((c) => { const a = { ...plan.fixed, ...c }; return [a.product, a.production, a.year].join("|"); }))].map((k) => { const [p, s, y] = k.split("|"); return [k, unreliableFor(+y, p, s || undefined)]; }))
+      : Object.fromEntries([...new Set(runsOf(plan).map((c) => c.year || plan.fixed.year))].map((y) => [y, unreliableIn(y)])) };
 }
 
 /** Every run of a plan and the CSV text main() writes. A list or object setting in the grid is written as quoted JSON. */

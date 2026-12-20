@@ -1,0 +1,15 @@
+{
+  "made_by": "src/build_product_network.py --extract",
+  "from": {
+    "Production_Crops_Livestock_E_All_Data.zip": "51cf90575962763cda0b28acbe9a69bad7129f282aa1e5ae7e924e16da0c3fc8",
+    "GAS_world_NewFormat.zip": "24cb871e1380953b5246ec0df9d2870f26b13f1e91fd9850083b2639ff7c62d9"
+  },
+  "outputs": {
+    "faostat_extract.csv": "628be7739de73dc1c1b9f6c5aa3f0621fb0af48cb5725be6be78fc2fe69859c1",
+    "jodi_gas_lng_extract.csv": "12b32f33ff9f5e9010642ab3a36c43d234a45d43cb576f601bb58a48821dce7a"
+  },
+  "faostat": "FAOSTAT QCL, items 27 Rice (paddy) and 15 Wheat, element 5510 Production (t), 2015-2024, countries only (region totals and the 'China' total removed). Licence CC BY 4.0. Cite: FAO. 2025. FAOSTAT: Crops and livestock products. Accessed 20 December 2026.",
+  "lng_m3_per_kt": 1.3833924216471254,
+  "lng_m3_per_kt_method": "million m3 per thousand tonnes of LNG = sum of m3 / sum of thousand tonnes over JODI-Gas LNG rows (country-month-flow) that report both units above 0, 2015-2024, leaving out countries whose own ratio is outside 1 to 2 (units mixed up).",
+  "jodi_gas": "JODI-Gas World Database, LNG exports and imports (EXPLNG, IMPLNG): YEARLY totals by country and unit (million m3, thousand tonnes) and the number of months reported, 2015-2024 (JODI's monthly rows are not republished). Cite: International Energy Forum (IEF). Joint Organizations Data Initiative (JODI) Database, www.jodidata.org, accessed 20 December 2026."
+}

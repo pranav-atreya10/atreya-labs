@@ -13,7 +13,17 @@
     "simulation/js/oil-data-v4.js",
     "simulation/js/data-issues.js",
     "simulation/js/geography.js",
-    "simulation/js/route-tags.js"
+    "simulation/js/route-tags.js",
+    "simulation/js/network.js",
+    "simulation/js/data/1006-usda_psd.js",
+    "simulation/js/data/1006-faostat.js",
+    "simulation/js/data/1001-usda_psd.js",
+    "simulation/js/data/1001-faostat.js",
+    "simulation/js/data/271111-jodi_gas.js",
+    "simulation/js/data/271111-trade.js",
+    "simulation/js/data/310210-trade.js",
+    "simulation/js/data/310420-trade.js",
+    "simulation/js/data/811292-trade.js"
   ],
   "lead": "Pranav",
   "status": "prototype, not validated"
