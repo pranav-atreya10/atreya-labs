@@ -1,0 +1,66 @@
+{
+  "purpose": "Main plan. Does one big exporter's export ban set off a chain of bans by other exporters in the model? Rice (India bans, 2022 network) and wheat (Russia bans, 2021 network), with peers that ban when their own shortage passes theta or when kPeers other peers already ban (model change 6), with and without USDA PSD stocks (change 4), on the new product networks (change 3).",
+  "project": "agentcountry",
+  "question_node": "rq:food-a",
+  "scenario": "scenario.js",
+  "hypothesis": "(H1) There is a tipping point in theta: in every series (product x kPeers x stocksCase, 16 series) the number of peers that ban never rises as theta rises (0.005 -> 0.02 -> 0.05); and with theta 0.005 and kPeers 1, at least half the peers ban, while with theta 0.05 and kPeers 99 at most one peer bans, in at least 3 of the 4 (product, stocksCase) pairs. (H2) The rice case with stocks ('psd') stays contained, at most one other ban, whenever theta is 0.02 or 0.05, for every kPeers (8 runs). (H3) Stocks damp the chain: in every (product, theta, kPeers) setting, bans with stocks 'psd' <= bans with no stocks (24 pairs). Reason, from the model's rules only: a peer is short only when the buyers who switch to it swamp its export room and the home-versus-export rationing (homePriority 0.5) cuts its own use, so a lower theta trips more peers; once one peer bans, kPeers 1 lets imitation spread to all; stocks fill a peer's home gap first, so its shortage stays under theta. Rice exporters' PSD stocks are large (more than 100 days in China and India), so the rice case should be the contained one. Against this: big producers have output far above their exports, so peers may never be short at all and no chain starts at any theta.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+    "Drafted on 20 December 2026 (afternoon), before any run of this plan and before its smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+    "What the AI had seen: the model code, the rice and wheat data summaries (top exporters' shares, grades, PSD stock days), and no model run of rice or wheat with a shock. No other question's results either (none existed yet).",
+    "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted yet) is an unvalidated prototype. This is about the model only. The ban rule's theta, kPeers, length 6 and cut 0.5 are ASSUMED; no source gives them."
+  ],
+  "approved": true,
+  "analysis": [
+    "Per run read bans (peers that ever banned during the run), and lostByOthersChecked.",
+    "H1: for each of the 16 series (product x kPeers x stocksCase), bans at theta 0.005 >= bans at 0.02 >= bans at 0.05. Endpoints, per (product, stocksCase): bans(theta 0.005, kPeers 1) >= half the peers (rice 4 of 8, wheat 5 of 9) AND bans(theta 0.05, kPeers 99) <= 1. H1 holds if all 16 series are monotone AND the endpoints hold in at least 3 of the 4 pairs.",
+    "H2: rice, stocksCase psd, theta 0.02 and 0.05, every kPeers (8 runs): bans <= 1 in all 8.",
+    "H3: bans(psd) <= bans(none) in each of the 24 (product, theta, kPeers) pairs; holds if true in all 24.",
+    "Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H2 fails in more than 4 of its 8 runs OR H3 fails in more than 12 of its 24 pairs OR no run at all has a ban. Anything else is MIXED. Report each part alone.",
+    "Also reported: the tipping-point table (bans by theta and kPeers), first ban step, total shortage outside the first banner with and without the rule (from lostByOthersChecked).",
+    "No validation against a real event in this plan: the real ban dates (IFPRI tracker) are not in the repository. The comparison with 2008, 2010-11 and 2022 is left for later and said so in RESULTS.",
+    "Thresholds (half the peers, at most 1, all series) are judgement calls fixed before running. No randomness, so no p-values."
+  ],
+  "notes": [
+    "48 runs = 2 products x 3 theta x 4 kPeers x 2 stocksCase (the rice/2021 and wheat/2022 combinations are skipped).",
+    "First ban: shockKind 'export', severity 0.45 (India 2023: about 45% of its 2022 rice exports, USDA FAS; the same size is ASSUMED for Russia's wheat), from step 2 for 12 steps, repair 2.",
+    "Russia is the first banner for wheat in 2021 because RUS is graded poor for wheat in 2022 (it may not be a disrupted place that year).",
+    "Peers (scenario.js): the largest other exporters in BACI of that year; AUS is graded poor for wheat in 2021, so it can ban but is left out of place conclusions.",
+    "kPeers 99 means 'never by imitation' (more than the number of peers).",
+    "Fixed settings copy main_v4.json where they apply."
+  ],
+  "fixed": {
+    "production": "usda_psd",
+    "data": "corrected",
+    "shockKind": "export",
+    "severity": 0.45,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 2,
+    "steps": 30,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "stockDays": 0
+  },
+  "grid": {
+    "product": ["1006", "1001"],
+    "year": [2022, 2021],
+    "target": ["IND", "RUS"],
+    "theta": [0.005, 0.02, 0.05],
+    "kPeers": [1, 2, 3, 99],
+    "stocksCase": ["none", "psd"]
+  },
+  "skip": [
+    { "product": "1006", "year": 2021 },
+    { "product": "1006", "target": "RUS" },
+    { "product": "1001", "year": 2022 },
+    { "product": "1001", "target": "IND" }
+  ],
+  "output": "output/main.csv"
+}
