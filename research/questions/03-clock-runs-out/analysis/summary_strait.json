@@ -1,0 +1,238 @@
+{
+  "verdict": "mixed",
+  "testA": {
+    "pass": 36,
+    "of": 36,
+    "share": 1.0,
+    "by": {
+      "data=reported": "18/18",
+      "data=corrected": "18/18",
+      "year=2018": "12/12",
+      "year=2020": "12/12",
+      "year=2022": "12/12",
+      "closeSeverity=0.5": "18/18",
+      "closeSeverity=1": "18/18",
+      "stockDays=30": "12/12",
+      "stockDays=60": "12/12",
+      "stockDays=90": "12/12"
+    },
+    "fails": []
+  },
+  "clock0_is_0": "6/12",
+  "testB": {
+    "pass": 30,
+    "of": 30,
+    "share": 1.0,
+    "fails": []
+  },
+  "testC": {
+    "result": "mixed",
+    "pass": 32,
+    "of": 48,
+    "share": 0.667,
+    "fails": [
+      [
+        "reported",
+        2018,
+        0.5,
+        15
+      ],
+      [
+        "reported",
+        2018,
+        0.5,
+        30
+      ],
+      [
+        "reported",
+        2018,
+        0.5,
+        60
+      ],
+      [
+        "reported",
+        2018,
+        1,
+        30
+      ],
+      [
+        "reported",
+        2020,
+        0.5,
+        15
+      ],
+      [
+        "reported",
+        2020,
+        0.5,
+        30
+      ],
+      [
+        "reported",
+        2022,
+        0.5,
+        15
+      ],
+      [
+        "reported",
+        2022,
+        0.5,
+        30
+      ],
+      [
+        "corrected",
+        2018,
+        0.5,
+        15
+      ],
+      [
+        "corrected",
+        2018,
+        0.5,
+        30
+      ],
+      [
+        "corrected",
+        2018,
+        0.5,
+        60
+      ],
+      [
+        "corrected",
+        2018,
+        1,
+        30
+      ],
+      [
+        "corrected",
+        2020,
+        0.5,
+        15
+      ],
+      [
+        "corrected",
+        2020,
+        0.5,
+        30
+      ],
+      [
+        "corrected",
+        2022,
+        0.5,
+        15
+      ],
+      [
+        "corrected",
+        2022,
+        0.5,
+        30
+      ]
+    ]
+  },
+  "sanity_clock_falls": [],
+  "clock_range": {
+    "r<=5% (verdict)": {
+      "severity 0.5, 0 days": "12",
+      "severity 0.5, 15 days": "12",
+      "severity 0.5, 30 days": "12",
+      "severity 0.5, 60 days": "12",
+      "severity 0.5, 90 days": "12",
+      "severity 1, 0 days": "0",
+      "severity 1, 15 days": "0",
+      "severity 1, 30 days": "1",
+      "severity 1, 60 days": "3",
+      "severity 1, 90 days": "4"
+    },
+    "r<=2%": {
+      "severity 0.5, 0 days": "12",
+      "severity 0.5, 15 days": "12",
+      "severity 0.5, 30 days": "12",
+      "severity 0.5, 60 days": "12",
+      "severity 0.5, 90 days": "12",
+      "severity 1, 0 days": "0",
+      "severity 1, 15 days": "0",
+      "severity 1, 30 days": "0-1",
+      "severity 1, 60 days": "2",
+      "severity 1, 90 days": "3-4"
+    },
+    "r<=10%": {
+      "severity 0.5, 0 days": "12",
+      "severity 0.5, 15 days": "12",
+      "severity 0.5, 30 days": "12",
+      "severity 0.5, 60 days": "12",
+      "severity 0.5, 90 days": "12",
+      "severity 1, 0 days": "0",
+      "severity 1, 15 days": "0",
+      "severity 1, 30 days": "1-2",
+      "severity 1, 60 days": "4",
+      "severity 1, 90 days": "6"
+    },
+    "r(all others)<=5%": {
+      "severity 0.5, 0 days": "12",
+      "severity 0.5, 15 days": "12",
+      "severity 0.5, 30 days": "12",
+      "severity 0.5, 60 days": "12",
+      "severity 0.5, 90 days": "12",
+      "severity 1, 0 days": "0",
+      "severity 1, 15 days": "0",
+      "severity 1, 30 days": "1",
+      "severity 1, 60 days": "2-3",
+      "severity 1, 90 days": "4"
+    },
+    "worstMonth<=0.005": {
+      "severity 0.5, 0 days": "12",
+      "severity 0.5, 15 days": "12",
+      "severity 0.5, 30 days": "12",
+      "severity 0.5, 60 days": "12",
+      "severity 0.5, 90 days": "12",
+      "severity 1, 0 days": "0",
+      "severity 1, 15 days": "0",
+      "severity 1, 30 days": "0-1",
+      "severity 1, 60 days": "1-2",
+      "severity 1, 90 days": "3"
+    }
+  },
+  "clock_range_node_shock": {
+    "severity 0.5, 0 days": "0",
+    "severity 0.5, 15 days": "0-1",
+    "severity 0.5, 30 days": "4",
+    "severity 0.5, 60 days": "9-12",
+    "severity 0.5, 90 days": "12",
+    "severity 1, 0 days": "0",
+    "severity 1, 15 days": "0",
+    "severity 1, 30 days": "0-1",
+    "severity 1, 60 days": "4-6",
+    "severity 1, 90 days": "9-12"
+  },
+  "r_at_1_month_no_stocks": {
+    "reported 2018 sev0.5": 0.0,
+    "reported 2018 sev1": 0.52,
+    "reported 2020 sev0.5": 0.0,
+    "reported 2020 sev1": 0.522,
+    "reported 2022 sev0.5": 0.0,
+    "reported 2022 sev1": 0.509,
+    "corrected 2018 sev0.5": 0.0,
+    "corrected 2018 sev1": 0.518,
+    "corrected 2020 sev0.5": 0.0,
+    "corrected 2020 sev1": 0.512,
+    "corrected 2022 sev0.5": 0.0,
+    "corrected 2022 sev1": 0.506
+  },
+  "blockedHormuz_full_1_month": {
+    "reported 2018": 1672.9,
+    "reported 2020": 1478.3,
+    "reported 2022": 1669.2,
+    "corrected 2018": 1683.1,
+    "corrected 2020": 1521.3,
+    "corrected 2022": 1670.8
+  },
+  "lostOutput_node_full_1_month": {
+    "reported 2018": 1592.7,
+    "reported 2020": 1344.0,
+    "reported 2022": 1528.4,
+    "corrected 2018": 1592.7,
+    "corrected 2020": 1344.0,
+    "corrected 2022": 1528.4
+  },
+  "max_lostGulf": 0.0
+}
