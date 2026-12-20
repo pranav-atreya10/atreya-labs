@@ -1,0 +1,167 @@
+{
+  "plan": {
+    "purpose": "Main plan. Which simple exposure index best predicts which places the MODEL hurts when a chokepoint closes? Each of the 8 tagged chokepoint lanes is fully closed in turn (model change 2), for 1 month or 6 months, and each place's simulated damage is compared with two indices worked out from the normal network alone: use exposure (imports through the lane / normal use) and import exposure (imports through the lane / all imports).",
+    "project": "agentcountry",
+    "question_node": "rq:choke-q3",
+    "scenario": "scenario.js",
+    "hypothesis": "Use exposure (the share of a place's normal oil use that arrives on routes through the closed lane) ranks places by simulated damage well: Spearman rho of at least 0.5 between use exposure and damage across the included places, in at least 80% of the 96 runs. It also ranks them better than import exposure (the same imports divided by all of the place's imports) in at least 80% of runs, and it ranks them at least as well after a 1-month closure as after a 6-month closure in at least 80% of the 48 lane-year-data pairs. Reason (model rules only): a closure cuts only the routes that cross the lane, so the first gap a place sees is exactly its imports through the lane, and damage is measured against its normal use; home production covers part of use, so dividing by all imports overstates the exposure of places that produce much of their own oil (for example the United States or China). But buyers then switch at 40% of their unfilled orders a month to sellers on open routes, and those sellers' spare output (3%) runs out, so part of the gap is passed on to places with no exposure at all; the longer the closure, the more of the damage is passed on like this, so the index should work best for short closures.",
+    "hypothesis_status": [
+      "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run.",
+      "Drafted on 20 December 2026 before this plan was run. Pranav decided in advance that AI-drafted hypotheses may be used for this overnight run and that this plan may be approved and run; he has not read this exact wording yet.",
+      "What the AI had seen before writing it: the column names and row count of smoke.json (2019, 2 runs), not its values; and, from the normal networks only (no simulation), how many included places have any imports through each lane in each year and data version (7 to 25), to check the run counts below.",
+      "The model (agentcountry version 4 with the overnight model changes, off by default) is an unvalidated prototype. This is a claim about the model, not about real countries. Damage here is simulated shortage, not real damage, and the route tags rest on ASSUMED ports."
+    ],
+    "approved": true,
+    "analysis": [
+      "Included places I (per run): inc_X = 1, that is normal use at least 0.1% of world use and data not on agentcountry's unreliable list for that year (30 to 34 places).",
+      "Damage D_X = dmg_X (X's total shortage over the run / its normal monthly use). Index A = euse_X, index B = eimp_X.",
+      "Per run: rhoUse = Spearman rank correlation of euse and dmg over I; rhoImp = the same with eimp (scipy.stats.spearmanr, average ranks for ties). If dmg or the index has no spread over I, rho is undefined and the run counts as a failure for H1 and H2.",
+      "H1: rhoUse >= 0.5. 96 runs (8 lanes x 2 closure lengths x 3 years x 2 data versions). Every run has at least 7 included places with euse > 0, so every run is counted.",
+      "H2: rhoUse - rhoImp > 0.01. 96 comparisons.",
+      "H3: rhoUse at closeMonths 1 >= rhoUse at closeMonths 6 - 0.01, for the same lane, year and data version. 48 comparisons.",
+      "Supported if H1 holds in at least 80% of its 96 runs AND in more than half of the runs in every lane, every year, every data version and both closure lengths, AND H2 holds in at least 80% of 96, AND H3 in at least 80% of 48. Not supported if H1 or H2 holds in 50% or fewer. Anything else is mixed.",
+      "Reported, not part of the verdict: rhoUse and rhoImp for every run; the share of total damage over I that falls on included places with euse = 0 (bystanders); and, across the 8 lanes, the Spearman correlation between laneTradeShare (the lane's share of crude trade) and worldShort, for each year, data version and closure length.",
+      "Report every lane, year, data version and closure length, including those that disagree. 0.5, 0.01, 80% and 0.1% are judgement calls fixed before running. The runs have no randomness and are not independent samples, so no p-values."
+    ],
+    "notes": [
+      "96 runs: 8 lanes x 2 closure lengths (closeMonths 1, 6) x 3 years (2018, 2020, 2022) x 2 data versions.",
+      "Closure-only runs: agentcountry needs a target, so target AUS with severity 0 (no output is lost anywhere). With severity 0 the target's spare is usable, so targetSpare 0 has no effect. Standard columns that leave out the target (lostByOthers, passedOn, ...) therefore leave out AUS; the scenario's own columns cover all 40 nodes.",
+      "Each closure: severity 1 (fully shut) from month 2 for closeMonths months, then reopening in a straight line over 1 month (scenario.js). A closed lane is not detoured: the model has no longer route round the Cape, so detour length, the other half of the index suggested in research/open-questions.md, cannot be tested.",
+      "Fixed settings copy the overnight defaults: sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, spareResidual 0.1, targetSpare 0, homePriority 0.5, returnRate 0.3, switching 0.4 (the model's own default), stockDays 0 (as main_v4.json: nobody knows how much is usable; stocks would hide damage).",
+      "The cape lane is included for completeness, although a real Cape closure makes little sense; it carries 8% of 2019 crude trade in the tags."
+    ],
+    "fixed": {
+      "target": "AUS",
+      "severity": 0,
+      "startStep": 2,
+      "duration": 1,
+      "repair": 0,
+      "steps": 30,
+      "sellerRule": "choice",
+      "sellerStrength": 30,
+      "spareWhere": "even",
+      "spareShare": 0.03,
+      "spareResidual": 0.1,
+      "targetSpare": 0,
+      "homePriority": 0.5,
+      "returnRate": 0.3,
+      "switching": 0.4,
+      "stockDays": 0
+    },
+    "grid": {
+      "data": [
+        "reported",
+        "corrected"
+      ],
+      "year": [
+        2018,
+        2020,
+        2022
+      ],
+      "closeMonths": [
+        1,
+        6
+      ],
+      "lane": [
+        "hormuz",
+        "malacca",
+        "suez",
+        "bab-el-mandeb",
+        "turkish-straits",
+        "panama",
+        "danish-straits",
+        "cape"
+      ]
+    },
+    "output": "output/main.csv"
+  },
+  "runs": 96,
+  "model_defaults": {
+    "target": "DEU",
+    "severity": 0.8,
+    "switching": 0.4,
+    "spare": 0.05,
+    "homePriority": 0.5,
+    "startStep": 2,
+    "duration": 12,
+    "repair": 8,
+    "returnRate": 0.3,
+    "steps": 50,
+    "exportHit": 1,
+    "stockDays": 0,
+    "shockPath": null,
+    "stepDays": 30.4,
+    "sellerRule": "cutoff",
+    "sellerStrength": 10,
+    "spareAt": null,
+    "targetSpare": 1,
+    "affectedAt": 0.02,
+    "alsoTargets": [],
+    "closures": [],
+    "stockDaysByNode": null,
+    "release": null,
+    "allocation": "proRata",
+    "priorityOf": null,
+    "shockKind": "output",
+    "banRule": null,
+    "demandShock": null,
+    "termShare": 0
+  },
+  "network_defaults": {
+    "target": "SAU",
+    "severity": 0.5,
+    "switching": 0.4,
+    "spare": 0.03,
+    "homePriority": 0.5,
+    "stockDays": 0,
+    "exportHit": 0,
+    "startStep": 2,
+    "duration": 6,
+    "repair": 4,
+    "returnRate": 0.3,
+    "steps": 30,
+    "affectedAt": 0.02,
+    "spareResidual": 0.1
+  },
+  "code": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/exposure-scorecard/scenario.js": "875775c9cccb07077b207bad0298469597d53b4288b72a83d4039c16e7020b92"
+  },
+  "git_commit": "faa112e41265700e8c8e6d33bd809a9e3f6c7362",
+  "uncommitted_changes": false,
+  "node_version": "v22.23.5",
+  "results_sha256": "9733dcb87858a235f07d4c923e681905a77bc325a086e11d0d00fb6899daf567",
+  "excluded_from_place_conclusions": {
+    "2018": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CAN": "Graded poor in 2018 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2020": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "CARIB": "Graded poor in 2020 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    },
+    "2022": {
+      "TUR": "59% to 91% of its crude imports are missing from the trade data in every year, compared with JODI.",
+      "TWN": "Its imports are 37% to 108% above JODI from 2020 on in the corrected quantities. In the quantities as reported, 2020 agrees with JODI but 2021 to 2024 do not. The trade code used for it may contain other trade.",
+      "ZAF": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "OCEANIA": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "WAFR": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up.",
+      "CARIB": "Graded poor in 2022 in at least one version of the quantities: its crude use is more than 30% away from JODI, or its trade and production do not add up."
+    }
+  },
+  "question": "research/questions/also-considered/exposure-scorecard",
+  "question_node": "rq:choke-q3",
+  "project": "agentcountry",
+  "scenario": "research/questions/also-considered/exposure-scorecard/scenario.js"
+}

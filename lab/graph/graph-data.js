@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T13:06:40.845Z",
+ "generated": "2026-12-20T17:23:30.899Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -749,6 +749,19 @@ window.LAB_GRAPH = {
    "verdict": "not supported"
   },
   {
+   "status": "done",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/main.json",
+    "research/questions/also-considered/exposure-scorecard/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:exposure-use-index",
+   "type": "hypothesis",
+   "title": "Exposure scorecard: use exposure ranks simulated chokepoint damage (rho>=0.5), beats import exposure, works best for short closures",
+   "summary": "AI-drafted, approved for an overnight run. Tested 2026-12-20: mixed by the fixed rules (H1 86/96 but Malacca only 6/12; H2 76/96, just under 80%; H3 44/48) in the unvalidated model only; damage is simulated shortage, ports behind the tags are assumed.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "hypothesis:agentcountry:main",
    "type": "hypothesis",
@@ -770,6 +783,19 @@ window.LAB_GRAPH = {
    "type": "hypothesis",
    "title": "main_v4: switching passes on more per lost barrel in large disruptions",
    "summary": "AI-drafted (Claude), approved by Pranav for an overnight run: easier switching passes on more shortage per barrel of lost output at a 50% loss than at a 10% loss. Tested 2026-12-20: supported by the fixed rules, only just (136/162 = 84.0% positive; USA 28/54, one short of mixed); MEAST 54/54; side test 15 sign changes in 104, 5 full flips. Unvalidated prototype, claim about the model only.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/also-considered/narrow-canal/main.json",
+    "research/questions/also-considered/narrow-canal/RESULTS.md"
+   ],
+   "id": "hypothesis:agentcountry:narrow-canal-cap",
+   "type": "hypothesis",
+   "title": "Narrow canal: a cap causes less shortage than a full closure of equal blocked flow, users keep more of it; history/needFirst shift it to/away from users",
+   "summary": "AI-drafted, approved for an overnight run. Tested 2026-12-20: not supported by the fixed rules (H1 162/162 and H3 36/36, 50/50 held, but H2 only 42/162; for Malacca a cap pushes more shortage onto bystanders) in the unvalidated model only.",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
   },
@@ -1804,6 +1830,33 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
+   "status": "done",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/main.json",
+    "research/questions/also-considered/exposure-scorecard/scenario.js"
+   ],
+   "id": "plan:agentcountry:exposure-scorecard.main",
+   "type": "experiment_plan",
+   "title": "exposure-scorecard main plan",
+   "summary": "Close each of 8 tagged chokepoint lanes fully (model change 2) for 1 or 6 months, 2018/2020/2022, both data versions; compare per-place simulated damage with use exposure and import exposure (Spearman). 96 runs.",
+   "project": "agentcountry",
+   "needs_hypothesis": true,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/smoke.json"
+   ],
+   "id": "plan:agentcountry:exposure-scorecard.smoke",
+   "type": "experiment_plan",
+   "title": "exposure-scorecard smoke plan",
+   "summary": "Software check only. Not a result. Two runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns the scalar settings lane and closeMonths into a closure (model change 2) and writes its extra columns. The AI looked only at the column names and the row count before writing main.json.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "plan:agentcountry:main",
    "type": "experiment_plan",
@@ -1825,6 +1878,33 @@ window.LAB_GRAPH = {
    "type": "experiment_plan",
    "title": "agentcountry main_v4 plan",
    "summary": "Main experiment. When does switching suppliers reduce crude-oil shortages, and when does it pass them on to other places?",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "done",
+   "paths": [
+    "research/questions/also-considered/narrow-canal/main.json",
+    "research/questions/also-considered/narrow-canal/scenario.js"
+   ],
+   "id": "plan:agentcountry:narrow-canal.main",
+   "type": "experiment_plan",
+   "title": "narrow-canal main plan",
+   "summary": "Cap Panama, Suez or Malacca at 100/75/50/25% cut of normal lane flow for 3/4/6/12 months (equal blocked flow; model change 2, severity converted for route headroom) x sharing rule proRata/history/needFirst (model change 5), 2018/2020/2022, both data versions. 216 runs.",
+   "project": "agentcountry",
+   "needs_hypothesis": true,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/also-considered/narrow-canal/smoke.json"
+   ],
+   "id": "plan:agentcountry:narrow-canal.smoke",
+   "type": "experiment_plan",
+   "title": "narrow-canal smoke plan",
+   "summary": "Software check only. Not a result. Four runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns lane, laneCut and blockedMonths into a closure (model change 2) with the converted severity, that allocation (model change 5) can be set with it, and that the extra columns are written. The AI looked only at the column names, the row count and the closeMonths / closureSeverity columns (which come from the settings, not from the simulation) before writing main.json.",
    "project": "agentcountry",
    "needs_hypothesis": false,
    "last_updated": "2026-12-20"
@@ -2190,6 +2270,68 @@ window.LAB_GRAPH = {
   {
    "status": "not_validated",
    "paths": [
+    "research/questions/also-considered/exposure-scorecard/output/main.csv",
+    "research/questions/also-considered/exposure-scorecard/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:exposure-scorecard.main",
+   "type": "result",
+   "title": "Result: exposure-scorecard/main (96 runs)",
+   "summary": "96 runs of research/questions/also-considered/exposure-scorecard/main.json. Main plan. Which simple exposure index best predicts which places the MODEL hurts when a chokepoint closes? Each of the 8 tagged chokepoint lanes is fully closed in turn (model change 2), for 1 month or 6 months, and each place's simulated damage is compared with two indices worked out from the normal network alone: use exposure (imports through the lane / normal use) and import exposure (imports through the lane / all imports).",
+   "project": "agentcountry",
+   "runs": 96,
+   "manifest": "research/questions/also-considered/exposure-scorecard/output/main.manifest.json",
+   "code_fingerprint": "694867af4dd793d8c895dc5c0717ae891ec8347c9a221fcc5da0c1e101b8bccb",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/exposure-scorecard/scenario.js": "875775c9cccb07077b207bad0298469597d53b4288b72a83d4039c16e7020b92"
+   },
+   "csv_sha256": "9733dcb87858a235f07d4c923e681905a77bc325a086e11d0d00fb6899daf567",
+   "finished": "2026-12-20T08:21:57.025Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/output/smoke.csv",
+    "research/questions/also-considered/exposure-scorecard/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "result",
+   "title": "Result: exposure-scorecard/smoke (2 runs)",
+   "summary": "2 runs of research/questions/also-considered/exposure-scorecard/smoke.json. Software check only. Not a result. Two runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns the scalar settings lane and closeMonths into a closure (model change 2) and writes its extra columns. The AI looked only at the column names and the row count before writing main.json.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/also-considered/exposure-scorecard/output/smoke.manifest.json",
+   "code_fingerprint": "694867af4dd793d8c895dc5c0717ae891ec8347c9a221fcc5da0c1e101b8bccb",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/exposure-scorecard/scenario.js": "875775c9cccb07077b207bad0298469597d53b4288b72a83d4039c16e7020b92"
+   },
+   "csv_sha256": "0b2e852f21f074d3ec3559d4805b5365b1b3b165bf15afe1648682aa124e214e",
+   "finished": "2026-12-20T08:20:52.920Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
     "projects/agentcountry/experiments/output/main_v4.csv",
     "projects/agentcountry/experiments/output/main_v4.manifest.json",
     "projects/agentcountry/results/agentcountry-v4/RESULTS.md"
@@ -2213,6 +2355,68 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7",
    "finished": "2026-12-20T07:37:58.658Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/also-considered/narrow-canal/output/main.csv",
+    "research/questions/also-considered/narrow-canal/output/main.manifest.json"
+   ],
+   "id": "result:agentcountry:narrow-canal.main",
+   "type": "result",
+   "title": "Result: narrow-canal/main (216 runs)",
+   "summary": "216 runs of research/questions/also-considered/narrow-canal/main.json. Main plan. In the MODEL, how does a throughput cap on a chokepoint lane (like the 2023-24 Panama drought limits) differ from a full closure in how much shortage there is and who carries it, when both block the same amount of the lane's normal flow? And does the rule a short seller uses to share its exports (model change 5) change who carries it? Lanes: Panama, Suez, Malacca. Cuts of 100% (full closure, 3 months), 75% (4 months), 50% (6 months) and 25% (12 months) of the lane's normal flow: each blocks 3 lane-flow-months.",
+   "project": "agentcountry",
+   "runs": 216,
+   "manifest": "research/questions/also-considered/narrow-canal/output/main.manifest.json",
+   "code_fingerprint": "2f055bcf87b1ff8f0a562088cc9f906bccc28c3d2986f68f232b94205eb472d7",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/narrow-canal/scenario.js": "ea06c6113960234aa918e2cbfe06fb0160f596b511bfc55f7ababfc8260087fc"
+   },
+   "csv_sha256": "8aea7d6c04841eccbd2fa083d1e32d957481f5b8acaabef17968a5f8f4a60f3d",
+   "finished": "2026-12-20T08:26:13.055Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/also-considered/narrow-canal/output/smoke.csv",
+    "research/questions/also-considered/narrow-canal/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:narrow-canal.smoke",
+   "type": "result",
+   "title": "Result: narrow-canal/smoke (4 runs)",
+   "summary": "4 runs of research/questions/also-considered/narrow-canal/smoke.json. Software check only. Not a result. Four runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns lane, laneCut and blockedMonths into a closure (model change 2) with the converted severity, that allocation (model change 5) can be set with it, and that the extra columns are written. The AI looked only at the column names, the row count and the closeMonths / closureSeverity columns (which come from the settings, not from the simulation) before writing main.json.",
+   "project": "agentcountry",
+   "runs": 4,
+   "manifest": "research/questions/also-considered/narrow-canal/output/smoke.manifest.json",
+   "code_fingerprint": "2f055bcf87b1ff8f0a562088cc9f906bccc28c3d2986f68f232b94205eb472d7",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/narrow-canal/scenario.js": "ea06c6113960234aa918e2cbfe06fb0160f596b511bfc55f7ababfc8260087fc"
+   },
+   "csv_sha256": "d54a8b77d50a09ef58524a505940c7f80e43280313cc0396ec2bf6c4effe0ef7",
+   "finished": "2026-12-20T08:25:24.437Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -3699,6 +3903,11 @@ window.LAB_GRAPH = {
    "to": "rq:sanc-q8"
   },
   {
+   "from": "hypothesis:agentcountry:exposure-use-index",
+   "type": "answers",
+   "to": "rq:choke-q3"
+  },
+  {
    "from": "hypothesis:agentcountry:main",
    "type": "answers",
    "to": "rq:agentcountry:switching"
@@ -3713,6 +3922,11 @@ window.LAB_GRAPH = {
    "type": "answers",
    "to": "rq:agentcountry:switching",
    "note": "AI-drafted, approved by Pranav for overnight run; prototype model"
+  },
+  {
+   "from": "hypothesis:agentcountry:narrow-canal-cap",
+   "type": "answers",
+   "to": "rq:choke-q5"
   },
   {
    "from": "plan:_template:main",
@@ -3905,6 +4119,31 @@ window.LAB_GRAPH = {
    "to": "project:agentcountry"
   },
   {
+   "from": "plan:agentcountry:exposure-scorecard.main",
+   "type": "about",
+   "to": "rq:choke-q3"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:exposure-use-index"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.smoke",
+   "type": "about",
+   "to": "rq:choke-q3"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
    "from": "plan:agentcountry:main",
    "type": "about",
    "to": "rq:agentcountry:switching"
@@ -3934,6 +4173,31 @@ window.LAB_GRAPH = {
    "type": "tests",
    "to": "hypothesis:agentcountry:main-v4",
    "note": "AI-drafted hypothesis, approved by Pranav for an overnight run"
+  },
+  {
+   "from": "plan:agentcountry:narrow-canal.main",
+   "type": "about",
+   "to": "rq:choke-q5"
+  },
+  {
+   "from": "plan:agentcountry:narrow-canal.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:narrow-canal.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:narrow-canal-cap"
+  },
+  {
+   "from": "plan:agentcountry:narrow-canal.smoke",
+   "type": "about",
+   "to": "rq:choke-q5"
+  },
+  {
+   "from": "plan:agentcountry:narrow-canal.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
   },
   {
    "from": "plan:agentcountry:sensitivity_v4",
@@ -4192,6 +4456,44 @@ window.LAB_GRAPH = {
    "to": "plan:agentcountry:07-bloc-split.smoke.sanctions"
   },
   {
+   "from": "result:agentcountry:exposure-scorecard.main",
+   "type": "about",
+   "to": "hypothesis:agentcountry:exposure-use-index",
+   "note": "mixed by the pre-registered rules; prototype, simulated damage only"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.main",
+   "type": "answers",
+   "to": "rq:choke-q3",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:exposure-scorecard.main"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "about",
+   "to": "rq:choke-q3",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:exposure-scorecard.smoke"
+  },
+  {
    "from": "result:agentcountry:main_v4",
    "type": "about",
    "to": "hypothesis:agentcountry:main-v4",
@@ -4206,6 +4508,44 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:main_v4",
    "type": "produced_by",
    "to": "plan:agentcountry:main_v4"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "about",
+   "to": "hypothesis:agentcountry:narrow-canal-cap",
+   "note": "not supported by the pre-registered rules (H2 failed); prototype"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "answers",
+   "to": "rq:choke-q5",
+   "note": "prototype result, not validated"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.main",
+   "type": "produced_by",
+   "to": "plan:agentcountry:narrow-canal.main"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.smoke",
+   "type": "about",
+   "to": "rq:choke-q5",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:narrow-canal.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:narrow-canal.smoke"
   },
   {
    "from": "result:agentcountry:sensitivity_v4",
