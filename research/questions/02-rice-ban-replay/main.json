@@ -1,0 +1,63 @@
+{
+  "purpose": "Main plan. India's 2023-24 rice export restrictions replayed as an export-only shock on the 2022 rice network (model change 3, product 1006; change 6, shockKind export). Which shortage-sharing rule (change 5: proRata, history, needFirst) gives simulated import changes by place that best match the observed 2022 -> 2023-24 changes in BACI, and does any rule beat a simple direct-exposure rule?",
+  "project": "agentcountry",
+  "question_node": "rq:food-bc",
+  "scenario": "scenario.js",
+  "hypothesis": "(H1) Under every sharing rule, places whose simulated imports fall more also saw their real imports fall more: Spearman rank correlation rho between simulated and observed import change > 0. (H2) No sharing rule adds much to direct exposure: the best rule's rho is at most 0.10 above the rho of the exposure baseline (change predicted = minus the place's 2022 import share from India). (H3) Of the three rules, 'history' (old customers keep their usual share) matches best, i.e. has the highest rho, in more than half of the 8 comparison cells (production x severity x stocksCase). Reason, from the model's rules only: an export-only cut at India removes the same share of every Indian route under proRata and history, so the first-round loss of each importer is about its India share in both; switching then spreads the gap to other sellers' customers, which should add a little, not much, to the ranking. history keeps sellers' old customers whole, so the gap stays with India's own buyers, closest to what exposure-based reports describe (Africa took most of India's non-basmati exports; IFPRI). needFirst moves goods toward whoever was shortest a step earlier, which blurs the ranking. Against this: real 2023-24 imports also moved for reasons the model does not have (El Nino crop losses and big extra buying in Indonesia and the Philippines, prices, re-exports), so every rho may be near zero.",
+  "hypothesis_status": [
+    "Hypothesis drafted by AI (Claude), approved by Pranav Atreya.",
+    "Drafted on 20 December 2026 (afternoon), before any run of this plan and before the smoke plan was run. Pranav decided in advance that AI-drafted hypotheses may be used and plans approved and run; he has not read this exact wording.",
+    "What the AI had seen before writing it: the model code, the rice data builder and its summary tables (world totals, data grades, India's grade 'good'), USDA FAS and IFPRI pages about the ban (sources below). It had NOT looked at observed 2023 or 2024 import changes by place, and had not run the model on rice with a shock (only the 'calm run' checks in simulation/tests/products.test.js, which have no shock).",
+    "The model (agentcountry version 4 with the overnight model changes and change 3, none accepted by Pranav yet) is an unvalidated prototype. This plan includes its first comparison with a real event for rice; whatever it shows, it is about the model, not a finding about the real rice market."
+  ],
+  "approved": true,
+  "analysis": [
+    "Observed change (data, not model): from projects/agentcountry/data/products/1006-usda_psd/node_flows.csv, version 'corrected' (trade does not depend on the production source), each place's imports M_y = sum of flows into it from other places in year y. Observed change obs_i = ((M_2023 + M_2024) / 2) / M_2022 - 1. The ban ran from 20 July 2023 to late September 2024, so 2023 and 2024 together hold most of it.",
+    "Exposure baseline: exp_i = - (flow from IND to i in 2022) / M_2022 (corrected version).",
+    "Importer set: places with M_2022 >= 1000 tonnes a day, leaving out IND and every place in net.excluded for 2022 for that production source (graded poor). The same set is used for every run with the same production source.",
+    "Simulated change: sim_i = the run's imp_<ID> column.",
+    "Per run: rho = Spearman rank correlation (average ranks for ties) of sim_i with obs_i over the importer set. Baseline: rho_exp = Spearman of exp_i with obs_i over the same set.",
+    "A cell = production x severity x stocksCase (2 x 2 x 2 = 8 cells), each with three runs (allocation proRata, history, needFirst).",
+    "H1 holds for a run if rho > 0. H2 holds in a cell if max over rules of rho <= rho_exp + 0.10. H3 holds in a cell if history has the strictly highest rho of the three rules.",
+    "Verdict: SUPPORTED if H1 holds in at least 80% of the 24 runs AND H2 holds in at least 6 of 8 cells AND H3 holds in at least 5 of 8 cells. NOT SUPPORTED if H1 holds in 50% or fewer of the runs, OR H2 holds in 4 or fewer cells. Anything else is MIXED. Each part (H1, H2, H3) is also reported alone.",
+    "Validation (LAB_RULES rule 4, written before the runs): the model PASSES this real-event test only if, in at least 5 of the 8 cells, its best rule beats the exposure baseline by more than 0.10 in rho. Otherwise it FAILS this test. (H2 predicts that it fails.) Report the result even if the model loses.",
+    "Also reported, not part of the verdict: rho per run and per rule; rho_exp; indiaExportCut per run (should be close to severity: a check that the shock did what it says); the places with the largest simulated and observed falls; Pearson correlation as a side number.",
+    "0.10, 80%, 6 of 8 and 5 of 8 are judgement calls fixed before running. Runs have no randomness and places are not independent samples, so no p-values."
+  ],
+  "notes": [
+    "24 runs: 2 production sources x 2 severities x 2 stock cases x 3 sharing rules. Year 2022 (the last full year before the ban; India's broken-rice ban from September 2022 is already partly in it).",
+    "Shock: target IND, shockKind 'export' (production unchanged, exports cut by severity), from step 2 for 14 steps (months; July 2023 to September 2024), repair 2.",
+    "Severity 0.45: USDA FAS says the non-basmati white rice ban and the broken rice ban 'together accounted for nearly 45 percent of India's total rice exports' in 2022 (https://www.fas.usda.gov/data/india-india-bans-export-non-basmati-white-rice). Severity 0.25: an ASSUMED lower case, because broken rice was already restricted in late 2022 and parboiled rice was taxed (20% duty), not banned.",
+    "Lifting dates: IFPRI (https://www.ifpri.org/blog/india-lifts-export-restrictions-on-rice/): the ban on non-basmati white rice ended in September 2024 (replaced by a minimum export price) and the remaining price floors and duties went in October 2024.",
+    "Fixed settings copy main_v4.json where they apply (sellerRule choice, sellerStrength 30, spareWhere even, spareShare 0.03, targetSpare 0, homePriority 0.5, returnRate 0.3, switching 0.4). The network settings are crude oil's (ASSUMED for rice, see docs/model-changes-overnight.md, Change 3).",
+    "'priority' (for example poorest-cut-first) is left out: it needs a score per place (income), which is not in this repository. Reserves-first is approximated by stocksCase 'psd'.",
+    "data 'corrected' only: the 'reported' quantities were not used to keep the run small; see RESULTS for what this leaves out."
+  ],
+  "fixed": {
+    "year": 2022,
+    "product": "1006",
+    "data": "corrected",
+    "target": "IND",
+    "shockKind": "export",
+    "startStep": 2,
+    "duration": 14,
+    "repair": 2,
+    "steps": 30,
+    "sellerRule": "choice",
+    "sellerStrength": 30,
+    "spareWhere": "even",
+    "spareShare": 0.03,
+    "targetSpare": 0,
+    "homePriority": 0.5,
+    "returnRate": 0.3,
+    "switching": 0.4,
+    "stockDays": 0
+  },
+  "grid": {
+    "production": ["usda_psd", "faostat"],
+    "severity": [0.25, 0.45],
+    "stocksCase": ["none", "psd"],
+    "allocation": ["proRata", "history", "needFirst"]
+  },
+  "output": "output/main.csv"
+}

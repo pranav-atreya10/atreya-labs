@@ -1,0 +1,11 @@
+{
+  "purpose": "Software check only. Not a result. Three runs on the 2019 rice network (USDA PSD production): an India export-only shock under three sharing rules, no stocks.",
+  "project": "agentcountry",
+  "question_node": "rq:food-bc",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "product": "1006", "production": "usda_psd", "data": "corrected", "target": "IND", "shockKind": "export", "severity": 0.45,
+             "startStep": 2, "duration": 4, "repair": 2, "steps": 12, "stocksCase": "none", "stockDays": 0 },
+  "grid": { "allocation": ["proRata", "history", "needFirst"] },
+  "output": "output/smoke.csv"
+}
