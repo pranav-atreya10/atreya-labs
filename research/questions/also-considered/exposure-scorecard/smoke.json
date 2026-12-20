@@ -1,0 +1,10 @@
+{
+  "purpose": "Software check only. Not a result. Two runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns the scalar settings lane and closeMonths into a closure (model change 2) and writes its extra columns. The AI looked only at the column names and the row count before writing main.json.",
+  "project": "agentcountry",
+  "question_node": "rq:choke-q3",
+  "software_check": true,
+  "scenario": "scenario.js",
+  "fixed": { "year": 2019, "target": "AUS", "severity": 0, "closeMonths": 1 },
+  "grid": { "lane": ["panama", "hormuz"] },
+  "output": "output/smoke.csv"
+}

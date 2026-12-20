@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T08:10:50.199Z",
+ "generated": "2026-12-20T08:21:52.083Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -706,6 +706,18 @@ window.LAB_GRAPH = {
    "project": "agentcountry",
    "last_updated": "2026-12-20",
    "verdict": "not supported"
+  },
+  {
+   "status": "planned",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/main.json"
+   ],
+   "id": "hypothesis:agentcountry:exposure-use-index",
+   "type": "hypothesis",
+   "title": "Exposure scorecard: use exposure ranks simulated chokepoint damage (rho>=0.5), beats import exposure, works best for short closures",
+   "summary": "AI-drafted, approved for an overnight run; a claim about the unvalidated model only. Not yet tested.",
+   "project": "agentcountry",
+   "last_updated": "2026-12-20"
   },
   {
    "last_updated": "2026-12-19",
@@ -1682,6 +1694,33 @@ window.LAB_GRAPH = {
    "last_updated": "2026-12-20"
   },
   {
+   "status": "planned",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/main.json",
+    "research/questions/also-considered/exposure-scorecard/scenario.js"
+   ],
+   "id": "plan:agentcountry:exposure-scorecard.main",
+   "type": "experiment_plan",
+   "title": "exposure-scorecard main plan",
+   "summary": "Close each of 8 tagged chokepoint lanes fully (model change 2) for 1 or 6 months, 2018/2020/2022, both data versions; compare per-place simulated damage with use exposure and import exposure (Spearman). 96 runs.",
+   "project": "agentcountry",
+   "needs_hypothesis": true,
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "active",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/smoke.json"
+   ],
+   "id": "plan:agentcountry:exposure-scorecard.smoke",
+   "type": "experiment_plan",
+   "title": "exposure-scorecard smoke plan",
+   "summary": "Software check only. Not a result. Two runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns the scalar settings lane and closeMonths into a closure (model change 2) and writes its extra columns. The AI looked only at the column names and the row count before writing main.json.",
+   "project": "agentcountry",
+   "needs_hypothesis": false,
+   "last_updated": "2026-12-20"
+  },
+  {
    "last_updated": "2026-12-19",
    "id": "plan:agentcountry:main",
    "type": "experiment_plan",
@@ -1906,6 +1945,37 @@ window.LAB_GRAPH = {
    },
    "csv_sha256": "73113683695d5a4452f14a75a4e70491d27718090966cd2092c6766c9b19e007",
    "finished": "2026-12-20T07:40:23.193Z",
+   "last_updated": "2026-12-20"
+  },
+  {
+   "status": "not_validated",
+   "paths": [
+    "research/questions/also-considered/exposure-scorecard/output/smoke.csv",
+    "research/questions/also-considered/exposure-scorecard/output/smoke.manifest.json"
+   ],
+   "id": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "result",
+   "title": "Result: exposure-scorecard/smoke (2 runs)",
+   "summary": "2 runs of research/questions/also-considered/exposure-scorecard/smoke.json. Software check only. Not a result. Two runs on the 2019 oil network (software checks may use 2019 only) to prove that scenario.js turns the scalar settings lane and closeMonths into a closure (model change 2) and writes its extra columns. The AI looked only at the column names and the row count before writing main.json.",
+   "project": "agentcountry",
+   "runs": 2,
+   "manifest": "research/questions/also-considered/exposure-scorecard/output/smoke.manifest.json",
+   "code_fingerprint": "694867af4dd793d8c895dc5c0717ae891ec8347c9a221fcc5da0c1e101b8bccb",
+   "code_files": {
+    "lab/adapters/agentcountry.js": "e7e6add3562c4697fc51e5b55d8c2fe8282c4fcc554b71356749ef4ac18c3d81",
+    "projects/agentcountry/simulation/tools/experiment.js": "033ca0ba33aee7abec87e1d3301b5d1b33bef1558fd4ba888af7b5a6bdfe1bba",
+    "projects/agentcountry/simulation/js/model.js": "873788c03951e44e102b90dd28f7e1efe51fbac0078493ad364ee878e92e3476",
+    "projects/agentcountry/simulation/js/metrics.js": "2844b5c5942bb609505f8137cd341bb978589c3310925f54310fec33b7e64caf",
+    "projects/agentcountry/simulation/js/oil-network.js": "368159a4056db106cc55a91844e02ba0c7573ddf2867a0e71929fd33edad2957",
+    "projects/agentcountry/simulation/js/oil-data.js": "e5164fe21ede628169cd5e8735b8252f9203da157b85afd6bbd50ba8c58fa507",
+    "projects/agentcountry/simulation/js/oil-data-v4.js": "9dc28bc035ed55461edd87123864eba07ffd71572561cea8d5768093819c08ae",
+    "projects/agentcountry/simulation/js/data-issues.js": "9695b21680c5e07bace494813f5900f5bb1016139603dd6bf26ec515c43345b9",
+    "projects/agentcountry/simulation/js/geography.js": "4602b0285e074a9763c373d4f75cb71a6aba1be2a8bd020102287e24296b1ce1",
+    "projects/agentcountry/simulation/js/route-tags.js": "6eba5c0e81a3a5fb85b7fabf84ec22fbd94ad705a5baa45b74277fb632ec2705",
+    "research/questions/also-considered/exposure-scorecard/scenario.js": "875775c9cccb07077b207bad0298469597d53b4288b72a83d4039c16e7020b92"
+   },
+   "csv_sha256": "0b2e852f21f074d3ec3559d4805b5365b1b3b165bf15afe1648682aa124e214e",
+   "finished": "2026-12-20T08:20:52.920Z",
    "last_updated": "2026-12-20"
   },
   {
@@ -3318,6 +3388,11 @@ window.LAB_GRAPH = {
    "to": "rq:sanc-q8"
   },
   {
+   "from": "hypothesis:agentcountry:exposure-use-index",
+   "type": "answers",
+   "to": "rq:choke-q3"
+  },
+  {
    "from": "hypothesis:agentcountry:main",
    "type": "answers",
    "to": "rq:agentcountry:switching"
@@ -3420,6 +3495,31 @@ window.LAB_GRAPH = {
   },
   {
    "from": "plan:agentcountry:07-bloc-split.smoke.sanctions",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.main",
+   "type": "about",
+   "to": "rq:choke-q3"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.main",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.main",
+   "type": "tests",
+   "to": "hypothesis:agentcountry:exposure-use-index"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.smoke",
+   "type": "about",
+   "to": "rq:choke-q3"
+  },
+  {
+   "from": "plan:agentcountry:exposure-scorecard.smoke",
    "type": "part_of",
    "to": "project:agentcountry"
   },
@@ -3612,6 +3712,22 @@ window.LAB_GRAPH = {
    "from": "result:agentcountry:07-bloc-split.smoke.sanctions",
    "type": "produced_by",
    "to": "plan:agentcountry:07-bloc-split.smoke.sanctions"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "about",
+   "to": "rq:choke-q3",
+   "note": "software check only, not an answer"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "part_of",
+   "to": "project:agentcountry"
+  },
+  {
+   "from": "result:agentcountry:exposure-scorecard.smoke",
+   "type": "produced_by",
+   "to": "plan:agentcountry:exposure-scorecard.smoke"
   },
   {
    "from": "result:agentcountry:main_v4",
