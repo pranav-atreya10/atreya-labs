@@ -20,3 +20,5 @@ Last result: **0 mismatches, 0 unchecked prose numbers** (`python3 papers/05-gas
 - The "why contracts help so little" paragraph reads output columns only; the mechanism was not traced step by step (said in the paper).
 - The EIA's +65% includes Turkey; the model's Europe does not (said in Limitations). The pass band was copied from `main.json`, not re-derived.
 - Figures inspected by eye only. Same-author caveat as in the other papers.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 mismatches, 0 unchecked prose numbers (225 checks, exit 0).

@@ -48,3 +48,5 @@ Run from the repository root: `python3 papers/06-double-squeeze/check_numbers.py
 - Model-mechanism statements (order of steps, `choice` rule formula) were not re-derived from the code line by line; only the closure mechanism (`openShare`, capacity x open share) was checked.
 - References were not re-checked here (see `REFERENCES_CHECK.md`).
 - Lab rules ask for an AI-use log row and a graph update; this checker was told to change only `papers/06-double-squeeze/`, so neither `research/questions/06-double-squeeze/docs/ai-use-log.md` nor the lab graph was touched. Add a log row if wanted.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 number/table/macro mismatches (107 checks OK); the only 3 mismatches are the code-fingerprint-"now" checks for experiment.js, model.js and metrics.js, which already failed before the reformat because those agentcountry files changed after the run (not a paper problem).

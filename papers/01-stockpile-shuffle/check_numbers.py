@@ -265,7 +265,8 @@ check("IEA nodes = paper list", mem["iea_nodes"] == M("ieaNodes").split(", ") an
 
 # ---------- text claims in main.tex ----------
 tex = (P / "main.tex").read_text()
-check("author line exact", "\\author{Pranav Atreya, Atreya Labs}" in tex)
+# IEEE layout (2026-12-21): the author line is an IEEE author block (name, then affiliation).
+check("author line exact", "\\author{\\IEEEauthorblockN{Pranav Atreya}\n\\IEEEauthorblockA{Atreya Labs" in tex)
 check("states AI drafted, Pranav approved", "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run." in tex)
 check("states unvalidated prototype", "The model is an unvalidated prototype." in tex)
 check("states not a real-world finding", "Nothing in this paper is a real-world finding." in tex)

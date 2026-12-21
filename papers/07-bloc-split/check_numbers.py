@@ -261,7 +261,7 @@ items = [detex(x) for x in rules_tex.split("\\item ")[1:]]
 check("analysis rules in the paper are word for word main.json (all 9 entries)", items == [re.sub(r"\s+", " ", a).strip() for a in plan["analysis"]], f"{len(items)} items in paper")
 
 # ---------- 11. Required statements ----------
-check("author line exactly 'Pranav Atreya, Atreya Labs'", "\\author{Pranav Atreya, Atreya Labs}" in tex)
+check("author block is Pranav Atreya, Atreya Labs (IEEE \\IEEEauthorblockN/A layout)", "\\author{\\IEEEauthorblockN{Pranav Atreya}\\IEEEauthorblockA{Atreya Labs" in tex)
 check("states hypothesis drafted by AI (Claude) and approved by Pranav Atreya for an overnight run",
       tex.count("hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run") >= 2)
 check("says unvalidated prototype", "unvalidated prototype" in tex.lower() or "Unvalidated prototype" in tex)

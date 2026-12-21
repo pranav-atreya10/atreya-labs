@@ -95,7 +95,7 @@ def fmtval(g, v):
 
 
 def breakdown(rows, fname, caption, label):
-    lines = ["\\begin{table}[t]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{3.5pt}",
+    lines = ["\\begin{table*}[t]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{3.5pt}",
              f"\\caption{{{caption}}}", f"\\label{{{label}}}",
              "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lrrrrrrrrrr}", "\\toprule", HEAD, "\\midrule", row("All", tally(rows))]
     for g in ["target", "strength", "where", "year", "data"]:
@@ -106,7 +106,7 @@ def breakdown(rows, fname, caption, label):
         lines.append(f"\\multicolumn{{11}}{{l}}{{\\emph{{{NAMES[g]}}}}} \\\\")
         for v in vals:
             lines.append(row(fmtval(g, v), tally([c for c in rows if c[g] == v])))
-    lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+    lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}"]
     open(os.path.join(TAB, fname), "w").write("\n".join(lines) + "\n")
 
 
@@ -121,7 +121,7 @@ breakdown(meast, "meast_breakdown.tex",
 
 # USA two-way table: year x strength and year x placement
 usa = [c for c in maint if c["target"] == "USA"]
-lines = ["\\begin{table}[t]", "\\centering", "\\small",
+lines = ["\\begin{table}[t]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{3.5pt}",
          "\\caption{The USA, the weakest disrupted place: positive / zero / negative counts of $D$ by year, seller "
          "strength and spare placement (each cell has 6 comparisons: 2 data versions $\\times$ 3 levels of the "
          "other factor). Generated from \\texttt{main\\_v4.csv}.}", "\\label{tab:usa}",
@@ -175,7 +175,7 @@ def cell(d, changed):
 
 total_changes = 0
 strict = 0
-lines = ["\\begin{table}[t]", "\\centering", "\\scriptsize", "\\setlength{\\tabcolsep}{2pt}",
+lines = ["\\begin{table*}[t]", "\\centering", "\\scriptsize", "\\setlength{\\tabcolsep}{2pt}",
          "\\caption{Side test: $D$ for each changed assumption, with its sign in brackets (+ positive, 0 no difference, "
          "$-$ negative). Bold: the sign differs from the unchanged case. The unchanged row comes from the matching "
          "\\texttt{main\\_v4} runs (corrected data, strength 30, saudi spare). Generated from "
@@ -196,7 +196,7 @@ for name, val in variants:
         ds.append(cell(d, ch))
     total_changes += n
     lines.append(f"\\texttt{{{name}}} = {float(val):g} & " + " & ".join(ds) + f" & {n} \\\\")
-lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
+lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}"]
 open(os.path.join(TAB, "sensitivity.tex"), "w").write("\n".join(lines) + "\n")
 
 # ---------------- cross-check against summary.json ----------------

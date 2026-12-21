@@ -20,3 +20,5 @@ Last result: **0 mismatches, 0 unchecked prose numbers** (`python3 papers/10-fer
 - **`RESULTS.md` (not edited) rounds four cells of its "hardest hit" table one point too high** (South Africa Gulf share 2021 93% -> 92%; Turkey 75% -> 74%; USA 48% -> 47%; South Africa 2023 shortage 40% -> 39%). The paper's table is recomputed from the raw CSV. RESULTS also says the H3 count "is the same"; for 2023 history it is 16 then 17 (the paper says so).
 - The food-exposure index is a stand-in computed in the analysis; the paper says the crop link is not built.
 - Figures inspected by eye only. Same-author caveat as in the other papers.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 mismatches, 0 unchecked prose numbers (171 checks, exit 0).

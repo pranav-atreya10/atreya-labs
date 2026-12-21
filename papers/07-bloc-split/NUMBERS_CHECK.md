@@ -70,3 +70,5 @@ The PDF was recompiled with `latexmk -pdf`. There are no errors, undefined refer
   - RESULTS.md's "Russia's own shortage never changed" is wrong (up to 0.0067 Mb).
   - The paper was drafted by Claude, while the lab rules say the student writes the paper. The paper says so itself, and Pranav still has to revise it.
   - This session is not logged in `docs/ai-use-log.md` and not added to the lab graph, because the instruction was to change only `papers/07-bloc-split/`.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 mismatches (exit 0). Parsing only adapted: the author-line check now looks for the IEEE author block (Pranav Atreya / Atreya Labs) instead of the old \author{Pranav Atreya, Atreya Labs} line.

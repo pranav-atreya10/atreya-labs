@@ -1,84 +1,89 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage{cite}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf}
 \input{tables/numbers.tex}
 \makeatletter\let\inputrows\@@input\makeatother
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.8}
-\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.85}
+\newcommand{\tightcols}{\setlength{\tabcolsep}{2.5pt}}
 
 \title{Replaying India's 2023 Rice Export Ban in a Trade-Network Model:\\
-A Pre-registered Real-Event Test That the Model Failed}
-\author{Pranav Atreya, Atreya Labs}
-\date{December 2026}
+{\LARGE A Pre-registered Real-Event Test That the Model Failed}}
+
+\author{\IEEEauthorblockN{Pranav Atreya}
+\IEEEauthorblockA{Atreya Labs\\ New Jersey, USA}}
 
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
 This paper reports a negative result about a model. agentcountry is an unvalidated prototype simulation of trade between 40 places, first built for crude oil and extended to rice. We replayed India's 2023--24 rice export restrictions as a cut in India's exports (45\% of its 2022 rice exports, the share given by the U.S.\ Department of Agriculture, or an assumed 25\%) on the 2022 rice network built from CEPII BACI trade data, with production from USDA PSD or FAOSTAT. Three rules for how a short seller shares its exports (pro-rata, ``history'' and ``need first'') were run with and without USDA stocks, \NRuns{} deterministic runs in all. For each of \NImp{} importing places we compared the simulated change in rice imports with the change observed in BACI from 2022 to the mean of 2023 and 2024, by rank correlation. The simple rule to beat was ``a place loses in proportion to the share of its 2022 imports that came from India''. The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya before any run. \textbf{By those rules the hypothesis is not supported, and the model fails its real-event test.} The simulated and observed changes lined up (rank correlation above zero) in only 2 of 24 runs; median rank correlations were \NMedHistory{} (history), \NMedNeed{} (need first) and \NMedPro{} (pro-rata). The model's best rule beat the exposure baseline by more than 0.10 in only 2 of 8 comparison cells, where 5 were needed. The exposure baseline itself also showed no agreement (\NRhoExp{}). The observed 2023--24 changes were dominated by things the model does not contain: China's imports changed by \NObsChina{} and Indonesia's by \NObsIdn{}. This was the first comparison of agentcountry with a real rice event, and the model lost. Nothing here is a real-world finding about the rice market.
 \end{abstract}
 
+\begin{IEEEkeywords}
+agent-based simulation, food trade network, rice export ban, export restrictions, model validation, negative result, pre-registration
+\end{IEEEkeywords}
+
 \section{Introduction}
 
-On 20 July 2023 India banned exports of non-basmati white rice. Together with an earlier ban on broken rice, the restrictions covered ``nearly 45 percent'' of India's rice exports in 2022, according to the U.S.\ Department of Agriculture \citep{usdafas2023ban}. In September 2024 the ban was replaced by a minimum export price, and in October 2024 the remaining price floors and export duties were removed \citep{glauber2024lifts}. Because India sold about \NIndShare\% of the rice traded between the places in our model in 2022 (BACI, corrected quantities), the ban is a large and well-dated shock to one product's trade network.
+On 20 July 2023 India banned exports of non-basmati white rice. Together with an earlier ban on broken rice, the restrictions covered ``nearly 45 percent'' of India's rice exports in 2022, according to the U.S.\ Department of Agriculture~\cite{usdafas2023ban}. In September 2024 the ban was replaced by a minimum export price, and in October 2024 the remaining price floors and export duties were removed~\cite{glauber2024lifts}. Because India sold about \NIndShare\% of the rice traded between the places in our model in 2022 (BACI, corrected quantities), the ban is a large and well-dated shock to one product's trade network.
 
-Every model of how shortages spread through trade has to decide who is cut when a seller has less to sell. The Food Shock Cascade model, an open country-level model of how production shocks spread through food trade and stocks, offers several such rules and describes its preferred one as ``not an empirically settled winner'' \citep{puma_fsc}. \citet{distefano2018shock} found that lower-income importers suffered larger import drops after food export shocks. We did not find, in a limited and non-systematic search, a study that scores several sharing rules against the observed country-level outcome of the 2023 ban; that search must be repeated before any claim of novelty.
+\subsection{Related Work}
+Every model of how shortages spread through trade has to decide who is cut when a seller has less to sell. The Food Shock Cascade model, an open country-level model of how production shocks spread through food trade and stocks, offers several such rules and describes its preferred one as ``not an empirically settled winner''~\cite{puma_fsc}. Distefano et al.~\cite{distefano2018shock} found that lower-income importers suffered larger import drops after food export shocks. We did not find, in a limited and non-systematic search, a study that scores several sharing rules against the observed country-level outcome of the 2023 ban; that search must be repeated before any claim of novelty.
 
+\subsection{Question and Pre-registered Hypothesis}\label{sec:hyp}
 This paper asks a narrow question inside one model: when India's 2023 restrictions are replayed in agentcountry, does any of the model's sharing rules reproduce \emph{which places} saw their rice imports fall, better than a simple exposure rule? The question doubles as the model's first test against a real rice event, as the lab's rules require before any claim is made (``test against one real event before claiming anything''). The answer is no. We report it as a negative result about the model: it tells us what the model cannot do yet, and it says nothing about the real rice market that is not already in the trade data.
 
-\section{Model and data}
-
-\subsection{The agentcountry model}
-agentcountry represents the world as 40 places: 19 single countries and 21 regions (for example South Asia, which holds Pakistan, Bangladesh, Sri Lanka and four other countries, or Southeast Asia, which holds Thailand, Viet Nam, the Philippines and seven others). One step is one month. Trade between places comes from CEPII BACI. Each place's normal use of the product is its production plus imports minus exports. Demand is fixed and there are no prices and no randomness: the same settings always give the same run.
-
-Each month: (i) each place can produce up to its normal output plus a share of spare capacity (3\% of world production, spread over producers by output); (ii) a place that is short rations between its own use and its export orders (home priority 0.5); (iii) a seller that cannot fill all its export orders shares what it ships by an \emph{allocation rule}; (iv) buyers move a share (the \emph{switching} setting, 0.4 here) of their unfilled orders to other existing suppliers, in proportion to free room on each route times the seller's reliability raised to the power 30; and (v) when usual suppliers have room again, buyers move orders back (return rate 0.3). A route can carry at most three times its normal flow and no new route can open. All of these behavioural settings are \textbf{assumed}, copied from the model's crude-oil settings; no source says rice buyers behave like this.
-
-\paragraph{Allocation rules.} Three rules were used. \emph{proRata}: every buyer of a short seller gets the same share of its order. \emph{history}: the seller ships in proportion to each route's normal flow (old customers keep their usual share), never above the order. \emph{needFirst}: buyers that were shortest in the previous month are served first. A fourth rule, ``poorest cut first'', needs an income score for every place, which is not in the repository, so it was not run.
-
-\paragraph{Export-only shock.} India's shock is an export cut: its production is unchanged and only its ability to export falls by the chosen share (the \emph{severity}). In this plan the cut starts in month 2, lasts 14 months (July 2023 to September 2024), and is removed over 2 months; each run has 30 months.
-
-\subsection{Rice data}
-Rice is product 1006 (HS 100610--100640), in milled equivalent, tonnes a day. Brown and broken rice are counted tonne for tonne as milled rice, and paddy is converted with the USDA world milling rate; both are \textbf{assumed}. Trade comes from CEPII BACI, HS17 release 202601 \citep{gaulier2010baci,baci202601}. Pranav Atreya filtered the official BACI file to 13 products on his own computer and uploaded the result; the crude-oil rows of that filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. Production comes from USDA PSD Online (milled production) \citep{usdapsd} or from FAOSTAT (paddy production times each country's PSD milling rate) \citep{faostat}. The data are graded by comparing each place's derived use with USDA PSD domestic consumption; places graded poor are kept in the network but left out of place-level conclusions. In 2022 no place was graded poor with USDA PSD production, and only Australia with FAOSTAT (it is below the size limit used below). The \texttt{corrected} trade quantities are used throughout (implausible or missing quantities replaced by value divided by a median price). With \texttt{stocksCase} ``psd'' each place starts with its USDA PSD ending stocks; with ``none'' there are no stocks.
-
-\section{Experiment design}
-
-\subsection{Grid}
-The plan has \NRuns{} runs: 2 production sources (USDA PSD, FAOSTAT) $\times$ 2 severities (0.25, 0.45) $\times$ 2 stock cases (none, PSD) $\times$ 3 allocation rules (proRata, history, needFirst), all on the 2022 network. Severity 0.45 is USDA's ``nearly 45 percent''. Severity 0.25 is an \textbf{assumed} lower case, because broken rice was already restricted in late 2022 and parboiled rice was taxed, not banned. A \emph{cell} is one combination of production source, severity and stock case (8 cells, 3 runs each).
-
-\subsection{What is compared}
-\emph{Observed change} (data, not model): for each place, its total rice imports from other places in BACI, $M_y$, and $\text{obs} = \tfrac{1}{2}(M_{2023} + M_{2024})/M_{2022} - 1$. \emph{Simulated change}: the run's mean imports during the ban months divided by normal imports, minus one. \emph{Exposure baseline}: minus the share of the place's 2022 imports that came from India. The comparison set is the \NImp{} places that imported at least 1,000 tonnes a day in 2022, leaving out India and places graded poor; it is the same for both production sources. Agreement is measured by Spearman rank correlation $\rho$ over these places.
-
-\subsection{Pre-registered hypothesis}
 The plan, including the hypothesis, the analysis rules and the validation rule, was committed (commit \texttt{\NGitCommit}) before the smoke run and before the main run (run commit \texttt{aae92e6}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya.} Pranav decided in advance that AI-drafted hypotheses could be used and plans approved and run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code, the rice data summaries and the USDA and IFPRI pages about the ban, but not the observed 2023 or 2024 import changes by place, and it had not run the model on rice with a shock. The hypothesis, verbatim from \texttt{main.json}:
 
 \begin{quote}\small\sloppy
 \input{tables/hypothesis.tex}
 \end{quote}
 
-\subsection{Pre-registered analysis and validation rules}
+\section{Methods}\label{sec:methods}
+
+\subsection{The agentcountry Model}
+agentcountry represents the world as 40 places: 19 single countries and 21 regions (for example South Asia, which holds Pakistan, Bangladesh, Sri Lanka and four other countries, or Southeast Asia, which holds Thailand, Viet Nam, the Philippines and seven others). One step is one month. Trade between places comes from CEPII BACI. Each place's normal use of the product is its production plus imports minus exports. Demand is fixed and there are no prices and no randomness: the same settings always give the same run.
+
+Each month: (i) each place can produce up to its normal output plus a share of spare capacity (3\% of world production, spread over producers by output); (ii) a place that is short rations between its own use and its export orders (home priority 0.5); (iii) a seller that cannot fill all its export orders shares what it ships by an \emph{allocation rule}; (iv) buyers move a share (the \emph{switching} setting, 0.4 here) of their unfilled orders to other existing suppliers, in proportion to free room on each route times the seller's reliability raised to the power 30; and (v) when usual suppliers have room again, buyers move orders back (return rate 0.3). A route can carry at most three times its normal flow and no new route can open. All of these behavioural settings are \textbf{assumed}, copied from the model's crude-oil settings; no source says rice buyers behave like this.
+
+\paragraph{Allocation rules} Three rules were used. \emph{proRata}: every buyer of a short seller gets the same share of its order. \emph{history}: the seller ships in proportion to each route's normal flow (old customers keep their usual share), never above the order. \emph{needFirst}: buyers that were shortest in the previous month are served first. A fourth rule, ``poorest cut first'', needs an income score for every place, which is not in the repository, so it was not run.
+
+\paragraph{Export-only shock} India's shock is an export cut: its production is unchanged and only its ability to export falls by the chosen share (the \emph{severity}). In this plan the cut starts in month 2, lasts 14 months (July 2023 to September 2024), and is removed over 2 months; each run has 30 months.
+
+\subsection{Rice Data, Sources and Licences}
+Rice is product 1006 (HS 100610--100640), in milled equivalent, tonnes a day. Brown and broken rice are counted tonne for tonne as milled rice, and paddy is converted with the USDA world milling rate; both are \textbf{assumed}. Trade comes from CEPII BACI, HS17 release 202601~\cite{gaulier2010baci,baci202601}. Pranav Atreya filtered the official BACI file to 13 products on his own computer and uploaded the result; the crude-oil rows of that filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. Production comes from USDA PSD Online (milled production)~\cite{usdapsd} or from FAOSTAT (paddy production times each country's PSD milling rate)~\cite{faostat}. The data are graded by comparing each place's derived use with USDA PSD domestic consumption; places graded poor are kept in the network but left out of place-level conclusions. In 2022 no place was graded poor with USDA PSD production, and only Australia with FAOSTAT (it is below the size limit used below). The \texttt{corrected} trade quantities are used throughout (implausible or missing quantities replaced by value divided by a median price). With \texttt{stocksCase} ``psd'' each place starts with its USDA PSD ending stocks; with ``none'' there are no stocks.
+
+CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0~\cite{gaulier2010baci,baci202601}; the filtered file is committed in the repository. USDA FAS PSD Online is used under CC BY 4.0~\cite{usdapsd}; the raw file is committed. FAOSTAT is used under CC BY 4.0~\cite{faostat}; only a rice and wheat extract is committed, because the raw file is over the repository's size limit. The source records are in \path{projects/agentcountry/data/raw/*/*.source.json}.
+
+\subsection{Experiment Design}
+The plan has \NRuns{} runs: 2 production sources (USDA PSD, FAOSTAT) $\times$ 2 severities (0.25, 0.45) $\times$ 2 stock cases (none, PSD) $\times$ 3 allocation rules (proRata, history, needFirst), all on the 2022 network. Severity 0.45 is USDA's ``nearly 45 percent''. Severity 0.25 is an \textbf{assumed} lower case, because broken rice was already restricted in late 2022 and parboiled rice was taxed, not banned. A \emph{cell} is one combination of production source, severity and stock case (8 cells, 3 runs each).
+
+\emph{Observed change} (data, not model): for each place, its total rice imports from other places in BACI, $M_y$, and $\text{obs} = \tfrac{1}{2}(M_{2023} + M_{2024})/M_{2022} - 1$. \emph{Simulated change}: the run's mean imports during the ban months divided by normal imports, minus one. \emph{Exposure baseline}: minus the share of the place's 2022 imports that came from India. The comparison set is the \NImp{} places that imported at least 1,000 tonnes a day in 2022, leaving out India and places graded poor; it is the same for both production sources. Agreement is measured by Spearman rank correlation $\rho$ over these places.
+
+\subsection{Pre-registered Analysis and Validation Rules}
 Verbatim from \texttt{main.json}, field \texttt{analysis}:
 \begin{quote}\small\sloppy
 \input{tables/analysis_rules.tex}
 \end{quote}
 
-\section{Results}
+\subsection{Validation Approach}
+This study is itself the model's first test against a real rice event, as the lab's rules require before any claim is made. The validation rule was written before the runs and is quoted above with the analysis rules; it compares the model's best sharing rule with the exposure baseline. A separate pass recomputed every number in this paper from the raw output files (\texttt{NUMBERS\_CHECK.md}).
+
+\subsection{Code and Data Availability}
+Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/02-rice-ban-replay/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{aae92e6}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Observed import changes use \path{projects/agentcountry/data/products/1006-usda_psd/node_flows.csv}. Tables and figures in this paper are generated by \path{papers/02-rice-ban-replay/make_figures.py}, which checks the CSV against its manifest.
+
+\section{Results}\label{sec:results}
 
 \subsection{Verdict}
 Table~\ref{tab:verdict} applies the rules. H1 held in only 2 of 24 runs; because this is at or below 50\% of the runs, the overall verdict is \textbf{NOT SUPPORTED} by the pre-registered rules, whatever H2 and H3 show. H2 held in 6 of 8 cells and H3 in 5 of 8, but both are statements about which rule does least badly among rules that all fail.
 
-\begin{table}[!htbp]
+\begin{table*}[!t]
 \centering\small
 \caption{Pre-registered tests. Recomputed by \texttt{make\_figures.py} from \texttt{output/main.csv} and BACI.}
 \label{tab:verdict}
@@ -94,12 +99,12 @@ H3: history has the highest $\rho$ & at least 5 of 8 cells & 5 of 8 & yes\\
 Validation: best rule beats baseline by more than 0.10 & at least 5 of 8 cells & 2 of 8 & \textbf{model FAILS}\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\subsection{The model fails its real-event test}
-The validation rule asked whether the model, with its best sharing rule, ranks places better than the exposure baseline by a clear margin (more than 0.10 in $\rho$) in most cells. It did so in 2 of 8 cells, so \textbf{the model fails this test}. Table~\ref{tab:cells} and Figure~\ref{fig:rho} give every value. Across all 24 runs $\rho$ ranged from \NRhoMin{} to \NRhoMax{}. The two runs with $\rho > 0$ are both need-first runs at severity 0.45 without stocks ($\rho$ = \NPosLow{} and \NPosHigh{}); they are the two cells that ``beat'' the baseline, but a rank correlation below 0.1 over \NImp{} places is still essentially no agreement. The Pearson correlations, reported as a side number, ranged from \NPearMin{} to \NPearMax{}. The exposure baseline gave $\rho = \NRhoExp$ in every cell (it does not depend on the run). So the model does not fail because the sharing rules are worse than the obvious rule: it fails because neither the rules nor the obvious rule track what happened.
+\subsection{The Model Fails Its Real-Event Test}
+The validation rule asked whether the model, with its best sharing rule, ranks places better than the exposure baseline by a clear margin (more than 0.10 in $\rho$) in most cells. It did so in 2 of 8 cells, so \textbf{the model fails this test}. Table~\ref{tab:cells} and Fig.~\ref{fig:rho} give every value. Across all 24 runs $\rho$ ranged from \NRhoMin{} to \NRhoMax{}. The two runs with $\rho > 0$ are both need-first runs at severity 0.45 without stocks ($\rho$ = \NPosLow{} and \NPosHigh{}); they are the two cells that ``beat'' the baseline, but a rank correlation below 0.1 over \NImp{} places is still essentially no agreement. The Pearson correlations, reported as a side number, ranged from \NPearMin{} to \NPearMax{}. The exposure baseline gave $\rho = \NRhoExp$ in every cell (it does not depend on the run). So the model does not fail because the sharing rules are worse than the obvious rule: it fails because neither the rules nor the obvious rule track what happened.
 
-\begin{table}[!htbp]
+\begin{table*}[!t]
 \centering\small
 \caption{Spearman rank correlation between simulated and observed import changes, by cell, over \NImp{} places. Bold: the highest of the three rules at full precision. ``Beats'': best rule $>$ baseline $+0.10$ (the validation test).}
 \label{tab:cells}
@@ -110,29 +115,29 @@ Production & Sev. & Stocks & proRata & history & needFirst & Baseline & H2 & H3 
 \inputrows tables/cells.tex 
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.9\linewidth]{figures/rho_by_cell.png}
+\includegraphics[width=\columnwidth]{figures/rho_by_cell.png}
 \caption{Rank correlation with the observed change, for each rule and cell. Dashed: the exposure baseline. Dotted: baseline $+0.10$, the level the best rule had to pass in at least 5 of 8 cells. Made by \texttt{make\_figures.py} from \texttt{output/main.csv} and BACI.}
 \label{fig:rho}
 \end{figure}
 
-\subsection{Which places lost and gained}
-Table~\ref{tab:places} and Figure~\ref{fig:scatter} show the places for one cell (USDA PSD production, severity 0.45, no stocks). In the model, the places whose imports fall most are India's big customers: South Asia (\NShSasia\% of its 2022 imports from India) changes by \NSimHistSasia{} under history, Saudi Arabia (\NShSau\%) by \NSimHistSau{}, and East Africa, West Africa and the Middle East follow. Simulated falls are modest overall (the largest are \NSimProMin{} under pro-rata and \NSimNeedMin{} under need first), because buyers switch to other sellers. Under history, \NHistZero{} places that bought almost no rice from India see no change at all, as the rule intends.
+\subsection{Which Places Lost and Gained}
+Table~\ref{tab:places} and Fig.~\ref{fig:scatter} show the places for one cell (USDA PSD production, severity 0.45, no stocks). In the model, the places whose imports fall most are India's big customers: South Asia (\NShSasia\% of its 2022 imports from India) changes by \NSimHistSasia{} under history, Saudi Arabia (\NShSau\%) by \NSimHistSau{}, and East Africa, West Africa and the Middle East follow. Simulated falls are modest overall (the largest are \NSimProMin{} under pro-rata and \NSimNeedMin{} under need first), because buyers switch to other sellers. Under history, \NHistZero{} places that bought almost no rice from India see no change at all, as the rule intends.
 
 In the data, the picture is different. The largest observed falls were in China (\NObsChina{}), South Asia (\NObsSasia{}), the Andean countries (\NObsAndean{}), South Korea (\NObsKor{}) and the Caribbean (\NObsCarib{}). Indonesia's imports changed by \NObsIdn{}, Brazil's by \NObsBra{} and Southeast Asia's by \NObsSeasia{}. Several of India's largest customers changed little: West Africa \NObsWafr{}, East Africa \NObsEafr{}, the Middle East \NObsMeast{}, and Saudi Arabia's even rose (\NObsSau{}). South Asia is the one place where the model and the data agree on a large fall.
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/observed_vs_simulated.png}
+\includegraphics[width=\columnwidth]{figures/observed_vs_simulated.png}
 \caption{Observed change in rice imports (horizontal, BACI data) against the simulated change while the ban is on (vertical, model), one cell, all three rules. Labels mark selected places at their ``history'' point. Indonesia's observed change (\NObsIdn) is off the scale and drawn at the right edge. Made by \texttt{make\_figures.py}.}
 \label{fig:scatter}
 \end{figure}
 
-\begin{table}[!htbp]
-\centering\small
+\begin{table}[!t]
+\centering\scriptsize\tightcols
 \caption{Every place in the comparison set, sorted by observed change (USDA PSD production, severity 0.45, no stocks). Imports: 2022 rice imports from other places, tonnes a day (milled equivalent, corrected quantities). From India: share of 2022 imports. Observed: BACI, 2022 to the mean of 2023--24. The last three columns are model output while the ban is on.}
 \label{tab:places}
 \begin{tabular}{lrrrrrr}
@@ -149,13 +154,13 @@ India's simulated export cut equalled the severity in every run (largest differe
 
 \section{Discussion}
 
-\paragraph{Why the model fails this test.} The observed changes from 2022 to 2023--24 were driven mainly by things the model does not have. Indonesia and the Philippines bought much more rice after El Ni\~no hurt their harvests; China bought much less; prices rose; and some rice is re-exported through trading hubs. The model has fixed demand, no prices, no weather and yearly trade data. It can only move India's missing exports around the existing network. So the simulated ranking is driven by exposure to India, while the observed ranking is driven mostly by demand changes elsewhere. These explanations come from the question's own notes (its hypothesis and \texttt{RESULTS.md}); they were not checked against sources or tested here.
+\subsection{Why the Model Fails This Test}
+The observed changes from 2022 to 2023--24 were driven mainly by things the model does not have. Indonesia and the Philippines bought much more rice after El Ni\~no hurt their harvests; China bought much less; prices rose; and some rice is re-exported through trading hubs. The model has fixed demand, no prices, no weather and yearly trade data. It can only move India's missing exports around the existing network. So the simulated ranking is driven by exposure to India, while the observed ranking is driven mostly by demand changes elsewhere. These explanations come from the question's own notes (its hypothesis and \texttt{RESULTS.md}); they were not checked against sources or tested here.
 
-\paragraph{Why this is still worth reporting.} The lab's rules say that a model with no successful real-event test has no findings. This test was written down before the runs, including the simple rule the model had to beat, and the model did not beat it. The honest headline is therefore about the model: in its current form, with total rice imports as the outcome, agentcountry cannot tell its sharing rules apart on the 2023 rice ban, and it should not be used to say who is hurt by a rice export ban.
+\subsection{Why This Is Still Worth Reporting}
+The lab's rules say that a model with no successful real-event test has no findings. This test was written down before the runs, including the simple rule the model had to beat, and the model did not beat it. The honest headline is therefore about the model: in its current form, with total rice imports as the outcome, agentcountry cannot tell its sharing rules apart on the 2023 rice ban, and it should not be used to say who is hurt by a rice export ban.
 
-\paragraph{What a fairer test would look like.} The outcome used here, total rice imports, mixes the ban with every other change in demand. Three changes could make the test fairer: comparing only India's former customers, using the change in imports \emph{from India} rather than total imports, or using monthly data. None of these was pre-registered and none was run; choosing among them after seeing this result would have to be declared as a new, separate test.
-
-\section{Limitations}
+\subsection{Limitations}\label{sec:lim}
 \begin{itemize}\setlength\itemsep{2pt}
 \item \textbf{Unvalidated prototype.} agentcountry has passed no real-event test. This paper reports that it failed one.
 \item \textbf{Hypothesis and rules drafted by AI.} The hypothesis, the analysis rules and the validation rule were drafted by Claude and approved by Pranav Atreya under a standing decision; he had not read the exact wording before the run.
@@ -166,16 +171,16 @@ India's simulated export cut equalled the severity in every run (largest differe
 \item \textbf{No uncertainty.} Runs are deterministic and places are not independent samples, so there are no $p$-values. The thresholds (0.10, 80\%, 6 of 8, 5 of 8) are judgement calls fixed before running.
 \end{itemize}
 
+\subsection{Future Work: What a Fairer Test Would Look Like}
+The outcome used here, total rice imports, mixes the ban with every other change in demand. Three changes could make the test fairer: comparing only India's former customers, using the change in imports \emph{from India} rather than total imports, or using monthly data. None of these was pre-registered and none was run; choosing among them after seeing this result would have to be declared as a new, separate test.
+
+\section{Conclusion}
+India's rice export restrictions were replayed in agentcountry, an unvalidated prototype trade model, over \NRuns{} deterministic runs. By the pre-registered rules the hypothesis is not supported, and the model fails its real-event test: neither its sharing rules nor the simple exposure rule track which places saw their rice imports fall. In its current form agentcountry should not be used to say who is hurt by a rice export ban. Nothing here is a real-world finding about the rice market.
+
 \section*{AI-use statement}
 AI tools did most of the work recorded in this study, as logged in the project's AI-use logs (\path{research/questions/02-rice-ban-replay/docs/ai-use-log.md} and \path{projects/agentcountry/docs/ai-use-log.md}). Claude (Anthropic, Opus 5.5) in Claude Code wrote most of the agentcountry simulator code, tests and documentation at the author's request, including model change 3 (new products), which built the rice network from the data Pranav uploaded. For this question, Claude, in an afternoon session on 20 December 2026, wrote the scenario file, the smoke plan and the main plan, \textbf{drafted the hypothesis, the analysis rules and the validation rule}, committed them before any run, ran the 24 runs, and wrote the analysis script, figures and results summary. \textbf{The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and plans approved and run, filtered the BACI file and uploaded the data. This paper, its figure script and its reference list were also written by Claude, in a later session on 20 December 2026, from the repository files; a separate pass recomputed every number from the raw output files (\texttt{NUMBERS\_CHECK.md}). \textbf{Pranav Atreya has not yet read this paper.} The project's own rules say that the student writes the paper and its citations; this draft must be read and revised by him before it is shared.
 
-\section*{Data licences}
-CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0 \citep{gaulier2010baci,baci202601}; the filtered file is committed in the repository. USDA FAS PSD Online is used under CC BY 4.0 \citep{usdapsd}; the raw file is committed. FAOSTAT is used under CC BY 4.0 \citep{faostat}; only a rice and wheat extract is committed, because the raw file is over the repository's size limit. The source records are in \path{projects/agentcountry/data/raw/*/*.source.json}.
-
-\section*{Data and code availability}
-Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/02-rice-ban-replay/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{aae92e6}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Observed import changes use \path{projects/agentcountry/data/products/1006-usda_psd/node_flows.csv}. Tables and figures in this paper are generated by \path{papers/02-rice-ban-replay/make_figures.py}, which checks the CSV against its manifest.
-
-\bibliographystyle{plainnat}
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}

@@ -1,27 +1,23 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage{cite}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf}
 \input{tables/numbers.tex}
+\renewcommand{\dbltopfraction}{0.9}
+\setcounter{dbltopnumber}{3}
 \renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.85}
 \setcounter{topnumber}{3}
+\renewenvironment{quote}{\list{}{\leftmargin=0.6em\rightmargin=0.6em}\item\relax}{\endlist}
 
 \title{Splitting an Oil-Trade Network into Sanctions Blocs:\\
 A Pre-registered Simulation Study with an Unvalidated Prototype Model}
-\author{Pranav Atreya, Atreya Labs}
-\date{December 2026}
+\author{\IEEEauthorblockN{Pranav Atreya}\IEEEauthorblockA{Atreya Labs\\ New Jersey, USA}}
 
 \begin{document}
 \maketitle
@@ -30,35 +26,20 @@ A Pre-registered Simulation Study with an Unvalidated Prototype Model}
 We ask what happens to the spread of an oil-supply shock in a simulated crude-oil trade network when that network is split into two blocs. The study uses agentcountry, a 40-node, month-by-month prototype model of crude-oil trade built from CEPII BACI trade data and U.S.\ EIA production data, in which buyers that are short of oil move part of their unfilled orders to other existing suppliers. The blocs were built from Russia's March 2022 list of ``unfriendly'' countries: nodes where more than half of the member countries are on that list form a ``West'' bloc, Russia alone forms an ``East'' bloc, and all other nodes are unaligned. In the bloc condition every route crossing the bloc line keeps its normal flow but cannot grow. We compared this with the unchanged network in 192 deterministic runs (96 matched pairs) over four disrupted places, three network years, two data versions, two shock sizes and two switching speeds. A hypothesis with two parts and fixed decision rules was written before the runs. The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. By those rules the hypothesis is \textbf{not supported}. The cap changed total shortage over all pairs by \NTotPct\%. When Russia was disrupted, the change stayed within 1\% in 18 of 24 pairs (the rule needed 20). When Saudi Arabia, the United States or the Middle East was disrupted, shortage at West nodes rose by more than the pre-set 0.1 million barrels in 56 of 72 pairs, but shortage at unaligned nodes fell by more than 0.1 million barrels in only 24 of 72, so the cap mostly added a little shortage rather than moving it between blocs. The model has not been validated against any real event, and the bloc split is a static change to the network, not a model of a real sanctions regime. These results describe the model only.
 \end{abstract}
 
-\section{Introduction}
+\begin{IEEEkeywords}
+crude-oil trade network, geoeconomic fragmentation, sanctions blocs, agent-based simulation, pre-registration, negative result
+\end{IEEEkeywords}
 
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}
 When an oil producer loses output, its buyers try to buy elsewhere. Whether that switching reduces total shortage or mainly passes the shortage on to other buyers depends on which routes exist and how far they can grow. A world in which trade is split into political blocs restricts some of those routes. This paper asks a narrow question inside one model: for identical oil outages, does a two-bloc network change who runs short, compared with a single connected network?
 
-\paragraph{Related work.} The International Monetary Fund has estimated the output costs of geoeconomic fragmentation \citep{aiyar2023fragmentation}, and has warned that the short-term gains of ``connector'' countries, which trade with both sides of a fragmenting world, may raise their long-run vulnerability \citep{schulze2025demystifying}. Evidence from recent episodes suggests that switching between suppliers can be slow and limited: after U.S.\ export controls, affected U.S.\ suppliers formed no new ties with domestic or allied customers over three years \citep{crosignani2024export}, and rising exports from Armenia, Kazakhstan and Kyrgyzstan to Russia offset under 10\% of the fall in sanctioned Western exports to Russia, although some individual products showed much larger offsets \citep{chupilkin2025roundabout}. These studies focus on output, trade values or trade diversion. We did not find, in a limited search, a study that gives the same oil outage to a one-world network and to a two-bloc network and compares who runs short. That search was not systematic and must be repeated before any claim of novelty.
+\subsection{Related work}
+The International Monetary Fund has estimated the output costs of geoeconomic fragmentation~\cite{aiyar2023fragmentation}, and has warned that the short-term gains of ``connector'' countries, which trade with both sides of a fragmenting world, may raise their long-run vulnerability~\cite{schulze2025demystifying}. Evidence from recent episodes suggests that switching between suppliers can be slow and limited: after U.S.\ export controls, affected U.S.\ suppliers formed no new ties with domestic or allied customers over three years~\cite{crosignani2024export}, and rising exports from Armenia, Kazakhstan and Kyrgyzstan to Russia offset under 10\% of the fall in sanctioned Western exports to Russia, although some individual products showed much larger offsets~\cite{chupilkin2025roundabout}. These studies focus on output, trade values or trade diversion. We did not find, in a limited search, a study that gives the same oil outage to a one-world network and to a two-bloc network and compares who runs short. That search was not systematic and must be repeated before any claim of novelty.
 
-\paragraph{Scope.} This is a simulation study of an unvalidated prototype. All statements below are about the behaviour of the model, not about real countries. The study reports a negative result against its own pre-registered rules.
-
-\section{Model and data}
-
-\subsection{The agentcountry model}
-agentcountry (version 4 settings) represents the world as 40 nodes: 19 standalone countries and 21 regions, which together contain 197 countries. One step is one month; quantities are in thousand barrels a day, and results are reported in million barrels summed over the run. Trade between nodes comes from CEPII BACI (HS 270900, crude petroleum) \citep{gaulier2010baci}; production comes from U.S.\ EIA international data \citep{eia_intl}; crude use is computed as production plus imports minus exports; and data-quality grades come from comparison with JODI-Oil \citep{jodi_oil}.
-
-Demand is fixed. When a node is disrupted, its production falls by a chosen share (the \emph{severity}) for 6 months and is then repaired over 4 months; each run lasts 30 months. Each month a buyer with unfilled orders moves a share of them (the \emph{switching} setting) to its other existing suppliers. Under the \texttt{choice} rule used here, the moved amount is split in proportion to each seller's free route room times its reliability raised to the power \texttt{sellerStrength} (30), never above that room. A route can grow to at most three times its normal flow, and no new route can open. Spare capacity equal to 3\% of world production is spread over producers in proportion to their output (\texttt{spareWhere} even, \texttt{spareResidual} 0.1), and the disrupted node cannot use its own spare while disrupted (\texttt{targetSpare} 0). There are no stocks (\texttt{stockDays} 0); \texttt{homePriority} is 0.5 and \texttt{returnRate} 0.3. All behavioural settings are \textbf{assumed}, not estimated. Because demand is fixed and switching cannot create oil, the network mainly decides \emph{who} is short.
-
-Two versions of the trade quantities are used: \texttt{reported} (BACI quantities as reported) and \texttt{corrected} (implausible or missing quantities replaced by value divided by a median price). Places whose data are graded unreliable in a year are kept in the network but left out of place-level conclusions. In this plan they are Turkey and Taiwan in every year, plus Canada (2018), the Caribbean (2020), and South Africa, Oceania, West Africa and the Caribbean (2022).
-
-\subsection{The bloc list}
-The ``West'' bloc is built from the list of ``unfriendly'' countries and territories issued by the Russian government in March 2022 (Government Order 430-r), which names countries that imposed or joined sanctions on Russia in 2022 \citep{aljazeera2022unfriendly,wiki_unfriendly}. The list includes the 27 EU member states, the United States, the United Kingdom, Canada, Japan, South Korea, Australia, New Zealand, Norway, Switzerland, Taiwan, Singapore, Iceland, Ukraine, Albania, Andorra, Liechtenstein, Micronesia, Monaco, Montenegro, North Macedonia and San Marino. Both sources were read on 20 December 2026. They agree on the March 2022 members, with one inconsistency: the Wikipedia copy dates Norway's inclusion to August 2023, while the March 2022 article names Norway; this does not affect the split, because the Nordic node is West either way. Later additions (July and October 2022, 2023) are not used. The list is Russia's own classification; we use it as a proxy for ``countries that imposed sanctions on Russia in 2022''. It is not a list of crude-oil embargoes. \textbf{East} is Russia alone. All other nodes are \textbf{unaligned}.
-
-\paragraph{Region rule (an assumption).} A standalone country is West if it is on the list. A region is West if \emph{more than half} of its member countries are on the list, and unaligned otherwise. The resulting West bloc is the United States, Canada, the United Kingdom, France, Germany, Japan, South Korea, Taiwan, Australia and six European regions: Nordic (5 of 5 members on the list), Baltic (3 of 3), Western Europe (8 of 8), Southern Europe (6 of 7), Eastern Europe (5 of 7) and the Balkans (8 of 11). The rule has visible side effects: Belarus is inside the Eastern Europe node and is therefore counted as West, while Cyprus (inside the Middle East, 1 of 14), Singapore (inside Southeast Asia, 1 of 10) and New Zealand and Micronesia (inside Oceania, 2 of 13) are counted as unaligned. With this split, \NRoutes{} routes cross the bloc line in every year and data version, all of them between Russia and a West node.
-
-\subsection{The bloc condition}
-In the \texttt{off} condition the network is unchanged. In the \texttt{cap} condition every route that crosses the bloc line keeps its normal flow but its capacity is set to that flow (\texttt{blocCap} 1), so buyers cannot move extra orders across the line. Normal flows are kept, so the world before the shock is identical in both conditions; only switching across the line is blocked. Removing cross-bloc routes altogether was not used, because the model would then recompute production from trade and the two conditions would differ before any shock.
-
-\section{Experiment design}
-
-\subsection{Grid}
-The plan has 192 runs: 2 data versions (\texttt{reported}, \texttt{corrected}) $\times$ 3 network years (2018, 2020, 2022) $\times$ 4 disrupted places (Russia, Saudi Arabia, the United States, the Middle East region) $\times$ 2 severities (0.1 and 0.5 of output) $\times$ 2 switching speeds (0.2 and 0.8) $\times$ 2 bloc conditions (\texttt{off}, \texttt{cap}). The 2022 bloc list is applied to the 2018 and 2020 networks as well, as a counterfactual assumption. A \emph{pair} is the \texttt{cap} run and the \texttt{off} run with all other settings equal; for any output $x$, $\Delta x = x(\text{cap}) - x(\text{off})$. The model has no randomness.
+\subsection{Scope}
+This is a simulation study of an unvalidated prototype. All statements below are about the behaviour of the model, not about real countries. The study reports a negative result against its own pre-registered rules.
 
 \subsection{Pre-registered hypothesis}
 The plan, including the hypothesis and the analysis rules, was committed (commit \texttt{623a460}) before it was run (run commit \texttt{a1625e8}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and approved for the overnight run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code and two software-check runs (2019, other targets) that are not part of this plan. The hypothesis, verbatim:
@@ -67,7 +48,27 @@ The plan, including the hypothesis and the analysis rules, was committed (commit
 Two predictions, reasoned only from the model's rules. (A) When Russia is the disrupted place, capping cross-bloc routes changes total shortage (lost) by 1\% or less. Reason: with East = Russia alone, every capped route starts or ends at Russia. The cap only stops orders on a route growing ABOVE its normal flow. While Russia is disrupted nobody can get extra oil from it anyway, buyers may still move their orders away from Russia, and returning to usual suppliers only goes back up to normal flow, which the cap allows. Russia buys almost no crude from the West, so the West-to-Russia caps hardly bind either. (B) When Saudi Arabia, the USA or the Middle East is disrupted, the cap makes shortage at West places (the disrupted place left out) larger, and shortage at unaligned places smaller. Reason: in the model a buyer can only switch onto routes it already has, up to their capacity (3 times normal flow). Without the cap, West buyers that lose oil (Europe, Japan, Korea) move part of their unfilled orders onto their Russian routes and share Russia's spare output with unaligned buyers such as China, India and Turkey. With the cap, the West buyers have zero room on Russian routes, so Russia's spare output goes only to unaligned buyers, and the West buyers' orders pile onto the other healthy sellers instead, where they compete harder with each other. Total demand is fixed and switching cannot create oil, so the cap mostly moves shortage from one group to the other rather than changing the total. Against (B): West orders pushed onto other sellers also swamp those sellers' unaligned customers, so unaligned places may not gain; and unaligned buyers still swamp Russia, which rations its usual West customers whatever the cap.
 \end{quote}
 
-\subsection{Pre-registered analysis rules}
+\section{Methods}\label{sec:methods}
+
+\subsection{The agentcountry model and data}
+agentcountry (version 4 settings) represents the world as 40 nodes: 19 standalone countries and 21 regions, which together contain 197 countries. One step is one month; quantities are in thousand barrels a day, and results are reported in million barrels summed over the run. Trade between nodes comes from CEPII BACI (HS 270900, crude petroleum)~\cite{gaulier2010baci}; production comes from U.S.\ EIA international data~\cite{eia_intl}; crude use is computed as production plus imports minus exports; and data-quality grades come from comparison with JODI-Oil~\cite{jodi_oil}. BACI (release 202601) is used under the Etalab Open Licence 2.0~\cite{gaulier2010baci}.
+
+Demand is fixed. When a node is disrupted, its production falls by a chosen share (the \emph{severity}) for 6 months and is then repaired over 4 months; each run lasts 30 months. Each month a buyer with unfilled orders moves a share of them (the \emph{switching} setting) to its other existing suppliers. Under the \texttt{choice} rule used here, the moved amount is split in proportion to each seller's free route room times its reliability raised to the power \texttt{sellerStrength} (30), never above that room. A route can grow to at most three times its normal flow, and no new route can open. Spare capacity equal to 3\% of world production is spread over producers in proportion to their output (\texttt{spareWhere} even, \texttt{spareResidual} 0.1), and the disrupted node cannot use its own spare while disrupted (\texttt{targetSpare} 0). There are no stocks (\texttt{stockDays} 0); \texttt{homePriority} is 0.5 and \texttt{returnRate} 0.3. All behavioural settings are \textbf{assumed}, not estimated. Because demand is fixed and switching cannot create oil, the network mainly decides \emph{who} is short.
+
+Two versions of the trade quantities are used: \texttt{reported} (BACI quantities as reported) and \texttt{corrected} (implausible or missing quantities replaced by value divided by a median price). Places whose data are graded unreliable in a year are kept in the network but left out of place-level conclusions. In this plan they are Turkey and Taiwan in every year, plus Canada (2018), the Caribbean (2020), and South Africa, Oceania, West Africa and the Caribbean (2022).
+
+\subsection{The bloc list}
+The ``West'' bloc is built from the list of ``unfriendly'' countries and territories issued by the Russian government in March 2022 (Government Order 430-r), which names countries that imposed or joined sanctions on Russia in 2022~\cite{aljazeera2022unfriendly,wiki_unfriendly}. The list includes the 27 EU member states, the United States, the United Kingdom, Canada, Japan, South Korea, Australia, New Zealand, Norway, Switzerland, Taiwan, Singapore, Iceland, Ukraine, Albania, Andorra, Liechtenstein, Micronesia, Monaco, Montenegro, North Macedonia and San Marino. Both sources were read on 20 December 2026. They agree on the March 2022 members, with one inconsistency: the Wikipedia copy dates Norway's inclusion to August 2023, while the March 2022 article names Norway; this does not affect the split, because the Nordic node is West either way. Later additions (July and October 2022, 2023) are not used. The list is Russia's own classification; we use it as a proxy for ``countries that imposed sanctions on Russia in 2022''. It is not a list of crude-oil embargoes. \textbf{East} is Russia alone. All other nodes are \textbf{unaligned}.
+
+\paragraph*{Region rule (an assumption)} A standalone country is West if it is on the list. A region is West if \emph{more than half} of its member countries are on the list, and unaligned otherwise. The resulting West bloc is the United States, Canada, the United Kingdom, France, Germany, Japan, South Korea, Taiwan, Australia and six European regions: Nordic (5 of 5 members on the list), Baltic (3 of 3), Western Europe (8 of 8), Southern Europe (6 of 7), Eastern Europe (5 of 7) and the Balkans (8 of 11). The rule has visible side effects: Belarus is inside the Eastern Europe node and is therefore counted as West, while Cyprus (inside the Middle East, 1 of 14), Singapore (inside Southeast Asia, 1 of 10) and New Zealand and Micronesia (inside Oceania, 2 of 13) are counted as unaligned. With this split, \NRoutes{} routes cross the bloc line in every year and data version, all of them between Russia and a West node.
+
+\subsection{The bloc condition}
+In the \texttt{off} condition the network is unchanged. In the \texttt{cap} condition every route that crosses the bloc line keeps its normal flow but its capacity is set to that flow (\texttt{blocCap} 1), so buyers cannot move extra orders across the line. Normal flows are kept, so the world before the shock is identical in both conditions; only switching across the line is blocked. Removing cross-bloc routes altogether was not used, because the model would then recompute production from trade and the two conditions would differ before any shock.
+
+\subsection{Experiment design}
+The plan has 192 runs: 2 data versions (\texttt{reported}, \texttt{corrected}) $\times$ 3 network years (2018, 2020, 2022) $\times$ 4 disrupted places (Russia, Saudi Arabia, the United States, the Middle East region) $\times$ 2 severities (0.1 and 0.5 of output) $\times$ 2 switching speeds (0.2 and 0.8) $\times$ 2 bloc conditions (\texttt{off}, \texttt{cap}). The 2022 bloc list is applied to the 2018 and 2020 networks as well, as a counterfactual assumption. A \emph{pair} is the \texttt{cap} run and the \texttt{off} run with all other settings equal; for any output $x$, $\Delta x = x(\text{cap}) - x(\text{off})$. The model has no randomness.
+
+\subsection{Pre-registered analysis rules}\label{sec:rules}
 The analysis rules, verbatim from the plan (\texttt{main.json}, field \texttt{analysis}); the pair counts in them are wrong, see Section~\ref{sec:deviation}:
 
 \begin{quote}\small
@@ -89,59 +90,62 @@ The analysis rules, verbatim from the plan (\texttt{main.json}, field \texttt{an
 \subsection{Deviation from the pre-registration: number of pairs}\label{sec:deviation}
 The pre-registered rules state that there are 48 pairs (12 with Russia as target and 36 with the other targets). The grid in the same plan in fact gives \textbf{96 pairs (24 and 72)}: severity and switching were each counted once instead of twice. This was found after the run, when the analysis script first ran. The rules were not rewritten. Test A's thresholds were read as the same shares: ``at least 10 of 12'' as at least 20 of 24, and ``6 or fewer of 12'' as at most 12 of 24. B1 and B2 were written as percentages, so they are unaffected. We report this as a deviation from the pre-registration. Under either reading the overall verdict is decided by B2 (below), which does not depend on this choice.
 
-\section{Results}
+\subsection{Validation approach}
+The model has not been validated against any real event: agentcountry has never been compared with a real event, and the planned partial check against Russia's 2022 oil reallocation has not been designed or run (Section~\ref{sec:limits}). The only checks are the two sanity checks in the rules above, both of which passed.
+
+\section{Results}\label{sec:results}
 
 \subsection{Verdict}
 Table~\ref{tab:tests} gives every pre-registered test for every group. \textbf{By the pre-registered rules the hypothesis is NOT SUPPORTED.} Test A held in 18 of 24 Russia pairs (75\%), short of the 20 needed: part verdict mixed. Test B1 held in 56 of 72 pairs (78\%), below 80\%, and in only 12 of 24 Saudi Arabia pairs: part verdict mixed. Test B2 held in 24 of 72 pairs (33\%), at or below the 50\% line: part verdict fails, which by itself makes the overall verdict NOT SUPPORTED.
 
-\begin{table}[!htbp]
-\centering\small
+\begin{table}[!t]
+\centering\footnotesize
 \caption{Pre-registered tests by group (cap minus off). A: $|\Delta$lost$|\le 1\%$ of lost(off). B1: $\Delta$West shortage $>0.1$. B2: $\Delta$unaligned shortage $<-0.1$ (million barrels, checked places, disrupted node left out). Each target in B1/B2 has 24 pairs. Generated by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
 \label{tab:tests}
 \input{tables/tests.tex}
 \end{table}
 
 \subsection{Size of the effect}
-Over all 96 pairs, total shortage summed to \NTotOff{} million barrels without the cap and \NTotCap{} with it (\NTotPct\%). The largest single change was \NBigD{} million barrels (\NBigPct\% of that pair's shortage without the cap), for a 50\% loss of U.S.\ output on the 2020 corrected network with switching 0.2. When another place was disrupted, Russia's own shortage (\texttt{lostEast}) changed by at most \NRusMaxEast{} million barrels in any pair (when Russia itself is disrupted, \texttt{lostEast} leaves the disrupted node out and is zero by definition). Figure~\ref{fig:where} shows that the totals by bloc are close to identical with and without the cap.
+Over all 96 pairs, total shortage summed to \NTotOff{} million barrels without the cap and \NTotCap{} with it (\NTotPct\%). The largest single change was \NBigD{} million barrels (\NBigPct\% of that pair's shortage without the cap), for a 50\% loss of U.S.\ output on the 2020 corrected network with switching 0.2. When another place was disrupted, Russia's own shortage (\texttt{lostEast}) changed by at most \NRusMaxEast{} million barrels in any pair (when Russia itself is disrupted, \texttt{lostEast} leaves the disrupted node out and is zero by definition). Fig.~\ref{fig:where} shows that the totals by bloc are close to identical with and without the cap.
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.55\linewidth]{figures/fig3_where_shortage_goes.png}
+\includegraphics[width=\linewidth]{figures/fig3_where_shortage_goes.png}
 \caption{Where shortage falls, with one world (\texttt{off}) and with capped cross-bloc routes (\texttt{cap}), summed over the 24 pairs of each target. Unlike the tests, these bars use \texttt{lostWest} and \texttt{lostUnaligned}, which leave out only the disrupted node and keep places with unreliable data; Russia is not shown. Copied unchanged from the question's \texttt{figures/} folder (made by \texttt{analysis/analyse\_main.py} from \texttt{output/main.csv}).}
 \label{fig:where}
 \end{figure}
 
 \subsection{Russia disrupted (Test A)}
-Table~\ref{tab:russia} lists all 24 Russia pairs. For 50\% losses the cap changed total shortage by 0.4\% or less. The \NRusFailN{} pairs that failed Test A are exactly the 10\% losses with fast switching (0.8), in both data versions and all three years. In each of them the cap \emph{lowered} total shortage, by \NRusFailMinPct\% to \NRusFailMaxPct\% (about 0.5 to 1.9 million barrels on totals of 35 to 42 million barrels). We have not traced why; one untested possibility is that the cap stops buyers over-ordering from Russia during its repair months. Figure~\ref{fig:russia} shows the same pairs.
+Table~\ref{tab:russia} lists all 24 Russia pairs. For 50\% losses the cap changed total shortage by 0.4\% or less. The \NRusFailN{} pairs that failed Test A are exactly the 10\% losses with fast switching (0.8), in both data versions and all three years. In each of them the cap \emph{lowered} total shortage, by \NRusFailMinPct\% to \NRusFailMaxPct\% (about 0.5 to 1.9 million barrels on totals of 35 to 42 million barrels). We have not traced why; one untested possibility is that the cap stops buyers over-ordering from Russia during its repair months. Fig.~\ref{fig:russia} shows the same pairs.
 
-\begin{table}[!htbp]
-\centering\small
+\begin{table}[!t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{All 24 pairs with Russia disrupted. Sev.: share of output lost; Sw.: switching. Amounts in million barrels. $^\dagger$: Test A fails ($|\Delta|>1\%$).}
 \label{tab:russia}
 \input{tables/russia.tex}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.5\linewidth]{figures/fig2_russia_delta_lost.png}
+\includegraphics[width=0.9\linewidth]{figures/fig2_russia_delta_lost.png}
 \caption{Russia disrupted: change in total shortage caused by the cap, per pair, against the $\pm1\%$ band of Test A. Copied unchanged from the question's \texttt{figures/} folder.}
 \label{fig:russia}
 \end{figure}
 
 \subsection{Saudi Arabia, the United States and the Middle East disrupted (Tests B1, B2)}
-Figure~\ref{fig:b} plots the change in West shortage against the change in unaligned shortage for each of the 72 pairs; Table~\ref{tab:others} summarises them by target, severity and switching. West shortage rose by more than 0.1 million barrels in all 24 U.S.\ pairs and in 20 of 24 Middle East pairs. For Saudi Arabia it rose in all 12 pairs with a 50\% loss and in none of the 12 with a 10\% loss, where the changes were below the 0.1 threshold. In \NWestFellN{} Middle East pairs (50\% loss, switching 0.8, corrected data, 2018 and 2020) West shortage fell, by 4.9 and 0.3 million barrels.
+Fig.~\ref{fig:b} plots the change in West shortage against the change in unaligned shortage for each of the 72 pairs; Table~\ref{tab:others} summarises them by target, severity and switching. West shortage rose by more than 0.1 million barrels in all 24 U.S.\ pairs and in 20 of 24 Middle East pairs. For Saudi Arabia it rose in all 12 pairs with a 50\% loss and in none of the 12 with a 10\% loss, where the changes were below the 0.1 threshold. In \NWestFellN{} Middle East pairs (50\% loss, switching 0.8, corrected data, 2018 and 2020) West shortage fell, by 4.9 and 0.3 million barrels.
 
-Unaligned shortage fell by more than 0.1 million barrels in only 24 of 72 pairs: 12 of 24 Middle East, 8 of 24 Saudi Arabia and 4 of 24 U.S.\ pairs. It fell only after large (50\%) losses and, for the United States, only with fast switching as well. After small shocks, and after most U.S.\ shocks, unaligned places were slightly worse off with the cap as well. So in most pairs the cap did not move shortage from the West to the unaligned group, as prediction B stated; it added a small amount of shortage to both. This pattern matches the possibility listed ``against (B)'' in the hypothesis (West orders pushed onto other sellers also crowd out those sellers' unaligned buyers), but this mechanism has not been traced route by route.
+Unaligned shortage fell by more than 0.1 million barrels in only 24 of 72 pairs: 12 of 24 Middle East, 8 of 24 Saudi Arabia and 4 of 24 U.S.\ pairs. It fell only after large (50\%) losses and, for the United States, only with fast switching as well. After small shocks, and after most U.S.\ shocks, unaligned places were slightly worse off with the cap as well.
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.5\linewidth]{figures/fig1_delta_west_vs_unaligned.png}
+\includegraphics[width=0.9\linewidth]{figures/fig1_delta_west_vs_unaligned.png}
 \caption{Each point is one pair with Saudi Arabia, the United States or the Middle East disrupted: change in West shortage (horizontal) against change in unaligned shortage (vertical), checked places only. Prediction B expects points to the right of zero and below zero. Copied unchanged from the question's \texttt{figures/} folder.}
 \label{fig:b}
 \end{figure}
 
-\begin{table}[!htbp]
-\centering\small
+\begin{table}[!t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Pairs with Saudi Arabia, the USA or the Middle East disrupted, grouped by target, severity and switching (6 pairs each: 2 data versions $\times$ 3 years). $\sum\Delta$West and $\sum\Delta$Unal.: sums of $\Delta$\texttt{lostWestChecked} and $\Delta$\texttt{lostUnalignedChecked}; $\sum\Delta$lost: sum of the change in total shortage. Million barrels.}
 \label{tab:others}
 \input{tables/others.tex}
@@ -150,7 +154,12 @@ Unaligned shortage fell by more than 0.1 million barrels in only 24 of 72 pairs:
 \subsection{Descriptive result: switching speed}
 The plan asked whether the changes are larger at switching 0.8 than at 0.2. They were not, in a clear way: the absolute change was larger at 0.8 in 26 of 48 comparisons for total shortage, and in 22 of 48 for both West and unaligned shortage. The mean absolute change in total shortage was 4.485 million barrels at switching 0.2 and 2.894 at 0.8.
 
-\section{Limitations}
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Interpretation}
+In most of the pairs with Saudi Arabia, the United States or the Middle East disrupted, the cap did not move shortage from the West to the unaligned group, as prediction B stated; it added a small amount of shortage to both. This pattern matches the possibility listed ``against (B)'' in the hypothesis (West orders pushed onto other sellers also crowd out those sellers' unaligned buyers), but this mechanism has not been traced route by route.
+
+\subsection{Limitations}\label{sec:limits}
 \begin{itemize}\setlength\itemsep{2pt}
 \item \textbf{Unvalidated prototype.} agentcountry has never been compared with a real event. The planned partial check against Russia's 2022 oil reallocation has not been designed or run. No result here is a real-world finding.
 \item \textbf{The blocs are a static network change, not a sanctions regime.} The cap keeps all cross-bloc oil flowing at its normal level and only blocks growth. Actual 2022 measures were different in kind, timing and scope (for example, the EU's cut of Russian crude from December 2022 and a G7 price cap); none of these is modelled.
@@ -161,13 +170,19 @@ The plan asked whether the changes are larger at switching 0.8 than at 0.2. They
 \item \textbf{No validation, no uncertainty.} The model is deterministic, so there are no $p$-values or confidence intervals; the thresholds (0.1 million barrels, 1\%, 80\%) are judgement calls. The plan miscounted its pairs (Section~\ref{sec:deviation}).
 \end{itemize}
 
+\subsection{Future work}
+The planned partial check against Russia's 2022 oil reallocation has not been designed or run; a region rule weighted by oil trade was not tried; and the literature search must be repeated before any claim of novelty (Section~\ref{sec:intro}).
+
+\section{Conclusion}\label{sec:conclusion}
+By its pre-registered rules the hypothesis is \textbf{not supported}: Test B2 held in only 24 of 72 pairs, so capping cross-bloc routes mostly added a little shortage rather than moving it between blocs. The plan miscounted its pairs (Section~\ref{sec:deviation}), but under either reading the overall verdict is decided by B2. The model is an unvalidated prototype, the bloc split is a static network change rather than a sanctions regime, and these results describe the model only.
+
 \section*{AI-use statement}
 AI tools did most of the work recorded in this study, as logged in the project's AI-use logs (\path{research/questions/07-bloc-split/docs/ai-use-log.md} and \path{projects/agentcountry/docs/ai-use-log.md}). Claude (Anthropic, Opus 5.5) in Claude Code wrote most of the agentcountry simulator code, tests and documentation at the author's request (GitHub Copilot wrote the BACI crude-oil data scripts). For this question, Claude, working overnight on 20 December 2026, found the two sources for the bloc list, built the bloc file and the region rule, wrote the scenario code that caps cross-bloc routes, \textbf{drafted the hypothesis and the analysis rules}, committed them before the run, ran the 192 runs, wrote the analysis script and figures, and found the pair-counting mistake. \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and that the plan could be approved and run overnight; the logs record that he still has to check the bloc rule, the hypothesis wording and the results. This paper was also drafted by Claude during the overnight run, from the repository files, and has not yet been read or edited by the author. The project's own rules say that the student writes the paper and its citations; this draft must be revised by him before it is shared.
 
 \section*{Data and code availability}
 Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs}, folder \path{research/questions/07-bloc-split/}, with the model in \texttt{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{623a460} (the commit recorded in the run manifest) and the run in \texttt{a1625e8}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; the lab code fingerprint is \path{bfc2d0fcac0e2f408629794b9e8e8aef4d39564840b8c5fc3a81965509cafd65}; the bloc file \texttt{data/blocs.sanctions2022.json} has SHA-256 \path{506b1ccd13e93e424fcfe719d64d2e4fe29ab3b360a1ea93e77245a52273fc56}. Per-file fingerprints are in \texttt{output/main.manifest.json}. Tables in this paper are generated by \path{papers/07-bloc-split/make_figures.py}, which checks the CSV against its manifest. Raw BACI, EIA and JODI files are not included in the repository because of their size and terms; their source records are.
 
-\bibliographystyle{plainnat}
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}

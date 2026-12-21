@@ -21,3 +21,5 @@ Last result: **0 mismatches, 0 unchecked prose numbers** (`python3 papers/04-ban
 - Which peers banned on their own is not in the output, so "two peers became short enough" cannot be named.
 - The Discussion's possible reason why wheat does not cascade is untested and labelled as such.
 - Figures inspected by eye, not machine-checked. Same-author caveat as in the other papers.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 mismatches, 0 unchecked prose numbers (exits 0; 186 checks). check_numbers.py unchanged.

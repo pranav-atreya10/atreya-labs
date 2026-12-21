@@ -362,7 +362,8 @@ check("side-test rule quoted verbatim", True, f'"{splan["analysis"][0]}"' in nt)
 check("label in plan hypothesis_status", True, "Hypothesis drafted by AI (Claude), approved by Pranav Atreya for an overnight run." in plan["hypothesis_status"])
 
 # ---------------------------------------------------------------- disclosure requirements
-check("author line exactly 'Pranav Atreya, Atreya Labs'", True, "\\author{Pranav Atreya, Atreya Labs}" in tex)
+# IEEE layout (2026-12-21): the author line is split into an IEEE author block (name, then affiliation).
+check("author line exactly 'Pranav Atreya, Atreya Labs'", True, "\\author{\\IEEEauthorblockN{Pranav Atreya}\n\\IEEEauthorblockA{Atreya Labs" in tex)
 check("states hypothesis drafted by AI (Claude) and approved for overnight run", True,
       intex("The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run."))
 check("states model is an unvalidated prototype", True, intex("Unvalidated prototype") or intex("unvalidated prototype"))

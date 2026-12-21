@@ -1,60 +1,66 @@
-\documentclass[10pt,a4paper]{article}
+\documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage{cite}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{amsmath}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf}
 \input{tables/numbers.tex}
 \makeatletter\let\inputrows\@@input\makeatother
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.8}
-\renewcommand{\textfraction}{0.07}
-\renewcommand{\floatpagefraction}{0.85}
 
 \title{The Ban Domino: When Does One Export Ban Set Off Others?\\
-A Pre-registered Simulation Study of Rice and Wheat with an Unvalidated Prototype Model}
-\author{Pranav Atreya, Atreya Labs}
-\date{December 2026}
+{\LARGE A Pre-registered Simulation Study of Rice and Wheat with an Unvalidated Prototype Model}}
+
+\author{\IEEEauthorblockN{Pranav Atreya}
+\IEEEauthorblockA{Atreya Labs\\ New Jersey, USA}}
 
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
 We ask, inside one model, when a large exporter's export ban sets off a chain of bans by other exporters. agentcountry is an unvalidated prototype simulation of trade between 40 places, extended from crude oil to rice and wheat with CEPII BACI trade data and USDA PSD production and stock data. In two cases, India cuts its rice exports by 45\% (2022 network) and Russia cuts its wheat exports by an assumed 45\% (2021 network). The next-largest exporters (\NNPeerRice{} for rice, \NNPeerWheat{} for wheat) then follow an \textbf{assumed} rule: a peer bans exports for 6 months, halving them, when its own shortage in a month is above a share $\theta$ of its normal use, or when at least $k$ other peers are already banning. We ran \NRuns{} deterministic runs over three values of $\theta$, four values of $k$ and two stock cases. The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya before any run. By those rules the verdict is \textbf{mixed}, and only just: one more failing run in the second part would have made it ``not supported''. In the rice case the model shows a sharp threshold. With $\theta$ at 0.005 or 0.02 and easy imitation ($k$ = 1 or 2), all 8 rice peers end up banning; with $\theta$ = 0.05 none does. Stocks never increased the number of bans, but with easy imitation they did not stop the chain. In the wheat case no peer ever banned. The ban rule's numbers are invented, not measured, the model was not compared with any real ban chain, and nothing here is a real-world finding.
 \end{abstract}
 
+\begin{IEEEkeywords}
+agent-based simulation, food trade network, export bans, cascades, tipping point, rice, wheat, pre-registration
+\end{IEEEkeywords}
+
 \section{Introduction}
 
-Export bans spread. From the start of 2022 to 2 June 2022 the World Bank counted 135 policy measures affecting trade in food and fertilizers, 74 of them restricting exports, and warned that such measures ``can also ignite a multiplier effect'' \citep{espitia2022wb}. IFPRI counted countries with food export restrictions rising from 3 to 16 by early April 2022, covering about 17\% of traded calories; in 2008 the count reached 35 by the summer \citep{glauber2022worse}. \citet{giordani2012} found, in 2008--10 data, that higher restrictions by others on a product raise the chance that a country restricts it too, especially for staples.
+Export bans spread. From the start of 2022 to 2 June 2022 the World Bank counted 135 policy measures affecting trade in food and fertilizers, 74 of them restricting exports, and warned that such measures ``can also ignite a multiplier effect''~\cite{espitia2022wb}. IFPRI counted countries with food export restrictions rising from 3 to 16 by early April 2022, covering about 17\% of traded calories; in 2008 the count reached 35 by the summer~\cite{glauber2022worse}. Giordani et al.~\cite{giordani2012} found, in 2008--10 data, that higher restrictions by others on a product raise the chance that a country restricts it too, especially for staples.
 
-Simulation models of food trade usually treat bans as fixed inputs. For example, the Food Shock Cascade model, an open country-level model of shocks spreading through food trade and stocks, includes an export-ban version among its modes \citep{puma_fsc}; we did not check whether any of its modes lets bans arise from other bans. We did not find, in a limited and non-systematic search, a study that makes bans a decision inside a trade-network simulation and looks for the threshold between a contained ban and a cascade; that search must be repeated before any claim of novelty.
+\subsection{Related Work}
+Simulation models of food trade usually treat bans as fixed inputs. For example, the Food Shock Cascade model, an open country-level model of shocks spreading through food trade and stocks, includes an export-ban version among its modes~\cite{puma_fsc}; we did not check whether any of its modes lets bans arise from other bans. We did not find, in a limited and non-systematic search, a study that makes bans a decision inside a trade-network simulation and looks for the threshold between a contained ban and a cascade; that search must be repeated before any claim of novelty.
 
+\subsection{Question and Pre-registered Hypothesis}\label{sec:hyp}
 This paper asks a narrow question inside one model: in agentcountry, with a simple ban rule added, is there a tipping point between a single ban and a chain of bans, and do stocks damp the chain? All statements are about the model. The ban rule's numbers are not estimated from any data, and the model was not compared with any real ban chain.
 
-\section{Model and data}
+The plan, including the hypothesis and the analysis rules, was committed (commit \texttt{\NGitCommit}) before its smoke run and before the main run (run commit \texttt{4522f27}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya.} Pranav decided in advance that AI-drafted hypotheses could be used and plans approved and run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code and the rice and wheat data summaries, but no model run of rice or wheat with a shock. The hypothesis, verbatim from \texttt{main.json}:
 
-\subsection{The agentcountry model}
+\begin{quote}\small\sloppy
+\input{tables/hypothesis.tex}
+\end{quote}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{The agentcountry Model}
 agentcountry represents the world as 40 places: 19 single countries and 21 regions. One step is one month. Trade between places comes from CEPII BACI. Each place's normal use is its production plus imports minus exports. Demand is fixed and there are no prices and no randomness.
 
 Each month: (i) each place can produce up to its normal output plus a share of spare capacity (3\% of world production, spread over producers by output); (ii) a place that is short rations between its own use and its export orders (home priority 0.5); (iii) a short seller gives every buyer the same share of its order (pro-rata); (iv) buyers move 40\% of their unfilled orders to other existing suppliers, in proportion to free room on each route times the seller's reliability raised to the power 30; (v) when usual suppliers have room again, buyers move back (return rate 0.3). A route can carry at most three times its normal flow and no new route can open. These behavioural settings are \textbf{assumed}, copied from the model's crude-oil settings.
 
-\paragraph{First ban.} The first ban is an export-only shock: the banning country's production is unchanged and only its export ability falls, here by 45\%, from month 2 for 12 months, then back over 2 months; each run has 30 months. For India's rice, 45\% is the U.S.\ Department of Agriculture's estimate of the share of India's 2022 rice exports covered by its 2022--23 bans \citep{usdafas2023ban}. For Russia's wheat the same size is \textbf{assumed}.
+\paragraph{First ban} The first ban is an export-only shock: the banning country's production is unchanged and only its export ability falls, here by 45\%, from month 2 for 12 months, then back over 2 months; each run has 30 months. For India's rice, 45\% is the U.S.\ Department of Agriculture's estimate of the share of India's 2022 rice exports covered by its 2022--23 bans~\cite{usdafas2023ban}. For Russia's wheat the same size is \textbf{assumed}.
 
-\paragraph{Ban rule (model change 6).} A list of \emph{peers} may ban by themselves. After each month, a peer that is not banning starts a ban from the next month if its shortage that month is above $\theta$ times its normal use, \emph{or} if at least $k$ other peers are banning that month (in the plan, $k$ is called \texttt{kPeers}; $k = 99$ means ``never by imitation''). A ban lasts 6 months and halves the peer's export ability; when it ends, the peer can start again at once if the conditions still hold. $\theta$, $k$, the length of 6 months and the cut of 50\% are \textbf{assumptions}; no source gives them.
+\paragraph{Ban rule (model change 6)} A list of \emph{peers} may ban by themselves. After each month, a peer that is not banning starts a ban from the next month if its shortage that month is above $\theta$ times its normal use, \emph{or} if at least $k$ other peers are banning that month (in the plan, $k$ is called \texttt{kPeers}; $k = 99$ means ``never by imitation''). A ban lasts 6 months and halves the peer's export ability; when it ends, the peer can start again at once if the conditions still hold. $\theta$, $k$, the length of 6 months and the cut of 50\% are \textbf{assumptions}; no source gives them.
 
-\subsection{Rice and wheat data}
-Rice is product 1006 (milled equivalent) on the 2022 network and wheat is product 1001 on the 2021 network (2021 because Russia is graded poor for wheat in 2022 and so cannot be the disrupted place that year). Trade comes from CEPII BACI, HS17 release 202601 \citep{gaulier2010baci,baci202601}, which Pranav Atreya filtered to 13 products on his own computer; the crude-oil rows of the filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. Production and stocks come from USDA PSD Online \citep{usdapsd}. The \texttt{corrected} trade quantities are used. In the ``psd'' stock case each place starts with its USDA PSD ending stocks; in ``none'' there are no stocks. Places graded poor (derived use more than 30\% away from USDA PSD domestic consumption) stay in the network but are left out of place-level conclusions: none for rice in 2022, and \NWheatExcluded{} for wheat in 2021. Two of the wheat peers, \NWheatExPeers{}, are therefore graded poor; they can still ban.
+\subsection{Rice and Wheat Data, Sources and Licences}
+Rice is product 1006 (milled equivalent) on the 2022 network and wheat is product 1001 on the 2021 network (2021 because Russia is graded poor for wheat in 2022 and so cannot be the disrupted place that year). Trade comes from CEPII BACI, HS17 release 202601~\cite{gaulier2010baci,baci202601}, which Pranav Atreya filtered to 13 products on his own computer; the crude-oil rows of the filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. Production and stocks come from USDA PSD Online~\cite{usdapsd}. The \texttt{corrected} trade quantities are used. In the ``psd'' stock case each place starts with its USDA PSD ending stocks; in ``none'' there are no stocks. Places graded poor (derived use more than 30\% away from USDA PSD domestic consumption) stay in the network but are left out of place-level conclusions: none for rice in 2022, and \NWheatExcluded{} for wheat in 2021. Two of the wheat peers, \NWheatExPeers{}, are therefore graded poor; they can still ban.
 
 The peers are the largest other exporters of that year in BACI. Table~\ref{tab:peers} lists them with their share of the exports between places.
 
-\begin{table}[!htbp]
+\begin{table*}[!t]
 \centering\small
 \caption{First banner and peers, with each one's share of exports between the model's places that year (BACI, corrected quantities). Peers are fixed in \texttt{scenario.js}.}
 \label{tab:peers}
@@ -65,32 +71,31 @@ Case & First ban & Peers that may ban\\
 \inputrows tables/peers_rows.tex
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\section{Experiment design}
+CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0~\cite{gaulier2010baci,baci202601}; the filtered file is committed. USDA FAS PSD Online is used under CC BY 4.0~\cite{usdapsd}; the raw file is committed. The source records are in \path{projects/agentcountry/data/raw/*/*.source.json}.
 
-\subsection{Grid}
+\subsection{Experiment Design}
 The plan has \NRuns{} runs: 2 cases (rice with India, wheat with Russia) $\times$ 3 values of $\theta$ (0.005, 0.02, 0.05) $\times$ 4 values of $k$ (1, 2, 3, 99) $\times$ 2 stock cases (none, PSD). The main outcome is the number of peers that ever banned during a run (\texttt{bans}). Also recorded: the month of the first peer ban, and the shortage outside the first banner over the whole run (\texttt{lostByOthersChecked}, thousand tonnes).
 
-\subsection{Pre-registered hypothesis}
-The plan, including the hypothesis and the analysis rules, was committed (commit \texttt{\NGitCommit}) before its smoke run and before the main run (run commit \texttt{4522f27}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya.} Pranav decided in advance that AI-drafted hypotheses could be used and plans approved and run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code and the rice and wheat data summaries, but no model run of rice or wheat with a shock. The hypothesis, verbatim from \texttt{main.json}:
-
-\begin{quote}\small\sloppy
-\input{tables/hypothesis.tex}
-\end{quote}
-
-\subsection{Pre-registered analysis rules}
+\subsection{Pre-registered Analysis Rules}
 Verbatim from \texttt{main.json}, field \texttt{analysis}:
 \begin{quote}\small\sloppy
 \input{tables/analysis_rules.tex}
 \end{quote}
 
-\section{Results}
+\subsection{Validation Approach}
+This plan includes no validation against a real event: the model was not compared with any real ban chain, because the dates of real bans (IFPRI's tracker) are not in the repository. agentcountry remains an unvalidated prototype, and every result describes the model only. A separate pass recomputed every number in this paper from the raw output files (\texttt{NUMBERS\_CHECK.md}).
+
+\subsection{Code and Data Availability}
+Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/04-ban-domino/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{4522f27}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Tables and figures in this paper are generated by \path{papers/04-ban-domino/make_figures.py}, which checks the CSV against its manifest.
+
+\section{Results}\label{sec:results}
 
 \subsection{Verdict}
 Table~\ref{tab:verdict} applies the rules. \textbf{By the pre-registered rules the verdict is MIXED.} H1 fails, H2 fails, H3 holds. ``Not supported'' needed H2 to fail in \emph{more than} 4 of its 8 runs; it failed in exactly 4. The verdict is therefore on the line: one more failing run would have changed it.
 
-\begin{table}[!htbp]
+\begin{table*}[!t]
 \centering\small
 \caption{Pre-registered tests, recomputed by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
 \label{tab:verdict}
@@ -107,14 +112,14 @@ H3: bans with stocks $\le$ bans without & 24 of 24 pairs & \textbf{yes}\\
 \textbf{Verdict} & H2 failed in 4 runs (``not supported'' needed more than 4) & \textbf{MIXED}\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\subsection{Rice: a sharp threshold}
-Table~\ref{tab:rice} and Figure~\ref{fig:bans} give every rice run. At $\theta$ = 0.05 no rice peer ever banned, in any setting. At $\theta$ = 0.005 and 0.02, two peers (three at $\theta$ = 0.005 without stocks) became short enough to ban on their own. Whether the rest followed depended on imitation: with $k$ = 1 or 2, the first own-shortage bans were enough to pull in all 8 peers; with $k$ = 99 nobody imitated, and with $k$ = 3 the chain started only when three peers banned on their own, which happened once ($\theta$ = 0.005, no stocks). The first peer ban came in month 4 at $\theta$ = 0.005 and in month 6 at $\theta$ = 0.02, that is two and four months after India's ban began in month 2.
+\subsection{Rice: A Sharp Threshold}
+Table~\ref{tab:rice} and Fig.~\ref{fig:bans} give every rice run. At $\theta$ = 0.05 no rice peer ever banned, in any setting. At $\theta$ = 0.005 and 0.02, two peers (three at $\theta$ = 0.005 without stocks) became short enough to ban on their own. Whether the rest followed depended on imitation: with $k$ = 1 or 2, the first own-shortage bans were enough to pull in all 8 peers; with $k$ = 99 nobody imitated, and with $k$ = 3 the chain started only when three peers banned on their own, which happened once ($\theta$ = 0.005, no stocks). The first peer ban came in month 4 at $\theta$ = 0.005 and in month 6 at $\theta$ = 0.02, that is two and four months after India's ban began in month 2.
 
 Which peers banned on their own was not recorded: the scenario counts bans but does not name them. Naming them would need a new, pre-registered run.
 
-\begin{table}[!htbp]
+\begin{table*}[!t]
 \centering\small
 \caption{Rice runs (India bans first). For each $\theta$: Bans = peers that ever banned (of \NNPeerRice); First = month of the first peer ban (India's starts in month 2; -- = none); Short = shortage outside India over the whole run, thousand tonnes.}
 \label{tab:rice}
@@ -127,20 +132,20 @@ Stocks & $k$ & Bans & First & Short & Bans & First & Short & Bans & First & Shor
 \inputrows tables/rice_rows.tex
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\begin{figure}[!htbp]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\linewidth]{figures/bans_rice.png}
+\includegraphics[width=0.8\textwidth]{figures/bans_rice.png}
 \caption{Rice peers that ever banned, by $\theta$ and $k$, without stocks (left) and with USDA PSD stocks (right). Lines for $k$ = 1 and 2 coincide, and so do $k$ = 3 and 99 in most places; they are drawn slightly apart. Made by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
 \label{fig:bans}
-\end{figure}
+\end{figure*}
 
-\paragraph{Shortage.} The chain matters for shortage in the model. Without stocks, shortage outside India over the whole run ranged from \NRiceNoneMin{} thousand tonnes (no peer bans) to \NRiceNoneMax{} (all 8 ban at $\theta$ = 0.005 with $k$ = 1 or 2), about \NChainRatio{} times as much. With stocks it ranged from \NRicePsdMin{} to \NRicePsdMax{}. Figure~\ref{fig:short} shows shortage against the number of bans.
+\paragraph{Shortage} The chain matters for shortage in the model. Without stocks, shortage outside India over the whole run ranged from \NRiceNoneMin{} thousand tonnes (no peer bans) to \NRiceNoneMax{} (all 8 ban at $\theta$ = 0.005 with $k$ = 1 or 2), about \NChainRatio{} times as much. With stocks it ranged from \NRicePsdMin{} to \NRicePsdMax{}. Fig.~\ref{fig:short} shows shortage against the number of bans.
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/shortage_vs_bans.png}
+\includegraphics[width=\columnwidth]{figures/shortage_vs_bans.png}
 \caption{Rice: shortage outside India over the whole run against the number of peers that banned, all 24 rice runs (points with the same values overlap). Made by \texttt{make\_figures.py}.}
 \label{fig:short}
 \end{figure}
@@ -148,15 +153,17 @@ Stocks & $k$ & Bans & First & Short & Bans & First & Short & Bans & First & Shor
 \subsection{Stocks}
 H3 held in all 24 pairs: stocks never added a ban. But stocks stopped a chain in only one setting. At $\theta$ = 0.005 without stocks, three peers banned on their own; with stocks, two did. With $k$ = 3 that difference decided everything: 8 bans without stocks, 2 with. With $k$ = 1 or 2, two own-shortage bans were enough to start the chain whether or not stocks were there, so stocks did not stop it. H2 failed in all four runs at $\theta$ = 0.02: with $k$ = 1 or 2 all 8 peers banned, and with $k$ = 3 or 99 the two own-shortage bans were already more than the one ban H2 allowed.
 
-\subsection{Wheat: no chain}
+\subsection{Wheat: No Chain}
 In all 24 wheat runs no peer ever banned. Russia's cut was covered by the other exporters without making any peer short by even 0.5\% of its normal use in a month. Shortage outside Russia was the same in every wheat run: \NWheatNone{} thousand tonnes without stocks and \NWheatPsd{} with stocks. This is why H1's endpoint test fails for wheat: at $\theta$ = 0.005 and $k$ = 1, fewer than half the peers banned (none did).
 
 \section{Discussion}
+
+\subsection{Interpretation}
 Inside the model, rice behaves like a system with a threshold: below a certain sensitivity, nothing happens; above it, a couple of exporters run short, and if exporters copy each other easily the whole group bans. Wheat does not reach the threshold in any setting tried. One possible reason, which we have not traced, is that the rice peers are few and India is a large share of rice exports (\NIndShare\% in 2022 in this network), while Russia is a smaller share of wheat exports (\NRusShare\% in 2021) and the wheat peers are many and large.
 
 The place of the threshold (between 2\% and 5\% shortage) is set by the assumed ban rule and by network settings copied from crude oil. It is not an estimate of how real governments decide. The real India 2023 ban did not set off a wide chain of rice bans. In the model, no peer bans only at $\theta$ = 0.05; at $\theta$ = 0.005 or 0.02 at least two peers ban in every setting, and all eight do when $k$ is 1 or 2. That comparison was not pre-registered as a test, and it is not evidence for any setting.
 
-\section{Limitations}
+\subsection{Limitations}\label{sec:lim}
 \begin{itemize}\setlength\itemsep{2pt}
 \item \textbf{Unvalidated prototype; no real-event test here.} The plan did not compare the model with real ban chains (2007--08 rice, 2010--11 wheat, 2022), because the dates of real bans (IFPRI's tracker) are not in the repository.
 \item \textbf{Invented ban rule.} $\theta$, $k$, the 6-month length and the 50\% cut are assumptions. Real bans respond to prices, politics and stocks, none of which the rule uses (a stock-based trigger exists in the model but was not used).
@@ -166,16 +173,16 @@ The place of the threshold (between 2\% and 5\% shortage) is set by the assumed 
 \item \textbf{No uncertainty.} Runs are deterministic, so there are no $p$-values; the thresholds in the rules are judgement calls fixed before running.
 \end{itemize}
 
+\subsection{Future Work}
+Two things are left for later. Which peers banned on their own was not recorded; naming them would need a new, pre-registered run. The comparison of the model with real ban chains was left for later in the plan, because the real ban dates are not in the repository.
+
+\section{Conclusion}
+Inside one unvalidated prototype model, and by the pre-registered rules, the verdict on whether one export ban sets off others is \textbf{mixed}, and only just. In the rice case the model shows a sharp threshold between no peer bans and a chain in which every rice peer bans when imitation is easy; in the wheat case no peer ever banned. Stocks never increased the number of bans, but with easy imitation they did not stop the chain. The ban rule's numbers are invented, not measured, the model was not compared with any real ban chain, and nothing here is a real-world finding.
+
 \section*{AI-use statement}
 AI tools did most of the work recorded in this study, as logged in the project's AI-use logs (\path{research/questions/04-ban-domino/docs/ai-use-log.md} and \path{projects/agentcountry/docs/ai-use-log.md}). Claude (Anthropic, Opus 5.5) in Claude Code wrote most of the agentcountry simulator code, tests and documentation at the author's request, including model change 3 (new products) and model change 6 (export-only shocks and the ban rule). For this question, Claude, in an afternoon session on 20 December 2026, wrote the scenario file, the smoke plan and the main plan, \textbf{drafted the hypothesis and the analysis rules}, committed them before any run, ran the 48 runs, and wrote the analysis script, figure and results summary. \textbf{The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and plans approved and run, filtered the BACI file and uploaded the data. This paper, its figure script and its reference list were also written by Claude, in a later session on 20 December 2026, from the repository files; a separate pass recomputed every number from the raw output files (\texttt{NUMBERS\_CHECK.md}). \textbf{Pranav Atreya has not yet read this paper.} The project's own rules say that the student writes the paper and its citations; this draft must be read and revised by him before it is shared.
 
-\section*{Data licences}
-CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0 \citep{gaulier2010baci,baci202601}; the filtered file is committed. USDA FAS PSD Online is used under CC BY 4.0 \citep{usdapsd}; the raw file is committed. The source records are in \path{projects/agentcountry/data/raw/*/*.source.json}.
-
-\section*{Data and code availability}
-Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/04-ban-domino/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{4522f27}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Tables and figures in this paper are generated by \path{papers/04-ban-domino/make_figures.py}, which checks the CSV against its manifest.
-
-\bibliographystyle{plainnat}
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}

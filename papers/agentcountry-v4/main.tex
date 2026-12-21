@@ -1,66 +1,39 @@
-\documentclass[10pt]{article}
+\documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage{cite}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\usepackage{caption}
-\captionsetup{font=small}
-
-\title{When Does Supplier Switching Pass On Crude-Oil Shortages?\\
-\large A Simulation Study with an Unvalidated Prototype Network Model (agentcountry, version 4)}
-\author{Pranav Atreya, Atreya Labs}
-\date{December 2026}
 
 \begin{document}
+
+\title{When Does Supplier Switching Pass On Crude-Oil Shortages?\\
+{\LARGE A Simulation Study with an Unvalidated Prototype Network Model (agentcountry, version 4)}}
+
+\author{\IEEEauthorblockN{Pranav Atreya}
+\IEEEauthorblockA{Atreya Labs\\ New Jersey, USA}}
+
 \maketitle
 
 \begin{abstract}
 We report a pre-registered simulation experiment with agentcountry version~4, a prototype model of a 40-place crude-oil trade network in which one producer loses output and buyers move unfilled orders to other sellers. The model has not been validated against any real disruption, and every result below describes the behaviour of the model, not of real countries or markets. The hypothesis, drafted by an AI system and approved by the author for an overnight run, was that easier switching passes on more shortage per barrel of lost output when a disruption is large (50\% of a producer's output) than when it is small (10\%). Across 864 deterministic runs (trade years 2018, 2020 and 2022; two versions of the trade quantities; three seller-choice strengths; three placements of spare capacity), the predicted difference was positive in 136 of 162 comparisons for Saudi Arabia, Russia and the USA (84.0\%), which meets the pre-registered rule for ``supported''. The margin is narrow: the rule also required more than half positive within each subgroup, and the USA had exactly 28 of 54, the smallest number that passes. Saudi Arabia and Russia were positive in all 108 of their comparisons; the USA in 2018 in none of 18. The Middle East region, reported separately, was positive in 54 of 54. A pre-registered side test, which predicted that the sign of the comparison would not change when one fixed assumption was changed at a time, did not hold: 15 of 104 comparisons changed sign, 5 of them from positive to negative. We conclude only that, inside this model and with these assumed settings, the predicted pattern appears for two of three producers and is sensitive to assumptions about spare capacity, return to usual suppliers and home priority.
 \end{abstract}
 
+\begin{IEEEkeywords}
+agent-based simulation, crude-oil trade network, supply disruption, supplier switching, shortage propagation, pre-registration, model validation
+\end{IEEEkeywords}
+
 \section{Introduction}
 
 When a large oil producer suddenly loses output, its customers look for oil elsewhere. If total demand cannot fall quickly, switching cannot create oil: a buyer that moves its order either uses some other seller's spare output, or competes for oil that another buyer normally receives. In the second case the shortage is not removed but passed on. This paper asks, inside one simple model, when switching passes shortage on and how this depends on the size of the disruption.
 
-The question sits between two strands of work. Network studies of the international oil trade remove or weaken countries and follow how losses spread through trade links. \citet{wei2024resilience} simulate shocks and recovery on international oil trade networks, and \citet{kang2024cascading} study the potential for cascading failures in the international trade network. Work on food trade has asked who ends up short after a shock: \citet{distefano2018shock} model shock transmission in the international food trade network, \citet{fosch2026diversification} report that diversification of food trade partners increased inequalities in exposure to shock risks, and the Food Shock Cascade model \citep{puma_fsc} provides an open country-level model of how production shocks cascade through trade and stocks. For shipping, \citet{verschuur2025chokepoints} estimate systemic impacts of disruptions at maritime chokepoints. Our project notes (in the repository file \texttt{research/open-questions.md}) record that the oil-network study of \citet{wei2024resilience} does not model rerouting or other adaptive behaviour, and that \citet{verschuur2025chokepoints} assume rather than validate their loss parameters. Finally, a review of generative agent-based social simulation argues that validation is the central unsolved problem in that field \citep{larooij2025validation}. We take that warning seriously: the model used here has no validation at all, and we treat every number as a property of the model.
+\subsection{Related Work}
+The question sits between two strands of work. Network studies of the international oil trade remove or weaken countries and follow how losses spread through trade links. Wei et al.~\cite{wei2024resilience} simulate shocks and recovery on international oil trade networks, and Kang et al.~\cite{kang2024cascading} study the potential for cascading failures in the international trade network. Work on food trade has asked who ends up short after a shock: Distefano et al.~\cite{distefano2018shock} model shock transmission in the international food trade network, Fosch et al.~\cite{fosch2026diversification} report that diversification of food trade partners increased inequalities in exposure to shock risks, and the Food Shock Cascade model~\cite{puma_fsc} provides an open country-level model of how production shocks cascade through trade and stocks. For shipping, Verschuur et al.~\cite{verschuur2025chokepoints} estimate systemic impacts of disruptions at maritime chokepoints. Our project notes (in the repository file \texttt{research/open-questions.md}) record that the oil-network study of Wei et al.~\cite{wei2024resilience} does not model rerouting or other adaptive behaviour, and that Verschuur et al.~\cite{verschuur2025chokepoints} assume rather than validate their loss parameters. Finally, a review of generative agent-based social simulation argues that validation is the central unsolved problem in that field~\cite{larooij2025validation}. We take that warning seriously: the model used here has no validation at all, and we treat every number as a property of the model.
 
-The contribution is narrow. We state a hypothesis about the model before running it, fix the analysis rules in advance, run a full grid, report every subgroup (including those that disagree), and report a side test that does not support the robustness of the result. We make no claim about real oil markets.
-
-\section{Model and data}
-
-\subsection{Network and data}
-The network has 40 places (countries or regional groups). Trade between places is taken from CEPII BACI, product HS17 code 270900 (crude petroleum), in tonnes \citep{gaulier2010baci,baci202601}. Production is U.S.\ EIA crude oil including lease condensate \citep{eia2026intl}. Crude use is worked out as production plus imports minus exports. JODI-Oil data \citep{jodi2026oil} are used to grade how far each place's derived crude use can be trusted. Units in the model are thousand barrels a day and one step is one month.
-
-The main experiment uses two versions of the trade quantities. In \emph{reported}, BACI quantities are used as published; missing quantities count as zero and impossible ones stay in. In \emph{corrected}, quantities whose implied price is too low or too high, and missing ones, are replaced by trade value divided by a median price. Years 2018, 2020 and 2022 were chosen because both versions are usable in all of them.
-
-\subsection{What is data and what is assumed}
-Only the trade network, production and the JODI quality grades come from data. Everything about behaviour is assumed: spare capacity and where it sits, how fast and to whom buyers switch, how a short place rations between home use and exports, usable stocks, how far a trade route can grow above its normal flow, and repair time. These assumptions have no source; they are listed in the project README and in \texttt{simulation/js/oil-network.js}.
-
-\subsection{Model rules}
-Before the disruption every place's demand is met. Demand is fixed. In each step: (i) each place can produce and export up to its normal output plus its spare capacity, and the disrupted place loses the chosen share of output for 6 months, then recovers over 4 months; (ii) a place short of oil rations between home use and export orders, with a home-priority parameter (0 means home and exports are cut equally, 1 means home needs first; fixed at 0.5); (iii) every buyer of a seller receives the same fraction of its order; (iv) buyers move a share of their unfilled orders, the \emph{switching} parameter, to other sellers; (v) when usual suppliers have room again, buyers move back, closing a share of the gap each step (return rate, fixed at 0.3). A route can carry up to 3 times its normal flow. The model has no prices and no randomness: the same settings always give the same run.
-
-\paragraph{Seller choice.}
-The version~4 rule \texttt{sellerRule = "choice"} works as follows.
-A buyer places the amount $W = \text{switching} \times \sum(\text{ordered}-\text{delivered})$ across sellers in proportion to free room $\times$ reliability$^p$, never above a seller's free room, where reliability is the share of its orders the seller delivered that month. The exponent $p$ is the \emph{seller strength}. It changes who receives the moved orders, not how much is moved. There is no evidence for this formula or for any value of $p$; the experiment uses $p=3, 30, 300$.
-
-\paragraph{Spare capacity.}
-World spare capacity is fixed at 3\% of world production in each year. It is placed in one of three assumed ways: \emph{even} (by output everywhere), \emph{saudi} (70\% Saudi Arabia, 20\% other Middle East, 10\% everyone else by output), or \emph{middle\_east} (90\% shared across the Middle East by output, 10\% everyone else). These are alternative assumptions, not historical facts. The disrupted place cannot use its own spare while the disruption lasts (\texttt{targetSpare = 0}), and stocks are set to zero.
-
-\paragraph{Places with unreliable data.}
-All places stay in the network. Turkey and Taiwan, and any place graded ``poor'' in a given year, are left out of place-level outcomes, including the outcome used here. In the years used, these were Canada (2018), the Caribbean (2020), and the Caribbean, Oceania, West Africa and South Africa (2022), besides Turkey and Taiwan. The Middle East region cannot be checked against JODI in any year.
-
-\subsection{Outcome}
-Each disruption is run with and without switching. The outcome $y$ (\texttt{passedOnPerLostBarrel}) is the extra shortage at other, reliably measured places caused by switching (summed over places and steps, counting only places that are worse off), divided by the output the disrupted place lost. We also record \texttt{spareCoverage}, the usable spare capacity divided by the lost output.
-
-\section{Experiment design}
-
-\subsection{Pre-registered hypothesis}
+\subsection{Question and Pre-registered Hypothesis}
 The hypothesis in \texttt{experiments/main\_v4.json}, quoted verbatim:
 
 \begin{quote}
@@ -69,10 +42,40 @@ The hypothesis in \texttt{experiments/main\_v4.json}, quoted verbatim:
 
 \noindent The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya for an overnight run. Pranav decided beforehand that AI-drafted plans could be approved and run overnight; the project records do not show that he had read or checked the exact wording before the run, and the AI-use log still lists his check of the hypothesis as a field to be filled in. The plan also records that the AI that drafted it had already seen 2019 results from the model; 2019 was left out of the grid for that reason, but full independence cannot be shown.
 
-\subsection{Grid}
+A side test (Section~\ref{sec:side}) was pre-registered with its own hypothesis, also drafted by AI (Claude) and approved by Pranav Atreya for an overnight run, quoted verbatim: ``The comparison described in main\_v4.json keeps the same sign when one fixed assumption is changed at a time.''
+
+The contribution is narrow. We state a hypothesis about the model before running it, fix the analysis rules in advance, run a full grid, report every subgroup (including those that disagree), and report a side test that does not support the robustness of the result. We make no claim about real oil markets.
+
+\section{Methods}
+
+\subsection{Network and Data}
+The network has 40 places (countries or regional groups). Trade between places is taken from CEPII BACI, product HS17 code 270900 (crude petroleum), in tonnes~\cite{gaulier2010baci,baci202601}. Production is U.S.\ EIA crude oil including lease condensate~\cite{eia2026intl}. Crude use is worked out as production plus imports minus exports. JODI-Oil data~\cite{jodi2026oil} are used to grade how far each place's derived crude use can be trusted. Units in the model are thousand barrels a day and one step is one month.
+
+The main experiment uses two versions of the trade quantities. In \emph{reported}, BACI quantities are used as published; missing quantities count as zero and impossible ones stay in. In \emph{corrected}, quantities whose implied price is too low or too high, and missing ones, are replaced by trade value divided by a median price. Years 2018, 2020 and 2022 were chosen because both versions are usable in all of them.
+
+\subsection{What Is Data and What Is Assumed}
+Only the trade network, production and the JODI quality grades come from data. Everything about behaviour is assumed: spare capacity and where it sits, how fast and to whom buyers switch, how a short place rations between home use and exports, usable stocks, how far a trade route can grow above its normal flow, and repair time. These assumptions have no source; they are listed in the project README and in \texttt{simulation/js/oil-network.js}.
+
+\subsection{Model Rules}
+Before the disruption every place's demand is met. Demand is fixed. In each step: (i) each place can produce and export up to its normal output plus its spare capacity, and the disrupted place loses the chosen share of output for 6 months, then recovers over 4 months; (ii) a place short of oil rations between home use and export orders, with a home-priority parameter (0 means home and exports are cut equally, 1 means home needs first; fixed at 0.5); (iii) every buyer of a seller receives the same fraction of its order; (iv) buyers move a share of their unfilled orders, the \emph{switching} parameter, to other sellers; (v) when usual suppliers have room again, buyers move back, closing a share of the gap each step (return rate, fixed at 0.3). A route can carry up to 3 times its normal flow. The model has no prices and no randomness: the same settings always give the same run.
+
+\paragraph{Seller choice}
+The version~4 rule \texttt{sellerRule = "choice"} works as follows.
+A buyer places the amount $W = \text{switching} \times \sum(\text{ordered}-\text{delivered})$ across sellers in proportion to free room $\times$ reliability$^p$, never above a seller's free room, where reliability is the share of its orders the seller delivered that month. The exponent $p$ is the \emph{seller strength}. It changes who receives the moved orders, not how much is moved. There is no evidence for this formula or for any value of $p$; the experiment uses $p=3, 30, 300$.
+
+\paragraph{Spare capacity}
+World spare capacity is fixed at 3\% of world production in each year. It is placed in one of three assumed ways: \emph{even} (by output everywhere), \emph{saudi} (70\% Saudi Arabia, 20\% other Middle East, 10\% everyone else by output), or \emph{middle\_east} (90\% shared across the Middle East by output, 10\% everyone else). These are alternative assumptions, not historical facts. The disrupted place cannot use its own spare while the disruption lasts (\texttt{targetSpare = 0}), and stocks are set to zero.
+
+\paragraph{Places with unreliable data}
+All places stay in the network. Turkey and Taiwan, and any place graded ``poor'' in a given year, are left out of place-level outcomes, including the outcome used here. In the years used, these were Canada (2018), the Caribbean (2020), and the Caribbean, Oceania, West Africa and South Africa (2022), besides Turkey and Taiwan. The Middle East region cannot be checked against JODI in any year.
+
+\subsection{Outcome}
+Each disruption is run with and without switching. The outcome $y$ (\texttt{passedOnPerLostBarrel}) is the extra shortage at other, reliably measured places caused by switching (summed over places and steps, counting only places that are worse off), divided by the output the disrupted place lost. We also record \texttt{spareCoverage}, the usable spare capacity divided by the lost output.
+
+\subsection{Experiment Design}
 The main grid crosses data version (reported, corrected), year (2018, 2020, 2022), disrupted place (Saudi Arabia, Russia, USA, Middle East region), seller strength (3, 30, 300), spare placement (even, saudi, middle\_east), loss (10\%, 50\%) and switching (20\%, 80\%): 864 runs. Fixed: 30 steps, disruption 6 months, repair 4, home priority 0.5, return rate 0.3, spare 3\%, spare residual 10\%, \texttt{targetSpare} 0, stocks 0.
 
-\subsection{Pre-registered analysis rules}
+\subsection{Pre-registered Analysis Rules}
 The rules in the plan's \texttt{analysis} list, quoted verbatim:
 \begin{enumerate}\itemsep0pt
 \item ``Outcome y = passedOnPerLostBarrel: extra shortage at other places because of switching, divided by the output lost. Unreliable places are left out.''
@@ -85,22 +88,29 @@ The rules in the plan's \texttt{analysis} list, quoted verbatim:
 \end{enumerate}
 We write $D = E_{50} - E_{10}$ for one comparison. Following rule 3, $D > 0.001$ is positive, $D < -0.001$ negative, and $|D| \le 0.001$ ``no difference'', which counts as not positive.
 
-\subsection{Side test}
-The side test (\texttt{experiments/sensitivity\_v4.json}) fixes corrected data, strength 30 and the saudi placement, uses years 2018 and 2022 and all four disrupted places, and changes one fixed assumption at a time: \texttt{targetSpare} 1; \texttt{stockDays} 10; \texttt{spareShare} 0.01 and 0.05; \texttt{spareResidual} 0 and 0.2; \texttt{homePriority} 0 and 1; \texttt{returnRate} 0.1 and 0.6; \texttt{duration} 12; \texttt{routeGrowth} 2 and 5. That is 13 changes $\times$ 8 cells = 104 comparisons (416 runs). Its hypothesis, also drafted by AI (Claude) and approved by Pranav Atreya for an overnight run, quoted verbatim: ``The comparison described in main\_v4.json keeps the same sign when one fixed assumption is changed at a time.'' Its rule: ``Compute the same comparison as main\_v4.json for every changed assumption and list each sign change. This side test cannot rescue or replace the main result.''
+\subsection{Side Test}\label{sec:side}
+The side test (\texttt{experiments/sensitivity\_v4.json}) fixes corrected data, strength 30 and the saudi placement, uses years 2018 and 2022 and all four disrupted places, and changes one fixed assumption at a time: \texttt{targetSpare} 1; \texttt{stockDays} 10; \texttt{spareShare} 0.01 and 0.05; \texttt{spareResidual} 0 and 0.2; \texttt{homePriority} 0 and 1; \texttt{returnRate} 0.1 and 0.6; \texttt{duration} 12; \texttt{routeGrowth} 2 and 5. That is 13 changes $\times$ 8 cells = 104 comparisons (416 runs). Its hypothesis is quoted in Section~I. Its rule, quoted verbatim: ``Compute the same comparison as main\_v4.json for every changed assumption and list each sign change. This side test cannot rescue or replace the main result.''
+
+\subsection{Validation Approach}
+The model has never been compared with a real oil disruption. The lab's own rules require a test against one real past event before any claim about the world; that test has not been run, so this paper makes no real-world claim. What was checked is the analysis: all counts and values below were recomputed from the run-level CSV files by \texttt{make\_tables.py} in the paper folder, which also checks them against the project's \texttt{summary.json}; both agree. The side test (Section~\ref{sec:side}) probes how far the main comparison depends on the fixed assumptions.
+
+\subsection{Code and Data Availability}
+{\sloppy
+Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (private at the time of writing, 20 December 2026). Runs were made with model code at commit \nolinkurl{31a4f61df9b492945a95ef472e6ff20ac4b34afd} (Node.js v22.23.5). The lab code fingerprint for both results is \nolinkurl{2dce47f1a5bbf6d39e193e4655fee260ca120c76d18d1b85b97ee77325ab95dc}. SHA-256 of the outputs: \texttt{main\_v4.csv} \nolinkurl{4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7}; \texttt{sensitivity\_v4.csv} \nolinkurl{d90b8f09db9bc23c90062d1be590ceb91fb2bb41893170eeba7788b89bd40ed5}. SHA-256 fingerprints of each model file are in \nolinkurl{experiments/output/main_v4.manifest.json} and \nolinkurl{sensitivity_v4.manifest.json}. To reproduce, from the repository root: \nolinkurl{node lab/run.js agentcountry/main_v4 agentcountry/sensitivity_v4 --workers 2}; then \nolinkurl{python3 papers/agentcountry-v4/make_tables.py}. Raw BACI, EIA and JODI files are not in the repository because of their size and terms; their URLs and checksums are in \nolinkurl{projects/agentcountry/data/raw/**/*.source.json}.
+
+}
 
 \section{Results}
 
-All counts and values below were recomputed from the run-level CSV files by \texttt{make\_tables.py} in the paper folder, which also checks them against the project's \texttt{summary.json}; both agree.
-
-\subsection{Main test: supported by the pre-registered rule, with a narrow margin}
+\subsection{Main Test: Supported by the Pre-registered Rule, with a Narrow Margin}
 Of the 162 comparisons for Saudi Arabia, Russia and the USA, $D$ was positive in 136 (84.0\%), ``no difference'' in 14 and negative in 12 (Table~\ref{tab:main}). The mean effect of switching was $E = +0.0007$ at a 10\% loss and $E = +0.0342$ at a 50\% loss; the median $D$ was $+0.0356$. Every disrupted place, strength, placement, year and data version had more than half of its comparisons positive. Both parts of the rule are met, so by the pre-registered rule the main test is \textbf{supported}.
 
 The margin is small. The 80\% threshold required 130 positive comparisons; there were 136. The tightest subgroup was the USA, with 28 of 54 positive, where ``more than half'' requires at least 28. Had one more USA comparison not been positive, the verdict would have been ``mixed''. A verdict this close to a threshold chosen in advance should be read with care.
 
 \input{tables/main_breakdown.tex}
 
-\subsection{Where the hypothesis did not fit}
-As rule 7 requires, we list every subgroup that fits poorly (Figure~\ref{fig:D}, Tables~\ref{tab:main} and~\ref{tab:usa}):
+\subsection{Where the Hypothesis Did Not Fit}
+As rule 7 requires, we list every subgroup that fits poorly (Fig.~\ref{fig:D}, Tables~\ref{tab:main} and~\ref{tab:usa}):
 \begin{itemize}\itemsep0pt
 \item \textbf{USA in 2018:} 0 of 18 positive (12 no difference, 6 negative). In every 2018 USA case $D$ is close to zero.
 \item \textbf{USA at seller strength 3:} 6 of 18 positive, 10 negative. Ten of the 12 negative comparisons in the whole main test are here.
@@ -112,70 +122,75 @@ Saudi Arabia and Russia were positive in all 108 of their comparisons, in every 
 
 \input{tables/usa.tex}
 
-\paragraph{Spare coverage (description only).}
+\paragraph{Spare coverage (description only)}
 In the main test, usable spare capacity averaged 1.87 times the lost output at a 10\% loss and 0.37 times at a 50\% loss. Large disruptions therefore could not be covered by spare capacity, which is consistent with the reasoning in the hypothesis. However, the USA had similar mean coverage to Russia (1.97 and 0.39 against 2.20 and 0.44) and behaved very differently, so spare coverage alone does not explain where the pattern appears. We did not investigate the reason; that would need a separately planned analysis.
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/D_by_target_and_strength.png}
+\includegraphics[width=0.85\textwidth]{figures/D_by_target_and_strength.png}
 \caption{$D = E_{50}-E_{10}$ for every comparison, by disrupted place, seller strength and spare placement. The grey band is $|D|\le 0.001$ (no difference). Figure produced by the project's \texttt{analyze.py} from \texttt{main\_v4.csv}.}
 \label{fig:D}
-\end{figure}
+\end{figure*}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/E_vs_severity.png}
 \caption{Effect of switching $E$ at a 10\% and a 50\% loss. A line rising from left to right means $D>0$. Produced by \texttt{analyze.py} from \texttt{main\_v4.csv}.}
 \label{fig:E}
-\end{figure}
+\end{figure*}
 
-\subsection{Middle East region (reported separately)}
+\subsection{Middle East Region (Reported Separately)}
 For the Middle East region, $D$ was positive in all 54 comparisons (Table~\ref{tab:meast}); the smallest $D$ was $+0.0052$ and the median $+0.0454$. Mean spare coverage was 1.00 at a 10\% loss and 0.20 at a 50\% loss. Applying the same rule, this part is also supported, but because the region's data cannot be checked against JODI it carries less weight than the main test.
 
 \input{tables/meast_breakdown.tex}
 
-\subsection{Side test: its hypothesis does not hold}
-In the unchanged case, $D$ was positive in 7 of the 8 cells; the USA in 2018 was ``no difference'' ($D=-0.0007$). Of the 104 comparisons with one changed assumption, \textbf{15 changed sign} relative to the unchanged case (Table~\ref{tab:sens}, Figure~\ref{fig:sens}). Five of them flipped from positive to negative: \texttt{spareShare} 0.01 (Saudi Arabia 2022), \texttt{spareShare} 0.05 (Russia 2018 and Russia 2022), \texttt{homePriority} 0 (USA 2022) and \texttt{returnRate} 0.1 (Saudi Arabia 2022). The other ten moved into or out of the ``no difference'' band; seven of the 15 changes are in the USA 2018 cell, whose unchanged value already lies inside that band. The amount of spare capacity (\texttt{spareShare}) produced the most changes (6, including the largest flip, Russia 2018 at 5\%: from $+0.0355$ to $-0.0181$). Only four changes produced no sign change: \texttt{homePriority} 1, \texttt{returnRate} 0.6, and \texttt{routeGrowth} 2 and 5. By its own wording (``keeps the same sign''), the side test's hypothesis is \textbf{not supported}: the sign changed in at least one cell for 9 of the 13 changed assumptions. As pre-registered, this result neither rescues nor replaces the main result, but it shows that the main result depends on fixed assumptions that have no source.
+\subsection{Side Test: Its Hypothesis Does Not Hold}
+In the unchanged case, $D$ was positive in 7 of the 8 cells; the USA in 2018 was ``no difference'' ($D=-0.0007$). Of the 104 comparisons with one changed assumption, \textbf{15 changed sign} relative to the unchanged case (Table~\ref{tab:sens}, Fig.~\ref{fig:sens}). Five of them flipped from positive to negative: \texttt{spareShare} 0.01 (Saudi Arabia 2022), \texttt{spareShare} 0.05 (Russia 2018 and Russia 2022), \texttt{homePriority} 0 (USA 2022) and \texttt{returnRate} 0.1 (Saudi Arabia 2022). The other ten moved into or out of the ``no difference'' band; seven of the 15 changes are in the USA 2018 cell, whose unchanged value already lies inside that band. The amount of spare capacity (\texttt{spareShare}) produced the most changes (6, including the largest flip, Russia 2018 at 5\%: from $+0.0355$ to $-0.0181$). Only four changes produced no sign change: \texttt{homePriority} 1, \texttt{returnRate} 0.6, and \texttt{routeGrowth} 2 and 5. By its own wording (``keeps the same sign''), the side test's hypothesis is \textbf{not supported}: the sign changed in at least one cell for 9 of the 13 changed assumptions. As pre-registered, this result neither rescues nor replaces the main result, but it shows that the main result depends on fixed assumptions that have no source.
 
 \input{tables/sensitivity.tex}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/sensitivity_signs.png}
+\includegraphics[width=0.8\textwidth]{figures/sensitivity_signs.png}
 \caption{Side test: sign of $D$ for each changed assumption and cell. A black frame marks a sign change compared with the unchanged row. Produced by \texttt{analyze.py} from \texttt{sensitivity\_v4.csv}.}
 \label{fig:sens}
-\end{figure}
+\end{figure*}
 
-\section{Limitations}
+\section{Discussion}
+
+\subsection{Interpretation}
+By the pre-registered rule the main test is supported, but one USA comparison away from ``mixed''. The pattern the hypothesis predicts is clear for Saudi Arabia, Russia and the Middle East region and weak or absent for the USA, especially in 2018 and at seller strength 3. Spare coverage falls sharply from a 10\% to a 50\% loss, which is consistent with the reasoning in the hypothesis, but it does not explain why the USA behaves differently from Russia. The side test shows that the sign of the comparison depends on fixed assumptions that have no source, above all the amount of spare capacity. All of this describes the model, not real oil markets.
+
+\subsection{Limitations}
 \begin{itemize}\itemsep1pt
 \item \textbf{Unvalidated prototype.} The model has never been compared with a real oil disruption. The lab's own rules require a test against one real past event before any claim about the world; that test has not been run. Nothing here is a real-world finding.
 \item \textbf{Assumed behaviour.} Spare capacity and its placement, the seller-choice rule and its strength, rationing between home and exports, return to usual suppliers, usable stocks, route limits and repair time are assumptions without sources. The side test shows that changing several of them, one at a time, changes the sign of the comparison.
-\item \textbf{Data problems listed in the project README.} (i) Some BACI quantities are impossible; in the corrected version they are replaced by a fixed price rule, and each replacement is listed in \texttt{data/oil/replaced\_quantities.csv}. (ii) BACI gives yearly trade, so every month of a year looks the same. (iii) Trade by sanctioned exporters can be missing or recorded under another country. (iv) Crude use is graded good for places that make up only 66\% to 78\% of world use, depending on the year; places graded poor in a year are left out of place-level conclusions for that year, and Turkey and Taiwan always are. In addition, the Middle East region cannot be checked against JODI in any year.
+\item \textbf{Data problems listed in the project README.} (i) Some BACI quantities are impossible; in the corrected version they are replaced by a fixed price rule, and each replacement is listed in \nolinkurl{data/oil/replaced_quantities.csv}. (ii) BACI gives yearly trade, so every month of a year looks the same. (iii) Trade by sanctioned exporters can be missing or recorded under another country. (iv) Crude use is graded good for places that make up only 66\% to 78\% of world use, depending on the year; places graded poor in a year are left out of place-level conclusions for that year, and Turkey and Taiwan always are. In addition, the Middle East region cannot be checked against JODI in any year.
 \item \textbf{No validation against a real event yet}, as above; the switching behaviour in particular has not been compared with any observed episode.
 \item \textbf{Deterministic runs, so no p-values.} The model has no randomness, and the runs are not independent samples: neighbouring years share most of their trade, and the two data versions share most of their numbers. Counting comparisons is a description, not a statistical test.
 \item \textbf{Threshold sensitivity.} The plan calls the 80\% and 0.001 thresholds judgement calls fixed before running; the ``more than half'' rule was also fixed in advance. The main verdict is one USA comparison away from ``mixed''. The rule checks each grouping separately, never combinations, so a cell such as the USA in 2018 (0 of 18 positive) does not affect the verdict.
 \item \textbf{Two points only.} Switching was run at 20\% and 80\%, and losses at 10\% and 50\%. Nothing can be said about the shape in between.
 \item \textbf{The side test is one-at-a-time around one centre} (corrected data, strength 30, saudi placement). It cannot show how assumptions act together or what happens around other centres.
 \item \textbf{All-or-nothing own spare.} With \texttt{targetSpare} 0, even a small loss locks away all of the disrupted place's spare capacity until recovery, which matters most in the 10\% runs.
-\item \textbf{AI involvement.} The same kind of AI system that wrote most of the model also drafted the hypothesis, ran the plans, wrote the analysis and drafted this paper (see below).
+\item \textbf{AI involvement.} The same kind of AI system that wrote most of the model also drafted the hypothesis, ran the plans, wrote the analysis and drafted this paper (see the AI-use statement).
 \item \textbf{Bookkeeping flag.} The manifest of \texttt{main\_v4.csv} records \texttt{uncommitted\_changes: true}. The project's results report explains this as a false alarm: the runner's path pattern \nolinkurl{experiments/*.json} also matched the side test's manifest in \nolinkurl{experiments/output/}, written moments earlier, and the model code and plans were identical to commit \texttt{31a4f61}. The side test's manifest records \texttt{false}.
 \end{itemize}
 
+\subsection{Future Work}
+Each of the following was left open above. The test against one real past event that the lab's rules require has not been run. The reason the USA behaves differently from Russia despite similar spare coverage would need a separately planned analysis. Switching and losses were run at two points each, so the shape in between is unknown, and the side test does not show how assumptions act together or around other centres.
+
+\section{Conclusion}
+In a pre-registered grid of 864 deterministic runs, the predicted difference was positive in 136 of 162 comparisons (84.0\%), which meets the pre-registered rule for ``supported'' with a margin of one USA comparison. The pre-registered side test did not hold: 15 of 104 comparisons changed sign. We conclude only that, inside this model and with these assumed settings, the predicted pattern appears for two of three producers and is sensitive to assumptions about spare capacity, return to usual suppliers and home priority. We make no claim about real oil markets.
+
 \section*{AI-use statement}
-AI tools did most of the technical work in this project, and we state this plainly. According to the project's AI-use log (\texttt{projects/agentcountry/docs/ai-use-log.md}):
+AI tools did most of the technical work in this project, and we state this plainly. According to the project's AI-use log (\nolinkurl{projects/agentcountry/docs/ai-use-log.md}):
 \begin{itemize}\itemsep1pt
 \item \textbf{AI (Claude, Anthropic, Opus 5.5, in Claude Code)} wrote all the simulator code, the 40-place network builder, the version~4 model changes (including the \texttt{choice} seller rule, the spare-capacity scenarios, the data versions and the stricter experiment runner), their tests and documents, and chose the starting settings, the strengths 3, 30 and 300, and the 70/30 split of spare capacity between Saudi Arabia and the rest of the Middle East (now 70/20, with the 10\% residual for everyone else that Claude also wrote, at Pranav's direction). Earlier, GitHub Copilot wrote the BACI crude-oil data scripts. Claude drafted the hypothesis and analysis rules of both plans at Pranav's request, after having read 2019 results. In an overnight run on 20 December 2026, Claude set both plans to approved and added the AI-drafted label, ran both plans (864 and 416 runs), wrote the analysis script \texttt{analyze.py}, and produced the tables, figures and results report. Claude also drafted this paper, wrote \texttt{make\_tables.py}, and checked the references.
 \item \textbf{Pranav Atreya} chose the project's direction and specified the cascade concept, the controls, the results panel and the integrity rules; set the 17 standalone countries and the geographic rules; ordered the version~4 fixes and set their conditions (three spare scenarios, keeping both datasets, waiting for approval); decided that seller strength should affect only the choice of seller, that the spare scenarios have a small residual, how places with poor data are treated, and that the grid should be shrunk; asked for the hypothesis to be drafted; and decided beforehand that the two AI-drafted plans could be approved and run overnight. The log leaves open what he checked in the results and whether he accepts them.
 \end{itemize}
 This paper is a draft written by AI. It has not yet been read or edited by Pranav, who is responsible for checking that it says what he believes before it is shared.
 
-\section*{Data and code availability}
-{\sloppy
-Code, plans, outputs and this paper are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (private at the time of writing, 20 December 2026). Runs were made with model code at commit \nolinkurl{31a4f61df9b492945a95ef472e6ff20ac4b34afd} (Node.js v22.23.5). The lab code fingerprint for both results is \nolinkurl{2dce47f1a5bbf6d39e193e4655fee260ca120c76d18d1b85b97ee77325ab95dc}. SHA-256 of the outputs: \texttt{main\_v4.csv} \nolinkurl{4d798024f8916edc739cae77a8948f2e064b5d1be1a91f2b1398269876494fd7}; \texttt{sensitivity\_v4.csv} \nolinkurl{d90b8f09db9bc23c90062d1be590ceb91fb2bb41893170eeba7788b89bd40ed5}. SHA-256 fingerprints of each model file are in \texttt{experiments/output/main\_v4.manifest.json} and \texttt{sensitivity\_v4.manifest.json}. To reproduce, from the repository root: \nolinkurl{node lab/run.js agentcountry/main_v4 agentcountry/sensitivity_v4 --workers 2}; then \nolinkurl{python3 papers/agentcountry-v4/make_tables.py}. Raw BACI, EIA and JODI files are not in the repository because of their size and terms; their URLs and checksums are in \texttt{projects/agentcountry/data/raw/**/*.source.json}.
-
-}
-
-\bibliographystyle{plainnat}
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}

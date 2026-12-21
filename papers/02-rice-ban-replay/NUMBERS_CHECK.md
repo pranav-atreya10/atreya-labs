@@ -24,3 +24,5 @@ Last result: **0 mismatches, 0 unchecked prose numbers** (`python3 papers/02-ric
 - The FSC quote ("not an empirically settled winner") refers to its preferred mode for flood runs; the paper uses it as "its preferred one". Pranav should decide if that is fair.
 - "First comparison of agentcountry with a real rice event": true by the repository history; 05's LNG check ran the same afternoon.
 - The checker was written by the same AI session as the paper (see above). A truly independent reviewer (Pranav or another session) should still read it.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 mismatches, 0 unchecked prose numbers (exits 0; 263 checks). check_numbers.py unchanged.

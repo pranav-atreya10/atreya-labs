@@ -100,3 +100,5 @@ After the fixes, `latexmk -pdf main.tex` compiles without errors and without und
 
 ## Not done, because it is outside this task's scope
 The task limited changes to `papers/agentcountry-v4/`. So this session added no row to `projects/agentcountry/docs/ai-use-log.md` and no node to the lab graph, which AGENTS.md would otherwise ask for. The human may want to add both.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 192 checks, 0 failed (0 mismatches). Only parsing adapted: the author-line check now matches the IEEE author block (name, then affiliation Atreya Labs); make_tables.py now writes the three wide tables as table* and sets tabcolsep for the USA table, values unchanged.

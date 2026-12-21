@@ -40,3 +40,5 @@ Recompiled with `latexmk -pdf`: no errors, no undefined references or citations,
 - The half-closure "explanation" (capacity headroom of 3×) is post hoc and untested; the paper says so. The mixed strait verdict therefore rests on a model definition of "half closed", as the paper says.
 - `blockedHormuz` counts the reopening months as flow × (4/5 + 3/5 + 2/5 + 1/5) = 2 extra months of closure, not 1.5; this is the model's `shockAt` timing rule and is consistent with the plan, but readers may assume a different sum.
 - Test C compares r values with different denominators; the paper discloses this.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: output identical to the run before the reformat (the script reads only the raw run outputs, not main.tex), 0 mismatches. check_numbers.py unchanged.

@@ -21,3 +21,5 @@ Last result: **0 mismatches, 0 unchecked prose numbers** (`python3 papers/08-now
 - "Brazil (mostly niobium)" comes from the question's notes, not from a checked source.
 - `RESULTS.md` says USGS gives China 99% "in 2024"; the USGS page states 99% in its 2024 discussion without a year in that sentence, so the paper does not attach a year.
 - Figures inspected by eye only. Same-author caveat as in the other papers.
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 0 mismatches, 0 unchecked prose numbers (168 checks, exit 0).

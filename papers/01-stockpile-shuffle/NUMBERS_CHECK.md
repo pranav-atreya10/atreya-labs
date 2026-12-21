@@ -50,3 +50,5 @@ Recompiled with `latexmk -pdf`: no errors, no undefined references or citations,
 - Excluded places (CAN in 2018, TUR every year) still release and their releases count in R, which lowers e slightly; the paper discloses this in Limitations.
 - The x-axis labels in Figure 2 are sorted as text (12m before 3m); not wrong, but easy to misread.
 - The question's `docs/ai-use-log.md` has no row for the paper-writing session; the AI-use statement says the paper was written in the same overnight run. Not changed (outside this folder).
+
+Reformatted to IEEE/IMRaD on 2026-12-21; check re-run: 167 checks pass, 0 number mismatches; 3 checks fail exactly as before the reformat ("file unchanged in worktree" for experiment.js, model.js and metrics.js: the model code changed in later commits, e.g. model change 3; the manifest and paper fingerprints still match commit adb4a15). Only parsing adapted: the author-line check now matches the IEEE author block.
