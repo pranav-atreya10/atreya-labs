@@ -1,6 +1,6 @@
 // Generated from graph.json by `node lab/graph/graph.js render`. Do not edit.
 window.LAB_GRAPH = {
- "generated": "2026-12-20T18:48:20.457Z",
+ "generated": "2026-12-21T12:03:22.609Z",
  "types": {
   "project": "A research project: one folder in projects/",
   "research_question": "A question the lab wants to answer",
@@ -3755,6 +3755,20 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
+    "papers/02-rice-ban-replay/main.tex",
+    "papers/02-rice-ban-replay/main.pdf",
+    "papers/02-rice-ban-replay/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-02-rice-ban-replay",
+   "type": "decision",
+   "title": "Publish paper draft: 02 Rice Ban Replay",
+   "summary": "AI-drafted paper (papers/02-rice-ban-replay/), every number rechecked by a script from the raw outputs; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-21"
+  },
+  {
+   "status": "open",
+   "paths": [
     "papers/03-clock-runs-out/main.tex",
     "papers/03-clock-runs-out/main.pdf",
     "papers/03-clock-runs-out/NUMBERS_CHECK.md"
@@ -3765,6 +3779,34 @@ window.LAB_GRAPH = {
    "summary": "AI-drafted paper (papers/03-clock-runs-out/), numbers checked by a separate AI session; Pranav to read, edit and decide whether and where to post",
    "project": "agentcountry",
    "last_updated": "2026-12-20"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "papers/04-ban-domino/main.tex",
+    "papers/04-ban-domino/main.pdf",
+    "papers/04-ban-domino/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-04-ban-domino",
+   "type": "decision",
+   "title": "Publish paper draft: 04 Ban Domino",
+   "summary": "AI-drafted paper (papers/04-ban-domino/), every number rechecked by a script from the raw outputs; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-21"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "papers/05-gas-grab/main.tex",
+    "papers/05-gas-grab/main.pdf",
+    "papers/05-gas-grab/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-05-gas-grab",
+   "type": "decision",
+   "title": "Publish paper draft: 05 Gas Grab",
+   "summary": "AI-drafted paper (papers/05-gas-grab/), every number rechecked by a script from the raw outputs; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-21"
   },
   {
    "status": "open",
@@ -3797,6 +3839,34 @@ window.LAB_GRAPH = {
   {
    "status": "open",
    "paths": [
+    "papers/08-nowhere-to-switch-test/main.tex",
+    "papers/08-nowhere-to-switch-test/main.pdf",
+    "papers/08-nowhere-to-switch-test/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-08-nowhere-to-switch-test",
+   "type": "decision",
+   "title": "Publish paper draft: 08 Nowhere to Switch (HS 811292, not gallium)",
+   "summary": "AI-drafted paper (papers/08-nowhere-to-switch-test/), every number rechecked by a script from the raw outputs; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-21"
+  },
+  {
+   "status": "open",
+   "paths": [
+    "papers/10-fertilizer-ripple/main.tex",
+    "papers/10-fertilizer-ripple/main.pdf",
+    "papers/10-fertilizer-ripple/NUMBERS_CHECK.md"
+   ],
+   "id": "decision:agentcountry:publish-paper-10-fertilizer-ripple",
+   "type": "decision",
+   "title": "Publish paper draft: 10 Fertilizer Ripple (urea part only)",
+   "summary": "AI-drafted paper (papers/10-fertilizer-ripple/), every number rechecked by a script from the raw outputs; Pranav to read, edit and decide whether and where to post",
+   "project": "agentcountry",
+   "last_updated": "2026-12-21"
+  },
+  {
+   "status": "open",
+   "paths": [
     "papers/agentcountry-v4/main.tex",
     "papers/agentcountry-v4/main.pdf",
     "papers/agentcountry-v4/NUMBERS_CHECK.md"
@@ -3819,6 +3889,19 @@ window.LAB_GRAPH = {
    "paths": [
     "projects/agentcountry/simulation/README.md"
    ]
+  },
+  {
+   "status": "open",
+   "paths": [
+    "scripts/sync-papers.sh",
+    "papers/all/README.md",
+    "lab/tests/papers.test.js"
+   ],
+   "id": "decision:lab:paper-copies",
+   "type": "decision",
+   "title": "Paper PDFs: one source, synced copies",
+   "summary": "papers/<name>/main.pdf is the source; scripts/sync-papers.sh copies it to papers/all/ and to each folder as paper.pdf; lab/tests/papers.test.js checks they match",
+   "last_updated": "2026-12-21"
   },
   {
    "status": "accepted",
@@ -4601,6 +4684,11 @@ window.LAB_GRAPH = {
    "to": "result:agentcountry:01-stockpile-shuffle.main"
   },
   {
+   "from": "decision:agentcountry:publish-paper-02-rice-ban-replay",
+   "type": "about",
+   "to": "result:agentcountry:02-rice-ban-replay.main"
+  },
+  {
    "from": "decision:agentcountry:publish-paper-03-clock-runs-out",
    "type": "about",
    "to": "result:agentcountry:03-clock-runs-out.main"
@@ -4611,6 +4699,16 @@ window.LAB_GRAPH = {
    "to": "result:agentcountry:03-clock-runs-out.main_strait"
   },
   {
+   "from": "decision:agentcountry:publish-paper-04-ban-domino",
+   "type": "about",
+   "to": "result:agentcountry:04-ban-domino.main"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-05-gas-grab",
+   "type": "about",
+   "to": "result:agentcountry:05-gas-grab.main"
+  },
+  {
    "from": "decision:agentcountry:publish-paper-06-double-squeeze",
    "type": "about",
    "to": "result:agentcountry:06-double-squeeze.main"
@@ -4619,6 +4717,16 @@ window.LAB_GRAPH = {
    "from": "decision:agentcountry:publish-paper-07-bloc-split",
    "type": "about",
    "to": "result:agentcountry:07-bloc-split.main"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-08-nowhere-to-switch-test",
+   "type": "about",
+   "to": "result:agentcountry:08-nowhere-to-switch-test.main"
+  },
+  {
+   "from": "decision:agentcountry:publish-paper-10-fertilizer-ripple",
+   "type": "about",
+   "to": "result:agentcountry:10-fertilizer-ripple.main"
   },
   {
    "from": "decision:agentcountry:publish-paper-agentcountry-v4",

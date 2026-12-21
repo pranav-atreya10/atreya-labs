@@ -1,0 +1,164 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\input{tables/numbers.tex}
+\makeatletter\let\inputrows\@@input\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{Nowhere to Switch? A Chinese Export Cut on HS 811292,\\
+a Bundle of Seven Minor Metals (Not Gallium Alone):\\
+A Pre-registered Simulation Study with an Unvalidated Prototype Model}
+\author{Pranav Atreya, Atreya Labs}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The question behind this study is what happens when one country makes almost all of something and cuts its exports, as China did with gallium from 2023. \textbf{This study does not answer that question for gallium.} The only trade data available in the repository is HS code 811292, which bundles seven metals (gallium, germanium, hafnium, indium, niobium, rhenium and vanadium) and is not gallium. In CEPII BACI for 2022, China is only \NChnShare\% of this bundle's exports between the model's places, so the bundle is not a case where one country makes almost everything. agentcountry, an unvalidated prototype simulation of trade between 40 places, was run on this bundle with production assumed equal to exports. China cut its exports by 50\% or 90\% for 12 months; other routes could grow to 1.2, 1.5 or 3 times their normal size; every place held 0 or 60 days of stocks; \NRuns{} deterministic runs in all. The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya before any run. By those rules the verdict is \textbf{mixed}. With little room to grow and no stocks, more than half of China's lost exports became shortage elsewhere (\NPassLowSev{} and \NPassHighSev{}). More room to grow barely helped (shortage fell by \NRgCutMin--\NRgCutMax\% from 1.2 to 3 times) and, in one series, shortage rose slightly with more room. Sixty days of stocks cut shortage by \NStockCutMin--\NStockCutMax\%. There was no real-event test. Nothing here is a finding about gallium, about the bundle's real market, or about real countries.
+\end{abstract}
+
+\section{Introduction}
+
+China dominates gallium. The U.S.\ Geological Survey reports that China accounted for 99\% of worldwide primary low-purity gallium production, that China put export licensing on gallium in August 2023, and that it banned gallium exports to the United States in December 2024 \citep{usgs2025gallium}. CSIS reports that China's unwrought gallium exports fell 94\% in 2025 from 2024, that China's share of U.S.\ unwrought gallium imports fell below 5\% from about 38\% in 2022, and that prices outside China reached a record in April 2026 while prices inside China stayed steady; it also argues that recycled supply elsewhere ``ultimately relies on the same Chinese feedstock'' \citep{csis2026gallium}. A USGS estimate of the cost to the U.S.\ economy of such restrictions lets other countries' spare capacity and inventories offset part of the loss, but does not simulate buyers moving to new suppliers \citep{usgs2024ofr}.
+
+The question for agentcountry is the extreme case of its switching logic: if almost all supply comes from one country, buyers have nowhere to switch. We could not test that case. The trade data in the repository has gallium only inside HS code 811292 (gallium, germanium, hafnium, indium, niobium, rhenium and vanadium, unwrought, waste, scrap and powders), and there is no production data for any of these metals. On this bundle China is one large seller among several (Table~\ref{tab:trade}).
+
+So this paper asks a smaller question, about the model only: on the HS 811292 network, how much of a Chinese export cut becomes shortage elsewhere, and how much do room to grow and stocks reduce it? The answers describe how the model behaves on a network with one large but not dominant seller. They are not about gallium.
+
+\section{Model and data}
+
+\subsection{The agentcountry model}
+agentcountry represents the world as 40 places: 19 single countries and 21 regions. One step is one month. Trade between places comes from CEPII BACI. Each place's normal use is its production plus imports minus exports. Demand is fixed and there are no prices and no randomness.
+
+Each month: (i) each place can produce up to its normal output plus a share of spare capacity (3\% of world production, spread over producers by output); (ii) a short place rations between its own use and its export orders (home priority 0.5); (iii) a short seller gives every buyer the same share of its order; (iv) buyers move 40\% of their unfilled orders to other existing suppliers, in proportion to free room on each route times the seller's reliability raised to the power 30; (v) when usual suppliers have room again, buyers move back (return rate 0.3). No new route can open. Each place may hold stocks, measured in days of its normal use, and draws on them when short. These settings are \textbf{assumed}, copied from crude oil.
+
+\paragraph{Export-only shock and route growth.} China's shock is an export cut: production is unchanged and only its ability to export falls by the \emph{severity} (0.5 or 0.9), from month 2 for 12 months, then back over 4 months; each run has 30 months. The setting \texttt{routeGrowth} caps how far any route can grow above its normal flow (1.2, 1.5 or 3 times; 3 is the model's usual value). It applies to every route; China's routes are cut by the shock, so the cap matters for other sellers.
+
+\subsection{Data: HS 811292 is not gallium}
+Product 811292 is measured in kilograms a day; results are in tonnes. Trade comes from CEPII BACI, HS17 release 202601 \citep{gaulier2010baci,baci202601}, which Pranav Atreya filtered to 13 products on his own computer; the crude-oil rows of the filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. The \texttt{corrected} quantities are used (implausible or missing quantities replaced by value divided by a median price). In 2022 the bundle's trade between the model's places was about \NWorldKg{} kilograms a day.
+
+There is no production source for these metals in the repository. Production is therefore set equal to exports (\textbf{assumed}): every place makes exactly what it exports, so its use equals its imports, and anything made and used at home is missing. Nothing can be checked against a second source, so no place is graded poor and none is left out. Stocks are the same number of days for every place (0 or 60, \textbf{assumed}); no stock data exist for this product.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{HS 811292 in BACI, 2022 (corrected quantities), between the model's places. Left: largest exporters and their share of exports. Right: largest importers, their share of imports, and the share of their imports that came from China.}
+\label{tab:trade}
+\begin{tabular}{lr lrr}
+\toprule
+Exporter & Share & Importer & Share & From China\\
+\midrule
+\inputrows tables/trade_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiment design}
+
+\subsection{Grid and outcomes}
+The plan has \NRuns{} runs: 2 severities (0.5, 0.9, both \textbf{assumed}) $\times$ 3 route-growth caps (1.2, 1.5, 3) $\times$ 2 stock levels (0, 60 days), all on the 2022 network (before China's August 2023 controls). The outcomes are \texttt{chinaLost}, China's exports that did not ship over the run; \texttt{shortElsewhere}, the shortage at every place except China over the run; and \texttt{passShare} = \texttt{shortElsewhere} / \texttt{chinaLost}, the share of China's lost exports that became shortage elsewhere.
+
+\subsection{Pre-registered hypothesis}
+The plan, including the hypothesis and the analysis rules, was committed (commit \texttt{\NGitCommit}) before its smoke run and before the main run (run commit \texttt{34fb688}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya.} Pranav decided in advance that AI-drafted hypotheses could be used and plans approved and run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code, the top exporters' shares of HS 811292 in 2022 and the USGS and CSIS pages, but no model run on HS 811292 with a shock. The hypothesis itself names the bundle problem. Verbatim from \texttt{main.json}:
+
+\begin{quote}\small\sloppy
+\input{tables/hypothesis.tex}
+\end{quote}
+
+\subsection{Pre-registered analysis rules}
+Verbatim from \texttt{main.json}, field \texttt{analysis}:
+\begin{quote}\small\sloppy
+\input{tables/analysis_rules.tex}
+\end{quote}
+
+\section{Results}
+
+\subsection{Verdict}
+Table~\ref{tab:verdict} applies the rules. H1 and H3 hold and H2 fails in one of its four series, so by the pre-registered rules the verdict is \textbf{MIXED}. (``Not supported'' needed H1 to fail in both runs and H2 to fail.)
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pre-registered tests, recomputed by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
+\label{tab:verdict}
+\begin{tabular}{p{0.50\linewidth}p{0.26\linewidth}p{0.14\linewidth}}
+\toprule
+Part & Result & Holds?\\
+\midrule
+H1: route growth 1.2, no stocks: passShare $>$ 0.5 at both severities & \NPassLowSev{} and \NPassHighSev{} & yes\\
+H2: shortage elsewhere falls as route growth rises, in every series & 3 of 4 series & \textbf{no}\\
+H3: 60 days of stocks cut shortage elsewhere by at least 25\% & 6 of 6 pairs & yes\\
+\midrule
+\textbf{Verdict} & & \textbf{MIXED}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{All 12 runs. China lost: China's exports that did not ship (tonnes, whole run). Elsewhere: shortage at every place except China (tonnes, whole run). Pass: Elsewhere / China lost. Short: places other than China that were short by at least 2\% of their use in some month. Hardest hit: the place with the largest shortage over the run relative to its normal use during the months the cut lasted, with that share.}
+\label{tab:runs}
+\begin{tabular}{rrr rrr r l}
+\toprule
+Cut & Growth & Stocks (days) & China lost & Elsewhere & Pass & Short & Hardest hit\\
+\midrule
+\inputrows tables/runs_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Most of a cut passes on when there are no stocks (H1)}
+With routes able to grow only 20\% and no stocks, \NPassLowSev{} of China's lost exports became shortage elsewhere at the 50\% cut, and \NPassHighSev{} at the 90\% cut (Table~\ref{tab:runs}, Figure~\ref{fig:pass}). Even with routes able to grow three times, the shares stayed at \NPassLowSevMax{} and \NPassHighSevMax{}. India was the hardest-hit place in every run: its shortage over the run equalled \NIndHardMin\% to \NIndHardMax\% of its normal use during the months of the cut, although only \NIndFromChn\% of its imports came from China; we did not trace why. Three places bought more than 90\% of their imports of the bundle from China: the South Asia region (\NSasiaFromChn\%), Other East Asia (Hong Kong and Macao, \NEasiaFromChn\%) and South Korea (\NKorFromChn\%).
+
+\subsection{Room to grow barely helps (H2)}
+Raising route growth from 1.2 to 3 cut shortage elsewhere by only \NRgCutMin\% to \NRgCutMax\% without stocks. One reading of the model rules is that other sellers' spare output is small (3\% of world production), so longer routes have little extra to carry; this was not traced in the runs. In one series H2 failed outright: at the 50\% cut with 60 days of stocks, shortage elsewhere \emph{rose} with more room, from \NHTwoA{} to \NHTwoB{} to \NHTwoC{} tonnes, and the number of places short rose from \NPlacesA{} to \NPlacesC{}. A possible reason, also untraced, is that buyers who switch can empty other sellers, whose usual customers then draw down their own stocks.
+
+\subsection{Stocks help a lot (H3)}
+Sixty days of stocks cut shortage elsewhere by \NStockCutMin\% to \NStockCutMax\% in every pair: they almost removed the 50\% cut, and at the 90\% cut they lowered the share passed on from \NPassHighSev{} to between \NHighSevStockPassMax{} and \NHighSevStockPass{}. In the model, then, a 12-month cut of half of China's exports is mostly bridged by two months of stocks. One possible reason, not traced in the runs, is that China's exports are only part of what each buyer receives and buyers also switch. Stocks were set by assumption; nothing in the repository says how much of this bundle any place holds.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/pass_share.png}
+\caption{Left: share of China's lost exports that became shortage elsewhere. Right: shortage outside China over the whole run. Both against route growth, for each cut and stock level. Dotted line: the 0.5 of H1. HS 811292 is a bundle of seven metals, not gallium. Made by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
+\label{fig:pass}
+\end{figure}
+
+\section{Discussion}
+Inside the model, a cut by a large seller passes mostly onto other buyers unless they have stocks, and extra room on routes does little because other sellers have little extra output. This is a statement about the model's rules applied to a network with one large seller, not about gallium. For gallium, where China makes almost all primary output, the model would need gallium-only trade data (for example national 8-digit codes) and production data (for example from USGS), and a link that captures metal refined or recycled elsewhere from Chinese feedstock. None of these is in the repository. There is also no observed number for the bundle to compare with, so the model was not tested against any real event here.
+
+\section{Limitations}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Not gallium.} HS 811292 bundles seven metals; China is \NChnShare\% of its exports, Brazil (mostly niobium, per the question's notes) \NBraShare\%, Germany \NDeuShare\% and the United States \NUsaShare\%. Nothing here transfers to gallium.
+\item \textbf{Unvalidated prototype; no real-event test.} There is no observed outcome for the bundle in the repository.
+\item \textbf{Production equals exports.} No production data, so use equals imports and home production is missing.
+\item \textbf{Assumed stocks and severities.} 60 days for every place, and cuts of 50\% and 90\%, are assumptions.
+\item \textbf{Assumed behaviour.} Spare capacity, switching, seller strength, home priority and return rate are crude oil's settings. There is no separate limit on other sellers' output apart from spare capacity and route growth.
+\item \textbf{Hypothesis and rules drafted by AI.} Drafted by Claude and approved by Pranav Atreya under a standing decision; he had not read the exact wording before the run.
+\item \textbf{No uncertainty.} Runs are deterministic, so there are no $p$-values; the 0.5 and 25\% thresholds are judgement calls fixed before running.
+\end{itemize}
+
+\section*{AI-use statement}
+AI tools did most of the work recorded in this study, as logged in the project's AI-use logs (\path{research/questions/08-nowhere-to-switch-test/docs/ai-use-log.md} and \path{projects/agentcountry/docs/ai-use-log.md}). Claude (Anthropic, Opus 5.5) in Claude Code wrote most of the agentcountry simulator code, tests and documentation at the author's request, including model change 3 (new products) and model change 6 (export-only shocks). For this question, Claude, in an afternoon session on 20 December 2026, wrote the scenario file, the smoke plan and the main plan, \textbf{drafted the hypothesis and the analysis rules}, committed them before any run, ran the 12 runs, and wrote the analysis script, figure and results summary. \textbf{The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and plans approved and run, filtered the BACI file and uploaded the data. This paper, its figure script and its reference list were also written by Claude, in a later session on 20 December 2026, from the repository files; a separate pass recomputed every number from the raw output files (\texttt{NUMBERS\_CHECK.md}). \textbf{Pranav Atreya has not yet read this paper.} The project's own rules say that the student writes the paper and its citations; this draft must be read and revised by him before it is shared.
+
+\section*{Data licences}
+CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0 \citep{gaulier2010baci,baci202601}; the filtered file is committed. The source record is in \path{projects/agentcountry/data/raw/baci/BACI_HS17_filtered.csv.gz.source.json}.
+
+\section*{Data and code availability}
+Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/08-nowhere-to-switch-test/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{34fb688}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Tables and figures in this paper are generated by \path{papers/08-nowhere-to-switch-test/make_figures.py}, which checks the CSV against its manifest.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

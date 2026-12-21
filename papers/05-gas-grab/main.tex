@@ -1,0 +1,181 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\input{tables/numbers.tex}
+\makeatletter\let\inputrows\@@input\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{The Gas Grab: Europe's 2022 LNG Rush in a Trade-Network Model\\
+A Pre-registered Study Whose Model Narrowly Failed Its Real-Event Check}
+\author{Pranav Atreya, Atreya Labs}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper reports a negative result about a model. agentcountry is an unvalidated prototype simulation of trade between 40 places, first built for crude oil and extended to liquefied natural gas (LNG) with CEPII BACI trade data and, in one version, JODI-Gas export data. As a stand-in for Europe's loss of Russian pipeline gas in 2022, we raised European LNG demand by 30\% or 65\% for ten months on the 2021 network and asked how much shortage this pushes onto South Asia (India, Pakistan, Bangladesh and their neighbours). Sellers shared either pro-rata or by an \textbf{assumed} ranking in which Europe is served first, and 0\%, 40\% or 80\% of each route was a term contract that cannot be switched; \NRuns{} deterministic runs in all. The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya before any run. \textbf{By those rules the hypothesis is not supported, and the model narrowly fails its 2022 check.} Serving Europe first raised South Asia's shortage about four times in every cell, as predicted, but term contracts protected South Asia far less than predicted: 80\% contracts cut its shortage by only \NProCutMin--\NProCutMax\% under pro-rata sharing and \NPriCutMin--\NPriCutMax\% under the priority ranking, and the pre-set ``at least half'' line was passed in 1 of 8 series. The U.S.\ EIA reports South Asia's LNG imports down 18\% in 2022; the check required the model's fall to lie between 9\% and 36\% in more than half of the 12 runs with the 65\% jump. It did so in exactly \NInBand{} of \NNVal. Nothing here is a real-world finding about LNG markets.
+\end{abstract}
+
+\section{Introduction}
+
+In 2022 Europe replaced much of its lost Russian pipeline gas with LNG. The U.S.\ Energy Information Administration reports that Europe's LNG imports, including Turkey, rose 65\% from 2021, while India, Pakistan and Bangladesh together imported 18\% less \citep{eia2023lng}. The International Energy Agency describes rolling blackouts in Pakistan, about 18\% lower LNG imports there and some defaults by term suppliers, nearly 20\% of peak power load shed in Bangladesh, and a 17\% fall in India's LNG imports; it says Japan and Korea were cushioned because much of their LNG came on long-term oil-indexed contracts \citep{iea2025gaslessons}. IEEFA reports that in Pakistan and Bangladesh ``an inability to afford LNG cargoes resulted in gas and power shortages'' and that suppliers to Pakistan and India ``repeatedly defaulted on long-term contracts'' \citep{reynolds2023ieefa}.
+
+These accounts are descriptive. We did not find, in a limited and non-systematic search of the gas literature, a network or agent model scored against these country outcomes; the search must be repeated before any claim of novelty. This paper asks a narrow question inside one model: when a rich buyer's LNG demand jumps and it is served first, how much shortage moves onto spot-dependent South Asian importers, and how much do term contracts protect them? It also gives the model one pre-registered check against the 2022 numbers. The model narrowly fails that check, and the paper is written around that result.
+
+\section{Model and data}
+
+\subsection{The agentcountry model}
+agentcountry represents the world as 40 places: 19 single countries and 21 regions. Here ``South Asia'' is the model's India node plus its South Asia region (Afghanistan, Bangladesh, Bhutan, the Maldives, Nepal, Pakistan and Sri Lanka), and ``Europe'' is nine nodes: France, Germany, the United Kingdom and the Western, Southern, Nordic, Baltic, Eastern European and Balkan regions. Turkey is a separate node and is not in this ``Europe''. One step is one month. Each place's normal use is its production plus imports minus exports. There are no prices and no randomness.
+
+Each month: (i) each place can produce up to its normal output plus a share of spare capacity (3\% of world production, spread over producers by output); (ii) a short place rations between its own use and its export orders (home priority 0.5); (iii) a short seller shares its exports by an allocation rule (below); (iv) buyers move 40\% of their unfilled orders to other existing suppliers, in proportion to free room on each route times the seller's reliability raised to the power 30; (v) when usual suppliers have room again, buyers move back (return rate 0.3). A route can carry at most three times its normal flow and no new route can open. All these settings are \textbf{assumed}, copied from crude oil; no source says LNG buyers behave like this.
+
+\paragraph{Demand jump (model change 7).} Europe's demand rises by the \emph{jump} (0.30 or 0.65) from month 2 for 10 months and returns to normal over 4 months; each run has 30 months. The extra need is added to Europe's orders on its existing routes. Shortage is measured against the raised demand, so Europe's unmet extra demand counts as Europe's shortage. The jump of 0.65 is the EIA's observed rise in Europe's 2022 LNG imports, so it is set from the outcome; the check is therefore about South Asia only. The jump of 0.30 is an \textbf{assumed} smaller case.
+
+\paragraph{Sharing (model change 5).} Under \emph{proRata}, a short seller gives every buyer the same share of its order. Under \emph{priority}, it serves the highest-scored buyers first: the nine European nodes score 2; Japan, South Korea, Taiwan and China score 1; everyone else 0. This ``who outbids whom'' ranking is an \textbf{assumption} standing in for prices, which the model does not have.
+
+\paragraph{Term contracts (model change 8).} A \emph{termShare} of 0, 0.4 or 0.8 of every route's normal flow is a fixed contract. A seller fills contract volumes first, then spot orders by the sharing rule, and contract volumes are never switched. In the model contracts are always honoured; the real 2022 defaults are not in the model.
+
+\subsection{LNG data}
+LNG is product 271111, in tonnes a day (results in thousand tonnes). Trade comes from CEPII BACI, HS17 release 202601 \citep{gaulier2010baci,baci202601}, which Pranav Atreya filtered to 13 products on his own computer; the crude-oil rows of the filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. Production comes from one of two sources: \texttt{trade}, where production equals exports (\textbf{assumed}), or \texttt{jodi\_gas}, where LNG production equals LNG exports reported to JODI-Gas \citep{jodigas} (else BACI exports), converted at 1.38 million cubic metres per thousand tonnes. The \texttt{corrected} trade quantities are used. Each place's derived LNG use is graded against JODI-Gas LNG imports, and places graded poor stay in the network but are left out of place-level conclusions. In 2021 many places are graded poor, including several European nodes:
+\begin{itemize}\setlength\itemsep{0pt}
+\inputrows tables/excluded.tex
+\end{itemize}
+India and the South Asia region are not graded poor in either version. The scenario's own Europe and South Asia columns count all of their nodes, graded poor or not.
+
+\section{Experiment design}
+
+\subsection{Grid and outcomes}
+The plan has \NRuns{} runs: 2 production sources $\times$ 2 jumps (0.30, 0.65) $\times$ 2 sharing rules (proRata, priority) $\times$ 3 term shares (0, 0.4, 0.8), all on the 2021 network (the last year before the jump). A demand-only run still needs a disrupted place, so the Southern Africa region (Botswana, Lesotho, Namibia and Eswatini) is set as the target at severity 0 (it loses nothing). The outcomes, measured while the jump is on (months 3 to 12, because goods take a month to arrive) are: South Asia's shortage share (\texttt{shortShareSouthAsia}: its shortage over its normal use); the change in South Asia's and Europe's imports (\texttt{impSouthAsia}, \texttt{impEurope}); and, over the whole run, South Asia's and Europe's shortage in thousand tonnes.
+
+\subsection{Pre-registered hypothesis}
+The plan, including the hypothesis, the analysis rules and the validation rule, was committed (commit \texttt{\NGitCommit}) before its smoke run and before the main run (run commit \texttt{189d9c7}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya.} Pranav decided in advance that AI-drafted hypotheses could be used and plans approved and run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code, the LNG data summaries, one unrelated LNG test run (a 2019 Hormuz closure) and the EIA note on 2022, but no demand-jump, priority or term-contract run on LNG. The hypothesis, verbatim from \texttt{main.json}:
+
+\begin{quote}\small\sloppy
+\input{tables/hypothesis.tex}
+\end{quote}
+
+\subsection{Pre-registered analysis and validation rules}
+Verbatim from \texttt{main.json}, field \texttt{analysis}:
+\begin{quote}\small\sloppy
+\input{tables/analysis_rules.tex}
+\end{quote}
+
+\section{Results}
+
+\subsection{Verdict}
+Table~\ref{tab:verdict} applies the rules. H1 and H3 hold. H2 fails in 7 of its 8 series, which is 5 or more, so the verdict is \textbf{NOT SUPPORTED} by the pre-registered rules.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pre-registered tests, recomputed by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
+\label{tab:verdict}
+\begin{tabular}{p{0.48\linewidth}p{0.22\linewidth}p{0.20\linewidth}}
+\toprule
+Part & Result & Holds?\\
+\midrule
+H1: priority gives South Asia a higher shortage share than proRata (term share 0) & 4 of 4 cells & yes\\
+H2: shortage share falls as term share rises, and 80\% contracts at least halve it & 1 of 8 series & \textbf{no} (7 fail)\\
+H3: jump 0.65, term share 0: Europe's imports rise, South Asia's fall & 4 of 4 runs & yes\\
+\midrule
+\textbf{Verdict} & H2 fails in $\ge$ 5 series & \textbf{NOT SUPPORTED}\\
+2022 check: South Asia's imports between $-$36\% and $-$9\% in more than half of the 12 jump-0.65 runs, Europe's up in all & \NInBand{} of \NNVal{}; Europe up in 12 of 12 & \textbf{model FAILS}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A buyer served first pushes shortage onto South Asia (H1)}
+With no term contracts, South Asia's shortage share while the jump was on was \NSATradeProLow\% under pro-rata sharing and \NSATradePriLow\% under priority at the 30\% jump, and \NSATradeProHigh\% against \NSATradePriHigh\% at the 65\% jump (production \texttt{trade}). Priority multiplied South Asia's shortage by \NFactorLow{} and \NFactorHigh{} (\NFactorJodiLow{} and \NFactorJodiHigh{} with JODI-Gas production). This is the direction the hypothesis predicted, in every cell. Table~\ref{tab:series} gives every value.
+
+\subsection{Term contracts protect less than predicted (H2)}
+South Asia's shortage share always fell as the term share rose, so the first half of H2 held everywhere. The second half did not: 80\% contracts cut South Asia's shortage by only \NProCutMin\% to \NProCutMax\% under pro-rata sharing, and by \NPriCutMin\% to \NPriCutMax\% under priority. Only one series (production \texttt{trade}, jump 0.65, priority) reached the pre-set line of ``at most half'', with a ratio of \NRatioTradePri; the same series with JODI-Gas production just missed it (\NRatioJodiPri).
+
+Why contracts help so little under pro-rata sharing, as far as the runs show: Europe's extra demand is spread over all its sellers anyway, and with contract volumes filled first, Europe itself absorbs more of the gap. In the 65\% jump with production \texttt{trade}, Europe's shortage over the whole run rose from \NEuLostTradeZero{} thousand tonnes with no contracts to \NEuLostTradeHigh{} with 80\% contracts, while South Asia's fell only from \NSaLostTradeZero{} to \NSaLostTradeHigh{} (Table~\ref{tab:lost}, Figure~\ref{fig:who}). The rest of the gap moved to other spot buyers. This explanation reads the output columns only; it was not traced through the model step by step.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{South Asia's shortage share while Europe's demand is up, by term share, for every series. Ratio: share at term 0.8 over share at term 0. H2: the series meets both parts of H2. Europe: change in Europe's imports at term share 0. In band: of the three jump-0.65 runs in the series, how many put South Asia's import change between $-$36\% and $-$9\% (the 2022 check). South Asia's import change equals minus its shortage share in every run, because its LNG use is its imports.}
+\label{tab:series}
+\begin{tabular}{llr rrr r c r c}
+\toprule
+Production & Jump & Rule & Term 0 & 0.4 & 0.8 & Ratio & H2 & Europe & In band\\
+\midrule
+\inputrows tables/series_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The model narrowly fails its 2022 check}
+The check was written before the runs: with the 65\% jump, South Asia's imports had to fall by between 9\% and 36\% (half to double the EIA's 18\%) in \emph{more than half} of the 12 runs, and Europe's had to rise in all of them. Europe's imports rose in all 12 (by \NEuValMin\% to \NEuValMax\%). South Asia's fall landed in the band in exactly \NInBand{} of \NNVal{} runs, not more than half, so \textbf{the model fails this check}. Figure~\ref{fig:sa} shows why. Under pro-rata sharing the fall is a little too small in some runs (\NProValMin\% to \NProValMax\%), and under priority with few contracts it is far too large (\NPriValLowTermMin\% to \NPriValLowTermMax\%); only priority with 80\% contracts lands near the observed value (about \NPriValHighTerm\%).
+
+A model that fails by one run might look close to passing. We do not read it that way. The pass band is wide (a factor of two either side), the 65\% jump was copied from the outcome, and which runs land in the band depends mainly on two assumptions with no source: the priority ranking and the contract share. The check shows that the model can produce numbers of the right size, not that its mechanism is right.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/south_asia_imports.png}
+\caption{Change in South Asia's LNG imports while Europe's demand is up, by term share, for both production sources. Grey band: the pass band of the 2022 check; black line: the EIA's observed $-$18\%. Only the jump-0.65 runs (green and red) count for the check. Made by \texttt{make\_figures.py} from \texttt{output/main.csv}.}
+\label{fig:sa}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Shortage over the whole run (thousand tonnes of LNG) in the jump-0.65 runs. Others: shortage at every checked place except the nominal disrupted place (the Southern Africa region, which loses nothing); it leaves out the places graded poor, so it is not the sum of the two groups. Total: shortage everywhere. Hardest hit: the place with the largest shortage share.}
+\label{tab:lost}
+\begin{tabular}{llr rrrr l}
+\toprule
+Production & Rule & Term & South Asia & Europe & Others & Total & Hardest hit\\
+\midrule
+\inputrows tables/lost_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/who_is_short.png}
+\caption{Shortage over the whole run at South Asia and at Europe, jump 0.65, production \texttt{trade}. Under pro-rata sharing, more contracts move shortage onto Europe; under priority, they move it off South Asia. Made by \texttt{make\_figures.py}.}
+\label{fig:who}
+\end{figure}
+
+\section{Discussion}
+Two things come out of this study. Inside the model, a buyer that is served first pushes a large share of the gap onto spot buyers, which matches the direction of the 2022 accounts. But the model's term contracts do not protect much, because under pro-rata sharing the contract mostly shifts shortage around Europe and other spot buyers, and under priority it helps only when it covers most of the flow. Neither part is evidence about real LNG markets. The real 2022 market had prices, cargo diversions and contract defaults, none of which is in the model, and the size of Europe's jump was taken from the outcome.
+
+The failed check is the main result. By the lab's rules a model with no passed real-event test has no findings. This test was set before the runs, and the model did not pass it.
+
+\section{Limitations}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Unvalidated prototype.} agentcountry has passed no real-event test. This paper reports that it narrowly failed one.
+\item \textbf{Hypothesis and rules drafted by AI.} Drafted by Claude and approved by Pranav Atreya under a standing decision; he had not read the exact wording before the run.
+\item \textbf{The jump is set from the outcome.} The 65\% rise is the EIA's observed figure, so only South Asia's response is tested. The EIA figure includes Turkey; the model's Europe does not.
+\item \textbf{Assumed priority and contracts.} The ``who outbids whom'' ranking and the contract shares are assumptions; contracts never default in the model.
+\item \textbf{Data quality.} Many places, including the United States, Turkey and several European nodes, are graded poor for LNG in 2021. With production \texttt{trade}, production equals exports, so a place's LNG use is its imports.
+\item \textbf{Assumed behaviour.} Spare capacity, switching, seller strength, home priority, route growth and return rate are crude oil's settings.
+\item \textbf{One number, one year.} The check uses one figure for one year. It is a check of direction and size, not a validation, and there is no uncertainty estimate (runs are deterministic).
+\end{itemize}
+
+\section*{AI-use statement}
+AI tools did most of the work recorded in this study, as logged in the project's AI-use logs (\path{research/questions/05-gas-grab/docs/ai-use-log.md} and \path{projects/agentcountry/docs/ai-use-log.md}). Claude (Anthropic, Opus 5.5) in Claude Code wrote most of the agentcountry simulator code, tests and documentation at the author's request, including model changes 3 (new products), 5 (sharing rules), 7 (demand shocks) and 8 (term contracts). For this question, Claude, in an afternoon session on 20 December 2026, wrote the scenario file, the smoke plan and the main plan, \textbf{drafted the hypothesis, the analysis rules and the validation rule}, committed them before any run, ran the 24 runs, and wrote the analysis script, figure and results summary. \textbf{The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and plans approved and run, filtered the BACI file and uploaded the data. This paper, its figure script and its reference list were also written by Claude, in a later session on 20 December 2026, from the repository files; a separate pass recomputed every number from the raw output files (\texttt{NUMBERS\_CHECK.md}). \textbf{Pranav Atreya has not yet read this paper.} The project's own rules say that the student writes the paper and its citations; this draft must be read and revised by him before it is shared.
+
+\section*{Data licences}
+CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0 \citep{gaulier2010baci,baci202601}; the filtered file is committed. JODI-Gas \citep{jodigas} is freely available and must be cited as ``International Energy Forum (IEF). Joint Organizations Data Initiative (JODI) Database''; it names no licence and no redistribution terms, so the raw file is not committed, only a small yearly LNG extract. The source records are in \path{projects/agentcountry/data/raw/*/*.source.json}.
+
+\section*{Data and code availability}
+Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/05-gas-grab/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{189d9c7}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Tables and figures in this paper are generated by \path{papers/05-gas-grab/make_figures.py}, which checks the CSV against its manifest.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,13 @@
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Checked places: every node except MEAST, SAU and net.excluded for that year (none for urea), with normal urea use (imports) >= 0.001 x world urea use.
+\item Gulf share of a place's urea imports, g\_i: from projects/agentcountry/data/products/310210-trade/node\_flows.csv, version 'corrected', that year: flow from MEAST and SAU into i / all flows into i.
+\item Urea shortage share u\_i = the run's shortWin\_<ID>.
+\item H1: in each run, count checked places with g\_i < 0.10 and u\_i >= 0.02. Holds if the count is >= 3 in all 8 runs.
+\item Food-exposure index (analysis-side stand-in, NOT a model output): f\_i = sum over suppliers j of w\_ij x u\_j, where w\_ij = (rice + wheat tonnes from j to i) / (i's rice + wheat imports), from data/products/1006-usda\_psd and 1001-usda\_psd node\_flows.csv, corrected, same year; for every supplier j (MEAST and SAU included) u\_j is its own shortWin\_<ID>. No lag and no yield response: it only says 'your food suppliers ran short of imported urea'.
+\item H2: in each run, Spearman rho(f\_i, u\_i) over places with rice + wheat imports >= 1000 t a day (MEAST and SAU left out) < 0.5. Holds if true in all 8 runs.
+\item H3: count checked places with u\_i >= 0.02; in each (year, allocation) pair, count(6 months) >= count(3 months). Holds in all 4 pairs.
+\item Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in more than half the runs (5 or more). Anything else is MIXED. Each part reported alone.
+\item Also reported: the 10 places with the highest u\_i and f\_i in each year (6-month closure, proRata), with g\_i.
+\item No validation against a real event in this plan. For context only: the International Trade Centre reported that urea exports from Hormuz-dependent economies fell 83\% by volume in April 2026 compared with April 2025 (Fertilizer Daily, 7 August 2026, https://www.fertilizerdaily.com/20260807-un-itc-hormuz-disruption-urea-exports-83-percent-drop/md/); importer-level data for 2026 are not in the repository.
+\item Thresholds (10\%, 2\%, 3 places, 0.5, 1000 t a day) are judgement calls fixed before running. No randomness, so no p-values.
+\end{enumerate}

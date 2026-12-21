@@ -1,0 +1,178 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\input{tables/numbers.tex}
+\makeatletter\let\inputrows\@@input\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title{The Fertilizer Ripple, Part One: Who Runs Short of Urea When the Strait of Hormuz Closes?\\
+A Pre-registered Simulation Study with an Unvalidated Prototype Model\\
+(the Fertilizer-to-Crop Link Is Not Built)}
+\author{Pranav Atreya, Atreya Labs}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The full question behind this study is which countries go hungry when Gulf fertilizer stops, including countries that never bought fertilizer from the Gulf. \textbf{Only the first half of that question was run.} The second half, in which a fertilizer shortfall cuts crop output a season later, needs a link between two trade networks that is not built; a rough index computed from trade data stands in for it, and it is not a model of crop losses. agentcountry is an unvalidated prototype simulation of trade between 40 places, here run on the urea network (HS 310210) from CEPII BACI. There is no urea production data in the repository, so production is assumed to equal exports and a place's urea ``use'' is its imported urea only. The Strait of Hormuz was closed fully for 3 or 6 months on the 2021 and 2023 networks, with sellers sharing pro-rata or by ``history'' (old customers first); \NRuns{} deterministic runs. The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya before any run. By those rules the verdict is \textbf{mixed}. In every run at least three places that bought less than 10\% of their urea from the Gulf were short by 2\% or more: \NHOneProMin--\NHOneProMax{} such places under pro-rata sharing, but only \NHOneHisMin--\NHOneHisMax{} under history. The food-exposure index ranked places differently from their own urea shortage in 6 of 8 runs, not all 8. A 6-month closure left at least as many places short as a 3-month one. There was no real-event test. Nothing here is a real-world finding.
+\end{abstract}
+
+\section{Introduction}
+
+A large share of traded nitrogen fertilizer comes from the Gulf. In 2026 shipping through the Strait of Hormuz was disrupted: the International Trade Centre, the WTO and UNCTAD reported that urea exports from Hormuz-dependent economies fell 83\% by volume in April 2026 compared with April 2025 \citep{fertilizerdaily2026}. Analysts pointed to the fertilizer dependence of the United States and Brazil, the two largest country-level fertilizer importers \citep{colussi2026farmdoc}. A recent model of gas, fertilizer and crop networks finds that full trade isolation could cut up to 22\% of global calorie consumption \citep{kiparisov2026}.
+
+The question this project set itself is which countries are exposed \emph{indirectly}: places that buy little or no Gulf fertilizer but whose other suppliers, or whose food suppliers, depend on it. Answering it needs two networks (fertilizer and crops) and a link between them in which a fertilizer shortfall lowers crop output a few months later. That link is not built in agentcountry. This paper therefore reports only the first step: on the urea network alone, does a Hormuz closure push shortage onto places that buy little Gulf urea? A simple index from rice and wheat trade data, computed after the runs, stands in for the missing second step; it is labelled as such throughout.
+
+\section{Model and data}
+
+\subsection{The agentcountry model}
+agentcountry represents the world as 40 places: 19 single countries and 21 regions. One step is one month. Trade between places comes from CEPII BACI. Each place's normal use is its production plus imports minus exports. Demand is fixed and there are no prices and no randomness.
+
+Each month: (i) each place can produce up to its normal output plus a share of spare capacity (3\% of world production, spread over producers by output); (ii) a short place rations between its own use and its export orders (home priority 0.5); (iii) a short seller shares its exports by an allocation rule; (iv) buyers move 40\% of their unfilled orders to other existing suppliers, in proportion to free room on each route times the seller's reliability raised to the power 30, and never onto a closed lane; (v) when usual suppliers have room again, buyers move back (return rate 0.3). A route can carry at most three times its normal flow and no new route can open. These settings are \textbf{assumed}, copied from crude oil.
+
+\paragraph{Sharing rules (model change 5).} Under \emph{proRata} a short seller gives every buyer the same share of its order. Under \emph{history} it ships in proportion to each route's normal flow, so old customers keep their usual share.
+
+\paragraph{Closure (model change 2).} Every route carries tags for the sea lanes a ship on it would pass, computed with the \texttt{searoute} package \citep{searoute} from hand-picked ports (\textbf{assumed}). Every export from the Middle East region and from Saudi Arabia is tagged as crossing Hormuz, because the chosen ports (Kharg Island and Ras Tanura) are inside the Gulf; in reality some Gulf exports leave from outside the strait (for example from Oman or Saudi Arabia's Red Sea coast). The strait closes fully from month 2 for 3 or 6 months and reopens over 4 months; each run has 30 months. Gulf production is not cut: what cannot be shipped stays with the seller.
+
+\subsection{Urea data}
+Urea is product 310210, in tonnes a day (results in thousand tonnes). Trade comes from CEPII BACI, HS17 release 202601 \citep{gaulier2010baci,baci202601}, which Pranav Atreya filtered to 13 products on his own computer; the crude-oil rows of the filtered file were checked against the crude-oil data already in the repository and rebuild every route and quantity for all 8 years exactly. The \texttt{corrected} quantities are used. \textbf{There is no urea production source in the repository} (USGS or the International Fertilizer Association would be one), so production is set equal to exports (\textbf{assumed}). Every place therefore makes exactly what it exports and uses exactly what it imports: a place that makes most of its own urea, such as China, India, the United States or Russia, looks far more dependent on imports than it is. Nothing can be checked against a second source, so no place is graded poor. The Gulf (the Middle East region plus Saudi Arabia) sent \NGulfShareTwentyOne\% of the urea traded between places in 2021 and \NGulfShareTwentyThree\% in 2023.
+
+\subsection{Food-exposure index (a stand-in, not a model output)}
+For each place $i$, $f_i = \sum_j w_{ij}\, u_j$, where $w_{ij}$ is the share of $i$'s rice plus wheat imports (tonnes, same year, BACI corrected quantities from the USDA PSD versions of the rice and wheat networks \citep{usdapsd}) that came from supplier $j$, and $u_j$ is that supplier's simulated urea shortage share in the run. In words: ``how short of imported urea were the places you buy your rice and wheat from''. It has no time lag and no yield response, and it is computed in the analysis, not by the model.
+
+\section{Experiment design}
+
+\subsection{Grid and outcomes}
+The plan has \NRuns{} runs: 2 network years (2021, 2023) $\times$ 2 closure lengths (3, 6 months) $\times$ 2 sharing rules (proRata, history). A closure-only run still needs a disrupted place, so the Middle East and Saudi Arabia are set as targets at severity 0 (they lose no output). For each place the run reports $u_i$, its urea shortage from month 2 until the strait has reopened, divided by its normal use over those months. The Gulf share $g_i$ of each place's urea imports comes from the data. ``Checked places'' are all places except the Middle East and Saudi Arabia whose urea imports are at least 0.1\% of world urea use (\NNCheckedTwentyOne{} places in both years).
+
+\subsection{Pre-registered hypothesis}
+The plan, including the hypothesis and the analysis rules, was committed (commit \texttt{\NGitCommit}) before its smoke run and before the main run (run commit \texttt{9b2c9f7}). \textbf{The hypothesis was drafted by AI (Claude) and approved by Pranav Atreya.} Pranav decided in advance that AI-drafted hypotheses could be used and plans approved and run; he had not read this exact wording before the run. Before writing it, the AI had seen the model code, the urea data summaries, a software test of a Hormuz closure on the 2019 urea network whose numbers were not printed, and the 2026 news report cited above, but no other urea run with a shock. Verbatim from \texttt{main.json}:
+
+\begin{quote}\small\sloppy
+\input{tables/hypothesis.tex}
+\end{quote}
+
+\subsection{Pre-registered analysis rules}
+Verbatim from \texttt{main.json}, field \texttt{analysis}:
+\begin{quote}\small\sloppy
+\input{tables/analysis_rules.tex}
+\end{quote}
+
+\section{Results}
+
+\subsection{Verdict}
+Table~\ref{tab:verdict} applies the rules. H1 and H3 hold; H2 fails in 2 of 8 runs. ``Not supported'' needed H1 to fail in 5 or more runs, so by the pre-registered rules the verdict is \textbf{MIXED}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pre-registered tests, recomputed by \texttt{make\_figures.py} from \texttt{output/main.csv} and BACI.}
+\label{tab:verdict}
+\begin{tabular}{p{0.52\linewidth}p{0.24\linewidth}p{0.14\linewidth}}
+\toprule
+Part & Result & Holds?\\
+\midrule
+H1: at least 3 places buying $<$10\% of their urea from the Gulf are short by $\ge$2\% & 8 of 8 runs & yes\\
+H2: food-exposure index and urea shortage rank places differently ($\rho < 0.5$) & 6 of 8 runs & \textbf{no}\\
+H3: 6-month closure leaves at least as many places short as 3-month & 4 of 4 pairs & yes\\
+\midrule
+\textbf{Verdict} & & \textbf{MIXED}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Every run. H1 count: checked places with Gulf share $<$10\% and urea shortage share $\ge$2\%. $\rho$: Spearman rank correlation between the food-exposure index and the urea shortage share, over places importing at least 1,000 tonnes a day of rice plus wheat (\NNFoodTwentyOne{} places in 2021, \NNFoodTwentyThree{} in 2023). Short: checked places with urea shortage share $\ge$2\%. Lost: shortage at every place except the Gulf, whole run, thousand tonnes.}
+\label{tab:runs}
+\begin{tabular}{rrl r r c r r}
+\toprule
+Year & Months & Rule & H1 count & $\rho$ & $\rho<0.5$ & Short & Lost\\
+\midrule
+\inputrows tables/runs_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The shortage reaches places that buy little Gulf urea (H1)}
+Under pro-rata sharing, \NHOneProMin{} to \NHOneProMax{} places that bought less than 10\% of their urea from the Gulf were short by 2\% or more (Table~\ref{tab:runs}). Over the pro-rata runs these were: \input{tables/pro_low_places.tex}\unskip. Under history sharing only \NHOneHisMin{} to \NHOneHisMax{} such places were short (over all history runs: \NHisLowPlaces; Figure~\ref{fig:count}). The mechanism the hypothesis describes fits this pattern: the Gulf's buyers move their orders to other sellers, and under pro-rata those sellers cut all their customers alike, while under history they protect their usual buyers. We did not trace it route by route.
+
+The places hit hardest are mostly the Gulf's own large customers (Table~\ref{tab:top}, Figure~\ref{fig:scatter}). With pro-rata sharing, whole-run shortage outside the Gulf was \NLostTwentyOneA{} thousand tonnes (3 months) and \NLostTwentyOneB{} (6 months) in 2021, and \NLostTwentyThreeA{} and \NLostTwentyThreeB{} in 2023.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{The ten checked places with the highest urea shortage share, 6-month closure, pro-rata. Short: urea shortage share (model). Gulf: Gulf share of the place's urea imports (data). Food: food-exposure index (stand-in, not a model output). Remember that ``use'' is imported urea only.}
+\label{tab:top}
+\begin{tabular}{lrrr lrrr}
+\toprule
+\multicolumn{4}{c}{2021} & \multicolumn{4}{c}{2023}\\
+\cmidrule(lr){1-4}\cmidrule(lr){5-8}
+Place & Short & Gulf & Food & Place & Short & Gulf & Food\\
+\midrule
+\inputrows tables/top_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/urea_short_vs_gulf_share.png}
+\caption{Urea shortage share (model) against the Gulf's share of each place's urea imports (data), 6-month closure, pro-rata, every checked place. Points left of the vertical line and above the horizontal line count for H1. Places with large shares are labelled. Made by \texttt{make\_figures.py}.}
+\label{fig:scatter}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.66\linewidth]{figures/ripple_count.png}
+\caption{Number of places that buy less than 10\% of their urea from the Gulf but are short by 2\% or more, by year, closure length and sharing rule. Made by \texttt{make\_figures.py}.}
+\label{fig:count}
+\end{figure}
+
+\subsection{Food exposure ranks places differently, mostly (H2)}
+In 6 of 8 runs the rank correlation between the food-exposure index and a place's own urea shortage was below 0.5 (from \NRhoOkMin{} to \NRhoOkMax). In the two 2021 runs with history sharing it was \NRhoHisTwentyOneA{} and \NRhoHisTwentyOneB{}, so H2 fails there. In most runs, then, the list of places whose rice and wheat suppliers ran short of urea is a different list from the places that ran short themselves. This says nothing yet about food: the index has no yield response and no lag.
+
+\subsection{Longer closures (H3)}
+The number of checked places short by 2\% or more was the same for 3 and 6 months in three of the four year--rule pairs, and one higher (16 to 17) for 2023 with history sharing; so H3 holds. The amounts grow with the length of the closure (Table~\ref{tab:runs}).
+
+\section{Discussion}
+Inside the model, a Hormuz closure on the urea network sends shortage well beyond the Gulf's own customers when sellers share pro-rata, and far less when they protect old customers. Which rule is closer to how real urea sellers behave is not known here, and it changes the number of indirectly hit places by a factor of four to five. Because urea use is imports only, places that make their own urea appear more exposed than they are, so the place lists are not a ranking of real exposure.
+
+The second half of the question, from fertilizer to food, is not answered. The food-exposure index only says that some places' rice and wheat suppliers ran short of imported urea in the model. Turning that into crop losses needs urea production data, a yield response and a lag, none of which is in the repository.
+
+\section{Limitations}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Urea part only; crop link not built.} The fertilizer-to-crop link is missing. The food-exposure index is a stand-in, not a model output.
+\item \textbf{Unvalidated prototype; no real-event test.} The 2026 report \citep{fertilizerdaily2026} supports the size of the closure used, not the model's answer about who goes short; importer data for 2026 are not in the repository.
+\item \textbf{Production equals exports.} No urea production data, so use equals imports and home production is missing.
+\item \textbf{All Gulf exports cross Hormuz.} Route tags are assumed; Gulf exports from outside the strait are not modelled.
+\item \textbf{Assumed behaviour.} Spare capacity, switching, seller strength, home priority, route growth and return rate are crude oil's settings; two sharing rules give very different answers.
+\item \textbf{Hypothesis and rules drafted by AI.} Drafted by Claude and approved by Pranav Atreya under a standing decision; he had not read the exact wording before the run.
+\item \textbf{No uncertainty.} Runs are deterministic, so there are no $p$-values; the thresholds (10\%, 2\%, 3 places, 0.5, 1,000 tonnes a day) are judgement calls fixed before running.
+\end{itemize}
+
+\section*{AI-use statement}
+AI tools did most of the work recorded in this study, as logged in the project's AI-use logs (\path{research/questions/10-fertilizer-ripple/docs/ai-use-log.md} and \path{projects/agentcountry/docs/ai-use-log.md}). Claude (Anthropic, Opus 5.5) in Claude Code wrote most of the agentcountry simulator code, tests and documentation at the author's request, including model changes 2 (route closures), 3 (new products) and 5 (sharing rules). For this question, Claude, in an afternoon session on 20 December 2026, wrote the scenario file, the smoke plan and the main plan, \textbf{drafted the hypothesis and the analysis rules} (including the food-exposure index), committed them before any run, ran the 8 runs, and wrote the analysis script, figure and results summary. \textbf{The hypothesis and the analysis rules were drafted by AI (Claude) and approved by Pranav Atreya.} Pranav Atreya decided in advance that AI-drafted hypotheses could be used and plans approved and run, filtered the BACI file and uploaded the data. This paper, its figure script and its reference list were also written by Claude, in a later session on 20 December 2026, from the repository files; a separate pass recomputed every number from the raw output files (\texttt{NUMBERS\_CHECK.md}). \textbf{Pranav Atreya has not yet read this paper.} The project's own rules say that the student writes the paper and its citations; this draft must be read and revised by him before it is shared.
+
+\section*{Data licences}
+CEPII BACI HS17 release 202601 is used under the Etalab Open Licence 2.0 \citep{gaulier2010baci,baci202601}; the filtered file is committed. USDA FAS PSD Online, used to build the rice and wheat networks behind the food-exposure index, is used under CC BY 4.0 \citep{usdapsd}. The source records are in \path{projects/agentcountry/data/raw/*/*.source.json}.
+
+\section*{Data and code availability}
+Code, data, plan and outputs are in the repository \url{https://github.com/pranav-atreya10/atreya-labs} (currently private), folder \path{research/questions/10-fertilizer-ripple/}, with the model in \path{projects/agentcountry/}. The plan (\texttt{main.json}) was committed in \texttt{\NGitCommit} (the commit recorded in the run manifest) and the run in \texttt{9b2c9f7}. The results file \texttt{output/main.csv} has SHA-256 \expandafter\path\expandafter{\NCsvSha}; per-file code fingerprints are in \texttt{output/main.manifest.json}. Tables and figures in this paper are generated by \path{papers/10-fertilizer-ripple/make_figures.py}, which checks the CSV against its manifest.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

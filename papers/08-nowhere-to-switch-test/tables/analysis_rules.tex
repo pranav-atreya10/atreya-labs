@@ -1,0 +1,9 @@
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Per run read chinaLost, shortElsewhere and passShare (scenario columns).
+\item H1: passShare > 0.5 in both runs with routeGrowth 1.2 and stockDays 0. Holds if true in both.
+\item H2: in each of the 4 (severity, stockDays) series, shortElsewhere(1.2) > shortElsewhere(1.5) > shortElsewhere(3) (or all three below 0.001 tonnes). Holds if true in all 4.
+\item H3: in each of the 6 (severity, routeGrowth) pairs, shortElsewhere(60 days) <= 0.75 x shortElsewhere(0 days) (or the 0-day value is below 0.001 tonnes). Holds if true in all 6.
+\item Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in both runs AND H2 fails in at least one series. Anything else is MIXED. Each part reported alone.
+\item No validation against a real event: the product is a bundle, not gallium, and there is no observed number for the bundle to compare with. For context only (not a test): USGS says China made 99\% of the world's primary low-purity gallium in 2024, put export controls on gallium in August 2023 and banned gallium exports to the United States in December 2024 (https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-gallium.pdf).
+\item Thresholds (0.5, 25\%) are judgement calls fixed before running. No randomness, so no p-values.
+\end{enumerate}

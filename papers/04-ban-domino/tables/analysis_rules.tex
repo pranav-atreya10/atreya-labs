@@ -1,0 +1,10 @@
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Per run read bans (peers that ever banned during the run), and lostByOthersChecked.
+\item H1: for each of the 16 series (product x kPeers x stocksCase), bans at theta 0.005 >= bans at 0.02 >= bans at 0.05. Endpoints, per (product, stocksCase): bans(theta 0.005, kPeers 1) >= half the peers (rice 4 of 8, wheat 5 of 9) AND bans(theta 0.05, kPeers 99) <= 1. H1 holds if all 16 series are monotone AND the endpoints hold in at least 3 of the 4 pairs.
+\item H2: rice, stocksCase psd, theta 0.02 and 0.05, every kPeers (8 runs): bans <= 1 in all 8.
+\item H3: bans(psd) <= bans(none) in each of the 24 (product, theta, kPeers) pairs; holds if true in all 24.
+\item Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H2 fails in more than 4 of its 8 runs OR H3 fails in more than 12 of its 24 pairs OR no run at all has a ban. Anything else is MIXED. Report each part alone.
+\item Also reported: the tipping-point table (bans by theta and kPeers), first ban step, total shortage outside the first banner with and without the rule (from lostByOthersChecked).
+\item No validation against a real event in this plan: the real ban dates (IFPRI tracker) are not in the repository. The comparison with 2008, 2010-11 and 2022 is left for later and said so in RESULTS.
+\item Thresholds (half the peers, at most 1, all series) are judgement calls fixed before running. No randomness, so no p-values.
+\end{enumerate}

@@ -1,0 +1,13 @@
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Observed change (data, not model): from projects/agentcountry/data/products/1006-usda\_psd/node\_flows.csv, version 'corrected' (trade does not depend on the production source), each place's imports M\_y = sum of flows into it from other places in year y. Observed change obs\_i = ((M\_2023 + M\_2024) / 2) / M\_2022 - 1. The ban ran from 20 July 2023 to late September 2024, so 2023 and 2024 together hold most of it.
+\item Exposure baseline: exp\_i = - (flow from IND to i in 2022) / M\_2022 (corrected version).
+\item Importer set: places with M\_2022 >= 1000 tonnes a day, leaving out IND and every place in net.excluded for 2022 for that production source (graded poor). The same set is used for every run with the same production source.
+\item Simulated change: sim\_i = the run's imp\_<ID> column.
+\item Per run: rho = Spearman rank correlation (average ranks for ties) of sim\_i with obs\_i over the importer set. Baseline: rho\_exp = Spearman of exp\_i with obs\_i over the same set.
+\item A cell = production x severity x stocksCase (2 x 2 x 2 = 8 cells), each with three runs (allocation proRata, history, needFirst).
+\item H1 holds for a run if rho > 0. H2 holds in a cell if max over rules of rho <= rho\_exp + 0.10. H3 holds in a cell if history has the strictly highest rho of the three rules.
+\item Verdict: SUPPORTED if H1 holds in at least 80\% of the 24 runs AND H2 holds in at least 6 of 8 cells AND H3 holds in at least 5 of 8 cells. NOT SUPPORTED if H1 holds in 50\% or fewer of the runs, OR H2 holds in 4 or fewer cells. Anything else is MIXED. Each part (H1, H2, H3) is also reported alone.
+\item Validation (LAB\_RULES rule 4, written before the runs): the model PASSES this real-event test only if, in at least 5 of the 8 cells, its best rule beats the exposure baseline by more than 0.10 in rho. Otherwise it FAILS this test. (H2 predicts that it fails.) Report the result even if the model loses.
+\item Also reported, not part of the verdict: rho per run and per rule; rho\_exp; indiaExportCut per run (should be close to severity: a check that the shock did what it says); the places with the largest simulated and observed falls; Pearson correlation as a side number.
+\item 0.10, 80\%, 6 of 8 and 5 of 8 are judgement calls fixed before running. Runs have no randomness and places are not independent samples, so no p-values.
+\end{enumerate}

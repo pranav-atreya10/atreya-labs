@@ -60,17 +60,22 @@ Pranav uploaded the missing data (BACI filtered to 13 products, FAOSTAT, USDA PS
 
 ## The papers
 
-Every paper has author line "Pranav Atreya, Atreya Labs" and an AI-use statement. **You have not read any of them yet, and each one says so.**
+Every paper has author line "Pranav Atreya, Atreya Labs" and an AI-use statement. **You have not read any of them yet, and each one says so.** Ten papers now (five overnight, five added on 21 December for the afternoon questions). All ten PDFs are also in **`papers/all/`** with readable names (see its `README.md`), and each is copied as `paper.pdf` into its own question folder (and `projects/agentcountry/paper.pdf`). Never edit a copy: after recompiling a paper run `scripts/sync-papers.sh`; `lab/tests/papers.test.js` fails if a copy drifts.
 
-| Paper | PDF | Pages |
-|---|---|---|
-| When Does Supplier Switching Pass On Crude-Oil Shortages? (agentcountry v4) | `papers/agentcountry-v4/main.pdf` | 11 |
-| How Long Do Oil Stocks Protect Importers When Gulf Oil Stops? (03) | `papers/03-clock-runs-out/main.pdf` | 16 |
-| The Double Squeeze (06) | `papers/06-double-squeeze/main.pdf` | 10 |
-| Splitting an Oil-Trade Network into Sanctions Blocs (07) | `papers/07-bloc-split/main.pdf` | 9 |
-| The Stockpile Shuffle (01) | `papers/01-stockpile-shuffle/main.pdf` | 9 |
+| Paper | Source PDF | Verdict | Pages |
+|---|---|---|---|
+| When Does Supplier Switching Pass On Crude-Oil Shortages? (agentcountry v4) | `papers/agentcountry-v4/main.pdf` | Supported, only just | 11 |
+| The Stockpile Shuffle (01) | `papers/01-stockpile-shuffle/main.pdf` | Supported | 9 |
+| Replaying India's 2023 Rice Export Ban: a real-event test the model failed (02) | `papers/02-rice-ban-replay/main.pdf` | Not supported; real-event test **failed** | 8 |
+| How Long Do Oil Stocks Protect Importers When Gulf Oil Stops? (03) | `papers/03-clock-runs-out/main.pdf` | Supported / Mixed (strait) | 16 |
+| The Ban Domino (04) | `papers/04-ban-domino/main.pdf` | Mixed (one run from "not supported") | 7 |
+| The Gas Grab: a 2022 check the model narrowly failed (05) | `papers/05-gas-grab/main.pdf` | Not supported; 2022 check **failed** narrowly | 7 |
+| The Double Squeeze (06) | `papers/06-double-squeeze/main.pdf` | Not supported | 10 |
+| Splitting an Oil-Trade Network into Sanctions Blocs (07) | `papers/07-bloc-split/main.pdf` | Not supported | 9 |
+| Nowhere to Switch? HS 811292, a bundle of seven metals, **not gallium** (08) | `papers/08-nowhere-to-switch-test/main.pdf` | Mixed | 6 |
+| The Fertilizer Ripple, Part One: urea only, **crop link not built** (10) | `papers/10-fertilizer-ripple/main.pdf` | Mixed | 7 |
 
-Each folder also has `main.tex` (the source), `references.bib`, the figures, `NUMBERS_CHECK.md` (what the checker found and fixed, and its open doubts) and `REFERENCES_CHECK.md` (how each source was checked).
+Each folder also has `main.tex` (the source), `references.bib`, the figures, `NUMBERS_CHECK.md` (what the check found and fixed, and its open doubts) and `REFERENCES_CHECK.md` (how each source was checked). For the five new papers the number check is a script (`check_numbers.py`) that recomputes every number in the text from the raw output files and fails on any mismatch or any number it cannot tie to a source; all five pass. It was written by the same AI session that wrote the papers (no separate helper agent was available), so it is independent in code, not in author. It found and fixed a few mistakes (for example, 08 said two importers bought almost all of the bundle from China; there are three), and it lists small slips in the 04 and 10 `RESULTS.md` files, which were left unchanged.
 
 ## What failed, was skipped, or needs you
 

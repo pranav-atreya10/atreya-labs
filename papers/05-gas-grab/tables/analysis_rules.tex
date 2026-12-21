@@ -1,0 +1,10 @@
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Per run read shortShareSouthAsia, impSouthAsia, impEurope, lostSouthAsia, lostEurope (scenario columns) and lostByOthersChecked.
+\item H1: in each of the 4 (production, jump) cells with termShare 0, shortShareSouthAsia(rule priority) > shortShareSouthAsia(rule proRata). Holds if true in all 4.
+\item H2: in each of the 8 (production, jump, rule) series: s(0) > s(0.4) > s(0.8) (or all three < 0.001), and s(0.8) <= 0.5 x s(0) (or s(0) < 0.001). Holds if true in all 8.
+\item H3: in each run with jump 0.65 and termShare 0 (4 runs): impEurope > 0 and impSouthAsia < 0. Holds if true in all 4.
+\item Verdict: SUPPORTED if H1, H2 and H3 all hold. NOT SUPPORTED if H1 fails in 3 or more of its 4 cells OR H2 fails in 5 or more of its 8 series. Anything else is MIXED. Report each part alone.
+\item Validation against 2022 (LAB\_RULES rule 4, written before the runs): the U.S. EIA reports that Europe's LNG imports (with Turkey) rose 65\% in 2022 and India, Pakistan and Bangladesh together imported 18\% less than in 2021 (https://www.eia.gov/TodayinEnergy/detail.php?id=57000). Simple rule to beat: 'no change for South Asia'. The model PASSES this test if, in the runs with jump 0.65, impSouthAsia lies between -36\% and -9\% (half to double the observed -18\%) in more than half of the 12 such runs, AND impEurope > 0 in all of them. Otherwise it FAILS. Report it even if it fails. This is one check of direction and size, not a validation of the model.
+\item Also reported: every run's numbers; South Asia's and Europe's imports by rule; which other places lose most (from lostByOthersChecked minus the two groups is not computed; only these columns).
+\item Limits fixed before running: 0.001, one half, 'all' and the -36\% to -9\% band are judgement calls. No randomness, so no p-values.
+\end{enumerate}
